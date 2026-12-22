@@ -57,6 +57,18 @@ describe("the idea tree's outline", () => {
     }
   });
 
+  // docs/idea-tree.md, "The outline": a row with no level keeps a leading mark as part of its title.
+  it("takes a mark only before a named level, so a title may begin with one", () => {
+    expect(
+      parseOutline(["x ray scanner support", "+ one more export format"].join("\n"), "need"),
+    ).toEqual({
+      rows: [
+        { depth: 0, level: "part", title: "x ray scanner support" },
+        { depth: 0, level: "part", title: "+ one more export format" },
+      ],
+    });
+  });
+
   it("lets a piece break into pieces", () => {
     expect(parseOutline("Piece: Smaller piece", "piece")).toEqual({
       rows: [{ depth: 0, level: "piece", title: "Smaller piece" }],

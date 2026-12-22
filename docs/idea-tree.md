@@ -128,7 +128,7 @@ World: Anyone can build what they can explain
 Two spaces indent a level.
 A row may leave its level out and takes the next one down; a level that is named has to be that one.
 Two spaces and a bracket give the owner and the source, `[owner · source]`, or the source alone.
-`x ` marks a cut row and `+ ` one that was cut and added back.
+`x ` before a named level marks a cut row and `+ ` one that was cut and added back; a row with no level keeps them as part of its title.
 
 ## What the first mate is told
 

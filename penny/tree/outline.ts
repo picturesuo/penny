@@ -11,9 +11,10 @@ import {
  * The idea tree as plain text, one row a line (docs/idea-tree.md, "The
  * outline"): two spaces a level, `Level: title`, then two spaces and
  * `[owner · source]` or `[source]`. `x ` before the level is a cut row and
- * `+ ` one that was cut and added back. The first mate writes rows in this
- * form and reads the tree back in it, so the tree stays text a person can
- * read and rewrite.
+ * `+ ` one that was cut and added back; a row that names no level is saved
+ * as written, so a title may begin with either. The first mate writes rows
+ * in this form and reads the tree back in it, so the tree stays text a
+ * person can read and rewrite.
  */
 
 export type OutlineRow = {
@@ -37,7 +38,7 @@ const LEVEL_NAMES: Record<Level, string> = {
 };
 
 const LINE =
-  /^( *)(x |\+ )?(?:(World|Secret|Who|Need|Part|Piece): )?(.*?)(?: {2,}\[([^\]]*)\])?\s*$/;
+  /^( *)(?:(x |\+ )?(World|Secret|Who|Need|Part|Piece): )?(.*?)(?: {2,}\[([^\]]*)\])?\s*$/;
 
 export function levelName(level: Level): string {
   return LEVEL_NAMES[level];
