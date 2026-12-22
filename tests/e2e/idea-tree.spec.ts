@@ -93,7 +93,7 @@ import {
  * it instead.
  */
 
-/** #f2d45c and #b08a00, the yellow of a row whose ground changed (penny/design/review.css). */
+/** #f2d45c and #b08a00, the yellow of a row whose ground changed (the panel's panel.css). */
 const YELLOW_DARK = "rgb(242, 212, 92)";
 const YELLOW_LIGHT = "rgb(176, 138, 0)";
 

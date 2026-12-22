@@ -1,6 +1,23 @@
 /* The idea tree (./cards/tree.tsx, ./panel.tsx; docs/idea-tree.md): one line
    a row, and nothing that explains itself in words. */
 
+/* The review colors (.claude/skills/infinitary-design/readme.md, "Penny's
+   review colors"): what the 3 px bar on a row says about who stands behind
+   it. They are tokens of their own because they name a state of a row, not
+   the one lit thing on a surface, so the view draws them beside its accent.
+   The yellow is the one color Infinitary's palette does not have. The card
+   sets them itself, so every view that draws it has them, whatever build
+   that view runs. */
+.fm-penny-tree {
+  --review-yours: var(--fg-1); /* white - the captain reviewed it */
+  --review-ai: var(--accent); /* blue - AI wrote it and nobody reviewed it */
+  --review-changed: #f2d45c; /* yellow - something above this row changed since it was reviewed */
+}
+
+[data-theme="light"] .fm-penny-tree {
+  --review-changed: #b08a00;
+}
+
 .fm-penny-tree {
   display: flex;
   flex-direction: column;
