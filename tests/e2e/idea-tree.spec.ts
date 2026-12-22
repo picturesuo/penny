@@ -26,6 +26,8 @@ import {
   crumbs,
   everyRow,
   focusHead,
+  headBadges,
+  holdKey,
   ideaField,
   keepButton,
   meter,
@@ -543,6 +545,18 @@ test("a branch keeps its own five steps with only Automate locked, its meter war
       await expect(row(page, PLANNER.print)).toHaveAttribute("data-review", "reviewed");
       await expectBar(row(page, PLANNER.print), await tokenColor(page, "--fg-1"));
     });
+
+    // docs/keyboard.md: a held key presses a control once.
+    await test.step("a held key acts once, and only a held arrow keeps walking the rows", async () => {
+      await pressIn(row(page, PLANNER.board));
+      await holdKey(rows(page), "ArrowDown");
+      await expect(rowTitle(selectedRow(page))).toHaveText(BOARD_OPTIONS[1]);
+      await pressIn(row(page, PLANNER.board));
+      await holdKey(rows(page), "4");
+      await expect(row(page, BOARD_OPTIONS[3])).toHaveCount(1);
+      await holdKey(step(page, 1), "Enter");
+      await expect(step(page, 1)).toHaveAttribute("aria-pressed", "true");
+    });
   } finally {
     await launched.close();
   }
@@ -629,6 +643,31 @@ test("choices open by rank, Keep and Reverse answer only the tree while a merge 
       for (const _ of PLANNER.cut) await key(page, "ArrowDown");
       await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.cut.at(-1) ?? "");
       await expect(selectedRow(page)).toBeInViewport({ ratio: 0.9 });
+      await expect(choiceCard(page)).toContainText(CHOICES.print.what);
+    });
+
+    // docs/idea-tree.md, "The tree" and "Choice cards": the row at the top of the view
+    // keeps its bar and its choices, and K and R answer only a choice whose card is drawn.
+    await test.step("the row at the top of the view keeps its bar and its choice, and K and R answer only a card that is drawn", async () => {
+      await pressIn(row(page, PLANNER.board));
+      await key(page, "Enter");
+      await expect(focusHead(page)).toContainText(PLANNER.board);
+      await expectBar(focusHead(page), await tokenColor(page, "--accent"));
+      await expect(choiceCard(page)).toHaveCount(0);
+      await key(page, "k");
+      await key(page, "r");
+      await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "3");
+      await expect(undoLast(page)).toHaveCount(0);
+      await expect(headBadges(page)).toHaveText(["3"]);
+      await pressIn(headBadges(page));
+      await expect(choiceCard(page)).toContainText(CHOICES.storage.what);
+      await picture(page, "choice-on-top-row");
+      await key(page, "k");
+      await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "2");
+      await key(page, "u");
+      await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "3");
+      await expect(choiceCard(page)).toContainText(CHOICES.storage.what);
+      await key(page, "n");
       await expect(choiceCard(page)).toContainText(CHOICES.print.what);
     });
 

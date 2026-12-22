@@ -174,6 +174,13 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     [saved, tree],
   );
   const openChoice = order.find((choice) => choice.id === open) ?? null;
+  // The open choice's card hangs under its row, so it is on the card only while
+  // that row is the top of the view or drawn under it. K and R answer no other.
+  const shownChoice =
+    openChoice &&
+    (openChoice.row === focusRow?.id || lines.some((line) => line.row.id === openChoice.row))
+      ? openChoice
+      : null;
   const undoable = useMemo(() => lastAnswered(saved?.choices ?? []), [saved]);
 
   const show = (next: View) => setView(next);
@@ -388,39 +395,121 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
 
   // The card's keys work wherever its focus is, as the tree's own, except
   // in the idea field, which keeps every key, and on a button, which keeps
-  // Enter and Space for its own press.
+  // Enter and Space for its own press. A held key acts once
+  // (docs/keyboard.md): only the arrows, which walk the rows, repeat, and a
+  // repeat that does nothing is still kept from the app.
   const onKey = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.nativeEvent.isComposing) return;
     const target = event.target as HTMLElement;
     if (target.closest("input, textarea")) return;
-    if (target.closest("button") && (event.key === "Enter" || event.key === " ")) return;
+    if (target.closest("button") && (event.key === "Enter" || event.key === " ")) {
+      // Enter clicks a button again on every repeat; Space clicks once, when let go.
+      if (event.repeat && event.key === "Enter") event.preventDefault();
+      return;
+    }
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-    if (key === "ArrowDown") move(1);
-    else if (key === "ArrowUp") move(-1);
-    else if (key === "ArrowRight") {
-      if (selRow) show(setOpenRow(selRow, true));
-    } else if (key === "ArrowLeft") {
-      if (selRow && tree.kids(selRow.id).length > 0 && isOpen(selRow, flipped)) {
-        show(setOpenRow(selRow, false));
-      } else up();
-    } else if (key === "Enter") {
-      if (selRow && tree.kids(selRow.id).length > 0) focusOn(selRow.id);
-    } else if (key === "Backspace") up();
-    else if (/^[1-5]$/.test(key)) pick(Number(key) - 1);
-    else if (key === "d") cut();
-    else if (key === "w") review();
-    else if (key === "n") next();
-    else if (key === "k") {
-      if (openChoice) resolve(openChoice, "kept");
-    } else if (key === "r") {
-      if (openChoice) resolve(openChoice, "reversed");
-    } else if (key === "u") undo();
-    else return;
+    const acts = new Map<string, () => void>([
+      ["ArrowDown", () => move(1)],
+      ["ArrowUp", () => move(-1)],
+      ["ArrowRight", () => selRow && show(setOpenRow(selRow, true))],
+      [
+        "ArrowLeft",
+        () => {
+          if (selRow && tree.kids(selRow.id).length > 0 && isOpen(selRow, flipped)) {
+            show(setOpenRow(selRow, false));
+          } else up();
+        },
+      ],
+      ["Enter", () => selRow && tree.kids(selRow.id).length > 0 && focusOn(selRow.id)],
+      ["Backspace", up],
+      ["d", cut],
+      ["w", review],
+      ["n", next],
+      ["k", () => shownChoice && resolve(shownChoice, "kept")],
+      ["r", () => shownChoice && resolve(shownChoice, "reversed")],
+      ["u", undo],
+    ]);
+    const act = /^[1-5]$/.test(key) ? () => pick(Number(key) - 1) : acts.get(key);
+    if (!act) return;
+    if (!event.repeat || key.startsWith("Arrow")) act();
     event.preventDefault();
     if (document.activeElement !== rowsRef.current && rowsRef.current) {
       focusWithRing(rowsRef.current);
     }
   };
+
+  const badgesOf = (row: Row) =>
+    order
+      .filter((choice) => choice.row === row.id)
+      .map((choice) => {
+        const rank = order.indexOf(choice) + 1;
+        return (
+          <button
+            type="button"
+            key={choice.id}
+            className="fm-penny-tree-badge"
+            data-penny-badge={choice.id}
+            aria-label={m.pennyPanelChoiceCard({ rank: String(rank) })}
+            aria-expanded={choice.id === open}
+            tabIndex={-1}
+            onClick={(event) => {
+              event.stopPropagation();
+              if (choice.id === open) setOpen(null);
+              else openCard(choice);
+            }}
+          >
+            {rank}
+          </button>
+        );
+      });
+
+  const cardOf = (row: Row) =>
+    openChoice && openChoice.row === row.id ? (
+      // biome-ignore lint/a11y/useSemanticElements: a group inside the tree's one Tab stop, not a form's fieldset
+      <div
+        className="fm-penny-tree-choice"
+        data-penny-choice={openChoice.id}
+        role="group"
+        aria-label={m.pennyPanelChoiceCard({
+          rank: String(order.indexOf(openChoice) + 1),
+        })}
+      >
+        <div className="fm-penny-tree-choice-what">
+          <span className="fm-penny-tree-badge">{order.indexOf(openChoice) + 1}</span>
+          <b>{openChoice.what}</b>
+        </div>
+        <div className="fm-penny-tree-choice-why">{openChoice.why}</div>
+        <div className="fm-penny-tree-tags">
+          <span data-hard={openChoice.undo === "hard" ? "" : undefined}>
+            {m.pennyPanelUndoTag({ how: UNDO_WORDS[openChoice.undo]() })}
+          </span>
+          <span>{m.pennyPanelReachTag({ who: REACH_WORDS[openChoice.reach]() })}</span>
+          <button type="button" tabIndex={-1} onClick={() => openCard(openChoice)}>
+            {"\u2192"} {row.title}
+          </button>
+        </div>
+        <div className="fm-penny-tree-acts">
+          <Button
+            variant="primary"
+            size="sm"
+            keys="K"
+            data-penny-keep=""
+            onClick={() => resolve(openChoice, "kept")}
+          >
+            {m.pennyPanelKeep()}
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            keys="R"
+            data-penny-reverse=""
+            onClick={() => resolve(openChoice, "reversed")}
+          >
+            {m.pennyPanelReverse()}
+          </Button>
+        </div>
+      </div>
+    ) : null;
 
   const steps = focusRow ? stepsOf(focusRow) : [];
   const meter = focusRow ? meterOf(tree, focusRow.id) : null;
@@ -482,10 +571,17 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
               ))}
             </nav>
           ) : null}
-          <div className="fm-penny-tree-head" data-penny-focus={focusRow.id}>
+          <div
+            className="fm-penny-tree-head"
+            data-penny-focus={focusRow.id}
+            data-review={focusRow.review}
+            data-cut={focusRow.cut === "cut" ? "" : undefined}
+          >
             <span className="fm-penny-tree-level">{LEVEL_WORDS[focusRow.level]()}</span>
             <span>{focusRow.title}</span>
+            {badgesOf(focusRow)}
           </div>
+          {cardOf(focusRow)}
           <div className="fm-penny-tree-steps">
             {STEPS.map(({ id, word }, index) => {
               const locked = index === STEPS.length - 1 && !automateOpen(steps);
@@ -540,7 +636,6 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
               const kids = tree.kids(row.id).length > 0;
               const rowOpen = isOpen(row, flipped);
               const from = provenance(row);
-              const badges = order.filter((choice) => choice.row === row.id);
               return (
                 <div key={row.id}>
                   {/* biome-ignore lint/a11y/useKeyWithClickEvents: the tree's own keys move and focus rows */}
@@ -581,76 +676,9 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
                         {from.text}
                       </span>
                     ) : null}
-                    {badges.map((choice) => {
-                      const rank = order.indexOf(choice) + 1;
-                      return (
-                        <button
-                          type="button"
-                          key={choice.id}
-                          className="fm-penny-tree-badge"
-                          data-penny-badge={choice.id}
-                          aria-label={m.pennyPanelChoiceCard({ rank: String(rank) })}
-                          aria-expanded={choice.id === open}
-                          tabIndex={-1}
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            if (choice.id === open) setOpen(null);
-                            else openCard(choice);
-                          }}
-                        >
-                          {rank}
-                        </button>
-                      );
-                    })}
+                    {badgesOf(row)}
                   </div>
-                  {openChoice && openChoice.row === row.id ? (
-                    // biome-ignore lint/a11y/useSemanticElements: a group inside the tree's one Tab stop, not a form's fieldset
-                    <div
-                      className="fm-penny-tree-choice"
-                      data-penny-choice={openChoice.id}
-                      role="group"
-                      aria-label={m.pennyPanelChoiceCard({
-                        rank: String(order.indexOf(openChoice) + 1),
-                      })}
-                    >
-                      <div className="fm-penny-tree-choice-what">
-                        <span className="fm-penny-tree-badge">{order.indexOf(openChoice) + 1}</span>
-                        <b>{openChoice.what}</b>
-                      </div>
-                      <div className="fm-penny-tree-choice-why">{openChoice.why}</div>
-                      <div className="fm-penny-tree-tags">
-                        <span data-hard={openChoice.undo === "hard" ? "" : undefined}>
-                          {m.pennyPanelUndoTag({ how: UNDO_WORDS[openChoice.undo]() })}
-                        </span>
-                        <span>
-                          {m.pennyPanelReachTag({ who: REACH_WORDS[openChoice.reach]() })}
-                        </span>
-                        <button type="button" tabIndex={-1} onClick={() => openCard(openChoice)}>
-                          {"\u2192"} {row.title}
-                        </button>
-                      </div>
-                      <div className="fm-penny-tree-acts">
-                        <Button
-                          variant="primary"
-                          size="sm"
-                          keys="K"
-                          data-penny-keep=""
-                          onClick={() => resolve(openChoice, "kept")}
-                        >
-                          {m.pennyPanelKeep()}
-                        </Button>
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          keys="R"
-                          data-penny-reverse=""
-                          onClick={() => resolve(openChoice, "reversed")}
-                        >
-                          {m.pennyPanelReverse()}
-                        </Button>
-                      </div>
-                    </div>
-                  ) : null}
+                  {cardOf(row)}
                 </div>
               );
             })}

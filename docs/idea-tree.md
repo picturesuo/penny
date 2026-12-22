@@ -75,9 +75,10 @@ A card its key or command search put up takes the keyboard on its rows, or on th
 | D | Cut the selected row, or add a cut row back |
 | W | Mark the selected row reviewed |
 | N | Open the next choice card |
-| K, R | Keep or reverse the open choice |
+| K, R | Keep or reverse the open choice, while its card is drawn |
 | U | Take back the newest Keep or Reverse |
 
+A held key acts once, as it presses a control once everywhere in the app (`docs/keyboard.md`); only a held arrow keeps moving.
 A second click on the selected row focuses it, as Enter does.
 A press on a step of the path goes up to that row and keeps the row on the way back down selected, as ⌫ does one level at a time.
 An idea typed in the field becomes a blue row under the selected row.
@@ -85,10 +86,11 @@ A row with no options shows one button that drafts a message asking the first ma
 
 ### Choice cards
 
-A choice the crew made alone hangs on its row as a violet badge holding its rank.
+A choice the crew made alone hangs on its row as a violet badge holding its rank; one on the row at the top of the view hangs on the head.
 Choices are ranked hardest to undo first, then by how many people they reach, then oldest first (`ranked`).
 The open choice shows what was chosen, why, how hard it is to undo, who it reaches, a link to its row, and Keep and Reverse.
 A choice that opens is brought into view under its row and stays open while the selection moves on; the list follows the selection, and K and R answer the open choice wherever the list stands.
+They answer it only while its card is drawn: a choice whose row is closed away or outside the focused branch waits until N or its badge brings it back.
 Keep records that the captain kept it.
 Reverse turns the row yellow and records the reversal, which the first mate reads at its next look at the tree and then undoes.
 

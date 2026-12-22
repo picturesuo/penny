@@ -92,6 +92,10 @@
   align-items: baseline;
   gap: 8px;
   margin-block-end: 8px;
+  /* The row at the top of the view carries its review bar, as the rows under it do. */
+  padding-inline-start: 6px;
+  border-inline-start: 3px solid transparent;
+  border-radius: var(--radius-s);
   font-size: var(--text-base);
   font-weight: 500;
 }
@@ -245,19 +249,19 @@
   box-shadow: var(--focus-ring-inset);
 }
 
-.fm-penny-tree-row[data-review="reviewed"] {
+.fm-penny-tree [data-review="reviewed"] {
   border-inline-start-color: var(--review-yours);
 }
 
-.fm-penny-tree-row[data-review="unreviewed"] {
+.fm-penny-tree [data-review="unreviewed"] {
   border-inline-start-color: var(--review-ai);
 }
 
-.fm-penny-tree-row[data-review="changed"] {
+.fm-penny-tree [data-review="changed"] {
   border-inline-start-color: var(--review-changed);
 }
 
-.fm-penny-tree-row[data-cut] {
+.fm-penny-tree [data-cut] {
   border-inline-start-color: var(--idle);
 }
 
@@ -319,6 +323,13 @@
   border: 1px solid var(--line-1);
   border-radius: var(--radius-m);
   background: var(--bg-2);
+}
+
+/* The top row's open choice hangs under the head, flush with it. */
+.fm-penny-tree-head + .fm-penny-tree-choice {
+  flex: none;
+  margin-block-start: 0;
+  margin-inline-start: 0;
 }
 
 .fm-penny-tree-choice-what {

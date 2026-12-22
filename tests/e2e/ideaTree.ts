@@ -15,6 +15,7 @@ import {
 import { drawnFrame } from "./frames";
 import { readSavedData } from "./savedData";
 import { SHOWN_ENTRY } from "./stack";
+import { focusOn } from "./windowKeys";
 
 /**
  * The idea tree's card (docs/idea-tree.md, "The card"), drawn in a page of
@@ -87,6 +88,9 @@ export function titles(page: Page): Promise<string[]> {
 export function focusHead(page: Page): Locator {
   return tree(page).locator("[data-penny-focus]");
 }
+
+/** The rank badges of the choices that hang on the row at the top of the view. */
+export const headBadges = (page: Page) => focusHead(page).locator("[data-penny-badge]");
 
 export function crumbs(page: Page): Locator {
   return tree(page).locator("[data-penny-crumb]");
@@ -181,6 +185,18 @@ export function savedTree(userDataDir: string): SavedTree {
  */
 export async function pressIn(control: Locator): Promise<void> {
   await control.evaluate((element) => (element as HTMLElement).click());
+}
+
+/**
+ * Holds `key` on `target`: the key goes down, repeats once as a held key
+ * does, and comes up.
+ */
+export async function holdKey(target: Locator, key: string): Promise<void> {
+  await focusOn(target);
+  const { keyboard } = target.page();
+  await keyboard.down(key);
+  await keyboard.down(key);
+  await keyboard.up(key);
 }
 
 /** A color token of the card's page as the browser resolves it, such as `rgb(242, 212, 92)`. */
