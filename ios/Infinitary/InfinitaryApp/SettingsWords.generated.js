@@ -16266,6 +16266,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Outside work items`;
   }
+  function settingsRunbookPennyTreeDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قسّم ما تبنيه إلى شجرة من صفوف أصغر فأصغر، ثم راجع بعد ذلك ما اختاره الطاقم وحده.`;
+      case "de":
+        return `Zerleg, was du baust, in einen Baum aus immer kleineren Zeilen, und sieh dir danach an, was deine Crew allein entschieden hat.`;
+      case "es":
+        return `Divide lo que estás construyendo en un árbol de filas cada vez más pequeñas y revisa después las elecciones que tu tripulación hizo por su cuenta.`;
+      case "fr":
+        return `Découpez ce que vous construisez en un arbre de lignes de plus en plus petites, puis passez en revue les choix que votre équipage a faits seul.`;
+      case "ja":
+        return `作っているものを、だんだん小さくなる行のツリーに分け、乗組員が独自に決めた選択をあとから見直します。`;
+      case "ko":
+        return `만들고 있는 것을 점점 더 작은 줄로 이어지는 트리로 나누고, 선원들이 스스로 내린 선택을 나중에 살펴봐요.`;
+      case "pl":
+        return `Rozbij to, co budujesz, na drzewo coraz mniejszych wierszy, a potem przejrzyj wybory, których twoja załoga dokonała sama.`;
+      case "pt-BR":
+        return `Divida o que você está construindo em uma árvore de linhas cada vez menores e revise depois as escolhas que sua tripulação fez sozinha.`;
+      case "ru":
+        return `Разбейте то, что создаёте, на дерево из всё более мелких строк, а потом просмотрите, что ваш экипаж выбрал сам.`;
+      case "vi":
+        return `Chia thứ bạn đang xây dựng thành một cây gồm các dòng nhỏ dần, rồi xem lại những lựa chọn mà thủy thủ đoàn đã tự đưa ra.`;
+      case "zh-Hans":
+        return `把你在做的东西拆成一棵树，一层比一层细，事后再查看船员自行做出的选择。`;
+      case "zh-Hant":
+        return `把你正在做的東西拆成一棵樹，一層比一層細，事後再檢視船員自行做出的選擇。`;
+      case "en-XA":
+        return `[Ɓŕéáķ ŵĥáţ ýöû áŕé ƀûîļðîñĝ îñţö á ţŕéé öƒ šɱáļļéŕ áñð šɱáļļéŕ ŕöŵš, áñð ŕéṽîéŵ ţĥé çĥöîçéš ýöûŕ çŕéŵ ɱáðé áļöñé áƒţéŕŵáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Break what you are building into a tree of smaller and smaller rows, and review the choices your crew made alone afterward.‬`;
+    }
+    return `Break what you are building into a tree of smaller and smaller rows, and review the choices your crew made alone afterward.`;
+  }
+  function settingsRunbookPennyTreeName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شجرة الأفكار`;
+      case "de":
+        return `Ideenbaum`;
+      case "es":
+        return `Árbol de ideas`;
+      case "fr":
+        return `Arbre d’idées`;
+      case "ja":
+        return `アイデアツリー`;
+      case "ko":
+        return `아이디어 트리`;
+      case "pl":
+        return `Drzewo pomysłów`;
+      case "pt-BR":
+        return `Árvore de ideias`;
+      case "ru":
+        return `Дерево идей`;
+      case "vi":
+        return `Cây ý tưởng`;
+      case "zh-Hans":
+        return `想法树`;
+      case "zh-Hant":
+        return `想法樹`;
+      case "en-XA":
+        return `[Îðéá ţŕéé ~~~]`;
+      case "ar-XB":
+        return `‮Idea tree‬`;
+    }
+    return `Idea tree`;
+  }
   function settingsRunbookProgramsDescription() {
     switch (currentLanguage()) {
       case "ar":
@@ -27996,6 +28062,10 @@ ${events}` : prompt;
     "outside-work-items": {
       name: settingsRunbookOutsideWorkItemsName,
       description: settingsRunbookOutsideWorkItemsDescription
+    },
+    "penny-tree": {
+      name: settingsRunbookPennyTreeName,
+      description: settingsRunbookPennyTreeDescription
     },
     programs: {
       name: settingsRunbookProgramsName,
