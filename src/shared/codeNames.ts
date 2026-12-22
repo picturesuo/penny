@@ -141,9 +141,10 @@ export function ownHostModule(specifier: string): string {
 
 /**
  * Each spelling's app as a system knows it: its Mac bundle id, and its Mac
- * app's name for each flavor. Infinitary's are the
- * captain's (FI3-1720's answers: `com.getinfinitary.infinitary`, with `.dev`
- * for development), which this build takes (`OWN_IDENTITY`).
+ * app's name for each flavor. The `inf` spelling's identity is Penny for your
+ * thoughts' own, not Infinitary's (`com.getinfinitary.infinitary`): Penny is
+ * built from Infinitary's source and runs beside an installed Infinitary, so
+ * it never shares Infinitary's bundle id, background labels or app name.
  */
 export const APP_IDENTITIES: Readonly<
   Record<Spelling, { bundleId: string; app: Readonly<Record<BuildFlavor, string>> }>
@@ -153,10 +154,13 @@ export const APP_IDENTITIES: Readonly<
     app: { release: "Firstmate 3000", dev: "Firstmate 3000 Dev" },
   },
   inf: {
-    bundleId: "com.getinfinitary.infinitary",
-    app: { release: "Infinitary", dev: "Infinitary Dev" },
+    bundleId: "com.picturesuo.penny",
+    app: { release: "Penny for your thoughts", dev: "Penny for your thoughts Dev" },
   },
 };
+
+/** The app's name as a person reads it in a dialog's or a page's title: its release name. */
+export const PRODUCT_NAME = APP_IDENTITIES[OWN_IDENTITY].app.release;
 
 /**
  * The background work's label for a spelling's app (docs/helper.md, "In the

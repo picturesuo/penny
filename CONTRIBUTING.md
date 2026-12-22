@@ -1,7 +1,8 @@
 # Contributing
 
-Infinitary Labs, Inc. licenses its own Infinitary source code and documentation under the MIT License (see `LICENSE` and `NOTICE`). Third-party material retains its own terms and notices.
-[`infinitary-apps`](https://github.com/infinitary-labs/infinitary-apps) is the home for source, issues, pull requests and releases, not a mirror.
+Penny for your thoughts is open source under the MIT License (see `LICENSE` and `NOTICE`); it is built on Infinitary, whose code Infinitary Labs, Inc. licenses under the same terms. Third-party material retains its own terms and notices.
+[`picturesuo/penny`](https://github.com/picturesuo/penny) is the home for Penny's source, issues, pull requests and releases. Ben Suo (@picturesuo) maintains it: anyone may contribute, and the maintainer decides what merges.
+A problem that is Infinitary's own, and happens in Infinitary too, belongs in [Infinitary's issues](https://github.com/infinitary-labs/infinitary-apps/issues); Penny pulls in Infinitary's changes every week.
 For a large change, open an issue to discuss it before sending a pull request.
 
 ## Contributor License Agreement
@@ -22,7 +23,7 @@ The maintainers' crew reviews an outside pull request only when it answers an is
 The project's checks run on an outside pull request only after the crew has read the change and a maintainer has approved its runs, for each new version, and every one of them runs on GitHub's machines; how an outside pull request is checked and merged is in `docs/public-ci.md`, "Outside contributors".
 A pull request adds a release note under `release-notes/changes/` when people using the app will notice the change, or an exclusion with a reason when they will not; a note for a feature, improvement or removal also names the docs site pages the pull request updated in `docsSite`, or says why none needs to in `noDocsSite`. The release-note check fails until it has them (`docs/release-notes.md`).
 
-## Infinitary's Careful review
+## Careful review with Infinitary
 
 Raise an outside pull request with Infinitary at the Careful rigor level: an independent review, and live validation that the review accepted, of the pull request's newest version.
 Open it from your own copy of the project with Infinitary, which writes its story and a record at the end of the description; after each later push, let Infinitary review and validate that version too, so the record names it.
@@ -76,4 +77,4 @@ The maintainers' crew keeps that pull request up to date with `main`, writing yo
 
 ## Reporting a security issue
 
-Write privately to Infinitary Labs, Inc. at help@getinfinitary.com rather than opening an issue.
+Report it privately with "Report a vulnerability" on the project's [Security tab](https://github.com/picturesuo/penny/security) rather than opening an issue. A security issue in Infinitary's own code also goes to Infinitary Labs, Inc. at help@getinfinitary.com.

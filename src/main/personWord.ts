@@ -23,6 +23,7 @@ import {
   readAnsweredList,
 } from "@core/storage/ownerOnly";
 import { readLinuxInstallation } from "@core/update/linuxInstall";
+import { PRODUCT_NAME } from "@shared/codeNames";
 import * as m from "@shared/i18n/messages.generated";
 import { languageOverride, startLanguage } from "@shared/i18n/start";
 import { isWordProfileName, WORD_PROFILE_PREFIX, WORD_RECORDS } from "@shared/wordProfiles";
@@ -110,13 +111,13 @@ export function personWordBox(word: PersonWord, preferred: readonly string[], pa
     word === "dock"
       ? {
           type: "info",
-          title: "Infinitary",
+          title: PRODUCT_NAME,
           message: m.dialogOpenInDock(),
           detail: m.dialogOpenInDockDetail(),
         }
       : {
           type: "info",
-          title: "Infinitary",
+          title: PRODUCT_NAME,
           message: m.dialogOpenInDock(),
           detail: m.dialogOnceClosedDetail(),
           buttons: [m.dialogLeaveIt(), m.dialogOpenOnceClosed()],

@@ -1,5 +1,5 @@
 name: Suggest an idea
-description: Something Infinitary could do, or do better.
+description: Something Penny could do, or do better.
 labels: ["idea", "needs triage"]
 body:
   - type: markdown

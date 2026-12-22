@@ -38,7 +38,7 @@ import { DEV_STARTER_SETTING, markStarted } from "@core/update/devStarter";
 import { createInstalledUpdateChecker } from "@core/update/updateChecker";
 import { crewWorkHeldThere } from "@core/update/updateHold";
 import { configureWindowsGit, findWindowsGit } from "@core/windowsGit";
-import { APP_IDENTITIES, OWN_IDENTITY, readSpellings } from "@shared/codeNames";
+import { APP_IDENTITIES, OWN_IDENTITY, PRODUCT_NAME, readSpellings } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
 import { computerLanguagesArgument } from "@shared/fonts";
 import { setComputerLocale } from "@shared/i18n/current";
@@ -776,7 +776,7 @@ export async function startApp(
           }
           const { response } = await dialog.showMessageBox({
             type: "warning",
-            title: "Infinitary",
+            title: PRODUCT_NAME,
             message: question.message,
             detail: question.detail,
             buttons: [STARTUP_ASK_BUTTONS.quit, STARTUP_ASK_BUTTONS.open],
@@ -804,7 +804,7 @@ export async function startApp(
             }
             const { response } = await dialog.showMessageBox({
               type: "question",
-              title: "Infinitary",
+              title: PRODUCT_NAME,
               message: words.message,
               detail: words.detail,
               buttons: [...words.buttons],

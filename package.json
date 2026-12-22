@@ -1,9 +1,9 @@
 {
-  "name": "infinitary",
+  "name": "penny-for-your-thoughts",
   "version": "0.1.30",
-  "description": "Your own AI studio: a first mate and crew that work for you, on your computer, with your own AI subscriptions.",
+  "description": "Say the idea, and Penny grows it into a tree and builds it, with a first mate and crew on your own computer and AI subscriptions. Built on Infinitary.",
   "license": "MIT",
-  "author": "Infinitary Labs, Inc.",
+  "author": "Ben Suo",
   "type": "module",
   "private": true,
   "packageManager": "pnpm@11.1.2",

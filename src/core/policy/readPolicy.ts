@@ -51,7 +51,7 @@ import { windowsPowerShellEnv } from "../storage/ownerOnly";
  */
 
 /** The configuration profile's preference domain on a Mac. */
-export const POLICY_DOMAIN = "com.getinfinitary.infinitary";
+export const POLICY_DOMAIN = "com.picturesuo.penny";
 export const POLICY_FILE = "managed-policy.json";
 export const POLICY_DROP_IN = "managed-policy.d";
 /** A configuration profile's own keys start with this; they are the profile's, not the policy's. */

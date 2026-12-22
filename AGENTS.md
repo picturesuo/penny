@@ -4,9 +4,10 @@ Keep principles, rules no check enforces, and pointers here; feature behavior li
 
 ## What this project is
 
-Infinitary is an Electron desktop app with iPhone, iPad and Android companions: a first mate and crew run on the person’s own computer and model subscriptions.
-No Infinitary account is needed, and the person’s work never passes through us readable (`docs/phone-push.md`, `docs/sharing.md`).
-Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
+Penny for your thoughts is Infinitary's MIT Electron app, history included, plus Penny's idea tree (`STRATEGY.md`); Ben Suo (`picturesuo`) maintains it.
+Infinitary (github.com/infinitary-labs/infinitary-apps) merges into `main` weekly: put Penny's code in `penny/` and keep edits to Infinitary's files minimal.
+Penny keeps its own name, ids, data folders, Keychain names and update source, and sends nothing to Infinitary Labs (`src/shared/codeNames.ts`).
+Below, Infinitary means this app; vision: `.claude/skills/infinitary-design/readme.md`.
 
 ## Principles (captain; the record is `docs/principles.md`)
 
