@@ -222,6 +222,7 @@ export function renderCask(
   const other: UpdateChannel = channel === "stable" ? "alpha" : "stable";
   const caveats = [...fold(notice, 76), "", ...channelCaveats(channel, tap, stableTarget)];
   const marker = markerContent(channel, tap);
+  const stagedInfoPlist = `staged_path.join(${rubyString(`${APP_BUNDLE}/${MAC_INSTALLATION_RESOURCE}`)})`;
   return [
     `cask ${rubyString(token)} do`,
     `  version ${rubyString(artifact.version)}`,
@@ -263,7 +264,7 @@ export function renderCask(
     "    end",
     "    preflight do",
     // A local keeps the stanza inside Homebrew's line length whatever the app's name is.
-    `      info_plist = staged_path.join(${rubyString(`${APP_BUNDLE}/${MAC_INSTALLATION_RESOURCE}`)})`,
+    `      info_plist = ${stagedInfoPlist}`,
     `      system_command "/usr/bin/xattr", args:         ["-w", ${rubyString(MAC_INSTALLATION_ATTRIBUTE)},`,
     `                                                      ${rubyString(homebrewInstallationReceipt(channel, tap))},`,
     "                                                      info_plist],",
