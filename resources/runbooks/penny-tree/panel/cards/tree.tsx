@@ -1,0 +1,675 @@
+import type { PanelProps } from "@infinitary/contracts";
+import { Button, focusWithRing, Input } from "@infinitary/ui";
+import {
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import * as m from "../messages.generated";
+import {
+  automateOpen,
+  CHOICE_PREFIX,
+  type Choice,
+  childLevel,
+  choiceValue,
+  cutToggled,
+  firstOrder,
+  isOpen,
+  type Level,
+  lastAnswered,
+  meterOf,
+  nextChoice,
+  pathTo,
+  ROW_PREFIX,
+  type Row,
+  ranked,
+  restoredRow,
+  reversedRow,
+  rowValue,
+  stepsAfterPress,
+  stepsOf,
+  TOP_KEY,
+  TYPED_TITLE_MAX,
+  treeOf,
+  under,
+  VIEW_KEY,
+  type View,
+  viewOf,
+  visible,
+  whyMissing,
+} from "../model";
+import styles from "../panel.css";
+import { type Saved, useSaved, type Write } from "../saved";
+
+/**
+ * The idea tree's card (docs/idea-tree.md, "The card"): the whole front end.
+ * One line a row, the branch the captain focused on at the top, the five
+ * steps and the add-back meter of that branch above its rows, the selected
+ * row's five options under them and one field to type an idea. A choice the
+ * crew made alone hangs on its row as a numbered badge and opens under it.
+ *
+ * Every press writes only the tree's own rows and choices. Keep and Reverse
+ * answer nothing else: a merge, a payment, a sign-in or a public post is
+ * never a choice here, and keeps the card the app asks the captain on.
+ */
+
+const LEVEL_WORDS: Record<Level, () => string> = {
+  world: m.pennyPanelLevelWorld,
+  secret: m.pennyPanelLevelSecret,
+  who: m.pennyPanelLevelWho,
+  need: m.pennyPanelLevelNeed,
+  part: m.pennyPanelLevelPart,
+  piece: m.pennyPanelLevelPiece,
+};
+
+/**
+ * The longest level word in the language shown, in letters: the level column is as
+ * wide as that word, so a long translation neither wraps nor runs into the title.
+ */
+const LEVEL_CHARS = () =>
+  Math.max(...Object.values(LEVEL_WORDS).map((word) => Array.from(word()).length));
+
+const STEPS = [
+  { id: "question", word: m.pennyPanelStepQuestion },
+  { id: "delete", word: m.pennyPanelStepDelete },
+  { id: "simplify", word: m.pennyPanelStepSimplify },
+  { id: "speed-up", word: m.pennyPanelStepSpeedUp },
+  { id: "automate", word: m.pennyPanelStepAutomate },
+];
+
+const UNDO_WORDS = {
+  easy: m.pennyPanelUndoEasy,
+  medium: m.pennyPanelUndoMedium,
+  hard: m.pennyPanelUndoHard,
+};
+
+const REACH_WORDS = {
+  you: m.pennyPanelReachYou,
+  contributors: m.pennyPanelReachContributors,
+  everyone: m.pennyPanelReachEveryone,
+};
+
+type Kept = { view: View; open: string | null; answered: number };
+
+function keptOf(value: unknown): Kept | null {
+  if (typeof value !== "object" || value === null) return null;
+  const kept = value as { view?: unknown; open?: unknown; answered?: unknown };
+  return {
+    view: viewOf(kept.view),
+    open: typeof kept.open === "string" ? kept.open : null,
+    answered: typeof kept.answered === "number" ? kept.answered : 0,
+  };
+}
+
+function newId(): string {
+  return crypto.randomUUID().slice(0, 8);
+}
+
+function provenance(row: Row): { text: string; missing: boolean } | null {
+  if (whyMissing(row)) return { text: m.pennyPanelWhyMissing(), missing: true };
+  if (row.mark === "picked") return { text: m.pennyPanelYouPicked(), missing: false };
+  if (row.mark === "said") return { text: m.pennyPanelYouSaid(), missing: false };
+  const text = [row.owner, row.source].filter(Boolean).join(" · ");
+  return text ? { text, missing: false } : null;
+}
+
+export default function IdeaTree({ store, reads, point, card }: PanelProps) {
+  const { saved, refused, change } = useSaved(store);
+  const born = useMemo(() => keptOf(card?.kept), [card?.kept]);
+  const [view, setView] = useState<View | null>(born?.view ?? null);
+  const [open, setOpen] = useState<string | null>(born?.open ?? null);
+  const [waiting, setWaiting] = useState(0);
+  const [idea, setIdea] = useState("");
+  const rowsRef = useRef<HTMLDivElement>(null);
+  const answered = useRef(born?.answered ?? 0);
+
+  useEffect(
+    () =>
+      reads.subscribe("tasks.board", { closed: false }, (board) =>
+        setWaiting(board.projects.reduce((sum, project) => sum + project.counts.waitingOnYou, 0)),
+      ),
+    [reads],
+  );
+
+  // A card born again starts from the place it kept; a card put up fresh
+  // starts from the place the tree last saved, which the first mate reads
+  // the selected row from.
+  const place = view ?? saved?.view ?? null;
+  const tree = useMemo(() => treeOf(saved?.rows ?? [], saved?.top ?? null), [saved]);
+  const flipped = useMemo(() => new Set(place?.flipped ?? []), [place?.flipped]);
+  const focusRow = (place?.focus ? tree.byId.get(place.focus) : undefined) ?? tree.top ?? undefined;
+  const lines = useMemo(
+    () => (focusRow ? visible(tree, focusRow.id, flipped) : []),
+    [tree, focusRow, flipped],
+  );
+  const selId =
+    place?.sel && (place.sel === focusRow?.id || lines.some((line) => line.row.id === place.sel))
+      ? place.sel
+      : (lines[0]?.row.id ?? focusRow?.id ?? null);
+  const selRow = selId ? tree.byId.get(selId) : undefined;
+  // A choice whose row is gone has nowhere to hang, so it is not counted.
+  const order = useMemo(
+    () => ranked((saved?.choices ?? []).filter((choice) => tree.byId.has(choice.row))),
+    [saved, tree],
+  );
+  const openChoice = order.find((choice) => choice.id === open) ?? null;
+  const undoable = useMemo(() => lastAnswered(saved?.choices ?? []), [saved]);
+
+  const show = (next: View) => setView(next);
+
+  // The place is kept on the card for a page born again, and saved with the
+  // tree a moment after it settles, so holding an arrow key writes once.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the kept place follows the view and the open card alone
+  useEffect(() => {
+    if (!view) return;
+    card?.keep({ view, open, answered: answered.current });
+    const timer = setTimeout(() => {
+      void store.set(VIEW_KEY, view).catch(() => {});
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [view, open]);
+
+  // Each time the card is put up, the keyboard lands on the rows, once.
+  const revision = card?.revision ?? 0;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: answered once per time the card is put up, when the tree has drawn
+  useEffect(() => {
+    if (!saved || revision <= answered.current) return;
+    answered.current = revision;
+    card?.keep({ view: place ?? viewOf(null), open, answered: revision });
+    const target = saved.top ? rowsRef.current : document.getElementById("fm-penny-tree-say");
+    if (target) focusWithRing(target);
+  }, [saved, revision]);
+
+  const focusId = focusRow?.id ?? null;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scrolls when the selection, the open card or the branch changes, never on a live update
+  useLayoutEffect(() => {
+    const root = rowsRef.current;
+    if (!root || !selId) return;
+    const target =
+      root.querySelector<HTMLElement>("[data-penny-choice]") ??
+      root.querySelector<HTMLElement>(`[data-penny-row="${selId}"]`);
+    target?.scrollIntoView({ block: "nearest" });
+  }, [selId, open, focusId]);
+
+  if (!saved) return <style>{styles}</style>;
+
+  const write = (rows: Row[], choices: Choice[], writes: Write[], top = saved.top) => {
+    const changedRows = new Map(rows.map((row) => [row.id, row]));
+    const changedChoices = new Map(choices.map((choice) => [choice.id, choice]));
+    const next: Saved = {
+      ...saved,
+      top,
+      rows: [
+        ...saved.rows.map((row) => changedRows.get(row.id) ?? row),
+        ...rows.filter((row) => !saved.rows.some((old) => old.id === row.id)),
+      ],
+      choices: saved.choices.map((choice) => changedChoices.get(choice.id) ?? choice),
+    };
+    change(next, [
+      ...rows.map((row) => ({ key: `${ROW_PREFIX}${row.id}`, value: rowValue(row) })),
+      ...choices.map((choice) => ({
+        key: `${CHOICE_PREFIX}${choice.id}`,
+        value: choiceValue(choice),
+      })),
+      ...writes,
+    ]);
+  };
+
+  const here = (): View => ({
+    focus: focusRow?.id ?? null,
+    sel: selId,
+    flipped: place?.flipped ?? [],
+  });
+
+  const setOpenRow = (row: Row, wanted: boolean, from = here()): View => {
+    const flips = new Set(from.flipped);
+    if (isOpen(row, flips) === wanted) return from;
+    if (flips.has(row.id)) flips.delete(row.id);
+    else flips.add(row.id);
+    return { ...from, flipped: [...flips] };
+  };
+
+  const focusOn = (id: string) => {
+    const first = tree.kids(id)[0];
+    show({ ...here(), focus: id, sel: first?.id ?? id });
+  };
+
+  const up = () => {
+    if (!focusRow?.parent) return;
+    show({ ...here(), focus: focusRow.parent, sel: focusRow.id });
+  };
+
+  // Going up by the breadcrumb keeps the way back selected, as Backspace does.
+  const upTo = (id: string) => {
+    if (!focusRow || id === focusRow.id) return;
+    const path = pathTo(tree, focusRow.id);
+    const below = path[path.findIndex((row) => row.id === id) + 1];
+    show({ ...here(), focus: id, sel: below?.id ?? id });
+  };
+
+  const move = (by: number) => {
+    if (lines.length === 0) return;
+    const at = selId === focusRow?.id ? -1 : lines.findIndex((line) => line.row.id === selId);
+    const next = lines[Math.max(0, Math.min(lines.length - 1, at + by))];
+    if (next) show({ ...here(), sel: next.row.id });
+  };
+
+  const pressStep = (index: number) => {
+    if (!focusRow) return;
+    const steps = stepsAfterPress(stepsOf(focusRow), index);
+    const { steps: _steps, ...rest } = focusRow;
+    write([steps.some(Boolean) ? { ...rest, steps } : rest], [], []);
+  };
+
+  const cut = () => {
+    if (!selRow || selRow.id === focusRow?.id) return;
+    write([cutToggled(selRow)], [], []);
+  };
+
+  const review = () => {
+    if (!selRow) return;
+    const { before: _before, ...rest } = selRow;
+    write([{ ...rest, review: "reviewed" }], [], []);
+  };
+
+  const addUnder = (parent: Row, title: string, mine: "picked" | "said") => {
+    const row: Row = {
+      id: newId(),
+      parent: parent.id,
+      order: firstOrder(tree, parent.id),
+      level: childLevel(parent.level),
+      title,
+      review: mine === "picked" ? "reviewed" : "unreviewed",
+      mark: mine,
+    };
+    write([row], [], []);
+    show(setOpenRow(parent, true));
+  };
+
+  const pick = (index: number) => {
+    const option = selRow?.options?.[index];
+    if (!selRow || !option || selRow.cut === "cut") return;
+    addUnder(selRow, option, "picked");
+  };
+
+  const say = () => {
+    const title = idea.trim().slice(0, TYPED_TITLE_MAX);
+    if (!title) return;
+    setIdea("");
+    if (!selRow) {
+      const id = newId();
+      write(
+        [{ id, parent: null, order: 0, level: "world", title, review: "unreviewed", mark: "said" }],
+        [],
+        [{ key: TOP_KEY, value: id }],
+        id,
+      );
+      show({ focus: id, sel: id, flipped: [] });
+      return;
+    }
+    addUnder(selRow, title, "said");
+  };
+
+  const openCard = (choice: Choice) => {
+    const row = tree.byId.get(choice.row);
+    setOpen(choice.id);
+    if (!row) return;
+    let next = here();
+    const inFocus = focusRow && under(tree, focusRow.id).some((entry) => entry.id === row.id);
+    if (!inFocus && focusRow?.id !== row.id) next = { ...next, focus: row.parent ?? row.id };
+    for (const above of pathTo(tree, row.id).slice(0, -1)) next = setOpenRow(above, true, next);
+    show({ ...next, sel: row.id });
+  };
+
+  const next = () => {
+    const choice = nextChoice(order, open);
+    if (choice) openCard(choice);
+  };
+
+  const resolve = (choice: Choice, state: "kept" | "reversed") => {
+    const row = tree.byId.get(choice.row);
+    write(
+      state === "reversed" && row ? [reversedRow(row)] : [],
+      [{ ...choice, state, answeredAt: Date.now() }],
+      [],
+    );
+    const left = order.filter((entry) => entry.id !== choice.id);
+    const first = left[0];
+    if (first) openCard(first);
+    else setOpen(null);
+  };
+
+  const undo = () => {
+    if (!undoable) return;
+    const { state, answeredAt: _answeredAt, ...pending } = undoable;
+    const row = tree.byId.get(undoable.row);
+    const othersReversed = saved.choices.some(
+      (choice) =>
+        choice.id !== undoable.id && choice.row === undoable.row && choice.state === "reversed",
+    );
+    write(state === "reversed" && row && !othersReversed ? [restoredRow(row)] : [], [pending], []);
+    openCard(pending);
+  };
+
+  const askOptions = () => {
+    if (!selRow) return;
+    void point.draft(m.pennyPanelAskOptions({ title: selRow.title })).catch(() => false);
+  };
+
+  // The card's keys work wherever its focus is, as the tree's own, except
+  // in the idea field, which keeps every key, and on a button, which keeps
+  // Enter and Space for its own press.
+  const onKey = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.nativeEvent.isComposing) return;
+    const target = event.target as HTMLElement;
+    if (target.closest("input, textarea")) return;
+    if (target.closest("button") && (event.key === "Enter" || event.key === " ")) return;
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (key === "ArrowDown") move(1);
+    else if (key === "ArrowUp") move(-1);
+    else if (key === "ArrowRight") {
+      if (selRow) show(setOpenRow(selRow, true));
+    } else if (key === "ArrowLeft") {
+      if (selRow && tree.kids(selRow.id).length > 0 && isOpen(selRow, flipped)) {
+        show(setOpenRow(selRow, false));
+      } else up();
+    } else if (key === "Enter") {
+      if (selRow && tree.kids(selRow.id).length > 0) focusOn(selRow.id);
+    } else if (key === "Backspace") up();
+    else if (/^[1-5]$/.test(key)) pick(Number(key) - 1);
+    else if (key === "d") cut();
+    else if (key === "w") review();
+    else if (key === "n") next();
+    else if (key === "k") {
+      if (openChoice) resolve(openChoice, "kept");
+    } else if (key === "r") {
+      if (openChoice) resolve(openChoice, "reversed");
+    } else if (key === "u") undo();
+    else return;
+    event.preventDefault();
+    if (document.activeElement !== rowsRef.current && rowsRef.current) {
+      focusWithRing(rowsRef.current);
+    }
+  };
+
+  const steps = focusRow ? stepsOf(focusRow) : [];
+  const meter = focusRow ? meterOf(tree, focusRow.id) : null;
+  const crumbs = focusRow?.parent ? pathTo(tree, focusRow.id) : [];
+  const options = selRow && selRow.cut !== "cut" ? (selRow.options ?? []) : [];
+
+  return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: the card's keys are heard from wherever its focus is
+    <div
+      className="fm-penny-tree"
+      data-penny-tree=""
+      onKeyDown={onKey}
+      style={{ "--penny-level-chars": LEVEL_CHARS() } as CSSProperties}
+    >
+      <style>{styles}</style>
+      {focusRow ? (
+        <>
+          <div className="fm-penny-tree-top" data-penny-top="">
+            <span data-penny-triage={order.length}>
+              {m.pennyPanelToTriage({ count: order.length })}
+            </span>
+            {order.length > 0 ? (
+              <button type="button" className="fm-penny-tree-topkey" onClick={next}>
+                <kbd>N</kbd> {m.pennyPanelNext()}
+              </button>
+            ) : null}
+            {undoable ? (
+              <button
+                type="button"
+                className="fm-penny-tree-topkey"
+                data-penny-undo=""
+                onClick={undo}
+              >
+                <kbd>U</kbd> {m.pennyPanelUndoLast()}
+              </button>
+            ) : null}
+            <span data-penny-waiting={waiting}>{m.pennyPanelWaitForYou({ count: waiting })}</span>
+            {refused ? (
+              <span className="fm-penny-tree-refused" role="status">
+                {m.pennyPanelNotSaved()}
+              </span>
+            ) : null}
+          </div>
+          {crumbs.length > 0 ? (
+            <nav className="fm-penny-tree-crumbs" aria-label={m.pennyPanelCrumbs()}>
+              {crumbs.map((row) => (
+                <button
+                  type="button"
+                  key={row.id}
+                  data-penny-crumb={row.id}
+                  aria-current={row.id === focusRow.id ? "location" : undefined}
+                  aria-label={`${LEVEL_WORDS[row.level]()}: ${row.title}`}
+                  title={row.title}
+                  onClick={() => upTo(row.id)}
+                >
+                  {LEVEL_WORDS[row.level]()}
+                </button>
+              ))}
+            </nav>
+          ) : null}
+          <div className="fm-penny-tree-head" data-penny-focus={focusRow.id}>
+            <span className="fm-penny-tree-level">{LEVEL_WORDS[focusRow.level]()}</span>
+            <span>{focusRow.title}</span>
+          </div>
+          <div className="fm-penny-tree-steps">
+            {STEPS.map(({ id, word }, index) => {
+              const locked = index === STEPS.length - 1 && !automateOpen(steps);
+              return (
+                <button
+                  type="button"
+                  key={id}
+                  className="fm-penny-tree-step"
+                  data-penny-step={index}
+                  data-on={steps[index] ? "" : undefined}
+                  data-locked={locked ? "" : undefined}
+                  aria-pressed={steps[index] === true}
+                  aria-disabled={locked || undefined}
+                  title={locked ? m.pennyPanelAfterSteps() : undefined}
+                  onClick={() => pressStep(index)}
+                >
+                  {index + 1} {word()}
+                </button>
+              );
+            })}
+          </div>
+          {meter ? (
+            <div
+              className="fm-penny-tree-meter"
+              data-penny-meter={`${meter.back}/${meter.cut}`}
+              data-warn={meter.warn ? "" : undefined}
+            >
+              <span>
+                {m.pennyPanelAddedBack({ back: String(meter.back), cut: String(meter.cut) })}
+              </span>
+              <span className="fm-penny-tree-bar" aria-hidden="true">
+                <span style={{ inlineSize: `${Math.min(meter.percent, 100)}%` }} />
+                <i />
+              </span>
+              <span>
+                {meter.warn
+                  ? m.pennyPanelCutMore({ percent: String(meter.percent) })
+                  : m.pennyPanelPercent({ percent: String(meter.percent) })}
+              </span>
+            </div>
+          ) : null}
+          <div
+            className="fm-penny-tree-rows"
+            data-penny-rows=""
+            ref={rowsRef}
+            role="tree"
+            tabIndex={0}
+            aria-label={m.pennyPanelTitle()}
+            aria-activedescendant={selId ? `fm-penny-row-${selId}` : undefined}
+          >
+            {lines.map(({ row, depth }) => {
+              const kids = tree.kids(row.id).length > 0;
+              const rowOpen = isOpen(row, flipped);
+              const from = provenance(row);
+              const badges = order.filter((choice) => choice.row === row.id);
+              return (
+                <div key={row.id}>
+                  {/* biome-ignore lint/a11y/useKeyWithClickEvents: the tree's own keys move and focus rows */}
+                  <div
+                    id={`fm-penny-row-${row.id}`}
+                    className="fm-penny-tree-row"
+                    role="treeitem"
+                    tabIndex={-1}
+                    aria-level={depth + 1}
+                    aria-selected={row.id === selId}
+                    aria-expanded={kids ? rowOpen : undefined}
+                    data-penny-row={row.id}
+                    data-review={row.review}
+                    data-cut={row.cut === "cut" ? "" : undefined}
+                    data-selected={row.id === selId ? "" : undefined}
+                    style={{ marginInlineStart: depth * 14 }}
+                    onClick={() => {
+                      if (row.id === selId && kids) focusOn(row.id);
+                      else show({ ...here(), sel: row.id });
+                      if (rowsRef.current) rowsRef.current.focus();
+                    }}
+                  >
+                    <span className="fm-penny-tree-twisty" aria-hidden="true">
+                      {kids ? (rowOpen ? "\u02c5" : "\u203a") : ""}
+                    </span>
+                    <span className="fm-penny-tree-level" data-penny-level={row.level}>
+                      {LEVEL_WORDS[row.level]()}
+                    </span>
+                    <span className="fm-penny-tree-title" data-penny-title="">
+                      {row.title}
+                    </span>
+                    {from ? (
+                      <span
+                        className="fm-penny-tree-source"
+                        data-penny-source=""
+                        data-missing={from.missing ? "" : undefined}
+                      >
+                        {from.text}
+                      </span>
+                    ) : null}
+                    {badges.map((choice) => {
+                      const rank = order.indexOf(choice) + 1;
+                      return (
+                        <button
+                          type="button"
+                          key={choice.id}
+                          className="fm-penny-tree-badge"
+                          data-penny-badge={choice.id}
+                          aria-label={m.pennyPanelChoiceCard({ rank: String(rank) })}
+                          aria-expanded={choice.id === open}
+                          tabIndex={-1}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            if (choice.id === open) setOpen(null);
+                            else openCard(choice);
+                          }}
+                        >
+                          {rank}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {openChoice && openChoice.row === row.id ? (
+                    // biome-ignore lint/a11y/useSemanticElements: a group inside the tree's one Tab stop, not a form's fieldset
+                    <div
+                      className="fm-penny-tree-choice"
+                      data-penny-choice={openChoice.id}
+                      role="group"
+                      aria-label={m.pennyPanelChoiceCard({
+                        rank: String(order.indexOf(openChoice) + 1),
+                      })}
+                    >
+                      <div className="fm-penny-tree-choice-what">
+                        <span className="fm-penny-tree-badge">{order.indexOf(openChoice) + 1}</span>
+                        <b>{openChoice.what}</b>
+                      </div>
+                      <div className="fm-penny-tree-choice-why">{openChoice.why}</div>
+                      <div className="fm-penny-tree-tags">
+                        <span data-hard={openChoice.undo === "hard" ? "" : undefined}>
+                          {m.pennyPanelUndoTag({ how: UNDO_WORDS[openChoice.undo]() })}
+                        </span>
+                        <span>
+                          {m.pennyPanelReachTag({ who: REACH_WORDS[openChoice.reach]() })}
+                        </span>
+                        <button type="button" tabIndex={-1} onClick={() => openCard(openChoice)}>
+                          {"\u2192"} {row.title}
+                        </button>
+                      </div>
+                      <div className="fm-penny-tree-acts">
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          keys="K"
+                          data-penny-keep=""
+                          onClick={() => resolve(openChoice, "kept")}
+                        >
+                          {m.pennyPanelKeep()}
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          keys="R"
+                          data-penny-reverse=""
+                          onClick={() => resolve(openChoice, "reversed")}
+                        >
+                          {m.pennyPanelReverse()}
+                        </Button>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+          {selRow && selRow.cut !== "cut" ? (
+            <div className="fm-penny-tree-options" data-penny-options="">
+              {options.length > 0 ? (
+                options.map((option, index) => (
+                  <button
+                    type="button"
+                    key={option}
+                    className="fm-penny-tree-option"
+                    data-penny-option={index}
+                    aria-keyshortcuts={String(index + 1)}
+                    onClick={() => pick(index)}
+                  >
+                    <kbd>{index + 1}</kbd>
+                    <span>{option}</span>
+                  </button>
+                ))
+              ) : (
+                <button
+                  type="button"
+                  className="fm-penny-tree-option"
+                  data-penny-ask=""
+                  onClick={askOptions}
+                >
+                  <span>{m.pennyPanelAskFirstMate()}</span>
+                </button>
+              )}
+            </div>
+          ) : null}
+        </>
+      ) : null}
+      <div className="fm-penny-tree-say">
+        <Input
+          id="fm-penny-tree-say"
+          value={idea}
+          placeholder={m.pennyPanelTell()}
+          aria-label={m.pennyPanelTell()}
+          maxLength={TYPED_TITLE_MAX}
+          onChange={(event) => setIdea(event.target.value)}
+          onSend={say}
+          style={{ blockSize: 36, borderRadius: "var(--radius-pill)", paddingBlock: 0 }}
+        />
+      </div>
+    </div>
+  );
+}

@@ -363,6 +363,16 @@ The artwork source is `packaging/build/dmg-background.svg`, with literal colors 
 From-scratch system (no source inventory), so the component set was authored to the product brief.
 KeyCap exists because keybinds are a first-class UI concept here.
 
+## Penny's review colors
+Penny's idea tree (`docs/idea-tree.md`) says who stands behind a row with a 3 px bar at the row's start, in three tokens of its own (`penny/design/review.css`).
+- `--review-yours` is `--fg-1`: the captain reviewed the row.
+- `--review-ai` is `--accent`: AI wrote the row and nobody has reviewed it.
+- `--review-changed` is yellow, `#f2d45c` on Dark and `#b08a00` on Light: something above the row changed since it was reviewed.
+
+The yellow is the one color outside the two families, approved with the idea tree's design, and it draws that bar alone; a warning stays ember.
+The bar names a state of a row, so it may stand beside the view's one accent.
+A color theme leaves the yellow at its base's value.
+
 ## Offline completeness
 This package is fully self-contained; nothing loads from a CDN at runtime.
 - Fonts: Space Grotesk + JetBrains Mono woff2 binaries are vendored in `assets/fonts/` (SIL Open Font License 1.1); `tokens/fonts.css` declares local `@font-face` rules.

@@ -37,6 +37,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Asks you (the other choice of that setting) | „Fragt dich“ | |
 | audit event | Audit-Ereignis | Neuter, plural "Audit-Ereignisse"; one record of the audit log an administrator's collector receives. |
 | audit log (sent to an organization's collector) | Audit-Protokoll | Neuter; kept apart from a task's own Protokoll by the prefix. |
+| Automate (an idea tree step) | Automatisieren | Step 5 of five, locked until the first four are done. |
 | Automatic review | Automatisches Review | a Crew actions mode |
 | Automation | Automatisierung | The Settings section; one of them is "eine Automatisierung", feminine. |
 | backlog | Backlog | |
@@ -83,6 +84,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | decision records | Entscheidungsaufzeichnungen | Kept apart from "Protokoll", the task record; "redacted" is "geschwärzt". |
 | decisions / decision model | Entscheidungen / Entscheidungsmodell | |
 | default (a card question's option a skip sends) | Standardwahl | The option a skipped card question sends; "Standard" stays the rigor level. |
+| Delete (an idea tree step) | Löschen | Step 2 of five. |
 | Delivery | Lieferung | |
 | demo / its recording | Demo / Aufnahme | |
 | developer console (X's, where a person makes an X app) | Entwicklerkonsole | Feminine, „die Entwicklerkonsole von X“; X's own labels on it stay English, since its console is English-only. |
@@ -130,6 +132,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | hook (Claude Code's, run before or after a call) | Hook | Masculine, plural "Hooks", as Claude Code's German docs keep it; the setting is „Hooks“. |
 | How to get it (an ask for a secret) | So bekommst du es | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | Hub | |
+| Idea tree | Ideenbaum | The tree of what the person is building; its runbook and its panel carry the same name. |
 | idle (a count under Working) | im Leerlauf | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | Infinitary | Infinitary | Never translated. |
 | intake round (a docs site guide) | Eingangsrunde | A scheduled task that reads new issues and pull requests and drafts replies; "Eingang" as in an inbox of what arrived. |
@@ -137,6 +140,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Intelligence | Intelligenz | |
 | issue (where the project lives) | Issue | As GitHub's German pages keep it. |
 | join (the phone joins a computer) | sich mit … verbinden | "Mit {computer} verbinden?", "Erneut verbinden"; reads more naturally than "beitreten". |
+| Keep (a choice the crew made alone) | Behalten |  |
 | key (an integration's key) | Schlüssel | "Linear-Schlüssel", "API-Schlüssel". |
 | keyring (a Linux secret store's) | Schlüsselbund | The store's own container for secrets, as GNOME Keyring names it. |
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | Plan, Recherche, Nachschlagen, Nachstellen, Umsetzung, Korrektur, Wartung, Review, Betrieb, Unklar | The singular of Usage's kinds; step label „1 Art“. |
@@ -166,6 +170,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | model | Modell | |
 | Models board | Modelltafel | The board of models under Intelligenz in the settings. |
 | mount (a FUSE file system's, on Linux) | Mount | Masculine, plural "Mounts"; the Linux word, kept. |
+| Need (an idea tree level) | Bedarf | A requirement, with its owner and its reason. |
 | Not now | Nicht jetzt | |
 | note (a comment pointed at part of a card) | Notiz | The queued comment, "2 Notizen senden"; a note card stays "Hinweis". |
 | Notifications (the phone's Settings row) | Mitteilungen | Under This phone. |
@@ -175,9 +180,11 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | out of reach | außer Reichweite | Replaces offline and unreachable. |
 | Overruled (the Wrapped number) | Überstimmt | The share of decisions where the recommendation was changed. |
 | panel | Panel | Neuter, plural "Panels"; common in German software. |
+| Part (an idea tree level) | Teil |  |
 | part (of a task) | Teil | Plural "Teile", as in "Alle Teile einklappen". |
 | passcode (iOS) | Code | iOS German says "Face ID & Code". |
 | phone | Telefon | |
+| Piece (an idea tree level) | Stück | The smallest row, one that becomes a task. |
 | pin / unpin (a task) | anheften / nicht mehr angeheftet | |
 | plan (a task's steps) | Plan | |
 | plan (subscription) | Tarif | Kept apart from a task's "Plan". |
@@ -198,6 +205,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | push | pushen | "Den Branch gepusht", as GitHub's German docs say it. |
 | put off (a card, until a time, an event or your word) | verschoben | |
 | put off by you (sub-line under Working) | von dir verschoben | |
+| Question (an idea tree step) | Hinterfragen | Step 1 of five. |
 | queued | eingereiht | |
 | Queued (board lane) | Eingereiht | |
 | Quick answer (a card's mark) | Schnelle Antwort | The chip on a quick answer's card. |
@@ -214,6 +222,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | report (of a shared page, to Infinitary) | melden, Meldung | "Diese Seite melden"; kept apart from "Bericht", a crewmate's report. |
 | repository (one of a project's) | Repository | Neuter, plural Repositorys; "Ein Repository hinzufügen", "2 Repositorys". Names one of a project's repositories; what work belongs to stays Projekt. |
 | reset (Infinitary on this computer) | zurücksetzen | Settings → General's row that deletes everything the app keeps on this computer; apart from "endgültig löschen", which clears tasks only. |
+| Reverse (a choice the crew made alone) | Zurücknehmen | Kept apart from the word for undo. |
 | review | Review | Neuter ("das Review"), so it does not collide with "Überprüfungen". |
 | reviewer (the one Automatic review uses) | Reviewer | Masculine ("der Reviewer"), matching "das Review". |
 | revision (of a knowledge entry) | Revision | "Revision 3"; kept apart from "Version" |
@@ -224,13 +233,16 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Runs on | Läuft auf | |
 | Save secret / Don't save (an ask for a secret) | Geheimnis speichern / Nicht speichern | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | gespeicherter Reset | ChatGPT's saved resets for Codex; one is „eingelöst“ (einlösen), by Infinitary only when the person chooses it, through Codex. |
+| Secret (an idea tree level) | Geheimnis | Something true that most people miss, not a kept secret. |
 | Secrets | Geheimnisse | As GitHub's German docs name secrets. |
 | Secrets approvals (the phone's Settings row) | Geheimnisfreigaben | Under This phone. |
 | send back (a change out of a batch) | zurückschicken | "Mit Begründung zurückschicken"; the change "geht zurück" to its crewmate. |
 | Set by your organization (Settings → General) | Von deiner Organisation festgelegt |  |
 | Settings | Einstellungen | Plural, so "Die Einstellungen sind offen". |
 | sign-in / sign in | Anmeldung / anmelden | "sich erneut anmelden". |
+| Simplify (an idea tree step) | Vereinfachen | Step 3 of five. |
 | skill (a runbook's, for crewmates) | Skill | Masculine, plural "Skills", as the Runbooks examples already say. |
+| Speed up (an idea tree step) | Beschleunigen | Step 4 of five. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | Ausgabenbudget | "Budget" alone on the button, the row and the task's facts; the crew "teilt ihre Arbeit ein" (paces) to it. |
 | standing reply (your words kept on a task, which pass its holds) | stehende Antwort | |
 | start | starten | |
@@ -272,9 +284,12 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Waiting on you (board lane) | Wartet auf dich | |
 | web search (Settings > Intelligence list) | Websuche | Exa Free keeps its own name. |
 | where the project lives | wo das Projekt liegt | "dort, wo das Projekt liegt". |
+| Who (an idea tree level) | Wer | The small group that badly wants it. |
+| why: missing (a need with no reason) | warum: fehlt | Lowercase, as a tag on the row. |
 | workflow run (GitHub Actions) | Workflow-Lauf | Masculine; "Ein Workflow-Lauf schlägt fehl"; the workflow itself stays "Workflow". |
 | working copy | Arbeitskopie | Replaces worktree. |
 | workspace (the personal one) | Arbeitsbereich | Kept apart from "Arbeitskopie". |
+| World (an idea tree level) | Welt | The top row: the change the idea makes. |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | Zustimmung | „Ja“ alone reads as a button; „zustimmen“ for the verb, „Jede Zustimmung beenden“ for End every yes. |
 | your plan's allowance | das Kontingent deines Tarifs | "Kontingent" replaces quota, rate limit and usage window. |

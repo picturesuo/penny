@@ -35,6 +35,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Asks first | Demande d’abord | |
 | Asks you (the other choice of that setting) | « Vous demande » | |
 | audit log / audit event | journal d’audit / événement d’audit | What Infinitary sends an organization's collector about what the crew did; masculine "journal", kept apart from a check's "journal" by "d’audit". |
+| Automate (an idea tree step) | Automatiser | Step 5 of five, locked until the first four are done. |
 | Automatic review | Revue automatique | a Crew actions mode |
 | automation | automatisation | The Settings section and each scheduled prompt in it; feminine ("créée par votre second"). |
 | backlog | réserve | A plain word for tasks waiting for your Start. |
@@ -77,6 +78,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartes de décision / Me demander / Proposer les choix par défaut / Décider automatiquement | |
 | decision record | fiche de décision | What Contribution sends, as "fiche" already names a record; "anonymisées" for redacted. |
 | default (a card question's option a skip sends) | par défaut | The option a skipped card question sends: "2 par défaut". |
+| Delete (an idea tree step) | Supprimer | Step 2 of five. |
 | delivery | livraison | The record label "Livraison". |
 | demo / recording | démo / enregistrement | Never "vidéo" or "clip". |
 | developer console (X's, where a person makes an X app) | console développeur | Feminine, « la console développeur de X »; X's own labels on it stay English, since its console is English-only. |
@@ -122,6 +124,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | hook (Claude Code's, run before or after a call) | hook | Masculine, plural "hooks", as Claude Code's French docs keep it; the setting is « Hooks ». |
 | How to get it (an ask for a secret) | Comment l’obtenir | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
+| Idea tree | Arbre d’idées | The tree of what the person is building; its runbook and its panel carry the same name. |
 | idle (a count under Working) | au repos | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | Infinitary | Infinitary | Never translated; "d’Infinitary" with elision. |
 | intake round (a docs site guide) | tournée de réception | A scheduled task that reads new issues and pull requests and drafts replies; "tournée" reads as a regular pass, feminine. |
@@ -129,6 +132,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Intelligence | Intelligence | |
 | issue (where the project lives) | ticket | |
 | join (the phone joins a computer) | rejoindre | "Rejoindre votre ordinateur"; "In reach" is "À portée". |
+| Keep (a choice the crew made alone) | Garder |  |
 | key (an integration's key) | clé | "clé Linear"; also "clé de récupération" for Secrets. |
 | keyboard key / shortcut | touche / raccourci | "Reset All Keys" is "Réinitialiser tous les raccourcis", because it resets shortcuts. |
 | keyring (a Linux secret store's) | trousseau | The store's own container for secrets, as GNOME Keyring names it. |
@@ -159,6 +163,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | middle half (Usage, Cost per task) | moitié centrale | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | modèle | |
 | mount (a FUSE file system's, on Linux) | montage | "limite de montages" for FUSE's limit. |
+| Need (an idea tree level) | Besoin | A requirement, with its owner and its reason. |
 | Not now | Pas maintenant | |
 | note (a comment pointed at part of a card) | note | The queued comment, feminine: "Non envoyée", "Envoyer 2 notes". |
 | Notifications (the phone's Settings row) | Notifications | Under This phone. |
@@ -168,9 +173,11 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | out of reach | hors de portée | Never "hors ligne" or "déconnecté". |
 | Overruled (the Wrapped number) | Corrigées | |
 | panel | panneau | |
+| Part (an idea tree level) | Partie |  |
 | part (of a task) | partie | Feminine: "toutes les parties". |
 | passcode (iOS) | code | As French iOS says "Face ID et code". |
 | phone | téléphone | |
+| Piece (an idea tree level) | Morceau | The smallest row, one that becomes a task. |
 | plan | forfait | The word on a French bill. |
 | planner / executor (the two models an Antigravity Orchestrator model pairs) | planificateur / exécutant | Masculine. |
 | plugin, extension (never said) | panneau | |
@@ -189,6 +196,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | push | pousser | GitHub's French docs say "pousser"; "Branche poussée". |
 | put off (a card, until a time, an event or your word) | reporté | |
 | put off by you (sub-line under Working) | reporté par vous | |
+| Question (an idea tree step) | Questionner | Step 1 of five. |
 | queued | en attente | |
 | Quick answer (a card's mark) | Réponse rapide | The chip on a quick answer's card. |
 | quota, rate limit (never said) | allocation de votre forfait | |
@@ -212,6 +220,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | repository (one of a project's) | dépôt | "Ajouter un dépôt", "2 dépôts". Names one of a project's repositories, or the thing on GitHub. |
 | reset (Infinitary on this computer) | réinitialiser | Settings → General's row that deletes everything the app keeps on this computer; apart from "effacer", which clears tasks only. |
 | resets | se renouvelle | "se renouvelle ven."; the allowance comes back, nothing is erased. |
+| Reverse (a choice the crew made alone) | Revenir dessus | Kept apart from the word for undo. |
 | review | revue | "Revue réussie". |
 | reviewer (the one Automatic review uses) | relecteur | As Settings' Crew actions description says it. |
 | revision (of a knowledge record) | révision | Kept apart from "revue", which is review. |
@@ -221,6 +230,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | runbooks | procédures | The Settings section "Procédures". |
 | Save secret / Don't save (an ask for a secret) | Enregistrer le secret / Ne pas enregistrer | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | réinitialisation enregistrée | ChatGPT's saved resets for Codex; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
+| Secret (an idea tree level) | Secret | Something true that most people miss, not a kept secret. |
 | Secrets approvals (the phone's Settings row) | Approbations des secrets | Under This phone. |
 | send back (a change out of a batch) | renvoyer | "Renvoyer avec un motif". |
 | server, address (a custom API's) | serveur, adresse | Said only where English names the person's own server and its address. |
@@ -229,7 +239,9 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Settings | Réglages | As macOS French says it; macOS's own "System Settings" is "Réglages Système". |
 | sign in / sign in again | se connecter / se reconnecter | |
 | sign-in | connexion | "votre connexion GitHub", "la connexion {place} de l’app". |
+| Simplify (an idea tree step) | Simplifier | Step 3 of five. |
 | skill (a runbook's, for crewmates) | compétence | Feminine, as the Runbooks examples already say. |
+| Speed up (an idea tree step) | Accélérer | Step 4 of five. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | budget de dépenses | "Budget" alone on the button, the row and the task's facts; the crew "répartit son travail" (paces) according to it. |
 | standing reply (your words kept on a task, which pass its holds) | réponse permanente | Feminine. |
 | start | démarrer | "Démarrée", "Démarrer un nouveau projet". |
@@ -269,11 +281,14 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | waiting on others (sub-line under Working) | en attente d'autres personnes | |
 | web search (Settings > Intelligence list) | recherche web | Exa Free keeps its own name. |
 | where the project lives | là où le projet est hébergé | |
+| Who (an idea tree level) | Qui | The small group that badly wants it. |
+| why: missing (a need with no reason) | raison : manquante | Lowercase, as a tag on the row. |
 | window wash | voile de la fenêtre | The theme color laid over the blurred background. |
 | workflow run (GitHub Actions) | exécution de workflow | "Une exécution de workflow échoue"; the workflow itself stays "workflow" (masculine). |
 | working copy | copie de travail | |
 | workspace (the personal one) | espace de travail | It "construit sur place", with no "copie de travail". |
 | worktree (never said) | copie de travail | |
+| World (an idea tree level) | Monde | The top row: the change the idea makes. |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | accord | « donner son accord » for the verb; pairs with the Autoriser button; « Retirer tous les accords » for End every yes. |
 | your plan's allowance | l’allocation de votre forfait | "Revérifier l’allocation"; "quota" only as a search word. |

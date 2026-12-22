@@ -3099,6 +3099,54 @@
       <string>القراءة من %2$@ تفشل منذ %3$@، %1$ld محاولة متتالية.</string>
     </dict>
   </dict>
+  <key>pennyPanelToTriage</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>للفرز: %1$ld</string>
+      <key>one</key>
+      <string>للفرز: %1$ld</string>
+      <key>two</key>
+      <string>للفرز: %1$ld</string>
+      <key>few</key>
+      <string>للفرز: %1$ld</string>
+      <key>many</key>
+      <string>للفرز: %1$ld</string>
+      <key>other</key>
+      <string>للفرز: %1$ld</string>
+    </dict>
+  </dict>
+  <key>pennyPanelWaitForYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>one</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>two</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>few</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>many</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>other</key>
+      <string>بانتظارك: %1$ld</string>
+    </dict>
+  </dict>
   <key>phoneAddressSweeping</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

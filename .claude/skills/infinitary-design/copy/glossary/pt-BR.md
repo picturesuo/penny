@@ -30,6 +30,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Ask first | Perguntar antes | a Crew actions mode |
 | Asks you (the other choice of that setting) | “Pergunta a você” | |
 | audit log, audit event (sent to an organization's collector) | registro de auditoria, evento de auditoria | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
+| Automate (an idea tree step) | Automatizar | Step 5 of five, locked until the first four are done. |
 | Automatic review | Revisão automática | a Crew actions mode |
 | automation | automação | The Settings section and each scheduled prompt in it; feminine ("criada pelo seu imediato"). |
 | backlog | backlog | Common in Brazilian software teams. |
@@ -74,6 +75,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartões de decisão / Me perguntar / Recomendar padrões / Decidir automaticamente | |
 | decision record | registro de decisões | What Contribution sends; "anonimizados" for redacted. |
 | default (a card question's option a skip sends) | padrão | The option a skipped card question sends. |
+| Delete (an idea tree step) | Excluir | Step 2 of five. |
 | delivery | entrega | |
 | demo / recording | demonstração / gravação | Never "vídeo" or "clipe". |
 | developer console (X's, where a person makes an X app) | console de desenvolvedor | Masculine, "o console de desenvolvedor do X"; X's own labels on it stay English, since its console is English-only. |
@@ -117,6 +119,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | hook (Claude Code's, run before or after a call) | hook | Masculine, plural "hooks", as Claude Code's Portuguese docs keep it; the setting is “Hooks”. |
 | How to get it (an ask for a secret) | Como obter | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
+| Idea tree | Árvore de ideias | The tree of what the person is building; its runbook and its panel carry the same name. |
 | idle (a count under Working) | ociosa (a task), ociosas | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | Infinitary | Infinitary | Never translated; masculine article: "o Infinitary". |
 | intake round (a docs site guide) | rodada de recepção | A scheduled task that reads new issues and pull requests and drafts replies; feminine: "a rodada". |
@@ -124,6 +127,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Intelligence | Inteligência | |
 | issue (where the project lives) | issue | As GitHub's Portuguese docs keep it; feminine: "Abrir a issue". |
 | join (the phone joins a computer) | conectar-se a |  |
+| Keep (a choice the crew made alone) | Manter |  |
 | key (an integration's key) | chave | "chave do Linear", "chave de API". |
 | keyring (a Linux secret store's) | chaveiro | The store's own container for secrets, as GNOME Keyring names it. |
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | Plano, Pesquisa, Consulta, Reprodução, Implementação, Correção, Manutenção, Revisão, Operação, Indefinido | The singular of Usage's kinds; step label “1 Tipo”. |
@@ -150,6 +154,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | model | modelo | |
 | mount (a FUSE file system's, on Linux) | montagem | "limite de montagens" for FUSE's limit. |
 | Mute / Unmute / End call (a call's controls) | Silenciar / Ativar microfone / Encerrar ligação | The buttons a call shows by the message box. |
+| Need (an idea tree level) | Demanda | A requirement, with its owner and its reason. |
 | Not now | Agora não | |
 | note (a comment pointed at part of a card) | nota | The queued comment, feminine: "Não enviada", "Enviar 2 notas". |
 | Notifications (the phone's Settings row) | Notificações | Under This phone. |
@@ -160,11 +165,13 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | pace (the crew's work, to a budget) | ajustar o ritmo | "ajusta o ritmo da tripulação a um valor que você escolhe". |
 | pair / paired (a device) | parear / pareado | "dispositivos pareados", "sem parear de novo". |
 | panel | painel | |
+| Part (an idea tree level) | Parte |  |
 | part (of a task) | parte | Feminine: "todas as partes". |
 | passcode (iOS) | código | iOS says "Face ID e Código". |
 | personal context (Knowledge) | contexto pessoal | |
 | phone | celular | The Brazilian everyday word. |
 | picture | imagem | |
+| Piece (an idea tree level) | Peça | The smallest row, one that becomes a task. |
 | plan | plano | |
 | planner / executor (the two models an Antigravity Orchestrator model pairs) | planejador / executor | Masculine. |
 | Point at | Apontar para | The button; "aponte para ela" in a sentence. |
@@ -185,6 +192,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | push | push, fazer push | As in GitHub's Portuguese docs: "Fez push do branch". |
 | put off (a card, until a time, an event or your word) | adiado | |
 | put off by you (sub-line under Working) | adiado por você | |
+| Question (an idea tree step) | Questionar | Step 1 of five. |
 | queued | na fila | "Enter põe na fila". |
 | Quick answer (a card's mark) | Resposta rápida | The chip on a quick answer's card. |
 | quota, rate limit, usage (avoided) | franquia | |
@@ -207,6 +215,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | repository (one of a project's) | repositório | "Adicionar um repositório", "2 repositórios". Names one of a project's repositories; what work belongs to stays projeto. |
 | reset (Infinitary on this computer) | redefinir | Settings → General's row that deletes everything the app keeps on this computer; apart from "excluir", which clears tasks only. |
 | resets | renova | "renova sex." for an allowance. |
+| Reverse (a choice the crew made alone) | Reverter | Kept apart from the word for undo. |
 | review | revisão | |
 | reviewer (the automatic review's) | revisor | The model that checks each action under Revisão automática, as Settings calls it. |
 | revision (of a knowledge record) | versão | Kept apart from "revisão", which is review. |
@@ -217,6 +226,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Runs on | Roda em | |
 | Save secret / Don't save (an ask for a secret) | Salvar segredo / Não salvar | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | redefinição salva | ChatGPT's saved resets for Codex; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
+| Secret (an idea tree level) | Segredo | Something true that most people miss, not a kept secret. |
 | Secrets | Segredos | The Settings section's name. |
 | Secrets approvals (the phone's Settings row) | Aprovações de Segredos | Under This phone. |
 | send back (a change out of a batch) | devolver | "Devolver com um motivo"; the change "volta" to its crewmate. |
@@ -224,6 +234,8 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | session (avoided in sentences) | conversa | "sessão" survives only as the crewmate's log name and a search word. |
 | Settings | Ajustes | Follows Apple's Brazilian Portuguese; macOS's own is "Ajustes do Sistema". |
 | sign-in / sign in | login, fazer login | "seu login do GitHub", "faça login de novo". |
+| Simplify (an idea tree step) | Simplificar | Step 3 of five. |
+| Speed up (an idea tree step) | Acelerar | Step 4 of five. |
 | standing reply (your words kept on a task, which pass its holds) | resposta permanente | Feminine. |
 | start | iniciar, começar | |
 | starter | ponto de partida | |
@@ -263,11 +275,14 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | waiting on others (sub-line under Working) | aguardando outras pessoas | |
 | web search (Settings > Intelligence list) | pesquisa na web | Exa Free keeps its own name. |
 | where the project lives | onde o projeto fica | "o host do projeto" where the English says the project's host. |
+| Who (an idea tree level) | Quem | The small group that badly wants it. |
+| why: missing (a need with no reason) | motivo: faltando | Lowercase, as a tag on the row. |
 | window wash | véu da janela | The theme color laid over the blurred background. |
 | workflow run (GitHub Actions) | execução de workflow | "Uma execução de workflow falha"; the workflow itself stays "workflow" (masculine). |
 | working copy | cópia de trabalho | |
 | workspace (the personal one) | espaço de trabalho | Never "área de trabalho", which is the desktop. |
 | worktree (avoided) | cópia de trabalho | |
+| World (an idea tree level) | Mundo | The top row: the change the idea makes. |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | permissão | Pairs with the Permitir button; "Encerrar todas as permissões" for End every yes. |
 | your plan's allowance | a franquia do seu plano | "franquia" is the everyday Brazilian word for what a plan allows; avoids "cota" and "limite de uso". |

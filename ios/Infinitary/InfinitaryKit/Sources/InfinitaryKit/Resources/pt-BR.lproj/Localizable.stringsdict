@@ -2325,6 +2325,42 @@
       <string>As leituras do %2$@ falham desde %3$@, %1$ld tentativas seguidas.</string>
     </dict>
   </dict>
+  <key>pennyPanelToTriage</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld para triagem</string>
+      <key>many</key>
+      <string>%1$ld para triagem</string>
+      <key>other</key>
+      <string>%1$ld para triagem</string>
+    </dict>
+  </dict>
+  <key>pennyPanelWaitForYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld aguardando você</string>
+      <key>many</key>
+      <string>%1$ld aguardando você</string>
+      <key>other</key>
+      <string>%1$ld aguardando você</string>
+    </dict>
+  </dict>
   <key>phoneAddressSweeping</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

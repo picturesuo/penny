@@ -80,4 +80,8 @@ export const APP_PANEL_COMMAND_WORDS: Readonly<
     label: m.commandPanelBatchesPanelStop,
     words: m.commandPanelBatchesPanelStopWords,
   },
+  "panel:penny-tree-panel/open": {
+    label: m.commandPanelPennyTreePanelOpen,
+    words: m.commandPanelPennyTreePanelOpenWords,
+  },
 };

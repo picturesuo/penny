@@ -1,0 +1,22 @@
+{
+  "api": 1,
+  "title": "Idea tree",
+  "placement": { "x": "right", "y": "bottom" },
+  "order": 5,
+  "size": "content",
+  "presence": { "code": true },
+  "reads": ["tasks.board"],
+  "cards": {
+    "tree": { "view": "tree", "title": "Idea tree", "width": "wide", "height": "fill" }
+  },
+  "header": [{ "id": "open", "icon": "open", "label": "Open idea tree", "emits": "tree" }],
+  "commands": [
+    {
+      "id": "open",
+      "label": "Open idea tree",
+      "emits": "tree",
+      "key": "⌘T",
+      "words": ["ideas", "triage", "choices", "outline", "vault", "penny"]
+    }
+  ]
+}

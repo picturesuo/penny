@@ -1375,3 +1375,11 @@ A job a task left running on a computer that runs work while still open, as afte
 The task's close takes the field off, hands the job to the task that carries its work on, or removes the job; a job saved before it has none and reads as before.
 An older build's schema strips the field on read, so it lists the job under Kept running as any kept job, its Remove still works, and its task's close leaves it running; its next write of the file drops the field.
 The format revision stays at 1.
+
+## The idea tree
+
+The idea tree (`docs/idea-tree.md`) is kept in the panel store, `plugin_kv`, under the id `penny-tree-panel`: `top` names the World row, each row is `row:<id>`, each choice the crew made alone is `choice:<id>`, and `view` holds the focused and selected rows.
+They are new keys in a table every build has, so no migration adds them, and turning the runbook off or on leaves them in place.
+A build without the idea tree never reads them, and a row or choice whose value does not parse is left out of the tree and kept as saved.
+A row whose parent is gone is not drawn and is not deleted.
+The format revision therefore stays at 1.

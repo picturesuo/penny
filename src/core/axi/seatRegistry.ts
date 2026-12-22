@@ -184,6 +184,7 @@ export const SEAT_COMMANDS = [
     "ask-secret": "ask_secret",
     "say-on-call": "say_on_call",
     correction: "correction_case",
+    "idea-tree": "idea_tree",
   }),
   // Reads of a project's folder, which only a first mate on commands holds (`projectReadTools.ts`).
   seatCommand(PROJECT_AXI_COMMAND, {

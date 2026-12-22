@@ -1,6 +1,9 @@
 import batchesManifest from "../../resources/runbooks/batches/panel/manifest.json" with {
   type: "json",
 };
+import pennyTreeManifest from "../../resources/runbooks/penny-tree/panel/manifest.json" with {
+  type: "json",
+};
 import activityManifest from "../panels/activity/manifest.json" with { type: "json" };
 import automationManifest from "../panels/automation/manifest.json" with { type: "json" };
 import knowledgeManifest from "../panels/knowledge/manifest.json" with { type: "json" };
@@ -91,7 +94,8 @@ export type AppPanelGates = Readonly<Partial<Record<AppPanelGate, boolean>>>;
  * to list. Both are bottom-docked, on opposite rails. Knowledge sits under
  * Tasks while there is some to show, and Automation under them while a rule
  * is saved or a job is kept running. Batches sits between Tasks and Knowledge while the Batched pull
- * requests runbook is on. A manifest the panel schema
+ * requests runbook is on, and the idea tree above Tasks while the Idea tree runbook is on and the
+ * tree has a row. A manifest the panel schema
  * refuses fails at load, so a broken folder never reaches a session.
  */
 export const APP_PANEL_FOLDERS: readonly AppPanelFolder[] = [
@@ -114,6 +118,12 @@ export const APP_PANEL_FOLDERS: readonly AppPanelFolder[] = [
     manifest: personalManifestSchema.parse(batchesManifest),
     views: ["details"],
     gate: runbookGate("batches"),
+  },
+  {
+    id: "penny-tree-panel",
+    manifest: personalManifestSchema.parse(pennyTreeManifest),
+    views: ["tree"],
+    gate: runbookGate("penny-tree"),
   },
 ];
 

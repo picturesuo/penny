@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "сортировка, метки, порядок",
   "commandPanelNowTagFilter": "Отфильтровать задачи по метке",
   "commandPanelNowTagFilterWords": "метки, ярлык",
+  "commandPanelPennyTreePanelOpen": "Открыть дерево идей",
+  "commandPanelPennyTreePanelOpenWords": "идеи, разбор, сортировка, выбор, структура, хранилище, penny",
   "commandProjectFocusClear": "Показать все проекты",
   "commandProjectFocusClearWords": "фильтр, фокус, проект, сбросить",
   "commandProjectFocusOpen": "Показать только один проект",

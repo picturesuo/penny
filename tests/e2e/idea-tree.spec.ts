@@ -1,0 +1,781 @@
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type Locator, type Page, test } from "@playwright/test";
+import {
+  addRows,
+  IDEA_TREE_PANEL,
+  recordChoice,
+  setRow,
+  type TreeAnswer,
+} from "../../penny/tree/ideaTree";
+import * as m from "../../resources/runbooks/penny-tree/panel/messages.generated";
+import { ROW_PREFIX, rowOf } from "../../resources/runbooks/penny-tree/panel/model";
+import { PersonalStore } from "../../src/core/personal/personalStore";
+import { CardStore } from "../../src/core/storage/cardStore";
+import { openDatabase } from "../../src/core/storage/db";
+import { seedTask } from "../../src/core/tasks/seedTask";
+import { TaskService } from "../../src/core/tasks/taskService";
+import type { Card } from "../../src/shared/cards";
+import german from "../../src/shared/i18n/messages/de/penny.json" with { type: "json" };
+import { scratchDir } from "../helpers/scratchDirs";
+import { seedDelivery } from "../helpers/taskDelivery";
+import {
+  askForOptions,
+  badges,
+  choiceCard,
+  crumbs,
+  everyRow,
+  focusHead,
+  ideaField,
+  keepButton,
+  meter,
+  OPEN_IDEA_TREE,
+  optionStrip,
+  options,
+  pressIn,
+  reverseButton,
+  reviewBar,
+  row,
+  rowBadges,
+  rowLevel,
+  rowSource,
+  rows,
+  rowTitle,
+  savedTree,
+  selectedRow,
+  step,
+  titles,
+  tokenColor,
+  tree,
+  treeCard,
+  treePanel,
+  triageCount,
+  undoLast,
+  waitingCount,
+} from "./ideaTree";
+import { askFirstmate } from "./lastTurn";
+import { type LaunchedApp, launchApp } from "./launch";
+import { resizeWindow } from "./layout";
+import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
+import { heroShot, regionShot } from "./pictures";
+import { promptInput } from "./prompt";
+import {
+  BOARD_OPTIONS,
+  CHOICES,
+  IDEA_TREE_PROMPT_MARKER,
+  ideaTree,
+  MERGE_AS_CHOICE,
+  MISSING_ROW,
+  PLANNER,
+  PLANNER_OUTLINE,
+  WEEK_REASON,
+} from "./scenarios/ideaTree";
+import {
+  focusOn,
+  pressKey,
+  pressWindowKey,
+  runFromSearch,
+  typeInto,
+  untilFocused,
+} from "./windowKeys";
+
+/**
+ * The idea tree (docs/idea-tree.md; STRATEGY.md, "The idea tree"), in the
+ * built app over the real panel store: the card's rows and what each says,
+ * its keys, the five steps of a branch, the add-back meter, options and
+ * typed ideas, the choices the crew made alone with Keep and Reverse, and
+ * the first mate filling the open tree through its `idea_tree` tool.
+ *
+ * The tree is a week planner for small shops, written before the app starts
+ * through the tool's own writers (`penny/tree/ideaTree.ts`), so each test
+ * owns the tree it reads; the first test has the stand-in first mate write
+ * it instead.
+ */
+
+/** #f2d45c and #b08a00, the yellow of a row whose ground changed (penny/design/review.css). */
+const YELLOW_DARK = "rgb(242, 212, 92)";
+const YELLOW_LIGHT = "rgb(176, 138, 0)";
+
+const WINDOW = { width: 1280, height: 800 };
+
+const MERGE_TASK = "task-week-board";
+const MERGE_TITLE = "The week board is ready to merge";
+
+/** The rows under the World row as the first mate wrote them, top down. */
+const PLANNER_ROWS = [
+  PLANNER.secret,
+  PLANNER.who,
+  PLANNER.week,
+  PLANNER.board,
+  PLANNER.drag,
+  PLANNER.colour,
+  PLANNER.print,
+  ...PLANNER.cut,
+  PLANNER.tablet,
+];
+
+function must(answer: TreeAnswer): void {
+  if (!answer.ok) throw new Error(`The idea tree refused the fixture: ${answer.text}`);
+}
+
+/** A merge the app asks the captain about on a card of its own. */
+function mergeCard(): Card {
+  return {
+    id: "card-week-board",
+    taskId: MERGE_TASK,
+    author: "crewmate",
+    meta: "crewmate",
+    priority: 30,
+    title: MERGE_TITLE,
+    body: "<h2>Why</h2><p>The week board draws a shift on the wrong day.</p>",
+    status: "ready",
+    createdAt: Date.now(),
+    actions: [
+      {
+        id: "merge",
+        label: "Merge the pull request",
+        default: true,
+        effect: { kind: "merge", after: "close" },
+      },
+      { id: "discard", label: "Discard", effect: { kind: "settle", mode: "discard" } },
+    ],
+  };
+}
+
+/**
+ * The planner's tree, written before the app starts as the first mate writes
+ * it: the outline, five options on the Week board row, and with `choices`
+ * the three choices the crew made alone. `waitingMerge` adds a finished task
+ * whose merge card waits for the captain.
+ */
+function seedPlanner(
+  userDataDir: string,
+  { choices = false, waitingMerge = false }: { choices?: boolean; waitingMerge?: boolean } = {},
+): void {
+  const db = openDatabase(userDataDir);
+  try {
+    const slice = new PersonalStore(db).forExtension(IDEA_TREE_PANEL);
+    let made = 0;
+    const newId = () => `p${++made}`;
+    must(addRows(slice, undefined, PLANNER_OUTLINE, newId));
+    const idOf = (title: string) => {
+      const saved = slice
+        .list(ROW_PREFIX)
+        .map((entry) => rowOf(entry.key.slice(ROW_PREFIX.length), entry.value))
+        .find((entry) => entry?.title === title);
+      if (!saved) throw new Error(`The fixture has no row titled ${title}`);
+      return saved.id;
+    };
+    must(setRow(slice, idOf(PLANNER.board), { options: [...BOARD_OPTIONS] }));
+    if (choices) {
+      for (const { on, ...choice } of Object.values(CHOICES)) {
+        must(
+          recordChoice(slice, { row: idOf(on), kind: "ordinary", ...choice }, newId, Date.now()),
+        );
+      }
+    }
+    if (waitingMerge) {
+      const tasks = new TaskService({ db });
+      const worktreeDir = join(userDataDir, "worktrees", MERGE_TASK);
+      mkdirSync(worktreeDir, { recursive: true });
+      seedTask(tasks, {
+        id: MERGE_TASK,
+        title: "Fix the week board",
+        status: "completed",
+        worktreeDir,
+        model: { provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID },
+      });
+      seedDelivery(tasks, MERGE_TASK, {
+        mode: "direct-pr",
+        prNumber: 12,
+        prUrl: "https://github.com/octo/weekplanner/pull/12",
+        ci: "green",
+      });
+      new CardStore(db).upsert(mergeCard());
+    }
+  } finally {
+    db.close();
+  }
+}
+
+const key = (page: Page, name: string) => pressKey(rows(page), name);
+
+async function expectBar(target: Locator, color: string): Promise<void> {
+  await expect.poll(() => reviewBar(target)).toEqual({ color, width: "3px" });
+}
+
+/** A picture for the change's story, taken only where a task keeps evidence. */
+async function picture(region: Locator, name: string): Promise<void> {
+  if (!process.env.INFINITARY_TASK_EVIDENCE_DIR || test.info().repeatEachIndex !== 0) return;
+  await regionShot(region, test.info().outputPath(`${name}.png`));
+}
+
+async function openTree(launched: LaunchedApp): Promise<void> {
+  await resizeWindow(launched.app, launched.page, WINDOW);
+  await runFromSearch(launched.app, launched.page, OPEN_IDEA_TREE);
+  await expect(treeCard(launched.page)).toBeVisible();
+}
+
+test("told what the captain is building, the first mate fills the open idea tree, and a merge it records as a choice is refused", async () => {
+  const launched = await launchApp({ withMockProvider: true, scenarios: [ideaTree] });
+  try {
+    const { page, userDataDir, mockProvider } = launched;
+    await openTree(launched);
+    await expect(ideaField(page)).toBeVisible();
+    await expect(everyRow(page)).toHaveCount(0);
+    // The card's own root, marked: a card put up again would draw a new one.
+    await tree(page).evaluate((root) => root.setAttribute("data-journey-mark", "open"));
+
+    await askFirstmate(page, `Penny, ${IDEA_TREE_PROMPT_MARKER}`);
+
+    await test.step("the rows the first mate wrote draw in the card that was already open", async () => {
+      await expect(everyRow(page)).toHaveCount(PLANNER_ROWS.length);
+      expect(await titles(page)).toEqual(PLANNER_ROWS);
+      await expect(tree(page)).toHaveAttribute("data-journey-mark", "open");
+      await expect(focusHead(page)).toContainText(PLANNER.world);
+      // Nobody reviewed what the first mate wrote: every row's bar is the accent blue.
+      const blue = await tokenColor(page, "--accent");
+      await expectBar(row(page, PLANNER.secret), blue);
+      await expectBar(row(page, PLANNER.board), blue);
+      await expect(treePanel(page)).toHaveJSProperty("hidden", false);
+    });
+
+    await test.step("the row it gave five options shows them, and each choice it recorded hangs on its row by rank", async () => {
+      await pressIn(row(page, PLANNER.board));
+      await expect(options(page).locator("span")).toHaveText([...BOARD_OPTIONS]);
+      await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "3");
+      // Hard to undo and reaching everyone first, then medium, then easy.
+      await expect(rowBadges(row(page, PLANNER.print))).toHaveText(["1"]);
+      await expect(rowBadges(row(page, PLANNER.colour))).toHaveText(["2"]);
+      await expect(rowBadges(row(page, PLANNER.board))).toHaveText(["3"]);
+      await picture(treeCard(page), "tree-filled-by-first-mate");
+    });
+
+    await test.step("the merge recorded as a choice and the rows under a missing row were refused in words, and wrote nothing", async () => {
+      const served = (mockProvider?.requestBodies() ?? []).join("\n");
+      expect(served).toContain("A merge is never a choice card");
+      expect(served).toContain(`No row has the id ${MISSING_ROW}.`);
+      const saved = savedTree(userDataDir);
+      expect(saved.choices.map((choice) => choice.what).sort()).toEqual(
+        Object.values(CHOICES)
+          .map((choice) => choice.what)
+          .sort(),
+      );
+      expect(saved.choices.map((choice) => choice.what)).not.toContain(MERGE_AS_CHOICE);
+      expect(saved.rows).toHaveLength(PLANNER_ROWS.length + 1);
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+test("a row is one line that says its level, its title, where it came from and who stands behind it, and the keys walk the tree", async () => {
+  const userDataDir = scratchDir("infinitary-idea-tree-rows-");
+  seedPlanner(userDataDir);
+  const launched = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    const { app, page } = launched;
+    await resizeWindow(app, page, WINDOW);
+
+    await test.step("its key puts the tree up with the keyboard on its rows", async () => {
+      await pressWindowKey(app, "t", ["meta"]);
+      await expect(treeCard(page)).toBeVisible();
+      await expect(everyRow(page)).toHaveCount(PLANNER_ROWS.length);
+      await untilFocused(rows(page));
+      expect(await titles(page)).toEqual(PLANNER_ROWS);
+      await expect(focusHead(page)).toContainText(m.pennyPanelLevelWorld());
+      await expect(focusHead(page)).toContainText(PLANNER.world);
+    });
+
+    await test.step("each row says its level, and a need says its owner and source or that its reason is missing", async () => {
+      for (const [title, level, word] of [
+        [PLANNER.secret, "secret", m.pennyPanelLevelSecret()],
+        [PLANNER.who, "who", m.pennyPanelLevelWho()],
+        [PLANNER.week, "need", m.pennyPanelLevelNeed()],
+        [PLANNER.board, "part", m.pennyPanelLevelPart()],
+        [PLANNER.drag, "piece", m.pennyPanelLevelPiece()],
+      ] as const) {
+        await expect(rowLevel(row(page, title))).toHaveAttribute("data-penny-level", level);
+        await expect(rowLevel(row(page, title))).toHaveText(word);
+      }
+      const reason = rowSource(row(page, PLANNER.week));
+      await expect(reason).toHaveText(`${WEEK_REASON.owner} · ${WEEK_REASON.source}`);
+      await expect(reason).toHaveCSS("font-family", /JetBrains Mono/);
+      const missing = rowSource(row(page, PLANNER.tablet));
+      await expect(missing).toHaveText(m.pennyPanelWhyMissing());
+      await expect(missing).toHaveCSS("color", await tokenColor(page, "--warn"));
+      await expect(rowSource(row(page, PLANNER.board))).toHaveCount(0);
+    });
+
+    await test.step("a cut row stays in the tree struck through, and every row keeps one line", async () => {
+      const cut = row(page, PLANNER.cut[1]);
+      await expect(cut).toHaveAttribute("data-cut", "");
+      await expect(rowTitle(cut)).toHaveCSS("text-decoration-line", "line-through");
+      await expectBar(cut, await tokenColor(page, "--idle"));
+      await expect(rowTitle(row(page, PLANNER.board))).toHaveCSS("text-decoration-line", "none");
+      // The longest title and the shortest draw at one height: no row wraps.
+      const heights = await everyRow(page).evaluateAll((drawn) =>
+        drawn.map((element) => element.getBoundingClientRect().height),
+      );
+      expect(new Set(heights).size).toBe(1);
+      await picture(treeCard(page), "tree-top");
+    });
+
+    await test.step("the arrows move the selection, and close and open a row", async () => {
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.secret);
+      await key(page, "ArrowDown");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.who);
+      await key(page, "ArrowDown");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.week);
+      await key(page, "ArrowUp");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.who);
+      await key(page, "ArrowDown");
+      await key(page, "ArrowLeft");
+      expect(await titles(page)).toEqual([
+        PLANNER.secret,
+        PLANNER.who,
+        PLANNER.week,
+        PLANNER.tablet,
+      ]);
+      await key(page, "ArrowRight");
+      await expect(everyRow(page)).toHaveCount(PLANNER_ROWS.length);
+    });
+
+    await test.step("Enter makes the selected row the top of the view, and Backspace goes back up with it selected", async () => {
+      await key(page, "Enter");
+      await expect(focusHead(page)).toContainText(PLANNER.week);
+      await expect(crumbs(page)).toHaveCount(4);
+      expect(await titles(page)).toEqual([
+        PLANNER.board,
+        PLANNER.drag,
+        PLANNER.colour,
+        PLANNER.print,
+        ...PLANNER.cut,
+      ]);
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.board);
+      await picture(treeCard(page), "tree-focused-branch");
+      await key(page, "Backspace");
+      await expect(focusHead(page)).toContainText(PLANNER.who);
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.week);
+      await key(page, "Backspace");
+      await key(page, "Backspace");
+      await expect(focusHead(page)).toContainText(PLANNER.world);
+      await expect(crumbs(page)).toHaveCount(0);
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.secret);
+      // At the top of the tree there is nowhere to go.
+      await key(page, "Backspace");
+      await expect(focusHead(page)).toContainText(PLANNER.world);
+      await expect(everyRow(page)).toHaveCount(PLANNER_ROWS.length);
+    });
+
+    await test.step("a row with nothing under it is never the top, by Enter or by a second click", async () => {
+      await pressIn(row(page, PLANNER.tablet));
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.tablet);
+      await key(page, "Enter");
+      await pressIn(row(page, PLANNER.tablet));
+      await expect(focusHead(page)).toContainText(PLANNER.world);
+    });
+
+    await test.step("a second click on a row makes it the top, and the path goes back up", async () => {
+      await pressIn(row(page, PLANNER.board));
+      await expect(focusHead(page)).toContainText(PLANNER.world);
+      await pressIn(row(page, PLANNER.board));
+      await expect(focusHead(page)).toContainText(PLANNER.board);
+      expect(await titles(page)).toEqual([PLANNER.drag, PLANNER.colour]);
+      await expect(crumbs(page)).toHaveCount(5);
+      // World, Secret, Who: the third step of the path.
+      await pressKey(crumbs(page).nth(2), "Enter");
+      await expect(focusHead(page)).toContainText(PLANNER.who);
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.week);
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+test("a branch keeps its own five steps with only Automate locked, its meter warns under 10% and blocks nothing, and options and typed ideas become rows", async () => {
+  const userDataDir = scratchDir("infinitary-idea-tree-branch-");
+  seedPlanner(userDataDir);
+  const launched = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    const { page } = launched;
+    await openTree(launched);
+    await key(page, "ArrowDown");
+    await key(page, "ArrowDown");
+    await key(page, "Enter");
+    await expect(focusHead(page)).toContainText(PLANNER.week);
+
+    const pressed = async (expected: readonly boolean[]) => {
+      for (const [index, on] of expected.entries()) {
+        await expect(step(page, index)).toHaveAttribute("aria-pressed", String(on));
+      }
+    };
+    const pressStep = (index: number) => pressKey(step(page, index), "Enter");
+
+    await test.step("the four steps before Automate turn on in any order, and Automate opens only after all four", async () => {
+      await pressed([false, false, false, false, false]);
+      await expect(step(page, 4)).toHaveAttribute("data-locked", "");
+      await pressStep(4);
+      await pressed([false, false, false, false, false]);
+      await pressStep(2);
+      await pressStep(0);
+      await pressed([true, false, true, false, false]);
+      await expect(step(page, 4)).toHaveAttribute("data-locked", "");
+      await pressStep(3);
+      await pressStep(1);
+      await expect(step(page, 4)).not.toHaveAttribute("data-locked");
+      await pressStep(4);
+      await pressed([true, true, true, true, true]);
+    });
+
+    await test.step("undoing one of the four undoes Automate, and another branch's steps do not move", async () => {
+      await pressStep(1);
+      await pressed([true, false, true, true, false]);
+      await expect(step(page, 4)).toHaveAttribute("data-locked", "");
+      await key(page, "Backspace");
+      await expect(focusHead(page)).toContainText(PLANNER.who);
+      await pressed([false, false, false, false, false]);
+      await key(page, "Enter");
+      await expect(focusHead(page)).toContainText(PLANNER.week);
+      await pressed([true, false, true, true, false]);
+    });
+
+    const ember = await tokenColor(page, "--warn");
+    const meterReads = async (counts: string, percent: number, warns: boolean) => {
+      await expect(meter(page)).toHaveAttribute("data-penny-meter", counts);
+      const [back, cut] = counts.split("/") as [string, string];
+      await expect(meter(page)).toContainText(m.pennyPanelAddedBack({ back, cut }));
+      if (warns) {
+        await expect(meter(page)).toHaveAttribute("data-warn", "");
+        await expect(meter(page)).toContainText(m.pennyPanelCutMore({ percent: String(percent) }));
+        await expect(meter(page)).toHaveCSS("color", ember);
+      } else {
+        await expect(meter(page)).not.toHaveAttribute("data-warn");
+        await expect(meter(page)).toContainText(m.pennyPanelPercent({ percent: String(percent) }));
+      }
+    };
+
+    await test.step("with ten parts cut and none added back the meter is ember and says to cut more, and a pick still lands", async () => {
+      await meterReads("0/10", 0, true);
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.board);
+      await expect(options(page).locator("span")).toHaveText([...BOARD_OPTIONS]);
+      await expect(askForOptions(page)).toHaveCount(0);
+      await picture(treeCard(page), "branch-meter-under-10");
+      await key(page, "2");
+      const picked = row(page, BOARD_OPTIONS[1]);
+      await expect(rowLevel(picked)).toHaveAttribute("data-penny-level", "piece");
+      await expect(rowSource(picked)).toHaveText(m.pennyPanelYouPicked());
+      await expect(picked).toHaveAttribute("data-review", "reviewed");
+      await expectBar(picked, await tokenColor(page, "--fg-1"));
+    });
+
+    const TYPED = "Undo the last move";
+
+    await test.step("an idea typed in the field becomes a blue row under the selected row, and an empty field adds nothing", async () => {
+      await focusOn(ideaField(page));
+      await typeInto(ideaField(page), TYPED);
+      await pressKey(ideaField(page), "Enter");
+      const said = row(page, TYPED);
+      await expect(rowLevel(said)).toHaveAttribute("data-penny-level", "piece");
+      await expect(rowSource(said)).toHaveText(m.pennyPanelYouSaid());
+      await expect(said).toHaveAttribute("data-review", "unreviewed");
+      await expectBar(said, await tokenColor(page, "--accent"));
+      await expect(ideaField(page)).toHaveValue("");
+      await pressKey(ideaField(page), "Enter");
+      expect(await titles(page)).toEqual([
+        PLANNER.board,
+        TYPED,
+        BOARD_OPTIONS[1],
+        PLANNER.drag,
+        PLANNER.colour,
+        PLANNER.print,
+        ...PLANNER.cut,
+      ]);
+    });
+
+    await test.step("a digit adds nothing on a row with no options, where one button drafts the ask to the first mate", async () => {
+      await pressIn(row(page, PLANNER.drag));
+      await expect(options(page)).toHaveCount(0);
+      await key(page, "1");
+      await expect(everyRow(page)).toHaveCount(16);
+      await pressIn(askForOptions(page));
+      await expect(promptInput(page)).toHaveValue(m.pennyPanelAskOptions({ title: PLANNER.drag }));
+    });
+
+    await test.step("D cuts a row, which closes it and takes its options away, and D again adds it back", async () => {
+      await pressIn(row(page, PLANNER.board));
+      await key(page, "d");
+      await expect(row(page, PLANNER.board)).toHaveAttribute("data-cut", "");
+      await expect(rowTitle(row(page, PLANNER.board))).toHaveCSS(
+        "text-decoration-line",
+        "line-through",
+      );
+      await expect(row(page, PLANNER.drag)).toHaveCount(0);
+      await expect(optionStrip(page)).toHaveCount(0);
+      await meterReads("0/11", 0, true);
+      await key(page, "3");
+      await key(page, "d");
+      await expect(row(page, PLANNER.board)).not.toHaveAttribute("data-cut");
+      await expect(row(page, PLANNER.drag)).toHaveCount(1);
+      await expect(row(page, BOARD_OPTIONS[2])).toHaveCount(0);
+      // 1 of 11 is 9%: still under the line.
+      await meterReads("1/11", 9, true);
+    });
+
+    await test.step("adding back a part the first mate cut takes the branch past 10%, and the warning goes", async () => {
+      await pressIn(row(page, PLANNER.cut[0]));
+      await key(page, "d");
+      await expect(row(page, PLANNER.cut[0])).not.toHaveAttribute("data-cut");
+      await meterReads("2/11", 18, false);
+      await picture(treeCard(page), "branch-meter-past-10");
+    });
+
+    await test.step("W marks a blue row reviewed, which turns its bar white", async () => {
+      await pressIn(row(page, PLANNER.print));
+      await expectBar(row(page, PLANNER.print), await tokenColor(page, "--accent"));
+      await key(page, "w");
+      await expect(row(page, PLANNER.print)).toHaveAttribute("data-review", "reviewed");
+      await expectBar(row(page, PLANNER.print), await tokenColor(page, "--fg-1"));
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+test("choices open by rank, Keep and Reverse answer only the tree while a merge card keeps waiting, and a restart brings the tree back as it was", async () => {
+  const userDataDir = scratchDir("infinitary-idea-tree-choices-");
+  seedPlanner(userDataDir, { choices: true, waitingMerge: true });
+  const mergeWaits = async (page: Page) => {
+    const card = await page.evaluate(
+      async (id) => (await window.infinitary.cards.list()).find((entry) => entry.id === id),
+      mergeCard().id,
+    );
+    return { status: card?.status, minimized: card?.minimized ?? false };
+  };
+  const taskRecord = (page: Page) =>
+    page.evaluate(async (id) => {
+      const board = await window.infinitary.tasks.board();
+      const task = board.tasks.find((entry) => entry.id === id);
+      return {
+        tasks: board.tasks.length,
+        status: task?.status,
+        waitingCardId: task?.waitingCardId,
+      };
+    }, MERGE_TASK);
+
+  let launched = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    const { page } = launched;
+    await openTree(launched);
+    const recordBefore = await taskRecord(page);
+
+    await test.step("each choice hangs on its row by rank, and the app's own waiting card is counted apart", async () => {
+      await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "3");
+      await expect(waitingCount(page)).toHaveAttribute("data-penny-waiting", "1");
+      await expect(rowBadges(row(page, PLANNER.print))).toHaveText(["1"]);
+      await expect(rowBadges(row(page, PLANNER.colour))).toHaveText(["2"]);
+      await expect(rowBadges(row(page, PLANNER.board))).toHaveText(["3"]);
+      const violet = await tokenColor(page, "--captain");
+      await expect(rowBadges(row(page, PLANNER.print))).toHaveCSS("color", violet);
+    });
+
+    await test.step("K and R do nothing while no choice is open", async () => {
+      await key(page, "k");
+      await key(page, "r");
+      await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "3");
+      await expect(choiceCard(page)).toHaveCount(0);
+      await expect(undoLast(page)).toHaveCount(0);
+    });
+
+    await test.step("N opens the first by rank under its row, bringing the view to it, and goes round the rest", async () => {
+      await key(page, "ArrowDown");
+      await key(page, "ArrowDown");
+      await key(page, "ArrowDown");
+      await key(page, "Enter");
+      await expect(focusHead(page)).toContainText(PLANNER.board);
+      await key(page, "n");
+      await expect(focusHead(page)).toContainText(PLANNER.week);
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.print);
+      const card = choiceCard(page);
+      await expect(card).toContainText(CHOICES.print.what);
+      await expect(card).toContainText(CHOICES.print.why);
+      await expect(card).toContainText(m.pennyPanelUndoTag({ how: m.pennyPanelUndoHard() }));
+      await expect(card).toContainText(m.pennyPanelReachTag({ who: m.pennyPanelReachEveryone() }));
+      await expect(card.getByRole("button", { name: PLANNER.print })).toBeVisible();
+      await expect(keepButton(page)).toHaveText(new RegExp(m.pennyPanelKeep()));
+      await expect(reverseButton(page)).toHaveText(new RegExp(m.pennyPanelReverse()));
+      await picture(treeCard(page), "choice-card-open");
+      if (process.env.INFINITARY_TASK_EVIDENCE_DIR && test.info().repeatEachIndex === 0) {
+        await heroShot(launched.app, page, { region: treeCard(page), name: "idea-tree" });
+      }
+      await key(page, "n");
+      await expect(card).toContainText(CHOICES.colours.what);
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.colour);
+      await key(page, "n");
+      await expect(card).toContainText(CHOICES.storage.what);
+      await key(page, "n");
+      await expect(card).toContainText(CHOICES.print.what);
+    });
+
+    await test.step("K keeps the open choice and R reverses the next, which turns its row yellow", async () => {
+      await key(page, "k");
+      await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "2");
+      await expect(rowBadges(row(page, PLANNER.print))).toHaveCount(0);
+      await expect(choiceCard(page)).toContainText(CHOICES.colours.what);
+      await expect(rowBadges(row(page, PLANNER.colour))).toHaveText(["1"]);
+      await key(page, "r");
+      await expect(row(page, PLANNER.colour)).toHaveAttribute("data-review", "changed");
+      await expectBar(row(page, PLANNER.colour), YELLOW_DARK);
+      await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "1");
+      await expect(choiceCard(page)).toContainText(CHOICES.storage.what);
+      await picture(treeCard(page), "choice-reversed-row-yellow");
+    });
+
+    await test.step("U takes back the newest answer, and the row its reversal turned yellow is blue again", async () => {
+      await key(page, "u");
+      await expect(row(page, PLANNER.colour)).toHaveAttribute("data-review", "unreviewed");
+      await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "2");
+      await expect(choiceCard(page)).toContainText(CHOICES.colours.what);
+      await key(page, "u");
+      await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "3");
+      await expect(choiceCard(page)).toContainText(CHOICES.print.what);
+      await expect(undoLast(page)).toHaveCount(0);
+    });
+
+    await test.step("every choice answered, by its buttons and its keys, the merge card still waits and no task moved", async () => {
+      await pressIn(keepButton(page));
+      await expect(choiceCard(page)).toContainText(CHOICES.colours.what);
+      await pressIn(reverseButton(page));
+      await expect(choiceCard(page)).toContainText(CHOICES.storage.what);
+      await key(page, "k");
+      await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "0");
+      await expect(choiceCard(page)).toHaveCount(0);
+      await expect(badges(page)).toHaveCount(0);
+      await expect(waitingCount(page)).toHaveAttribute("data-penny-waiting", "1");
+      expect(await mergeWaits(page)).toEqual({ status: "ready", minimized: false });
+      expect(await taskRecord(page)).toEqual(recordBefore);
+      await expect
+        .poll(() =>
+          Object.fromEntries(
+            savedTree(userDataDir).choices.map((choice) => [choice.what, choice.state]),
+          ),
+        )
+        .toEqual({
+          [CHOICES.print.what]: "kept",
+          [CHOICES.colours.what]: "reversed",
+          [CHOICES.storage.what]: "kept",
+        });
+    });
+
+    await test.step("a step, a review mark and a part added back are saved with the place in the tree", async () => {
+      await pressKey(step(page, 0), "Enter");
+      await pressIn(row(page, PLANNER.print));
+      await key(page, "w");
+      await pressIn(row(page, PLANNER.cut[4]));
+      await key(page, "d");
+      await expect(meter(page)).toHaveAttribute("data-penny-meter", "1/10");
+      await expect
+        .poll(() => {
+          const saved = savedTree(userDataDir);
+          const titleOf = (id: string | null) =>
+            saved.rows.find((entry) => entry.id === id)?.title ?? null;
+          return { focus: titleOf(saved.view.focus), selected: titleOf(saved.view.sel) };
+        })
+        .toEqual({ focus: PLANNER.week, selected: PLANNER.cut[4] });
+    });
+
+    await launched.close();
+    launched = await launchApp({ userDataDir, withMockProvider: true });
+
+    await test.step("after a restart the same branch is on top with the same rows, colors, steps and answers", async () => {
+      const again = launched.page;
+      await openTree(launched);
+      await expect(focusHead(again)).toContainText(PLANNER.week);
+      await expect(rowTitle(selectedRow(again))).toHaveText(PLANNER.cut[4]);
+      await expect(step(again, 0)).toHaveAttribute("aria-pressed", "true");
+      await expect(step(again, 1)).toHaveAttribute("aria-pressed", "false");
+      await expect(row(again, PLANNER.print)).toHaveAttribute("data-review", "reviewed");
+      await expectBar(row(again, PLANNER.colour), YELLOW_DARK);
+      await expect(row(again, PLANNER.cut[4])).not.toHaveAttribute("data-cut");
+      await expect(row(again, PLANNER.cut[3])).toHaveAttribute("data-cut", "");
+      await expect(meter(again)).toHaveAttribute("data-penny-meter", "1/10");
+      await expect(triageCount(again)).toHaveAttribute("data-penny-triage", "0");
+      await expect(undoLast(again)).toBeVisible();
+      await expect(waitingCount(again)).toHaveAttribute("data-penny-waiting", "1");
+      expect(await mergeWaits(again)).toEqual({ status: "ready", minimized: false });
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+test("an empty tree shows only its field, the first idea typed is the World row, and the card follows the theme and the language", async () => {
+  const launched = await launchApp({ withMockProvider: true });
+  try {
+    const { app, page } = launched;
+    await resizeWindow(app, page, WINDOW);
+    await pressWindowKey(app, "t", ["meta"]);
+    await expect(treeCard(page)).toBeVisible();
+
+    const WORLD = "Every corner shop has fresh bread by seven";
+    const SECRET = "Bakers lose the morning to deliveries";
+
+    await test.step("with no row the card is the field alone, with the keyboard in it, and the panel keeps off its rail", async () => {
+      await expect(ideaField(page)).toBeVisible();
+      await expect(everyRow(page)).toHaveCount(0);
+      await expect(focusHead(page)).toHaveCount(0);
+      await expect(triageCount(page)).toHaveCount(0);
+      await expect(treePanel(page)).toHaveJSProperty("hidden", true);
+      await picture(treeCard(page), "tree-empty");
+      await untilFocused(ideaField(page));
+      await pressKey(ideaField(page), "Enter");
+      await expect(focusHead(page)).toHaveCount(0);
+    });
+
+    await test.step("the first idea typed becomes the World row, which D cannot cut", async () => {
+      await typeInto(ideaField(page), WORLD);
+      await pressKey(ideaField(page), "Enter");
+      await expect(focusHead(page)).toContainText(m.pennyPanelLevelWorld());
+      await expect(focusHead(page)).toContainText(WORLD);
+      await expect(treePanel(page)).toHaveJSProperty("hidden", false);
+      await expect(meter(page)).toHaveAttribute("data-penny-meter", "0/0");
+      await expect(meter(page)).not.toHaveAttribute("data-warn");
+      await key(page, "d");
+      await expect(meter(page)).toHaveAttribute("data-penny-meter", "0/0");
+      await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "0");
+      await expect(waitingCount(page)).toHaveAttribute("data-penny-waiting", "0");
+    });
+
+    await test.step("the next idea goes under it, one level down", async () => {
+      await focusOn(ideaField(page));
+      await typeInto(ideaField(page), SECRET);
+      await pressKey(ideaField(page), "Enter");
+      await expect(rowLevel(row(page, SECRET))).toHaveAttribute("data-penny-level", "secret");
+      await expect(rowSource(row(page, SECRET))).toHaveText(m.pennyPanelYouSaid());
+    });
+
+    await test.step("the yellow of a changed row is the dark theme's, then the light theme's", async () => {
+      expect(await tokenColor(page, "--review-changed")).toBe(YELLOW_DARK);
+      await page.evaluate(async () => {
+        const appearance = await window.infinitary.settings.getAppearance();
+        await window.infinitary.settings.setAppearance({ ...appearance, theme: "light" });
+      });
+      await expect.poll(() => tokenColor(page, "--review-changed")).toBe(YELLOW_LIGHT);
+      await picture(treeCard(page), "tree-light");
+    });
+
+    await test.step("in German the card's words are the catalog's German", async () => {
+      await page.evaluate(async () => {
+        const appearance = await window.infinitary.settings.getAppearance();
+        await window.infinitary.settings.setAppearance({ ...appearance, language: "de" });
+      });
+      await expect(page.locator("html")).toHaveAttribute("lang", "de");
+      await expect(ideaField(page)).toHaveAttribute("placeholder", german.pennyPanelTell);
+      await expect(focusHead(page)).toContainText(german.pennyPanelLevelWorld);
+      await expect(rowLevel(row(page, SECRET))).toHaveText(german.pennyPanelLevelSecret);
+      await expect(rowSource(row(page, SECRET))).toHaveText(german.pennyPanelYouSaid);
+    });
+  } finally {
+    await launched.close();
+  }
+});

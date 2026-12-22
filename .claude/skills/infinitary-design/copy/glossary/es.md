@@ -34,6 +34,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Asks you (the other choice of that setting) | «Te pregunta» | |
 | audit event | evento de auditoría | Plural "eventos de auditoría". |
 | audit log (sent to an organization's collector) | registro de auditoría | |
+| Automate (an idea tree step) | Automatizar | Step 5 of five, locked until the first four are done. |
 | Automatic review | Revisión automática | a Crew actions mode |
 | automation | automatización | The Settings section and each scheduled prompt in it; feminine ("creada por tu primer oficial"). |
 | backlog | pendientes | |
@@ -75,6 +76,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Tarjetas de decisión / Preguntarme / Recomendar por defecto / Decidir automáticamente | |
 | decision record | registro de decisiones | What Contribution sends; "anonimizados" for redacted. |
 | default (a card question's option a skip sends) | predeterminada | The option a skipped card question sends; feminine, agreeing with "opción". |
+| Delete (an idea tree step) | Eliminar | Step 2 of five. |
 | demo, recording | demo, grabación | Never "video" or "clip". |
 | developer console (X's, where a person makes an X app) | consola de desarrolladores | «la consola de desarrolladores de X»; X's own labels on it stay English, since its console is English-only. |
 | Devices | Dispositivos | |
@@ -119,6 +121,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | hook (Claude Code's, run before or after a call) | hook | Masculine, plural "hooks", as Claude Code's Spanish docs keep it; the setting is «Hooks». |
 | How to get it (an ask for a secret) | Cómo conseguirlo | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
+| Idea tree | Árbol de ideas | The tree of what the person is building; its runbook and its panel carry the same name. |
 | idle (a count under Working) | en reposo | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | Infinitary | Infinitary | Never translated. |
 | intake round (a docs site guide) | ronda de recepción | A scheduled task that reads new issues and pull requests and drafts replies. |
@@ -127,6 +130,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | iOS Settings (the phone's own app) | Ajustes | Apple's name; the app's own Settings stays "Configuración". |
 | issue (where the project lives) | incidencia | |
 | join (the phone joins a computer) | unirse a | "Unirse a tu computadora", "Volver a unirse". |
+| Keep (a choice the crew made alone) | Conservar |  |
 | key (an integration's key) | clave | "clave de API" where the provider calls it that. |
 | key (on the keyboard) | tecla | |
 | keyring (a Linux secret store's) | llavero | The store's own container for secrets, as GNOME Keyring names it. |
@@ -157,6 +161,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | middle half (Usage, Cost per task) | mitad central | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | modelo | |
 | mount (a FUSE file system's, on Linux) | montaje | "límite de montajes" for FUSE's limit. |
+| Need (an idea tree level) | Necesidad | A requirement, with its owner and its reason. |
 | Not now | Ahora no | |
 | note (a comment pointed at part of a card) | nota | The queued comment, "Enviar 2 notas". |
 | Notifications (the phone's Settings row) | Notificaciones | Under This phone. |
@@ -167,9 +172,11 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | out of reach | fuera de alcance | Never "desconectado" or "sin conexión". |
 | Overruled (the Wrapped number) | Corregidas | |
 | panel | panel | |
+| Part (an idea tree level) | Parte |  |
 | part (of a task) | parte | Feminine: "todas las partes". |
 | passcode (iOS) | código | As in Apple's "Face ID y código". |
 | phone | teléfono | |
+| Piece (an idea tree level) | Pieza | The smallest row, one that becomes a task. |
 | plan | plan | |
 | planner / executor (the two models an Antigravity Orchestrator model pairs) | planificador / ejecutor | Masculine. |
 | plugin, extension (never said) | panel | |
@@ -190,6 +197,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | push | insertar | GitHub's Spanish docs say "insertar" for git push: "Insertó la rama". |
 | put off (a card, until a time, an event or your word) | pospuesto | |
 | put off by you (sub-line under Working) | pospuesto por ti | |
+| Question (an idea tree step) | Cuestionar | Step 1 of five. |
 | queued | en cola | |
 | Quick answer (a card's mark) | Respuesta rápida | The chip on a quick answer's card. |
 | quota, rate limit (never said) | asignación de tu plan | |
@@ -209,6 +217,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | repository (one of a project's) | repositorio | "Agregar un repositorio", "2 repositorios". Names one of a project's repositories, or the thing on GitHub. |
 | reset (Infinitary on this computer) | restablecer | Settings → General's row that deletes everything the app keeps on this computer; apart from "eliminar", which clears tasks only. |
 | resets (an allowance) | se renueva | "se renueva: 14:32". |
+| Reverse (a choice the crew made alone) | Revertir | Kept apart from the word for undo. |
 | review | revisión | "Superó su revisión". |
 | reviewer (the one Automatic review uses) | revisor | As Settings' Crew actions description says it. |
 | revision (of a knowledge record) | versión | Kept apart from "revisión", which is review. |
@@ -218,6 +227,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Runbooks | Manuales | A Settings tab and the folder of guidance it opens. |
 | Save secret / Don't save (an ask for a secret) | Guardar secreto / No guardar | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | restablecimiento guardado | ChatGPT's saved resets for Codex; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
+| Secret (an idea tree level) | Secreto | Something true that most people miss, not a kept secret. |
 | Secrets | Secretos | |
 | Secrets approvals (the phone's Settings row) | Aprobaciones de Secretos | Under This phone. |
 | send back (a change out of a batch) | devolver | "Devolver con un motivo". |
@@ -226,7 +236,9 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Set by your organization (Settings → General) | Establecido por tu organización |  |
 | Settings | Configuración | The app's settings window and menu item; a project's own settings are "los ajustes de este proyecto". |
 | sign-in / sign in | inicio de sesión / iniciar sesión | "tu inicio de sesión", "vuelve a iniciar sesión". |
+| Simplify (an idea tree step) | Simplificar | Step 3 of five. |
 | skill (a runbook's, for crewmates) | habilidad | Feminine, as the Runbooks examples already say. |
+| Speed up (an idea tree step) | Acelerar | Step 4 of five. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | presupuesto de gasto | "Presupuesto" alone on the button, the row and the task's facts; the crew "reparte su trabajo" (paces) according to it. |
 | standing reply (your words kept on a task, which pass its holds) | respuesta vigente | Feminine. |
 | start | iniciar, empezar | "Iniciada" for a task; "empezar" for the person beginning something. |
@@ -265,11 +277,14 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | waiting on others (sub-line under Working) | esperando a otros | |
 | web search (Settings > Intelligence list) | búsqueda web | Exa Free keeps its own name. |
 | where the project lives | donde se aloja el proyecto | |
+| Who (an idea tree level) | Quién | The small group that badly wants it. |
+| why: missing (a need with no reason) | motivo: falta | Lowercase, as a tag on the row. |
 | window wash | velo de la ventana | The theme color laid over the blurred background. |
 | workflow run (GitHub Actions) | ejecución de un flujo de trabajo | "Falla una ejecución de un flujo de trabajo"; the workflow itself is "flujo de trabajo" (masculine). |
 | working copy | copia de trabajo | |
 | workspace (the personal one) | espacio de trabajo | The project that builds in place. |
 | worktree (never said) | copia de trabajo | |
+| World (an idea tree level) | Mundo | The top row: the change the idea makes. |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | permiso | Pairs with the Permitir button; "Retirar todos los permisos" for End every yes. |
 | your plan's allowance | la asignación de tu plan | "Volver a consultar la asignación"; never "cuota" or "límite" in a sentence. |

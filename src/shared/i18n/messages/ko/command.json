@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "정렬, 태그, 순서",
   "commandPanelNowTagFilter": "태그로 작업 필터링",
   "commandPanelNowTagFilterWords": "태그, 라벨",
+  "commandPanelPennyTreePanelOpen": "아이디어 트리 열기",
+  "commandPanelPennyTreePanelOpenWords": "아이디어, 분류, 선택, 개요, 보관소, penny",
   "commandProjectFocusClear": "모든 프로젝트 보기",
   "commandProjectFocusClearWords": "필터, 집중, 프로젝트, 지우기",
   "commandProjectFocusOpen": "프로젝트에 집중",

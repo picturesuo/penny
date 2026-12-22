@@ -35,6 +35,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Asks first | Hỏi trước | |
 | Asks you (the other choice of that setting) | “Hỏi bạn” | |
 | audit log, audit event (sent to an organization's collector) | nhật ký kiểm tra, sự kiện kiểm tra | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
+| Automate (an idea tree step) | Tự động hóa | Step 5 of five, locked until the first four are done. |
 | Automatic review | Rà soát tự động | a Crew actions mode |
 | automation | tự động hóa | The Settings section and each scheduled prompt in it. |
 | backlog | kho chờ | Plain word for tasks waiting for your Start. |
@@ -81,6 +82,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | custom API | API tùy chỉnh | |
 | decision record | bản ghi quyết định | What Contribution sends; "đã ẩn thông tin riêng" for redacted. |
 | default (a card question's option a skip sends) | mặc định | The option a skipped card question sends: "{count} mặc định". |
+| Delete (an idea tree step) | Xóa | Step 2 of five. |
 | delivery | bàn giao | The record label "Bàn giao". |
 | demo / recording | bản minh họa / bản ghi | Never "video" or "clip". |
 | developer console (X's, where a person makes an X app) | bảng điều khiển nhà phát triển | "bảng điều khiển nhà phát triển của X"; X's own labels on it stay English, since its console is English-only. |
@@ -129,6 +131,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | hook (Claude Code's, run before or after a call) | hook | Kept in English, as Claude Code's Vietnamese docs and Vietnamese developers say it; the setting is "Hook". |
 | How to get it (an ask for a secret) | Cách lấy | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
+| Idea tree | Cây ý tưởng | The tree of what the person is building; its runbook and its panel carry the same name. |
 | idle (a count under Working) | đang nghỉ | The tasks under Working whose row mark is not the ember working mark. |
 | Infinitary | Infinitary | Never translated. |
 | intake round (a docs site guide) | lượt tiếp nhận | A scheduled task that reads new issues and pull requests and drafts replies. |
@@ -136,6 +139,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Intelligence | Trí tuệ | |
 | issue (where the project lives) | vấn đề (issue) | Or "vấn đề" in plain UI; "issue" where GitHub's own term is clearer. |
 | join (the phone joins a computer) | tham gia | "Tham gia máy tính của bạn"; "In reach" is "Trong tầm với". |
+| Keep (a choice the crew made alone) | Giữ lại |  |
 | key (an integration's key) | khóa | "khóa Linear"; also "khóa khôi phục" for Secrets. |
 | keyboard key / shortcut | phím / phím tắt | "Reset All Keys" is "Đặt lại tất cả phím tắt". |
 | keyring (a Linux secret store's) | chuỗi khóa | The store's own container for secrets, as GNOME Keyring names it. |
@@ -166,6 +170,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | model | mô hình | |
 | mount (a FUSE file system's, on Linux) | điểm gắn kết | |
 | Mute / Unmute / End call (a call's controls) | Tắt tiếng / Bật tiếng / Kết thúc cuộc gọi | The buttons a call shows by the message box. |
+| Need (an idea tree level) | Cần | A requirement, with its owner and its reason. |
 | Not now | Để sau | |
 | note (a comment pointed at part of a card) | ghi chú | The queued comment: "Chưa gửi", "Gửi {count} ghi chú". |
 | Notifications (the phone's Settings row) | Thông báo | Under This phone. |
@@ -177,11 +182,13 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | pace (the crew's work, to a budget) | điều chỉnh nhịp làm việc | "điều chỉnh nhịp làm việc theo số tiền bạn chọn". |
 | pair / paired (a device) | ghép nối / đã ghép nối | "thiết bị đã ghép nối", "không cần ghép nối lại". |
 | panel | bảng | |
+| Part (an idea tree level) | Phần |  |
 | part (of a task) | phần | "tất cả các phần". |
 | passcode (iOS) | mật mã | As Vietnamese iOS says "Face ID & Mật mã". |
 | personal context (Knowledge) | ngữ cảnh cá nhân | |
 | phone | điện thoại | |
 | picture | ảnh | |
+| Piece (an idea tree level) | Mảnh | The smallest row, one that becomes a task. |
 | plan | gói | The word on a subscription bill. |
 | planner / executor (the two models an Antigravity Orchestrator model pairs) | mô hình lập kế hoạch / mô hình thực thi | Said as models, since both are models. |
 | plugin, extension (never said) | bảng | |
@@ -204,6 +211,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Put aside (a card) | Đặt sang một bên | |
 | put off (a card, until a time, an event or your word) | đã hoãn | |
 | put off by you (sub-line under Working) | bạn đã hoãn | |
+| Question (an idea tree step) | Chất vấn | Step 1 of five. |
 | queued | đang xếp hàng | |
 | Quick answer (a card's mark) | Trả lời nhanh | The chip on a quick answer's card. |
 | quota, rate limit (never said) | hạn mức gói của bạn | |
@@ -228,6 +236,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | reset (Infinitary on this computer) | đặt lại | Settings → General's row that deletes everything the app keeps on this computer; apart from "xóa sạch" (purge tasks). |
 | resets | đặt lại | "đặt lại vào Th 6" for an allowance. |
 | retire (a direction) | ngừng dùng | "Đã ngừng dùng"; kept apart from "gỡ bỏ" (Remove). |
+| Reverse (a choice the crew made alone) | Đảo ngược | Kept apart from the word for undo. |
 | review | rà soát | "Đã qua rà soát". |
 | reviewer (the one Automatic review uses) | trình rà soát | As Settings says it; "người rà soát" stays for a person who reviews a pull request. |
 | revision (of a knowledge record) | phiên bản | Kept apart from "rà soát" (review). |
@@ -238,6 +247,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Runs on | Chạy trên | |
 | Save secret / Don't save (an ask for a secret) | Lưu bí mật / Không lưu | The ask card's buttons. |
 | saved reset (a provider's, refills the allowance) | lượt đặt lại đã lưu | ChatGPT's saved resets for Codex. |
+| Secret (an idea tree level) | Bí mật | Something true that most people miss, not a kept secret. |
 | Secrets | Bí mật | The Settings section's name. |
 | Secrets approvals (the phone's Settings row) | Quyền duyệt Bí mật | Under This phone. |
 | send back (a change out of a batch) | gửi trả lại | "Gửi trả lại kèm lý do". |
@@ -246,8 +256,10 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Settings | Cài đặt | Follows Apple's Vietnamese; macOS's own is "Cài đặt hệ thống". |
 | sign in / sign in again | đăng nhập / đăng nhập lại | |
 | sign-in | đăng nhập | "tài khoản đăng nhập GitHub của bạn", "đăng nhập {place} của ứng dụng". |
+| Simplify (an idea tree step) | Đơn giản hóa | Step 3 of five. |
 | skills (an agent's) | kỹ năng | |
 | Something else (a card question's last option) | Điều khác | |
+| Speed up (an idea tree step) | Tăng tốc | Step 4 of five. |
 | standing direction | chỉ dẫn cố định | As the card's "Có, và đặt làm chỉ dẫn cố định". |
 | standing reply (your words kept on a task, which pass its holds) | phản hồi cố định | |
 | start | bắt đầu / khởi chạy | "Đã khởi chạy", "Bắt đầu dự án mới". |
@@ -293,12 +305,15 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | waiting on others (sub-line under Working) | đang chờ người khác | |
 | web search (Settings > Intelligence list) | tìm kiếm trên web | Exa Free keeps its own name. |
 | where the project lives | nơi lưu trữ dự án | |
+| Who (an idea tree level) | Ai | The small group that badly wants it. |
+| why: missing (a need with no reason) | lý do: thiếu | Lowercase, as a tag on the row. |
 | widget (Home Screen) | tiện ích | iOS's own word; Home Screen is "Màn hình chính". |
 | window wash | lớp phủ cửa sổ | The theme color laid over the blurred background. |
 | workflow run (GitHub Actions) | lần chạy workflow | "Một lần chạy workflow thất bại"; "workflow" stays in English. |
 | working copy | bản sao làm việc | |
 | workspace (the personal one) | không gian làm việc | |
 | worktree (never said) | bản sao làm việc | |
+| World (an idea tree level) | Thế giới | The top row: the change the idea makes. |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | sự đồng ý | "đồng ý" for the verb; "Kết thúc mọi sự đồng ý" for End every yes. |
 | your plan's allowance | hạn mức gói của bạn | Avoids "hạn ngạch" (quota) and "giới hạn tốc độ" (rate limit). |

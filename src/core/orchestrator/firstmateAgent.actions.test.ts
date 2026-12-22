@@ -59,6 +59,8 @@ describe("FirstmateAgent", () => {
       "crew_status",
       "emit_card",
       "flag_duplicate",
+      // It reads and writes only the idea tree's own saved rows, never a file.
+      "idea_tree",
       "interrupt_crewmate",
       "knowledge",
       "link_tasks",

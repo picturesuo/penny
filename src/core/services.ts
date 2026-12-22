@@ -6,6 +6,7 @@ import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
+import { ideaTreeDelegate } from "../../penny/tree/ideaTreeTool";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
 import { initAttachmentsDir } from "./attachments";
@@ -1314,6 +1315,7 @@ export async function createServices(
     tasks,
     batches,
     knowledge,
+    ideaTree: ideaTreeDelegate(personalStore, runbooks),
     scheduler,
     keptJobs: placed.keptJobs,
     selfSourceDir,

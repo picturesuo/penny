@@ -6,6 +6,7 @@ import { deviceUpdateCardOfOffer } from "@shared/deviceUpdateNudge";
 import type { HostReplyEmote } from "@shared/emotes";
 import { cardWordsMark, saidMark } from "@shared/i18n/said";
 import { shortTaskTitle } from "@shared/taskTitle";
+import { createIdeaTreeTool } from "../../../penny/tree/ideaTreeTool";
 import { loadImages } from "../attachments";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import type { CoreDispatch } from "../dispatcher";
@@ -986,6 +987,12 @@ export function buildFirstmateTools(
       host.options.correctionCase
         ? host.options.correctionCase(request)
         : { status: "unavailable", message: "Correction cases are not connected." },
+    ),
+    createIdeaTreeTool(
+      host.options.ideaTree && {
+        ...host.options.ideaTree,
+        wrote: () => host.noteDelivery({ outcome: "action", kind: "record", tool: "idea_tree" }),
+      },
     ),
     ...createAppTools({
       ...(host.options.platform ? { platform: host.options.platform } : {}),

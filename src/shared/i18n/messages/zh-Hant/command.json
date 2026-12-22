@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "排序, 標籤, 順序",
   "commandPanelNowTagFilter": "依標籤篩選任務",
   "commandPanelNowTagFilterWords": "標籤, 分類",
+  "commandPanelPennyTreePanelOpen": "開啟想法樹",
+  "commandPanelPennyTreePanelOpenWords": "想法, 分類, 過目, 選擇, 大綱, 儲存庫, penny",
   "commandProjectFocusClear": "顯示所有專案",
   "commandProjectFocusClearWords": "篩選, 聚焦, 專案, 清除",
   "commandProjectFocusOpen": "聚焦在一個專案",

@@ -1,0 +1,367 @@
+import {
+  CHOICE_PREFIX,
+  type Choice,
+  choiceOf,
+  choiceValue,
+  lastOrder,
+  OPTIONS_MAX,
+  type Reach,
+  ROW_PREFIX,
+  type Row,
+  ranked,
+  rowOf,
+  rowValue,
+  SOURCE_MAX,
+  TITLE_MAX,
+  TOP_KEY,
+  type Tree,
+  TYPED_TITLE_MAX,
+  treeOf,
+  type Undo,
+  under,
+  VIEW_KEY,
+  viewOf,
+  WHY_MAX,
+  whyMissing,
+} from "../../resources/runbooks/penny-tree/panel/model";
+import type { StoreSlice } from "../../src/core/personal/personalStore";
+import { levelName, outlineLine, parseOutline } from "./outline";
+
+/**
+ * What the first mate may do to the idea tree (docs/idea-tree.md, "What the
+ * first mate writes"): read it as an outline, add rows, edit a row, record a
+ * choice the crew made alone, and mark a reversed choice undone. It writes
+ * the idea tree panel's own slice of the panel store, the same rows the card
+ * draws, so the card follows each write as it lands.
+ *
+ * Two rules live here and nowhere else. No write of an agent's marks a row
+ * reviewed: that mark is the captain's own key. And a merge, a payment, a
+ * sign-in or a public post is never recorded as a choice: each keeps the
+ * card the app already asks the captain on, so keeping a choice card can
+ * never stand in for one of those answers.
+ */
+
+export const IDEA_TREE_RUNBOOK = "penny-tree";
+
+/** The panel whose slice of the store holds the tree: the runbook's `panel` folder. */
+export const IDEA_TREE_PANEL = `${IDEA_TREE_RUNBOOK}-panel`;
+
+/** What a recorded choice was. Only `ordinary` becomes a card. */
+export const CHOICE_KINDS = ["ordinary", "merge", "payment", "sign-in", "public-post"] as const;
+export type ChoiceKind = (typeof CHOICE_KINDS)[number];
+
+const HELD: Record<Exclude<ChoiceKind, "ordinary">, string> = {
+  merge: "A merge",
+  payment: "A payment",
+  "sign-in": "A sign-in",
+  "public-post": "A public post",
+};
+
+export type TreeAnswer = { ok: boolean; text: string };
+
+type Loaded = { tree: Tree; rows: Row[]; choices: Choice[] };
+
+function load(slice: StoreSlice): Loaded {
+  const rows = slice
+    .list(ROW_PREFIX)
+    .map((entry) => rowOf(entry.key.slice(ROW_PREFIX.length), entry.value))
+    .filter((row): row is Row => row !== null);
+  const top = slice.get(TOP_KEY);
+  const choices = slice
+    .list(CHOICE_PREFIX)
+    .map((entry) => choiceOf(entry.key.slice(CHOICE_PREFIX.length), entry.value))
+    .filter((choice): choice is Choice => choice !== null);
+  return { tree: treeOf(rows, typeof top === "string" ? top : null), rows, choices };
+}
+
+const refuse = (text: string): TreeAnswer => ({ ok: false, text });
+const done = (text: string): TreeAnswer => ({ ok: true, text });
+
+function unknownRow(id: string): TreeAnswer {
+  return refuse(`No row has the id ${id}. Read the tree for its rows' ids.`);
+}
+
+/**
+ * The tree as the first mate reads it: the outline with each row's id after
+ * `#`, then what is waiting. Read from the top, a cut row's own rows are
+ * counted, not listed, so the cut parts of a large tree cost one line each;
+ * reading that row lists them.
+ */
+export function readTree(slice: StoreSlice, from?: string): TreeAnswer {
+  const { tree, choices } = load(slice);
+  if (!tree.top) {
+    return done(
+      "The idea tree is empty. Add its World row first: action add with a one-line outline, the change the idea makes in the world.",
+    );
+  }
+  const start = from ? tree.byId.get(from) : tree.top;
+  if (!start) return unknownRow(from ?? "");
+  const view = viewOf(slice.get(VIEW_KEY));
+  const lines: string[] = [];
+  const walk = (row: Row, depth: number) => {
+    const kids = tree.kids(row.id);
+    const folded = row.cut === "cut" && row.id !== start.id && kids.length > 0;
+    const marks = [
+      `#${row.id}`,
+      ...(row.review === "reviewed" ? ["reviewed"] : []),
+      ...(row.review === "changed" ? ["changed above"] : []),
+      ...(whyMissing(row) ? ["why: missing"] : []),
+      ...(row.mark === "said" ? ["the captain typed it"] : []),
+      ...(row.mark === "picked" ? ["the captain picked it"] : []),
+      ...(row.id === view.sel ? ["selected"] : []),
+      ...(folded ? [`${under(tree, row.id).length} rows under it`] : []),
+    ];
+    lines.push(`${"  ".repeat(depth)}${outlineLine(row)}  ${marks.join(", ")}`);
+    if (!folded) for (const kid of kids) walk(kid, depth + 1);
+  };
+  walk(start, 0);
+  const waiting = ranked(choices);
+  const reversed = choices.filter((choice) => choice.state === "reversed" && !choice.undone);
+  const selected = view.sel ? tree.byId.get(view.sel) : undefined;
+  const notes = [
+    ...(selected && !selected.options?.length && selected.cut !== "cut"
+      ? [`The selected row #${selected.id} has no options yet.`]
+      : []),
+    ...(waiting.length > 0 ? [`${waiting.length} choices wait for the captain's triage.`] : []),
+    ...reversed.map(
+      (choice) =>
+        `The captain reversed choice ${choice.id} on row #${choice.row}: "${choice.what}". Undo it, then mark it undone.`,
+    ),
+  ];
+  return done([...lines, ...(notes.length > 0 ? ["", ...notes] : [])].join("\n"));
+}
+
+/**
+ * Adds an outline's rows under `parent`, or as the World row of an empty
+ * tree. Rows are written parents first, so a write the store refuses part way
+ * leaves a whole tree and the answer says how far it got.
+ */
+export function addRows(
+  slice: StoreSlice,
+  parent: string | undefined,
+  outline: string,
+  newId: () => string,
+): TreeAnswer {
+  const { tree, rows: saved } = load(slice);
+  const parentRow = parent ? tree.byId.get(parent) : undefined;
+  if (parent && !parentRow) return unknownRow(parent);
+  if (!parent && tree.top) {
+    return refuse("Name the row to add under: row takes a row's id from the tree you read.");
+  }
+  const parsed = parseOutline(outline, parentRow ? parentRow.level : null);
+  if ("error" in parsed) return refuse(parsed.error);
+  const taken = new Set(saved.map((row) => row.id));
+  const fresh = () => {
+    for (;;) {
+      const id = newId();
+      if (!taken.has(id)) {
+        taken.add(id);
+        return id;
+      }
+    }
+  };
+  const stack: string[] = [];
+  const next = new Map<string, number>();
+  const written: Row[] = [];
+  try {
+    for (const item of parsed.rows) {
+      const above = item.depth === 0 ? (parentRow?.id ?? null) : (stack[item.depth - 1] ?? null);
+      const id = fresh();
+      const order =
+        above === null
+          ? 0
+          : (next.get(above) ?? (above === parentRow?.id ? lastOrder(tree, above) : 0));
+      if (above !== null) next.set(above, order + 1);
+      const row: Row = {
+        id,
+        parent: above,
+        order,
+        level: item.level,
+        title: item.title,
+        review: "unreviewed",
+        ...(item.owner ? { owner: item.owner } : {}),
+        ...(item.source ? { source: item.source } : {}),
+        ...(item.cut ? { cut: item.cut } : {}),
+      };
+      slice.set(`${ROW_PREFIX}${id}`, rowValue(row));
+      if (above === null) slice.set(TOP_KEY, id);
+      written.push(row);
+      stack.length = item.depth;
+      stack.push(id);
+    }
+  } catch (caught) {
+    const why = caught instanceof Error ? caught.message : String(caught);
+    return refuse(
+      `${written.length} of ${parsed.rows.length} rows were added before the store refused the next: ${why}.`,
+    );
+  }
+  const first = written[0];
+  return done(
+    `Added ${written.length} ${written.length === 1 ? "row" : "rows"}${parentRow ? ` under #${parentRow.id}` : ""}, each marked as written by AI and not reviewed. First: ${first ? `#${first.id} ${levelName(first.level)}: ${first.title}` : "none"}.`,
+  );
+}
+
+export type RowPatch = {
+  title?: string;
+  owner?: string;
+  source?: string;
+  options?: string[];
+  cut?: "cut" | "back";
+};
+
+/**
+ * Edits one row. A change to what the row says turns it back to not
+ * reviewed, and a new title turns each reviewed row under it yellow, since
+ * the captain reviewed those under the old words.
+ */
+export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnswer {
+  const { tree } = load(slice);
+  const row = tree.byId.get(id);
+  if (!row) return unknownRow(id);
+  const title = patch.title?.trim();
+  if (patch.title !== undefined && !title) return refuse("A row's title cannot be empty.");
+  if (title && title.length > TITLE_MAX) {
+    return refuse(
+      `That title is ${title.length} characters: keep it to ${TITLE_MAX}, and break the rest into rows under it.`,
+    );
+  }
+  for (const [name, value] of [
+    ["owner", patch.owner],
+    ["source", patch.source],
+  ] as const) {
+    if (value !== undefined && value.trim().length > SOURCE_MAX) {
+      return refuse(`That ${name} is longer than ${SOURCE_MAX} characters: name it shortly.`);
+    }
+  }
+  const options = patch.options?.map((option) => option.trim()).filter(Boolean);
+  if (options && options.length > OPTIONS_MAX) {
+    return refuse(`A row holds ${OPTIONS_MAX} options at most; ${options.length} were sent.`);
+  }
+  const long = options?.find((option) => option.length > TYPED_TITLE_MAX);
+  if (long) {
+    return refuse(
+      `An option is one line of at most ${TYPED_TITLE_MAX} characters, and "${long.slice(0, 30)}..." is ${long.length}.`,
+    );
+  }
+  if (patch.cut && row.id === tree.top?.id) {
+    return refuse("The World row cannot be cut: it is the tree. Cut the rows under it.");
+  }
+  if (patch.cut === "back" && row.cut !== "cut") {
+    return refuse("Only a cut row can be added back, and this row is not cut.");
+  }
+  if (patch.cut === "cut" && row.cut === "cut") return refuse("That row is already cut.");
+
+  const retitled = title !== undefined && title !== row.title;
+  const said =
+    retitled ||
+    patch.cut !== undefined ||
+    (patch.owner !== undefined && patch.owner.trim() !== (row.owner ?? "")) ||
+    (patch.source !== undefined && patch.source.trim() !== (row.source ?? ""));
+  const {
+    owner: _owner,
+    source: _source,
+    options: _options,
+    cut: _cut,
+    before: _before,
+    ...kept
+  } = row;
+  const owner = patch.owner !== undefined ? patch.owner.trim() : row.owner;
+  const source = patch.source !== undefined ? patch.source.trim() : row.source;
+  const cut = patch.cut ?? row.cut;
+  const nextOptions = options ?? row.options;
+  const next: Row = {
+    ...kept,
+    title: title ?? row.title,
+    review: said ? "unreviewed" : row.review,
+    ...(owner ? { owner } : {}),
+    ...(source ? { source } : {}),
+    ...(cut ? { cut } : {}),
+    ...(nextOptions?.length ? { options: nextOptions } : {}),
+    ...(!said && row.before ? { before: row.before } : {}),
+  };
+  slice.set(`${ROW_PREFIX}${id}`, rowValue(next));
+  let stale = 0;
+  if (retitled) {
+    for (const below of under(tree, id)) {
+      if (below.review !== "reviewed") continue;
+      slice.set(`${ROW_PREFIX}${below.id}`, rowValue({ ...below, review: "changed" }));
+      stale += 1;
+    }
+  }
+  return done(
+    `Row #${id} saved${said ? ", marked as written by AI and not reviewed" : ""}${stale > 0 ? `; ${stale} reviewed ${stale === 1 ? "row under it now reads" : "rows under it now read"} as changed above` : ""}.`,
+  );
+}
+
+export type ChoiceInput = {
+  row: string;
+  what: string;
+  why: string;
+  undo: Undo;
+  reach: Reach;
+  kind: ChoiceKind;
+  task?: string;
+};
+
+/**
+ * Records a choice the crew already made alone, for the captain to keep or
+ * reverse afterward. A merge, a payment, a sign-in or a public post is
+ * refused: none of them is ever a choice card.
+ */
+export function recordChoice(
+  slice: StoreSlice,
+  input: ChoiceInput,
+  newId: () => string,
+  now: number,
+): TreeAnswer {
+  if (input.kind !== "ordinary") {
+    return refuse(
+      `${HELD[input.kind]} is never a choice card: it waits for the captain on the card the app already asks them on, and nothing here answers it. Record only a choice the crew already made that can be undone.`,
+    );
+  }
+  const { tree, choices } = load(slice);
+  if (!tree.byId.has(input.row)) return unknownRow(input.row);
+  const what = input.what.trim();
+  const why = input.why.trim();
+  if (!what || !why) return refuse("A choice says what was chosen and why, each in a few words.");
+  if (what.length > TITLE_MAX || why.length > WHY_MAX) {
+    return refuse(
+      `Keep what was chosen to ${TITLE_MAX} characters and why to ${WHY_MAX}: the card shows one line of each.`,
+    );
+  }
+  const taken = new Set(choices.map((choice) => choice.id));
+  let id = newId();
+  while (taken.has(id)) id = newId();
+  const task = input.task?.trim().slice(0, SOURCE_MAX);
+  const choice: Choice = {
+    id,
+    row: input.row,
+    what,
+    why,
+    undo: input.undo,
+    reach: input.reach,
+    at: now,
+    ...(task ? { task } : {}),
+  };
+  slice.set(`${CHOICE_PREFIX}${id}`, choiceValue(choice));
+  const order = ranked([...choices, choice]);
+  return done(
+    `Recorded choice ${id} on row #${input.row}, number ${order.findIndex((entry) => entry.id === id) + 1} of ${order.length} waiting for the captain's triage.`,
+  );
+}
+
+/** Marks a choice the captain reversed as undone, once the crew has undone it. */
+export function markUndone(slice: StoreSlice, id: string): TreeAnswer {
+  const choice = load(slice).choices.find((entry) => entry.id === id);
+  if (!choice) return refuse(`No choice has the id ${id}. Read the tree for the reversed choices.`);
+  if (choice.state !== "reversed") {
+    return refuse(
+      choice.state === "kept"
+        ? "The captain kept that choice, so there is nothing to undo."
+        : "The captain has not triaged that choice yet, so there is nothing to undo.",
+    );
+  }
+  if (choice.undone) return done(`Choice ${id} was already marked undone.`);
+  slice.set(`${CHOICE_PREFIX}${id}`, choiceValue({ ...choice, undone: true }));
+  return done(`Choice ${id} is marked undone.`);
+}
