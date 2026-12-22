@@ -147,8 +147,8 @@ describe("electron-builder configuration", () => {
   const parsed = loadYamlFile("electron-builder.yml");
 
   it("carries the D-15 naming", () => {
-    expect(parsed.appId).toBe("com.getinfinitary.infinitary");
-    expect(parsed.productName).toBe("Infinitary");
+    expect(parsed.appId).toBe("com.picturesuo.penny");
+    expect(parsed.productName).toBe("Penny for your thoughts");
   });
 
   it("targets macOS universal only (D-1)", () => {
@@ -583,9 +583,11 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
 
   it("keeps the distinct local app identity so it cannot collide with the cask app", () => {
     expect(dev.extends).toBe("./electron-builder.yml");
-    expect(dev.appId).toBe("com.getinfinitary.infinitary.dev");
-    expect(dev.productName).toBe("Infinitary Dev");
-    expect((mac.extendInfo as Record<string, unknown>).CFBundleDisplayName).toBe("Infinitary Dev");
+    expect(dev.appId).toBe("com.picturesuo.penny.dev");
+    expect(dev.productName).toBe("Penny for your thoughts Dev");
+    expect((mac.extendInfo as Record<string, unknown>).CFBundleDisplayName).toBe(
+      "Penny for your thoughts Dev",
+    );
   });
 
   /**
@@ -618,7 +620,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
   it("asks for the microphone in our own words, naming dictation and calls, in the release and the local app", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     expect((release.extendInfo as Record<string, unknown>).NSMicrophoneUsageDescription).toBe(
-      "Infinitary hears you only while you dictate or are on a call with your first mate. Dictation turns what you say into text on this computer, and a call sends it to the live voice model you picked. Infinitary never keeps the sound.",
+      "Penny for your thoughts hears you only while you dictate or are on a call with your first mate. Dictation turns what you say into text on this computer, and a call sends it to the live voice model you picked. Penny for your thoughts never keeps the sound.",
     );
     expect(dev.extends).toBe("./electron-builder.yml");
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
@@ -635,7 +637,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     const info = release.extendInfo as Record<string, unknown>;
     expect(info.NSLocalNetworkUsageDescription).toBe(
-      "Infinitary lists the computers on your network that have Remote Login on, so you can add one, reaches the computers you added, and lets your phone find this Mac.",
+      "Penny for your thoughts lists the computers on your network that have Remote Login on, so you can add one, reaches the computers you added, and lets your phone find this Mac.",
     );
     expect(info).not.toHaveProperty("NSBonjourServices");
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
@@ -653,7 +655,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     const info = release.extendInfo as Record<string, unknown>;
     expect(info.NSAppDataUsageDescription).toBe(
-      "A crewmate's search reached files that another app keeps. Infinitary's work rarely needs them, so Don't Allow is usually fine.",
+      "A crewmate's search reached files that another app keeps. Its work rarely needs them, so Don't Allow is usually fine.",
     );
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
       "NSAppDataUsageDescription",
@@ -1252,8 +1254,8 @@ describe("homebrew cask", () => {
   it("carries the D-15 naming and the release artifact", () => {
     expect(cask).toContain('cask "infinitary" do');
     expect(cask).toContain('version "1.2.3"');
-    expect(cask).toContain('app "Infinitary.app"');
-    expect(cask).toContain('uninstall quit: "com.getinfinitary.infinitary"');
+    expect(cask).toContain('app "Penny for your thoughts.app"');
+    expect(cask).toContain('uninstall quit: "com.picturesuo.penny"');
     expect(cask).toContain("depends_on macos:");
     expect(cask).toContain('conflicts_with cask: "infinitary@alpha"');
   });
@@ -1266,9 +1268,9 @@ describe("homebrew cask", () => {
     // Electron's userData is the package.json name, not the productName
     // (src/shared/userDataFolders.ts); the dev flavor's folder is not the
     // cask's to remove.
-    expect(cask).toContain('"~/Library/Application Support/infinitary"');
-    expect(cask).not.toContain("infinitary-dev");
-    expect(cask).toContain('"~/Library/Preferences/com.getinfinitary.infinitary.plist"');
+    expect(cask).toContain('"~/Library/Application Support/penny-for-your-thoughts"');
+    expect(cask).not.toContain("penny-for-your-thoughts-dev");
+    expect(cask).toContain('"~/Library/Preferences/com.picturesuo.penny.plist"');
   });
 });
 

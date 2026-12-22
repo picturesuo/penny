@@ -1,11 +1,15 @@
 import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import releaseConfig from "../packaging/release-source.json" with { type: "json" };
 import { legacyJobName, splitLevel, TRIGGERS } from "../scripts/ci-job-names.mjs";
 import { coveringBatch, verifyMainEvidence } from "../scripts/main-alpha-proof.mjs";
 import { runJobNames, type Scenario } from "./helpers/ciJobNames";
 import { loadYamlFile, workflowString } from "./helpers/releaseWorkflows";
+
+// The publishing workflows (App Store, docs site, casks, announcements) run
+// only in Infinitary's own repository, which owns those channels; Penny's
+// release source (packaging/release-source.json) is another repository.
+const INFINITARY_PUBLISHER = "infinitary-labs/infinitary-apps";
 
 // INF-2410's approved scheme (the captain: "i want to distinguish what
 // triggered the job and what they check"; scheme "A. Trigger first"): every
@@ -43,7 +47,7 @@ const automaticAlpha = {
 };
 const waitedForAlpha = { outputs: { alphas: "[204]", waited: "true" } };
 const docsPublisher = {
-  repository: releaseConfig.repository,
+  repository: INFINITARY_PUBLISHER,
   ref: "refs/heads/main",
   actor: "kunchenguid",
 };
@@ -144,7 +148,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: {
       github: {
         event_name: "workflow_dispatch",
-        repository: releaseConfig.repository,
+        repository: INFINITARY_PUBLISHER,
         ref: "refs/heads/main",
       },
       inputs: { version: "1.0.0", confirm: "1.0.0", mode },
@@ -157,7 +161,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: {
       github: {
         event_name: "schedule",
-        repository: releaseConfig.repository,
+        repository: INFINITARY_PUBLISHER,
         ref: "refs/heads/main",
       },
       // The watch runs only while a submitted version arms it.
@@ -170,7 +174,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: {
       github: {
         event_name: "workflow_dispatch",
-        repository: releaseConfig.repository,
+        repository: INFINITARY_PUBLISHER,
         ref: "refs/heads/main",
       },
       needs: { "submitted-version": { ...pass, outputs: { version: "1.0.0" } } },
@@ -183,7 +187,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: {
       github: {
         event_name: "workflow_dispatch",
-        repository: releaseConfig.repository,
+        repository: INFINITARY_PUBLISHER,
         ref: "refs/heads/main",
       },
     },
@@ -382,7 +386,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
       github: {
         event_name: "push",
         ref: "refs/heads/main",
-        repository: releaseConfig.repository,
+        repository: INFINITARY_PUBLISHER,
       },
     },
   },

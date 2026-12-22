@@ -63,13 +63,15 @@ export function userDataFolderOf(spelling: Spelling, flavor: BuildFlavor): strin
 }
 
 /**
- * The folders an app of this spelling moves into its own, newest first.
- * None: this build is Penny for your thoughts, whose folders are its own, so
- * Firstmate 3000's and Infinitary's folders are never Penny's to move in, to
- * work from or to delete at a reset (src/core/folderMove/, src/main/reset/).
+ * The folders an app of this spelling moves into its own, newest first:
+ * those of the spellings named before it, of the same flavor. Firstmate
+ * 3000's app has none, so its move never wakes.
  */
-export function olderUserDataFolders(_spelling: Spelling, _flavor: BuildFlavor): string[] {
-  return [];
+export function olderUserDataFolders(spelling: Spelling, flavor: BuildFlavor): string[] {
+  const at = NAMED_IN_ORDER.indexOf(spelling);
+  return NAMED_IN_ORDER.slice(0, Math.max(0, at))
+    .reverse()
+    .map((older) => userDataFolderOf(older, flavor));
 }
 
 /**

@@ -1,4 +1,4 @@
-import pennyIdentity from "../../penny/identity.json" with { type: "json" };
+import pennyIdentity from "./pennyIdentity.json" with { type: "json" };
 import type { BuildFlavor } from "./userDataFolders";
 
 /**
@@ -146,7 +146,7 @@ export function ownHostModule(specifier: string): string {
  * thoughts' own, not Infinitary's (`com.getinfinitary.infinitary`): Penny is
  * built from Infinitary's source and runs beside an installed Infinitary, so
  * it never shares Infinitary's bundle id, background labels or app name.
- * Penny keeps them in its own folder (`penny/identity.json`).
+ * Penny keeps them in `./pennyIdentity.json`.
  */
 export const APP_IDENTITIES: Readonly<
   Record<Spelling, { bundleId: string; app: Readonly<Record<BuildFlavor, string>> }>

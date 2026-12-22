@@ -185,7 +185,11 @@ function scratchWorld(installed: string, version: string) {
   // The stand-in app: the real bundle's name and shape, the stand-in's id,
   // numeric bundle versions, and its logical version where the test reads it.
   const artifactsByVersion = new Map<string, { zip: string; sha256: string }>();
-  const standIn = (version: string, name = "Infinitary", bundleId = STAND_IN_BUNDLE_ID) => {
+  const standIn = (
+    version: string,
+    name = "Penny for your thoughts",
+    bundleId = STAND_IN_BUNDLE_ID,
+  ) => {
     const known = artifactsByVersion.get(`${name} ${version}`);
     if (known) return known;
     const app = join(artifacts, name, version, `${name}.app`);
@@ -303,8 +307,8 @@ function scratchWorld(installed: string, version: string) {
   };
 
   const appSupport = join(home, "Library", "Application Support");
-  const dataRoot = join(appSupport, "infinitary");
-  const installedVersion = (app = "Infinitary") =>
+  const dataRoot = join(appSupport, "penny-for-your-thoughts");
+  const installedVersion = (app = "Penny for your thoughts") =>
     readFileSync(
       join(applications, `${app}.app`, "Contents", "Resources", "logical-version"),
       "utf8",
@@ -338,7 +342,7 @@ function scratchWorld(installed: string, version: string) {
     const tapped = brewOk("--repository", TAP).trim();
     // INF-643's revised requirement: actual cask installation chooses the Homebrew reader,
     // not merely a matching marker in shared saved data. Native effects must remain untouched.
-    const installation = readMacInstallation(join(applications, "Infinitary.app"));
+    const installation = readMacInstallation(join(applications, "Penny for your thoughts.app"));
     expect(installation.kind).toBe("homebrew");
     const native = { installation, check: vi.fn(), download: vi.fn(), install: vi.fn() };
     const checker = createInstalledUpdateChecker({
@@ -647,7 +651,7 @@ describe.skipIf(!homebrew)("the casks under a real Homebrew, in scratch state", 
           const staged = join(world.prefix, "Caskroom", token, artifactVersion);
           mkdirSync(staged, { recursive: true });
           checked("/usr/bin/ditto", ["-x", "-k", artifact.zip, staged]);
-          const app = join(staged, "Infinitary.app");
+          const app = join(staged, "Penny for your thoughts.app");
           const resource = join(app, MAC_INSTALLATION_RESOURCE);
           // Safari-format download quarantine on both the bundle and the file whose receipt changes.
           // Read it back before the hooks so the assertion compares actual filesystem values.
@@ -865,17 +869,19 @@ hooks.sort_by { |artifact| phases.index(artifact.class.dsl_key) }.each(&:install
       expect(world.marker()).toEqual({ schemaVersion: 1, channel: "stable" });
       expect(world.savedWork()).toEqual(seeded);
       // INF-643: copying the direct artifact over a Homebrew copy must not inherit its ownership.
-      expect(readMacInstallation(join(world.applications, "Infinitary.app")).kind).toBe("homebrew");
+      expect(
+        readMacInstallation(join(world.applications, "Penny for your thoughts.app")).kind,
+      ).toBe("homebrew");
       const direct = join(world.dir, "direct-installer");
       const extract = world.run("ditto", ["-x", "-k", world.standIn("0.1.28").zip, direct]);
       expect(extract.status, extract.stderr).toBe(0);
       // The copy operation used by the signed disk-image verifier, including a pre-existing bundle.
       const copy = world.run("ditto", [
-        join(direct, "Infinitary.app"),
-        join(world.applications, "Infinitary.app"),
+        join(direct, "Penny for your thoughts.app"),
+        join(world.applications, "Penny for your thoughts.app"),
       ]);
       expect(copy.status, copy.stderr).toBe(0);
-      expect(readMacInstallation(join(world.applications, "Infinitary.app"))).toEqual({
+      expect(readMacInstallation(join(world.applications, "Penny for your thoughts.app"))).toEqual({
         kind: "direct",
       });
       expect(world.savedWork()).toEqual(seeded);
@@ -995,8 +1001,11 @@ hooks.sort_by { |artifact| phases.index(artifact.class.dsl_key) }.each(&:install
         "Firstmate 3000 is in private alpha.",
         FIRSTMATE_TAP,
       )
-        .replaceAll("Infinitary.app", "Firstmate 3000.app")
-        .replaceAll("Application Support/infinitary/", "Application Support/firstmate-3000/")
+        .replaceAll("Penny for your thoughts.app", "Firstmate 3000.app")
+        .replaceAll(
+          "Application Support/penny-for-your-thoughts/",
+          "Application Support/firstmate-3000/",
+        )
         .replaceAll(',\\"cameThroughOldCask\\":true', "")
         .replaceAll(',"cameThroughOldCask":true', "")
         .replace(`uninstall quit: "${BUNDLE_ID}"`, `uninstall quit: "${older.bundleId}"`);

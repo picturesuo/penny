@@ -262,9 +262,11 @@ export function renderCask(
     `      File.write marker, ${rubyString(marker)}`,
     "    end",
     "    preflight do",
+    // A local keeps the stanza inside Homebrew's line length whatever the app's name is.
+    `      info_plist = staged_path.join(${rubyString(`${APP_BUNDLE}/${MAC_INSTALLATION_RESOURCE}`)})`,
     `      system_command "/usr/bin/xattr", args:         ["-w", ${rubyString(MAC_INSTALLATION_ATTRIBUTE)},`,
     `                                                      ${rubyString(homebrewInstallationReceipt(channel, tap))},`,
-    `                                                      staged_path.join(${rubyString(`${APP_BUNDLE}/${MAC_INSTALLATION_RESOURCE}`)})],`,
+    "                                                      info_plist],",
     "                                       must_succeed: true",
     "    end",
     "  end",

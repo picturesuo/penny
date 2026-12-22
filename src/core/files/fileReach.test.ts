@@ -61,7 +61,7 @@ function swapForLink(path: string, target: string): () => void {
 
 function computer() {
   const home = scratchDir("infinitary-file-reach-home-");
-  const userData = join(home, "Library", "Application Support", "infinitary");
+  const userData = join(home, "Library", "Application Support", "penny-for-your-thoughts");
   mkdirSync(join(userData, "accounts", "a1"), { recursive: true });
   writeFileSync(join(userData, "accounts", "a1", "auth.json"), "{}");
   mkdirSync(join(home, "Documents"), { recursive: true });
@@ -286,7 +286,7 @@ describe("one computer's files", () => {
   it("refuses every display key and each part file beside one, by any path, and reads those names elsewhere", async () => {
     const home = scratchDir("infinitary-file-reach-display-");
     const appData = join(home, ".config");
-    const userData = join(appData, "infinitary");
+    const userData = join(appData, "penny-for-your-thoughts");
     const workDir = join(home, "work-elsewhere");
     const keyFolders = [
       ...Object.values(USER_DATA_FOLDERS)
@@ -490,15 +490,15 @@ describe("one computer's files", () => {
 
   it("names the app data folders of every name and flavor, the folder work runs from, and the system's saved passwords", () => {
     const places = protectedPlaces({
-      userData: "/Users/me/Library/Application Support/infinitary-dev",
+      userData: "/Users/me/Library/Application Support/penny-for-your-thoughts-dev",
       home: "/Users/me",
       workDir: "/Volumes/Work/infinitary-work",
     });
     expect(places).toEqual(
       expect.arrayContaining([
-        "/Users/me/Library/Application Support/infinitary-dev/accounts",
-        "/Users/me/Library/Application Support/infinitary/devices",
-        "/Users/me/Library/Application Support/infinitary/work/home.json",
+        "/Users/me/Library/Application Support/penny-for-your-thoughts-dev/accounts",
+        "/Users/me/Library/Application Support/penny-for-your-thoughts/devices",
+        "/Users/me/Library/Application Support/penny-for-your-thoughts/work/home.json",
         "/Users/me/Library/Application Support/firstmate-3000/forges",
         "/Users/me/Library/Application Support/firstmate-3000-dev/work/home.json",
         "/Volumes/Work/infinitary-work/claude-login.json",
@@ -507,7 +507,7 @@ describe("one computer's files", () => {
       ]),
     );
     // The record and the crewmates' folders stay readable.
-    expect(places).not.toContain("/Users/me/Library/Application Support/infinitary");
+    expect(places).not.toContain("/Users/me/Library/Application Support/penny-for-your-thoughts");
     expect(places.some((place) => place.endsWith("crewmates"))).toBe(false);
   });
 });
