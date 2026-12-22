@@ -117,6 +117,23 @@ function provenance(row: Row): { text: string; missing: boolean } | null {
   return text ? { text, missing: false } : null;
 }
 
+const SAY_ID = "fm-penny-tree-say";
+
+/**
+ * Focuses what `find` names once this page may take focus: the app gives the
+ * card's page focus a moment after a key put the card up, and until then a
+ * page's own script cannot take it. Tried each frame for up to two seconds;
+ * a card a pointer press put up is given no focus, so focus stays where it was.
+ */
+function focusWhenAble(find: () => HTMLElement | null, frames = 120): void {
+  const element = find();
+  if (element) {
+    focusWithRing(element);
+    if (document.activeElement === element) return;
+  }
+  if (frames > 0) requestAnimationFrame(() => focusWhenAble(find, frames - 1));
+}
+
 export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   const { saved, refused, change } = useSaved(store);
   const born = useMemo(() => keptOf(card?.kept), [card?.kept]);
@@ -180,8 +197,8 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     if (!saved || revision <= answered.current) return;
     answered.current = revision;
     card?.keep({ view: place ?? viewOf(null), open, answered: revision });
-    const target = saved.top ? rowsRef.current : document.getElementById("fm-penny-tree-say");
-    if (target) focusWithRing(target);
+    const hasRows = saved.top !== null;
+    focusWhenAble(() => (hasRows ? rowsRef.current : document.getElementById(SAY_ID)));
   }, [saved, revision]);
 
   const focusId = focusRow?.id ?? null;
@@ -406,6 +423,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     <div
       className="fm-penny-tree"
       data-penny-tree=""
+      data-empty={focusRow ? undefined : ""}
       onKeyDown={onKey}
       style={{ "--penny-level-chars": LEVEL_CHARS() } as CSSProperties}
     >
@@ -660,7 +678,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       ) : null}
       <div className="fm-penny-tree-say">
         <Input
-          id="fm-penny-tree-say"
+          id={SAY_ID}
           value={idea}
           placeholder={m.pennyPanelTell()}
           aria-label={m.pennyPanelTell()}

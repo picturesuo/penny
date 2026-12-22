@@ -63,6 +63,7 @@ An empty tree shows the field alone, and the first idea typed becomes the World 
 ### Keys
 
 The rows are one Tab stop and the keys below work anywhere in the card outside the idea field.
+A card its key or command search put up takes the keyboard on its rows, or on the idea field while the tree is empty; one a press on the rail put up leaves the keyboard where it was.
 
 | Key | Does |
 | --- | --- |

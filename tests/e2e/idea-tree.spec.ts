@@ -70,6 +70,7 @@ import {
   PLANNER_OUTLINE,
   WEEK_REASON,
 } from "./scenarios/ideaTree";
+import { shownEntry } from "./stack";
 import {
   focusOn,
   pressKey,
@@ -96,7 +97,8 @@ import {
 const YELLOW_DARK = "rgb(242, 212, 92)";
 const YELLOW_LIGHT = "rgb(176, 138, 0)";
 
-const WINDOW = { width: 1280, height: 800 };
+/** Tall enough that a choice card opens under its row with the rows above it still whole. */
+const WINDOW = { width: 1280, height: 900 };
 
 const MERGE_TASK = "task-week-board";
 const MERGE_TITLE = "The week board is ready to merge";
@@ -204,10 +206,14 @@ async function expectBar(target: Locator, color: string): Promise<void> {
   await expect.poll(() => reviewBar(target)).toEqual({ color, width: "3px" });
 }
 
-/** A picture for the change's story, taken only where a task keeps evidence. */
-async function picture(region: Locator, name: string): Promise<void> {
-  if (!process.env.INFINITARY_TASK_EVIDENCE_DIR || test.info().repeatEachIndex !== 0) return;
-  await regionShot(region, test.info().outputPath(`${name}.png`));
+/** Where a task keeps its evidence, on a run's first round alone. */
+const evidenceDir = () =>
+  test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+
+/** A picture of the whole card for the change's story, taken only where a task keeps evidence. */
+async function picture(page: Page, name: string): Promise<void> {
+  const evidence = evidenceDir();
+  if (evidence) await regionShot(shownEntry(page), join(evidence, `idea-tree-${name}.png`));
 }
 
 async function openTree(launched: LaunchedApp): Promise<void> {
@@ -248,7 +254,7 @@ test("told what the captain is building, the first mate fills the open idea tree
       await expect(rowBadges(row(page, PLANNER.print))).toHaveText(["1"]);
       await expect(rowBadges(row(page, PLANNER.colour))).toHaveText(["2"]);
       await expect(rowBadges(row(page, PLANNER.board))).toHaveText(["3"]);
-      await picture(treeCard(page), "tree-filled-by-first-mate");
+      await picture(page, "filled-by-first-mate");
     });
 
     await test.step("the merge recorded as a choice and the rows under a missing row were refused in words, and wrote nothing", async () => {
@@ -318,7 +324,7 @@ test("a row is one line that says its level, its title, where it came from and w
         drawn.map((element) => element.getBoundingClientRect().height),
       );
       expect(new Set(heights).size).toBe(1);
-      await picture(treeCard(page), "tree-top");
+      await picture(page, "top");
     });
 
     await test.step("the arrows move the selection, and close and open a row", async () => {
@@ -353,7 +359,7 @@ test("a row is one line that says its level, its title, where it came from and w
         ...PLANNER.cut,
       ]);
       await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.board);
-      await picture(treeCard(page), "tree-focused-branch");
+      await picture(page, "focused-branch");
       await key(page, "Backspace");
       await expect(focusHead(page)).toContainText(PLANNER.who);
       await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.week);
@@ -460,7 +466,7 @@ test("a branch keeps its own five steps with only Automate locked, its meter war
       await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.board);
       await expect(options(page).locator("span")).toHaveText([...BOARD_OPTIONS]);
       await expect(askForOptions(page)).toHaveCount(0);
-      await picture(treeCard(page), "branch-meter-under-10");
+      await picture(page, "meter-under-10");
       await key(page, "2");
       const picked = row(page, BOARD_OPTIONS[1]);
       await expect(rowLevel(picked)).toHaveAttribute("data-penny-level", "piece");
@@ -527,7 +533,7 @@ test("a branch keeps its own five steps with only Automate locked, its meter war
       await key(page, "d");
       await expect(row(page, PLANNER.cut[0])).not.toHaveAttribute("data-cut");
       await meterReads("2/11", 18, false);
-      await picture(treeCard(page), "branch-meter-past-10");
+      await picture(page, "meter-past-10");
     });
 
     await test.step("W marks a blue row reviewed, which turns its bar white", async () => {
@@ -604,9 +610,9 @@ test("choices open by rank, Keep and Reverse answer only the tree while a merge 
       await expect(card.getByRole("button", { name: PLANNER.print })).toBeVisible();
       await expect(keepButton(page)).toHaveText(new RegExp(m.pennyPanelKeep()));
       await expect(reverseButton(page)).toHaveText(new RegExp(m.pennyPanelReverse()));
-      await picture(treeCard(page), "choice-card-open");
-      if (process.env.INFINITARY_TASK_EVIDENCE_DIR && test.info().repeatEachIndex === 0) {
-        await heroShot(launched.app, page, { region: treeCard(page), name: "idea-tree" });
+      await picture(page, "choice-card-open");
+      if (evidenceDir()) {
+        await heroShot(launched.app, page, { region: shownEntry(page), name: "idea-tree" });
       }
       await key(page, "n");
       await expect(card).toContainText(CHOICES.colours.what);
@@ -628,7 +634,7 @@ test("choices open by rank, Keep and Reverse answer only the tree while a merge 
       await expectBar(row(page, PLANNER.colour), YELLOW_DARK);
       await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "1");
       await expect(choiceCard(page)).toContainText(CHOICES.storage.what);
-      await picture(treeCard(page), "choice-reversed-row-yellow");
+      await picture(page, "choice-reversed-next-open");
     });
 
     await test.step("U takes back the newest answer, and the row its reversal turned yellow is blue again", async () => {
@@ -652,6 +658,7 @@ test("choices open by rank, Keep and Reverse answer only the tree while a merge 
       await expect(choiceCard(page)).toHaveCount(0);
       await expect(badges(page)).toHaveCount(0);
       await expect(waitingCount(page)).toHaveAttribute("data-penny-waiting", "1");
+      await picture(page, "choices-answered-row-yellow");
       expect(await mergeWaits(page)).toEqual({ status: "ready", minimized: false });
       expect(await taskRecord(page)).toEqual(recordBefore);
       await expect
@@ -726,7 +733,7 @@ test("an empty tree shows only its field, the first idea typed is the World row,
       await expect(focusHead(page)).toHaveCount(0);
       await expect(triageCount(page)).toHaveCount(0);
       await expect(treePanel(page)).toHaveJSProperty("hidden", true);
-      await picture(treeCard(page), "tree-empty");
+      await picture(page, "empty");
       await untilFocused(ideaField(page));
       await pressKey(ideaField(page), "Enter");
       await expect(focusHead(page)).toHaveCount(0);
@@ -761,7 +768,7 @@ test("an empty tree shows only its field, the first idea typed is the World row,
         await window.infinitary.settings.setAppearance({ ...appearance, theme: "light" });
       });
       await expect.poll(() => tokenColor(page, "--review-changed")).toBe(YELLOW_LIGHT);
-      await picture(treeCard(page), "tree-light");
+      await picture(page, "light");
     });
 
     await test.step("in German the card's words are the catalog's German", async () => {

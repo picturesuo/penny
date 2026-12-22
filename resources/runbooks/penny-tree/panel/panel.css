@@ -192,8 +192,31 @@
   border-radius: var(--radius-s);
 }
 
-.fm-penny-tree-rows:focus {
+/* The rows are one Tab stop: the ring is the selected row's, never a box round the list. */
+.fm-penny-tree-rows:focus,
+.fm-penny-tree-rows:focus-visible {
   outline: none;
+  box-shadow: none;
+}
+
+/* The app's own thin thumb on a clear track, as its other lists scroll. */
+.fm-penny-tree-rows::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+.fm-penny-tree-rows::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.fm-penny-tree-rows::-webkit-scrollbar-thumb {
+  background: var(--fg-3);
+}
+
+.fm-penny-tree-rows::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .fm-penny-tree-row {
@@ -238,6 +261,14 @@
   border-inline-start-color: var(--idle);
 }
 
+.fm-penny-tree-title {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .fm-penny-tree-row[data-cut] .fm-penny-tree-title {
   color: var(--fg-3);
   text-decoration: line-through;
@@ -249,14 +280,6 @@
   color: var(--fg-3);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-}
-
-.fm-penny-tree-title {
-  flex: 1;
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .fm-penny-tree-source {
@@ -395,6 +418,13 @@
   margin-inline: -14px;
   padding: 10px 14px;
   border-block-start: 1px solid var(--line-1);
+}
+
+/* With no row yet the field is the whole card, so it draws no line above itself. */
+.fm-penny-tree[data-empty] .fm-penny-tree-say {
+  margin-block-start: 0;
+  padding-block-start: 0;
+  border-block-start: 0;
 }
 
 /* The rail's one line (./panel.tsx): the tree's top row and what waits in it. */
