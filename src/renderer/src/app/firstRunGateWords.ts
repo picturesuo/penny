@@ -64,7 +64,8 @@ export function gateBack(): string {
 }
 
 /** Where a Mac keeps the command that a Linux package puts on the search path as `infinitary`. */
-export const MAC_COMMAND = "/Applications/Infinitary.app/Contents/MacOS/Infinitary";
+export const MAC_COMMAND =
+  "/Applications/Penny for your thoughts.app/Contents/MacOS/Penny for your thoughts";
 
 /**
  * Another computer by commands (docs/run.md): install, start at boot, make a

@@ -240978,35 +240978,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shellGateHomeTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `مرحبًا بك على متن Infinitary أيها القبطان`;
+        return `مرحبًا بك على متن Penny أيها القبطان`;
       case "de":
-        return `Willkommen an Bord von Infinitary, Kapitän`;
+        return `Willkommen an Bord von Penny, Kapitän`;
       case "es":
-        return `Te damos la bienvenida a bordo de Infinitary, capitán`;
+        return `Te damos la bienvenida a bordo de Penny, capitán`;
       case "fr":
-        return `Bienvenue à bord d’Infinitary, capitaine`;
+        return `Bienvenue à bord de Penny, capitaine`;
       case "ja":
-        return `Infinitary へようこそ、船長`;
+        return `Penny へようこそ、船長`;
       case "ko":
-        return `Infinitary에 승선한 걸 환영해요, 선장님`;
+        return `Penny에 승선한 걸 환영해요, 선장님`;
       case "pl":
-        return `Witaj na pokładzie Infinitary, Kapitanie`;
+        return `Witaj na pokładzie Penny, Kapitanie`;
       case "pt-BR":
-        return `Bem-vindo a bordo do Infinitary, capitão`;
+        return `Bem-vindo a bordo do Penny, capitão`;
       case "ru":
-        return `Добро пожаловать на борт Infinitary, капитан`;
+        return `Добро пожаловать на борт Penny, капитан`;
       case "vi":
-        return `Chào mừng đến với Infinitary, thuyền trưởng`;
+        return `Chào mừng đến với Penny, thuyền trưởng`;
       case "zh-Hans":
-        return `欢迎登上 Infinitary，船长`;
+        return `欢迎登上 Penny，船长`;
       case "zh-Hant":
-        return `歡迎登上 Infinitary，船長`;
+        return `歡迎登上 Penny，船長`;
       case "en-XA":
-        return `[Ŵéļçöɱé áƀöáŕð Îñƒîñîţáŕý, Çáþţáîñ ~~~~~~~~~~~~]`;
+        return `[Ŵéļçöɱé áƀöáŕð Þéññý, Çáþţáîñ ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Welcome aboard Infinitary, Captain‬`;
+        return `‮Welcome aboard Penny, Captain‬`;
     }
-    return `Welcome aboard Infinitary, Captain`;
+    return `Welcome aboard Penny, Captain`;
   }
   function shellGateIntro() {
     switch (currentLanguage()) {

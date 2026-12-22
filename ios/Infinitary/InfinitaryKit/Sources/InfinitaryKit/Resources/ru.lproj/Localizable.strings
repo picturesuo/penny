@@ -7617,7 +7617,7 @@
 "shellGateFreshCheckAction" = "Проверить снова";
 "shellGateFreshCheckPending" = "Проверка…";
 "shellGateFreshCheckTitle" = "Чтобы начать, проверьте %1$@ ещё раз";
-"shellGateHomeTitle" = "Добро пожаловать на борт Infinitary, капитан";
+"shellGateHomeTitle" = "Добро пожаловать на борт Penny, капитан";
 "shellGateIntro" = "Я ваш старпом. Я помогу вам управлять остальным экипажем.";
 "shellGateMoveLater" = "Позже вы сможете перенести меня на другой компьютер в разделе Настройки → Устройства.";
 "shellGateRecoveryTitle" = "Настройте старпома на этом компьютере";

@@ -99,7 +99,7 @@ function olderFolder(): World {
   const base = realpathSync(scratchDir("fm-folder-move-"));
   const appData = join(base, "Application Support");
   const from = join(appData, "firstmate-3000");
-  const to = join(appData, "infinitary");
+  const to = join(appData, "penny-for-your-thoughts");
   const outside = repo(join(base, "code", "outside"));
   const claude = join(base, ".claude");
   mkdirSync(from, { recursive: true });
@@ -380,7 +380,7 @@ describe("the one-time move of a data folder", () => {
     const alias = join(realpathSync(scratchDir("fm-folder-move-alias-")), "home");
     symlinkSync(world.base, alias);
     const from = join(alias, "Application Support", "firstmate-3000");
-    const to = join(alias, "Application Support", "infinitary");
+    const to = join(alias, "Application Support", "penny-for-your-thoughts");
     expect(await runMove({ from, to }, world.deps)).toMatchObject({ kind: "moved" });
     expect(rows(to, "SELECT worktree_dir FROM tasks ORDER BY id")).toEqual([
       { worktree_dir: join(to, "worktrees", "one") },
@@ -643,7 +643,10 @@ describe("the one-time move of a data folder", () => {
         },
       });
       expect(stagedFolders(world.to)).toEqual([]);
-      expect(readdirSync(dirname(world.to)).sort()).toEqual(["firstmate-3000", "infinitary"]);
+      expect(readdirSync(dirname(world.to)).sort()).toEqual([
+        "firstmate-3000",
+        "penny-for-your-thoughts",
+      ]);
       expect(existsSync(join(world.to, "crewmates", "mine"))).toBe(true);
       expect(isProfileRetired(world.from)).toBe(false);
       expect(moveLockHeld(moveLockPathFor(world.from))).toBe(false);

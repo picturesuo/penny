@@ -13,7 +13,7 @@ import { stopsWithoutWaiting } from "./stopWithoutWaiting";
 const fork: ForkKeychainProcess = (modulePath, args) =>
   stopsWithoutWaiting(
     utilityProcess.fork(modulePath, args, {
-      serviceName: "Infinitary Saved Passwords",
+      serviceName: "Penny for your thoughts Saved Passwords",
       stdio: "ignore",
       env: hostEnv(),
     }),

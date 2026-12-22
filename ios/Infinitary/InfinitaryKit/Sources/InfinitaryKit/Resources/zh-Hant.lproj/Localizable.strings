@@ -7617,7 +7617,7 @@
 "shellGateFreshCheckAction" = "再檢查一次";
 "shellGateFreshCheckPending" = "檢查中…";
 "shellGateFreshCheckTitle" = "再檢查一次 %1$@ 即可開始";
-"shellGateHomeTitle" = "歡迎登上 Infinitary，船長";
+"shellGateHomeTitle" = "歡迎登上 Penny，船長";
 "shellGateIntro" = "我是你的大副。我會幫你管理其他船員。";
 "shellGateMoveLater" = "之後可以在「設定 → 裝置」中把我搬到另一台電腦。";
 "shellGateRecoveryTitle" = "在這台電腦上設定你的大副";

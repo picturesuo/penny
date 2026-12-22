@@ -7617,7 +7617,7 @@
 "shellGateFreshCheckAction" = "Check again";
 "shellGateFreshCheckPending" = "Checking...";
 "shellGateFreshCheckTitle" = "Check %1$@ again to begin";
-"shellGateHomeTitle" = "Welcome aboard Infinitary, Captain";
+"shellGateHomeTitle" = "Welcome aboard Penny, Captain";
 "shellGateIntro" = "I'm your first mate. I'll help you manage the rest of the crew.";
 "shellGateMoveLater" = "You can move me to another computer later, in Settings → Devices.";
 "shellGateRecoveryTitle" = "Set up your first mate on this computer";

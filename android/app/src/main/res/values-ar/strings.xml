@@ -9812,7 +9812,7 @@
     </plurals>
     <string name="shellGateFreshCheckPending">جارٍ الفحص...</string>
     <string name="shellGateFreshCheckTitle">افحص %1$s مجددًا للبدء</string>
-    <string name="shellGateHomeTitle">مرحبًا بك على متن Infinitary أيها القبطان</string>
+    <string name="shellGateHomeTitle">مرحبًا بك على متن Penny أيها القبطان</string>
     <string name="shellGateIntro">أنا نائب القبطان. سأساعدك في إدارة بقية الطاقم.</string>
     <string name="shellGateMoveLater">يمكنك نقلي إلى حاسوب آخر لاحقًا من الإعدادات ← الأجهزة.</string>
     <string name="shellGateRecoveryTitle">إعداد نائب القبطان على هذا الحاسوب</string>

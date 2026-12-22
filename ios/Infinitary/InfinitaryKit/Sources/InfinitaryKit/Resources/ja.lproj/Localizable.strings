@@ -7617,7 +7617,7 @@
 "shellGateFreshCheckAction" = "もう一度確認";
 "shellGateFreshCheckPending" = "確認中...";
 "shellGateFreshCheckTitle" = "始めるには %1$@ をもう一度確認してください";
-"shellGateHomeTitle" = "Infinitary へようこそ、船長";
+"shellGateHomeTitle" = "Penny へようこそ、船長";
 "shellGateIntro" = "私はあなたの一等航海士です。ほかの乗組員のまとめ役をお手伝いします。";
 "shellGateMoveLater" = "あとで「設定 → デバイス」から別のコンピューターへ私を移せます。";
 "shellGateRecoveryTitle" = "このコンピューターで一等航海士を準備";

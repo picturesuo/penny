@@ -145,10 +145,10 @@ export type LinuxSecretCustody = SecretCustody & {
 };
 
 const LABEL: Record<CustodySlot, string> = {
-  root: "Infinitary Secrets root key",
-  "authority-head": "Infinitary Secrets rules check",
-  "post-quantum": "Infinitary Standby Secrets post-quantum lock",
-  "forge-sign-ins": "Infinitary sign-ins where projects live",
+  root: "Penny for your thoughts Secrets root key",
+  "authority-head": "Penny for your thoughts Secrets rules check",
+  "post-quantum": "Penny for your thoughts Standby Secrets post-quantum lock",
+  "forge-sign-ins": "Penny for your thoughts sign-ins where projects live",
 };
 const SLOTS: readonly CustodySlot[] = ["root", "authority-head"];
 

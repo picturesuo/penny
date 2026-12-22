@@ -594,15 +594,15 @@ describe("the issue forms", () => {
     ]);
   });
 
-  it("turns blank issues off and sends security reports to the private address", () => {
+  it("turns blank issues off and sends security reports to the private report page", () => {
     const config = loadYamlFile(`${folder}/config.yml`) as {
       blank_issues_enabled: boolean;
-      contact_links: { about: string }[];
+      contact_links: { url: string }[];
     };
     expect(config.blank_issues_enabled).toBe(false);
-    const address = /help@getinfinitary\.com/;
-    expect(readFileSync(new URL("../CONTRIBUTING.md", import.meta.url), "utf8")).toMatch(address);
-    expect(config.contact_links.map((link) => link.about).join("\n")).toMatch(address);
+    const page = "https://github.com/picturesuo/penny/security";
+    expect(readFileSync(new URL("../CONTRIBUTING.md", import.meta.url), "utf8")).toContain(page);
+    expect(config.contact_links.map((link) => link.url)).toContain(`${page}/advisories/new`);
   });
 });
 

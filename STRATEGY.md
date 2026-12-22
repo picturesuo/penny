@@ -1,6 +1,40 @@
-# Infinitary Strategy
+# Penny for your thoughts Strategy
 
 ## Vision
+
+Penny for your thoughts exists so that anyone can turn an idea into a working product by explaining it, with every requirement questioned before anything is built.
+It serves the captain: one person with an idea bigger than their attention, technical or not.
+It owns one thing on top of Infinitary: the idea tree, where what the captain explains is broken down into smaller and smaller pieces until each piece is a task the crew can build.
+
+### The idea tree
+
+A tree starts from the change its idea makes in the world, worked backwards from that big vision on first principles.
+Below it sit, in order: the secret, something true that most people miss; who badly wants it, a small group with a real problem; the requirements, each with a named owner and a sourced reason; the parts; and the pieces that become tasks.
+The captain fills the tree by talking or typing to the first mate, and may pick among five options for an idea with the keys 1 to 5.
+The tree is plain text the captain can read and rewrite, not a giant graph to manage.
+Penny's own tree is the first one: Penny builds itself.
+
+### Five steps, in order
+
+Each branch goes through five steps in this order: question every requirement, delete every part or process you can, simplify and optimize, accelerate cycle time, and automate.
+Only Automate is locked, until steps 1 to 4 are done on that branch; the other steps are guidance, not gates.
+If the parts added back are under 10% of the parts deleted, Penny warns and proposes more to delete; it never blocks.
+
+### Open source, led by one maintainer
+
+Penny is MIT-licensed and anyone may add to it; one maintainer decides what merges, and contributors and the maintainer's crew do the work.
+Contributors accept the Contributor License Agreement once, so the project can later move to a company the maintainer forms.
+Work is triaged by what is hardest to undo and affects the most people first.
+
+### Built on Infinitary
+
+Penny keeps Infinitary's history and pulls in Infinitary's changes every week, the way a browser built on Chromium does.
+Penny's own code lives in its own folders, so a weekly pull meets few conflicts; changes to Infinitary's files stay as small as the rename allows.
+Penny sends nothing to Infinitary Labs' services and reports nothing about itself.
+Everything in Infinitary's strategy below still holds for Penny unless this section says otherwise; where it says Infinitary, read the app.
+
+## Infinitary's strategy, which Penny inherits
+
 
 <!-- vision: author-approved 2026-11-22 -->
 

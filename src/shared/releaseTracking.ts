@@ -55,7 +55,7 @@ export const starAskRecordSchema = z.object({
 export type StarAskRecord = z.infer<typeof starAskRecordSchema>;
 
 /** The project the star ask names, as GitHub names it. */
-export const STAR_PROJECT = "infinitary-labs/infinitary-apps";
+export const STAR_PROJECT = "picturesuo/penny";
 /** The project's page, where the person stars it themselves. */
 export const STAR_PAGE_URL = `https://github.com/${STAR_PROJECT}`;
 /** The project's account on X, which a note that lists changes closes on. */

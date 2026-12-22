@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "penny-for-your-thoughts",
+      "kind": "feature",
+      "area": "other",
+      "title": "The app is now Penny for your thoughts",
+      "body": "The app has its own name, icon and saved data, apart from any Infinitary on the same computer, and checks for updates from Penny's own project. It sends no usage events or reports to Infinitary Labs.",
+      "noPicture": "The visible changes are the app's name and icon, which the menu bar, Dock and first screen show; release notes carry no picture for a rename.",
+      "noDocsSite": "Penny has no docs site of its own yet; the docs site pages still describe Infinitary, which Penny is built on.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

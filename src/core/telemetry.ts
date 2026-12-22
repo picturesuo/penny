@@ -2,9 +2,9 @@ import { settingFrom } from "@shared/envSettings";
 // The Diagnostics wire (decision D-12, revised 2026-09-22; `docs/sharing.md`
 // is the one home). It carries only the events `src/shared/diagnostics.ts`
 // declares - each with its declared enum/boolean/number fields, the app
-// version and the anonymous install ID - to the self-hosted Umami instance
-// Infinitary Labs, Inc. operates. The body is built in one place
-// (`buildDiagnosticBody`), and the client re-checks every body against the
+// version and the anonymous install ID - to a self-hosted Umami instance the
+// build names; Penny's builds name none, so they send nothing. The body is
+// built in one place (`buildDiagnosticBody`), and the client re-checks every body against the
 // same allowlist before it posts (`diagnosticBodyViolation`), so nothing
 // outside the policy can leave even through a caller that builds its own.
 //
@@ -21,7 +21,6 @@ import {
   isPhoneDiagnosticEvent,
 } from "@shared/diagnostics";
 
-const HARDCODED_FALLBACK_HOST = "https://diagnostics.getinfinitary.com";
 const UMAMI_PATH = "/api/send";
 const DEFAULT_HOSTNAME = "app";
 const DEFAULT_TITLE = "Firstmate 3000";
@@ -95,10 +94,10 @@ export function resolveTelemetryConfig(
     return { enabled: false, host: "", websiteID: "" };
   }
 
-  const host =
-    String(settingFrom(input.env, "UMAMI_HOST") || "").trim() ||
-    input.buildHost.trim() ||
-    HARDCODED_FALLBACK_HOST;
+  // No fallback host: Penny sends no diagnostics to Infinitary Labs' instance,
+  // so a run with no host of its own named has no destination.
+  const host = String(settingFrom(input.env, "UMAMI_HOST") || "").trim() || input.buildHost.trim();
+  if (!host) return { enabled: false, host: "", websiteID: "" };
   return { enabled: true, host, websiteID };
 }
 

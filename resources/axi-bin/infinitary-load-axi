@@ -101,9 +101,9 @@ if [ -n "$person" ]; then
   fi
   if [ -z "$data" ]; then
     if [ -d "$HOME/Library/Application Support" ]; then
-      data="$HOME/Library/Application Support/infinitary"
+      data="$HOME/Library/Application Support/penny-for-your-thoughts"
     else
-      data="${XDG_CONFIG_HOME:-$HOME/.config}/infinitary"
+      data="${XDG_CONFIG_HOME:-$HOME/.config}/penny-for-your-thoughts"
     fi
   fi
   door=$data/local-door

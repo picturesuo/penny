@@ -1,5 +1,5 @@
 name: Report a problem
-description: Something in Infinitary does not work as it should.
+description: Something in Penny for your thoughts does not work as it should.
 labels: ["bug", "needs triage"]
 body:
   - type: markdown
@@ -7,7 +7,7 @@ body:
       value: |
         Thank you for taking the time to report this. A maintainer usually answers within two working days.
         From inside the app, `/feedback` in the message box writes this report for you, with the app's version and diagnostics and no personal details.
-        Please do not post a security issue here: write to help@getinfinitary.com instead.
+        Please do not post a security issue here: report it privately from the Security tab instead.
   - type: textarea
     id: what-happened
     attributes:
@@ -26,8 +26,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Infinitary version
-      description: "The About window shows it: on a Mac, the Infinitary menu, then About."
+      label: Penny version
+      description: "The About window shows it: on a Mac, the Penny for your thoughts menu, then About."
     validations:
       required: true
   - type: input

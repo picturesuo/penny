@@ -327,7 +327,7 @@ describe("taking over from the older copy that holds the saved work", () => {
     expect(await holder.ended).toEqual({ code: 0, signal: null });
     expect(at.asked[0]).toEqual(["bootout", `gui/502/${OLDER_LABEL}`]);
     expect(isProfileRetired(at.from)).toBe(true);
-    expect(existsSync(join(at.appData, "infinitary", "work", "home.json"))).toBe(true);
+    expect(existsSync(join(at.appData, "penny-for-your-thoughts", "work", "home.json"))).toBe(true);
     expect(notes[0]).toContain(`after letting its agent ${OLDER_LABEL} go`);
   });
   // The captain's choice on the review: background work, which nobody watches, stops only an older work run.

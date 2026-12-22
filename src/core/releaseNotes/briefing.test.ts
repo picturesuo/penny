@@ -317,7 +317,7 @@ describe("the star ask", () => {
     expect(text(panel)).toBe(
       "Open sourceInfinitary is open source. If you find it useful, a star on GitHub helps more people discover it.Star on GitHub",
     );
-    expect(panel).toContain('<a href="https://github.com/infinitary-labs/infinitary-apps"');
+    expect(panel).toContain('<a href="https://github.com/picturesuo/penny"');
     const at = body.indexOf(panel);
     expect(at).toBeGreaterThan(body.indexOf("</section>"));
     expect(at).toBeLessThan(body.indexOf("<details><summary>All "));

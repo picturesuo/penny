@@ -1,11 +1,11 @@
-// Renders the design skill's app-icon.svg to packaging/build/icon.png
+// Renders Penny's penny/assets/app-icon.svg to packaging/build/icon.png
 // (1024x1024), and on macOS rebuilds from it packaging/build/icon.icns, the Mac
 // icon, packaging/build/icon.ico, the Windows icon, and
 // packaging/build/linux-icons/, the Linux icon set (render-app-icns.mjs,
 // render-app-ico.mjs, render-app-linux-icons.mjs).
 // macOS 12–15 draw that icns as supplied: bake in the rounded body and
 // 100px transparent margin instead of depending on macOS 26's system mask.
-// Regenerate after any change to the skill's icon:
+// Regenerate after any change to that icon:
 //   pnpm exec electron scripts/render-app-icon.mjs
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -16,7 +16,7 @@ import { renderAppIcns } from "./render-app-icns.mjs";
 import { renderAppLinuxIcons } from "./render-app-linux-icons.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const svgPath = join(root, ".claude", "skills", "infinitary-design", "assets", "app-icon.svg");
+const svgPath = join(root, "penny", "assets", "app-icon.svg");
 const outPath = join(root, "packaging", "build", "icon.png");
 
 app.whenReady().then(async () => {
