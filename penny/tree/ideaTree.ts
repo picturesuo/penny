@@ -128,7 +128,7 @@ export function readTree(slice: StoreSlice, from?: string): TreeAnswer {
     ...(waiting.length > 0 ? [`${waiting.length} choices wait for the captain's triage.`] : []),
     ...reversed.map(
       (choice) =>
-        `The captain reversed choice ${choice.id} on row #${choice.row}: "${choice.what}". Undo it, then mark it undone.`,
+        `The captain reversed choice ${choice.id} on row #${choice.row}${choice.task ? `, made in task ${choice.task}` : ""}: "${choice.what}". Undo it, then mark it undone.`,
     ),
   ];
   return done([...lines, ...(notes.length > 0 ? ["", ...notes] : [])].join("\n"));

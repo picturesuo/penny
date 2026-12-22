@@ -238,6 +238,19 @@ describe("choices the crew made alone", () => {
     expect(markUndone(slice, "c1")).toEqual({ ok: true, text: "Choice c1 is marked undone." });
     expect(readTree(slice).text).not.toContain("The captain reversed choice c1");
   });
+
+  // docs/idea-tree.md, "What the first mate writes": read gives each reversed choice with the task that made it.
+  it("names the task that made a reversed choice", () => {
+    const { slice } = tree();
+    const row = byTitle(slice, "Idea tree").id;
+    recordChoice(slice, { ...input, row, kind: "ordinary", task: "PEN-12" }, () => "c1", 5_000);
+    const saved = choiceOf("c1", slice.get(`${CHOICE_PREFIX}c1`));
+    if (!saved) throw new Error("the choice was not saved");
+    slice.set(`${CHOICE_PREFIX}c1`, { ...saved, state: "reversed", answeredAt: 7_000 });
+    expect(readTree(slice).text).toContain(
+      `The captain reversed choice c1 on row #${row}, made in task PEN-12: "Rows are kept one key a row in the panel store". Undo it, then mark it undone.`,
+    );
+  });
 });
 
 describe("the idea_tree tool", () => {

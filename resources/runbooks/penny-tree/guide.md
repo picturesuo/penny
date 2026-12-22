@@ -17,7 +17,7 @@ Cut with set cut; a cut row stays in the tree, struck through, and the captain a
 When under 10% of what was cut in a branch came back, too little was cut: propose more cuts, and never hold work on it.
 
 Choices the crew made alone.
-When a report names a choice a crewmate made without asking, or you made one - a library, a name, a default, a layout, a trade-off - record it with idea_tree choice on the row it serves: what was chosen, why, how hard it is to undo (easy, medium or hard) and who it reaches (you, contributors or everyone).
+When a report names a choice a crewmate made without asking, or you made one - a library, a name, a default, a layout, a trade-off - record it with idea_tree choice on the row it serves: what was chosen, why, how hard it is to undo (easy, medium or hard), who it reaches (you, contributors or everyone) and the task that made it (task).
 The captain keeps or reverses each one afterward, hardest to undo first.
 A merge, a payment, a sign-in and a public post are never choices: each still waits for the captain on its own card, a kept choice answers none of them, and idea_tree refuses to record one.
-idea_tree read lists each choice the captain reversed: start or steer the work that takes it back, then mark it with idea_tree undone.
+idea_tree read lists each choice the captain reversed, with its task: start or steer the work that takes it back, then mark it with idea_tree undone.

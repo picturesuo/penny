@@ -101,10 +101,10 @@ The first mate reaches the tree through one tool, `idea_tree`, with five actions
 
 | Action | Does |
 | --- | --- |
-| `read` | Answers the outline, each row with its id, then what waits: the selected row without options, the count of choices to triage, and each reversed choice. A cut row's own rows are counted, not listed, until `read` names that row |
+| `read` | Answers the outline, each row with its id, then what waits: the selected row without options, the count of choices to triage, and each reversed choice with the task that made it. A cut row's own rows are counted, not listed, until `read` names that row |
 | `add` | Adds an outline's rows under a row, or the World row of an empty tree |
 | `set` | Edits one row: its title, owner, source, options, or cut and add back |
-| `choice` | Records a choice the crew already made alone |
+| `choice` | Records a choice the crew already made alone, and the task that made it |
 | `undone` | Marks a reversed choice undone |
 
 `choice` takes the kind of thing chosen and refuses a merge, a payment, a sign-in and a public post, in words that say what does pass (`recordChoice`).
