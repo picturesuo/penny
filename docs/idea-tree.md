@@ -13,12 +13,12 @@ While it is off, its panel, its card, its command and its guidance are gone, and
 | The tree's rules, shared by the card and the core | `resources/runbooks/penny-tree/panel/model.ts` |
 | The outline text and what the first mate may write | `penny/tree/outline.ts`, `penny/tree/ideaTree.ts` |
 | The first mate's `idea_tree` tool | `penny/tree/ideaTreeTool.ts` |
-| The review colors | `penny/design/review.css` |
+| The review colors | `resources/runbooks/penny-tree/panel/panel.css` |
 | Unit tests | `tests/penny/` |
 | The journey | `tests/e2e/idea-tree.spec.ts` |
 
 The panel is an ordinary built-in runbook panel (`docs/runbooks.md`, "Built-in panels"), so the phone draws it from the same code.
-Infinitary's own files name the idea tree only where a list has to: the built-in panel and runbook lists, the first mate's tool list, the message catalog and the frame stylesheet.
+Infinitary's own files name the idea tree only where a list has to: the built-in panel and runbook lists, the first mate's tool list and the message catalog.
 
 ## The tree
 
@@ -28,7 +28,7 @@ A row's own rows take the next level down, and a Piece breaks into Pieces.
 A tree has one World row.
 A Need names its owner and its source; one with no source reads "why: missing" until the first mate finds the reason.
 
-The 3 px bar at a row's start says who stands behind it (`penny/design/review.css`):
+The 3 px bar at a row's start says who stands behind it, in three tokens the card's own stylesheet sets (`panel.css`):
 
 | Bar | Means | Set by |
 | --- | --- | --- |
@@ -134,13 +134,16 @@ Two spaces and a bracket give the owner and the source, `[owner · source]`, or 
 
 The runbook's guide (`guide.md`) is served as one index line and read whole when the captain explains what they are building or a report names a choice made alone.
 It says how to break an idea down, to find the real reason for a need before asking, to write options, the order of the five steps, to propose more cuts under 10%, and how to record and undo choices.
-The crew's section (`crew.md`) asks each crewmate to name the choices it made alone in its report.
+The crew's section (`crew.md`) asks each crewmate, whatever its work or project, to name the choices it made alone in its report.
+It says a merge, a payment, a sign-in and a public post are never such choices: each keeps the card and the consent it has.
 What a model does with that guidance is its own judgment; the code holds only the typed rules above.
 
 ## On the rail
 
 The panel (`panel.tsx`) is one row on the right rail: the World row's title and the count of choices to triage.
 It takes no room until the tree has a row.
+A phone draws the row on its Panels tab and the card on Home, from this same code (`docs/ios.md`, "Panels").
+There a tap selects a row, a second tap makes it the top, and the steps, the options, the idea field, Next, Undo, Keep and Reverse are pressed; cutting, adding back, marking reviewed and closing a row have keys only, so a phone without a keyboard cannot do them.
 
 ## Saved data
 

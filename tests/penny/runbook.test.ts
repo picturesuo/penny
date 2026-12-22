@@ -28,6 +28,8 @@ const work: RunbookFacts = {
 
 const INDEX = "the captain explains what they are building or an idea for it";
 const CREW = "name each choice you made without asking that someone could want reversed";
+const HOLDS =
+  "a merge, a payment, a sign-in and a public post are never such choices, and each keeps the card and the consent it has now";
 
 describe("the Idea tree runbook", () => {
   it("is on in a fresh install and tells the first mate when to read its guide", () => {
@@ -50,8 +52,21 @@ describe("the Idea tree runbook", () => {
     }
   });
 
-  it("tells each crewmate to name the choices it made alone", () => {
-    expect(books(true).crewSections(work).join("\n")).toContain(CREW);
+  // docs/idea-tree.md, "Choice cards": a merge, a payment, a sign-in and a public post never become choices.
+  it("tells a crewmate to name the choices it made alone, and that the four holds keep their card", () => {
+    const section = books(true).crewSections(work).join("\n");
+    expect(section).toContain(CREW);
+    expect(section).toContain(HOLDS);
+  });
+
+  it("serves a reviewer and a crewmate on another project the same section", () => {
+    const reviewer: RunbookFacts = { ...work, kind: "review", care: "reviewed" };
+    const elsewhere: RunbookFacts = { ...work, kind: "fix", project: "storefront" };
+    for (const facts of [reviewer, elsewhere]) {
+      const section = books(true).crewSections(facts).join("\n");
+      expect(section).toContain(CREW);
+      expect(section).toContain(HOLDS);
+    }
   });
 
   it("serves the first mate and the crew none of it while it is off", () => {
