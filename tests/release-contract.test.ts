@@ -809,7 +809,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
    * koffi's two single-arch addons exactly where electron-builder unpacks them.
    */
   function fixtureApp(): string {
-    const app = join(scratchDir("infinitary-verify-app-"), "Infinitary.app");
+    const app = join(scratchDir("infinitary-verify-app-"), "Penny for your thoughts.app");
     const contents = join(app, "Contents");
     mkdirSync(join(contents, "MacOS"), { recursive: true });
     mkdirSync(join(contents, "Resources"), { recursive: true });
@@ -818,8 +818,8 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
       `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleIdentifier</key><string>com.getinfinitary.infinitary</string>
-<key>CFBundleExecutable</key><string>Infinitary</string>
+<key>CFBundleIdentifier</key><string>com.picturesuo.penny</string>
+<key>CFBundleExecutable</key><string>Penny for your thoughts</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>1.2.3</string>
 </dict></plist>
@@ -850,10 +850,10 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
       writeFileSync(addon, readFileSync(join(source, "koffi.node")));
       addons.push(addon);
     }
-    const main = join(contents, "MacOS", "Infinitary");
+    const main = join(contents, "MacOS", "Penny for your thoughts");
     execFileSync("lipo", ["-create", ...addons, "-output", main]);
     chmodSync(main, 0o755);
-    const background = join(contents, "MacOS", "Infinitary Background");
+    const background = join(contents, "MacOS", "Penny for your thoughts Background");
     writeFileSync(background, readFileSync(main));
     chmodSync(background, 0o755);
     return app;
@@ -890,11 +890,11 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
     // docs/run.md, "Opened while it runs": without it a busy run catches
     // the clicks that should open the window.
     const app = fixtureApp();
-    rmSync(join(app, "Contents/MacOS/Infinitary Background"));
+    rmSync(join(app, "Contents/MacOS/Penny for your thoughts Background"));
     const result = verifyApp(app);
     expect(result.status).toBe(1);
     expect(result.stderr).toContain(
-      "the background file (Contents/MacOS/Infinitary Background) is missing or not executable",
+      "the background file (Contents/MacOS/Penny for your thoughts Background) is missing or not executable",
     );
   });
 
@@ -915,7 +915,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
 
   it.skipIf(!darwin)("fails a background file built for one chip only", () => {
     const app = fixtureApp();
-    const background = join(app, "Contents/MacOS/Infinitary Background");
+    const background = join(app, "Contents/MacOS/Penny for your thoughts Background");
     writeFileSync(
       background,
       readFileSync(
@@ -928,7 +928,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
     const result = verifyApp(app);
     expect(result.status).toBe(1);
     expect(result.stderr).toMatch(
-      /^verify-app: single-arch Mach-O outside mac\.x64ArchFiles: .*\/Contents\/MacOS\/Infinitary Background \(/m,
+      /^verify-app: single-arch Mach-O outside mac\.x64ArchFiles: .*\/Contents\/MacOS\/Penny for your thoughts Background \(/m,
     );
   });
 
@@ -1008,7 +1008,7 @@ describe("verify-app and the git helper", () => {
   it.skipIf(process.platform !== "darwin")(
     "fails a bundle whose git helper is missing or not executable",
     () => {
-      const app = join(scratchDir("infinitary-verify-askpass-"), "Infinitary.app");
+      const app = join(scratchDir("infinitary-verify-askpass-"), "Penny for your thoughts.app");
       const contents = join(app, "Contents");
       mkdirSync(join(contents, "MacOS"), { recursive: true });
       mkdirSync(join(contents, "Resources"), { recursive: true });
@@ -1017,15 +1017,15 @@ describe("verify-app and the git helper", () => {
         `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleIdentifier</key><string>com.getinfinitary.infinitary</string>
-<key>CFBundleExecutable</key><string>Infinitary</string>
+<key>CFBundleIdentifier</key><string>com.picturesuo.penny</string>
+<key>CFBundleExecutable</key><string>Penny for your thoughts</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>1.2.3</string>
 </dict></plist>
 `,
       );
       writeFileSync(join(contents, "Resources", "app.asar"), "");
-      for (const file of ["Infinitary", "Infinitary Background"]) {
+      for (const file of ["Penny for your thoughts", "Penny for your thoughts Background"]) {
         const executable = join(contents, "MacOS", file);
         writeFileSync(executable, "#!/bin/sh\n");
         chmodSync(executable, 0o755);
