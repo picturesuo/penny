@@ -93,7 +93,8 @@ Keep records that the captain kept it.
 Reverse turns the row yellow and records the reversal, which the first mate reads at its next look at the tree and then undoes.
 
 Keep and Reverse write the tree's own record and nothing else.
-A merge, a payment, a sign-in and a public post are never choice cards: each keeps the card and the consent the app already asks for, and the top line counts them as waiting for the captain.
+A merge, a payment, a sign-in and a public post are never choice cards: each keeps the card and the consent the app already asks for.
+The top line's second count is the tasks waiting on the captain, as the task board counts them, so a card that belongs to no task is not in it.
 
 ## What the first mate writes
 
