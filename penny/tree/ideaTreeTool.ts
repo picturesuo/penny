@@ -24,9 +24,7 @@ import {
  * off, since the tree's card is gone with it.
  */
 export type IdeaTreeDelegate = {
-  /** The idea tree panel's slice of the panel store. */
   slice: () => StoreSlice;
-  /** Whether the Idea tree runbook is on. */
   isOn: () => boolean;
   newId: () => string;
   now: () => number;
@@ -34,7 +32,6 @@ export type IdeaTreeDelegate = {
   wrote?: () => void;
 };
 
-/** The delegate the app gives its first mate: the panel store's slice and the runbook's switch. */
 export function ideaTreeDelegate(
   store: { forExtension(id: string): StoreSlice },
   runbooks: { isOn(id: string): boolean },

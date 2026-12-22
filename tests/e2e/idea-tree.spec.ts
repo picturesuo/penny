@@ -623,6 +623,15 @@ test("choices open by rank, Keep and Reverse answer only the tree while a merge 
       await expect(card).toContainText(CHOICES.print.what);
     });
 
+    // A fault this change fixed: the list went back to the open choice on every
+    // arrow press, so the selection left the view.
+    await test.step("the arrows carry the selection into view while a choice stays open", async () => {
+      for (const _ of PLANNER.cut) await key(page, "ArrowDown");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.cut.at(-1) ?? "");
+      await expect(selectedRow(page)).toBeInViewport({ ratio: 0.9 });
+      await expect(choiceCard(page)).toContainText(CHOICES.print.what);
+    });
+
     await test.step("K keeps the open choice and R reverses the next, which turns its row yellow", async () => {
       await key(page, "k");
       await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "2");

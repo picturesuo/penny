@@ -101,6 +101,7 @@ export function readTree(slice: StoreSlice, from?: string): TreeAnswer {
   const walk = (row: Row, depth: number) => {
     const kids = tree.kids(row.id);
     const folded = row.cut === "cut" && row.id !== start.id && kids.length > 0;
+    const hidden = folded ? under(tree, row.id).length : 0;
     const marks = [
       `#${row.id}`,
       ...(row.review === "reviewed" ? ["reviewed"] : []),
@@ -109,7 +110,9 @@ export function readTree(slice: StoreSlice, from?: string): TreeAnswer {
       ...(row.mark === "said" ? ["the captain typed it"] : []),
       ...(row.mark === "picked" ? ["the captain picked it"] : []),
       ...(row.id === view.sel ? ["selected"] : []),
-      ...(folded ? [`${under(tree, row.id).length} rows under it`] : []),
+      ...(folded
+        ? [`${hidden} ${hidden === 1 ? "row" : "rows"} under it, listed by read with this row`]
+        : []),
     ];
     lines.push(`${"  ".repeat(depth)}${outlineLine(row)}  ${marks.join(", ")}`);
     if (!folded) for (const kid of kids) walk(kid, depth + 1);

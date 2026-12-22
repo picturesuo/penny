@@ -13,7 +13,6 @@ import {
   viewOf,
 } from "./model";
 
-/** The idea tree as the panel's slice of the store holds it. */
 export type Saved = { rows: Row[]; top: string | null; choices: Choice[]; view: View };
 
 /** One key to write; no value deletes it. */

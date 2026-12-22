@@ -190,7 +190,8 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     return () => clearTimeout(timer);
   }, [view, open]);
 
-  // Each time the card is put up, the keyboard lands on the rows, once.
+  // Each time the card is put up, the keyboard lands once: on the rows, or on
+  // the idea field while the tree is empty.
   const revision = card?.revision ?? 0;
   // biome-ignore lint/correctness/useExhaustiveDependencies: answered once per time the card is put up, when the tree has drawn
   useEffect(() => {
@@ -201,16 +202,24 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     focusWhenAble(() => (hasRows ? rowsRef.current : document.getElementById(SAY_ID)));
   }, [saved, revision]);
 
+  // The list follows the selection wherever the keys take it, and a choice
+  // that opens is brought into view after its row, so both show. In this
+  // order: opening a choice also selects its row. Neither runs on a live
+  // update, so rows the first mate adds never move the list under a reader.
   const focusId = focusRow?.id ?? null;
-  // biome-ignore lint/correctness/useExhaustiveDependencies: scrolls when the selection, the open card or the branch changes, never on a live update
+  // biome-ignore lint/correctness/useExhaustiveDependencies: follows the selection and the branch alone
   useLayoutEffect(() => {
-    const root = rowsRef.current;
-    if (!root || !selId) return;
-    const target =
-      root.querySelector<HTMLElement>("[data-penny-choice]") ??
-      root.querySelector<HTMLElement>(`[data-penny-row="${selId}"]`);
-    target?.scrollIntoView({ block: "nearest" });
-  }, [selId, open, focusId]);
+    if (!selId) return;
+    rowsRef.current
+      ?.querySelector<HTMLElement>(`[data-penny-row="${selId}"]`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [selId, focusId]);
+  useLayoutEffect(() => {
+    if (!open) return;
+    rowsRef.current
+      ?.querySelector<HTMLElement>("[data-penny-choice]")
+      ?.scrollIntoView({ block: "nearest" });
+  }, [open]);
 
   if (!saved) return <style>{styles}</style>;
 

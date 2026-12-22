@@ -88,6 +88,7 @@ A row with no options shows one button that drafts a message asking the first ma
 A choice the crew made alone hangs on its row as a violet badge holding its rank.
 Choices are ranked hardest to undo first, then by how many people they reach, then oldest first (`ranked`).
 The open choice shows what was chosen, why, how hard it is to undo, who it reaches, a link to its row, and Keep and Reverse.
+A choice that opens is brought into view under its row and stays open while the selection moves on; the list follows the selection, and K and R answer the open choice wherever the list stands.
 Keep records that the captain kept it.
 Reverse turns the row yellow and records the reversal, which the first mate reads at its next look at the tree and then undoes.
 
@@ -100,7 +101,7 @@ The first mate reaches the tree through one tool, `idea_tree`, with five actions
 
 | Action | Does |
 | --- | --- |
-| `read` | Answers the outline, each row with its id, then what waits: the selected row without options, the count of choices to triage, and each reversed choice |
+| `read` | Answers the outline, each row with its id, then what waits: the selected row without options, the count of choices to triage, and each reversed choice. A cut row's own rows are counted, not listed, until `read` names that row |
 | `add` | Adds an outline's rows under a row, or the World row of an empty tree |
 | `set` | Edits one row: its title, owner, source, options, or cut and add back |
 | `choice` | Records a choice the crew already made alone |
