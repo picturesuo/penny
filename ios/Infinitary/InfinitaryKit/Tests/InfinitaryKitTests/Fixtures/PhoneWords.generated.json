@@ -7086,7 +7086,7 @@
   {"said":{"m":"shellGateFreshCheckLine","a":{"count":1234,"label":"‹label›"}},"words":"Your first mate answers from ‹label›, and its 1,234 models need one fresh check. Checking may use billable tokens and sends only test text, never your work."},
   {"said":{"m":"shellGateFreshCheckPending"},"words":"Checking..."},
   {"said":{"m":"shellGateFreshCheckTitle","a":{"label":"‹label›"}},"words":"Check ‹label› again to begin"},
-  {"said":{"m":"shellGateHomeTitle"},"words":"Welcome aboard Infinitary, Captain"},
+  {"said":{"m":"shellGateHomeTitle"},"words":"Welcome aboard Penny, Captain"},
   {"said":{"m":"shellGateIntro"},"words":"I'm your first mate. I'll help you manage the rest of the crew."},
   {"said":{"m":"shellGateMoveLater"},"words":"You can move me to another computer later, in Settings → Devices."},
   {"said":{"m":"shellGateRecoveryTitle"},"words":"Set up your first mate on this computer"},

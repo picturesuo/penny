@@ -7617,7 +7617,7 @@
 "shellGateFreshCheckAction" = "الفحص مجددًا";
 "shellGateFreshCheckPending" = "جارٍ الفحص...";
 "shellGateFreshCheckTitle" = "افحص %1$@ مجددًا للبدء";
-"shellGateHomeTitle" = "مرحبًا بك على متن Infinitary أيها القبطان";
+"shellGateHomeTitle" = "مرحبًا بك على متن Penny أيها القبطان";
 "shellGateIntro" = "أنا نائب القبطان. سأساعدك في إدارة بقية الطاقم.";
 "shellGateMoveLater" = "يمكنك نقلي إلى حاسوب آخر لاحقًا من الإعدادات ← الأجهزة.";
 "shellGateRecoveryTitle" = "إعداد نائب القبطان على هذا الحاسوب";

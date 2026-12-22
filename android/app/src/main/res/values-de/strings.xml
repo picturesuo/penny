@@ -8716,7 +8716,7 @@
     </plurals>
     <string name="shellGateFreshCheckPending">Wird geprüft ...</string>
     <string name="shellGateFreshCheckTitle">Prüf %1$s erneut, um anzufangen</string>
-    <string name="shellGateHomeTitle">Willkommen an Bord von Infinitary, Kapitän</string>
+    <string name="shellGateHomeTitle">Willkommen an Bord von Penny, Kapitän</string>
     <string name="shellGateIntro">Ich bin dein erster Offizier. Ich helfe dir, den Rest der Crew zu führen.</string>
     <string name="shellGateMoveLater">Du kannst mich später unter Einstellungen → Geräte auf einen anderen Computer umziehen.</string>
     <string name="shellGateRecoveryTitle">Richte deinen ersten Offizier auf diesem Computer ein</string>

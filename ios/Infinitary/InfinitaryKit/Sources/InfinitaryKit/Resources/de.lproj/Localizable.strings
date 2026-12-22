@@ -7617,7 +7617,7 @@
 "shellGateFreshCheckAction" = "Erneut prüfen";
 "shellGateFreshCheckPending" = "Wird geprüft ...";
 "shellGateFreshCheckTitle" = "Prüf %1$@ erneut, um anzufangen";
-"shellGateHomeTitle" = "Willkommen an Bord von Infinitary, Kapitän";
+"shellGateHomeTitle" = "Willkommen an Bord von Penny, Kapitän";
 "shellGateIntro" = "Ich bin dein erster Offizier. Ich helfe dir, den Rest der Crew zu führen.";
 "shellGateMoveLater" = "Du kannst mich später unter Einstellungen → Geräte auf einen anderen Computer umziehen.";
 "shellGateRecoveryTitle" = "Richte deinen ersten Offizier auf diesem Computer ein";

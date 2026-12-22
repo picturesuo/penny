@@ -8442,7 +8442,7 @@
     </plurals>
     <string name="shellGateFreshCheckPending">確認中...</string>
     <string name="shellGateFreshCheckTitle">始めるには %1$s をもう一度確認してください</string>
-    <string name="shellGateHomeTitle">Infinitary へようこそ、船長</string>
+    <string name="shellGateHomeTitle">Penny へようこそ、船長</string>
     <string name="shellGateIntro">私はあなたの一等航海士です。ほかの乗組員のまとめ役をお手伝いします。</string>
     <string name="shellGateMoveLater">あとで「設定 → デバイス」から別のコンピューターへ私を移せます。</string>
     <string name="shellGateRecoveryTitle">このコンピューターで一等航海士を準備</string>

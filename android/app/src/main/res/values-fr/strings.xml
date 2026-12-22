@@ -8990,7 +8990,7 @@
     </plurals>
     <string name="shellGateFreshCheckPending">Vérification...</string>
     <string name="shellGateFreshCheckTitle">Vérifiez de nouveau %1$s pour commencer</string>
-    <string name="shellGateHomeTitle">Bienvenue à bord d’Infinitary, capitaine</string>
+    <string name="shellGateHomeTitle">Bienvenue à bord de Penny, capitaine</string>
     <string name="shellGateIntro">Je suis votre second. Je vous aide à diriger le reste de l’équipage.</string>
     <string name="shellGateMoveLater">Vous pourrez me déplacer sur un autre ordinateur plus tard, dans Réglages → Appareils.</string>
     <string name="shellGateRecoveryTitle">Configurez votre second sur cet ordinateur</string>

@@ -8442,7 +8442,7 @@
     </plurals>
     <string name="shellGateFreshCheckPending">檢查中…</string>
     <string name="shellGateFreshCheckTitle">再檢查一次 %1$s 即可開始</string>
-    <string name="shellGateHomeTitle">歡迎登上 Infinitary，船長</string>
+    <string name="shellGateHomeTitle">歡迎登上 Penny，船長</string>
     <string name="shellGateIntro">我是你的大副。我會幫你管理其他船員。</string>
     <string name="shellGateMoveLater">之後可以在「設定 → 裝置」中把我搬到另一台電腦。</string>
     <string name="shellGateRecoveryTitle">在這台電腦上設定你的大副</string>

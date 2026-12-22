@@ -9264,7 +9264,7 @@
     </plurals>
     <string name="shellGateFreshCheckPending">Sprawdzanie...</string>
     <string name="shellGateFreshCheckTitle">Sprawdź ponownie %1$s, aby zacząć</string>
-    <string name="shellGateHomeTitle">Witaj na pokładzie Infinitary, Kapitanie</string>
+    <string name="shellGateHomeTitle">Witaj na pokładzie Penny, Kapitanie</string>
     <string name="shellGateIntro">Jestem twoim pierwszym oficerem. Pomogę ci kierować resztą załogi.</string>
     <string name="shellGateMoveLater">Możesz później przenieść mnie na inny komputer w sekcji Ustawienia → Urządzenia.</string>
     <string name="shellGateRecoveryTitle">Skonfiguruj swojego pierwszego oficera na tym komputerze</string>

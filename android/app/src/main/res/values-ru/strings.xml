@@ -9264,7 +9264,7 @@
     </plurals>
     <string name="shellGateFreshCheckPending">Проверка…</string>
     <string name="shellGateFreshCheckTitle">Чтобы начать, проверьте %1$s ещё раз</string>
-    <string name="shellGateHomeTitle">Добро пожаловать на борт Infinitary, капитан</string>
+    <string name="shellGateHomeTitle">Добро пожаловать на борт Penny, капитан</string>
     <string name="shellGateIntro">Я ваш старпом. Я помогу вам управлять остальным экипажем.</string>
     <string name="shellGateMoveLater">Позже вы сможете перенести меня на другой компьютер в разделе Настройки → Устройства.</string>
     <string name="shellGateRecoveryTitle">Настройте старпома на этом компьютере</string>

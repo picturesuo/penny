@@ -7617,7 +7617,7 @@
 "shellGateFreshCheckAction" = "Verificar de novo";
 "shellGateFreshCheckPending" = "Verificando...";
 "shellGateFreshCheckTitle" = "Verifique %1$@ de novo para começar";
-"shellGateHomeTitle" = "Bem-vindo a bordo do Infinitary, capitão";
+"shellGateHomeTitle" = "Bem-vindo a bordo do Penny, capitão";
 "shellGateIntro" = "Sou seu imediato. Vou ajudar você a comandar o resto da tripulação.";
 "shellGateMoveLater" = "Você pode me mudar para outro computador depois, em Ajustes → Dispositivos.";
 "shellGateRecoveryTitle" = "Configure seu imediato neste computador";
