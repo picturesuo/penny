@@ -291615,6 +291615,23 @@ details[open]::details-content {
     transform var(--dur-fast) var(--ease-out);
 }
 `;
+  const reviewCss = `/* Penny's review colors (.claude/skills/infinitary-design/readme.md, "Penny's review colors"):
+   what the 3 px bar on an idea tree row says about who stands behind the row.
+   They are tokens of their own because they name a state of a row, not the
+   one lit thing on a surface, so a view may draw them beside its accent.
+   --review-changed is the one color Infinitary's palette does not have. */
+:root {
+  --review-changed: #f2d45c; /* yellow - something above this row changed since it was reviewed */
+}
+[data-theme="light"] {
+  --review-changed: #b08a00;
+}
+:root,
+[data-theme="light"] {
+  --review-yours: var(--fg-1); /* white - the captain reviewed it */
+  --review-ai: var(--accent); /* blue - AI wrote it and nobody reviewed it */
+}
+`;
   const colorsCss = `/* Infinitary — color system. Dark ("deep space") is the default theme; light opts in via [data-theme="light"]. */
 :root {
   --bg-0: #05070d; /* void — the opaque fallback behind --material-tint */
@@ -292454,6 +292471,7 @@ a:hover {
   function frameStylesheet() {
     cached ??= [
       colorsCss,
+      reviewCss,
       typographyCss,
       spacingCss,
       effectsCss,

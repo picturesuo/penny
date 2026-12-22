@@ -13,12 +13,12 @@ While it is off, its panel, its card, its command and its guidance are gone, and
 | The tree's rules, shared by the card and the core | `resources/runbooks/penny-tree/panel/model.ts` |
 | The outline text and what the first mate may write | `penny/tree/outline.ts`, `penny/tree/ideaTree.ts` |
 | The first mate's `idea_tree` tool | `penny/tree/ideaTreeTool.ts` |
-| The review colors | `resources/runbooks/penny-tree/panel/panel.css` |
+| The review colors | `src/renderer/src/design/review.css` |
 | Unit tests | `tests/penny/` |
 | The journey | `tests/e2e/idea-tree.spec.ts` |
 
 The panel is an ordinary built-in runbook panel (`docs/runbooks.md`, "Built-in panels"), so the phone draws it from the same code.
-Infinitary's own files name the idea tree only where a list has to: the built-in panel and runbook lists, the first mate's tool list and the message catalog.
+Infinitary's own files name the idea tree only where a list has to: the built-in panel and runbook lists, the first mate's tool list, the message catalog and the frame stylesheet.
 
 ## The tree
 
@@ -28,7 +28,7 @@ A row's own rows take the next level down, and a Piece breaks into Pieces.
 A tree has one World row.
 A Need names its owner and its source; one with no source reads "why: missing" until the first mate finds the reason.
 
-The 3 px bar at a row's start says who stands behind it, in three tokens the card's own stylesheet sets (`panel.css`):
+The 3 px bar at a row's start, the row at the top of the view included, says who stands behind it, in three tokens every frame's stylesheet carries (`src/renderer/src/design/review.css`):
 
 | Bar | Means | Set by |
 | --- | --- | --- |

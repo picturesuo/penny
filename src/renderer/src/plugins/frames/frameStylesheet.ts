@@ -1,6 +1,7 @@
 import { AS_BUILT_WORDS, DEFAULT_WORDS } from "@shared/plugins/bridge";
 import { frameFontUrl, PANEL_ROOT_ID } from "@shared/plugins/frameDocument";
 import revealsCss from "../../design/reveals.css?raw";
+import reviewCss from "../../design/review.css?raw";
 import colorsCss from "../../design/tokens/colors.css?raw";
 import effectsCss from "../../design/tokens/effects.css?raw";
 import fontsCss from "../../design/tokens/fonts.css?raw";
@@ -676,6 +677,7 @@ let cached: string | undefined;
 export function frameStylesheet(): string {
   cached ??= [
     colorsCss,
+    reviewCss,
     typographyCss,
     spacingCss,
     effectsCss,
@@ -734,6 +736,7 @@ const PANEL_FILL_STYLE = `html, body, #${PANEL_ROOT_ID} { height: 100%; }`;
 export function panelStylesheet(autoHeight = false): string {
   cachedPanel ??= [
     colorsCss,
+    reviewCss,
     typographyCss,
     spacingCss,
     effectsCss,

@@ -364,7 +364,7 @@ From-scratch system (no source inventory), so the component set was authored to 
 KeyCap exists because keybinds are a first-class UI concept here.
 
 ## Penny's review colors
-Penny's idea tree (`docs/idea-tree.md`) says who stands behind a row with a 3 px bar at the row's start, in three tokens of its own, set in the card's stylesheet (`resources/runbooks/penny-tree/panel/panel.css`).
+Penny's idea tree (`docs/idea-tree.md`) says who stands behind a row with a 3 px bar at the row's start, in three tokens of its own (`src/renderer/src/design/review.css`).
 - `--review-yours` is `--fg-1`: the captain reviewed the row.
 - `--review-ai` is `--accent`: AI wrote the row and nobody has reviewed it.
 - `--review-changed` is yellow, `#f2d45c` on Dark and `#b08a00` on Light: something above the row changed since it was reviewed.
