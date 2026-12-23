@@ -120,12 +120,12 @@ export const ideaTree: Scenario =
     const calls: ScriptedCall[] = [
       {
         name: "idea_tree",
-        args: { action: "set", row: row(PLANNER.board), options: [...BOARD_OPTIONS] },
+        args: { action: "set", row: row(PLANNER.board), fields: { options: [...BOARD_OPTIONS] } },
       },
       ...Object.values(CHOICES).map(
         ({ on, ...choice }): ScriptedCall => ({
           name: "idea_tree",
-          args: { action: "choice", row: row(on), kind: "ordinary", ...choice },
+          args: { action: "choice", row: row(on), fields: { kind: "ordinary", ...choice } },
         }),
       ),
       {
@@ -133,11 +133,13 @@ export const ideaTree: Scenario =
         args: {
           action: "choice",
           row: row(PLANNER.board),
-          what: MERGE_AS_CHOICE,
-          why: "Its checks passed",
-          undo: "hard",
-          reach: "everyone",
-          kind: "merge",
+          fields: {
+            what: MERGE_AS_CHOICE,
+            why: "Its checks passed",
+            undo: "hard",
+            reach: "everyone",
+            kind: "merge",
+          },
         },
       },
       {

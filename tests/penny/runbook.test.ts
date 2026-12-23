@@ -52,6 +52,21 @@ describe("the Idea tree runbook", () => {
     }
   });
 
+  // docs/orchestrator-contract.md, "The fixed-context budget": a rule taken out of a tool's text is
+  // still said in one home. The idea_tree tool serves its fields open, so the guide spells them.
+  it("says in its guide what each idea_tree action does and which fields it takes", () => {
+    const guide = books(true).firstmateGuide(IDEA_TREE_RUNBOOK).text;
+    for (const rule of [
+      "read answers the outline with row ids; with row, only that row's branch.",
+      "add writes an outline's rows under row, from outline.",
+      "set edits one row, named by row; fields holds what changes: title, owner, source, options (a list) or cut (cut, or back to add it back).",
+      "fields holds what, why, undo (easy, medium or hard), reach (you, contributors or everyone), kind (ordinary, merge, payment, sign-in or public-post) and task, the task that made it.",
+      "undone marks a reversed choice undone; choice is its id.",
+    ]) {
+      expect(guide).toContain(rule);
+    }
+  });
+
   // docs/idea-tree.md, "Choice cards": a merge, a payment, a sign-in and a public post never become choices.
   it("tells a crewmate to name the choices it made alone, and that the four holds keep their card", () => {
     const section = books(true).crewSections(work).join("\n");

@@ -291,15 +291,77 @@ describe("the idea_tree tool", () => {
     const answer = await run({
       action: "choice",
       row: top,
-      what: "Merged the tree view",
-      why: "Checks passed",
-      undo: "hard",
-      reach: "everyone",
-      kind: "merge",
+      fields: {
+        what: "Merged the tree view",
+        why: "Checks passed",
+        undo: "hard",
+        reach: "everyone",
+        kind: "merge",
+      },
     });
     expect(answer).toBe(
       "A merge is never a choice card: it waits for the captain on the card the app already asks them on, and nothing here answers it. Record only a choice the crew already made that can be undone.",
     );
     expect(store.list(IDEA_TREE_PANEL, CHOICE_PREFIX)).toEqual([]);
+  });
+
+  // docs/idea-tree.md, "What the first mate writes": a refusal names what fits. The served schema
+  // leaves fields open, so the tool alone holds their shape.
+  it("refuses fields that do not fit, naming each and what passes, and records nothing", async () => {
+    const { store, wrote, run } = tool(true);
+    await run({ action: "add", outline: "World: Anyone can build what they can explain" });
+    const top = store.get(IDEA_TREE_PANEL, "top");
+    const answer = await run({
+      action: "choice",
+      row: top,
+      fields: {
+        what: "Rows are saved one key a row",
+        why: "Two writers never clash",
+        undo: "maybe",
+      },
+    });
+    expect(answer).toBe(
+      'fields.undo is "maybe"; use one of: "easy", "medium", "hard". fields.reach is required; use one of: "you", "contributors", "everyone". fields.kind is required; use one of: "ordinary", "merge", "payment", "sign-in", "public-post".',
+    );
+    expect(await run({ action: "set", row: top, title: "Anyone can build anything" })).toBe(
+      "set needs something to change in fields: title, owner, source, options or cut.",
+    );
+    expect(store.list(IDEA_TREE_PANEL, CHOICE_PREFIX)).toEqual([]);
+    expect(wrote).toEqual(["wrote"]);
+  });
+
+  it("edits a row and records an ordinary choice from what fields holds", async () => {
+    const { store, run } = tool(true);
+    await run({ action: "add", outline: "World: Anyone can build what they can explain" });
+    const top = String(store.get(IDEA_TREE_PANEL, "top"));
+    await run({
+      action: "set",
+      row: top,
+      fields: { owner: "Dana", options: ["Start with shops"] },
+    });
+    expect(rowOf(top, store.get(IDEA_TREE_PANEL, `${ROW_PREFIX}${top}`))).toMatchObject({
+      owner: "Dana",
+      options: ["Start with shops"],
+    });
+    await run({
+      action: "choice",
+      row: top,
+      fields: {
+        what: "Rows are saved one key a row",
+        why: "Two writers never clash",
+        undo: "medium",
+        reach: "contributors",
+        kind: "ordinary",
+        task: "PEN-12",
+      },
+    });
+    const [saved] = store.list(IDEA_TREE_PANEL, CHOICE_PREFIX);
+    expect(choiceOf("c1", saved?.value)).toMatchObject({
+      row: top,
+      what: "Rows are saved one key a row",
+      undo: "medium",
+      reach: "contributors",
+      task: "PEN-12",
+    });
   });
 });
