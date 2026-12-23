@@ -64,6 +64,8 @@ const OPERATE_TOOLS = [
   "record_knowledge",
   // A flagged case can publish an offer, recover its effect and guide affected work.
   "correction_case",
+  // The captain's idea tree: rows and recorded choices, kept like a note.
+  "idea_tree",
 ];
 /** Reading: it serves a class, it is never one. A turn that only read has
  * still answered the user out of what it read. `app_state` looks at the

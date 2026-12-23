@@ -35,6 +35,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Asks first | 先問過你 | Warmer than 先詢問 and still short. |
 | Asks you (the other choice of that setting) | 「詢問你」 | |
 | audit log / audit event (sent to an organization's collector) | 稽核日誌 / 稽核事件 | Taiwan's 稽核, as Microsoft Taiwan writes it; 審計 reads as mainland. |
+| Automate (an idea tree step) | 自動化 | Step 5 of five, locked until the first four are done. |
 | Automatic review | 自動審查 | a Crew actions mode |
 | Automation | 自動化 | Standard. |
 | backlog | 待辦清單 | Standard. |
@@ -77,6 +78,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | custom API (a connection the person adds) | 自訂 API | Taiwan writes 自訂, not 自定義; a saved one is a 連線, and Disconnect is 中斷連線. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 決定卡片 / 問我 / 推薦預設 / 自動決定 | |
 | default (a card question's option a skip sends) | 預設 | The option a skipped card question sends. |
+| Delete (an idea tree step) | 刪除 | Step 2 of five. |
 | developer console (X's, where a person makes an X app) | 開發者控制台 | 「X 開發者控制台」; X's own labels on it stay English, since its console is English-only. |
 | Devices | 裝置 | Taiwan writes 裝置, not 設備. |
 | Diagnostics (Settings → Sharing) | 診斷 | |
@@ -123,6 +125,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | hook (Claude Code's, run before or after a call) | Hook | Kept in English, as Taiwan's developers say it, like pull request; the setting is「Hook」. |
 | How to get it (an ask for a secret) | 取得方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 中轉服務 | |
+| Idea tree | 想法樹 | The tree of what the person is building; its runbook and its panel carry the same name. |
 | idle (a count under Working) | 閒置 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | Infinitary | Infinitary | Never translated. |
 | inspector | 檢閱器 | The Knowledge pane that reads one entry, as Apple's Taiwan apps say. |
@@ -131,6 +134,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Intelligence (Settings tab) | 智慧等級 | 智慧 is Taiwan's word for intelligence; 等級 says it is a level, not reasoning. |
 | issue (where the project lives) | 議題 | |
 | join (the phone joins a computer) | 加入 |  |
+| Keep (a choice the crew made alone) | 保留 |  |
 | key (an integration's key) | 金鑰 | Taiwan's word; 密鑰 reads as mainland. |
 | keyring (a Linux secret store's) | 金鑰圈 | The store's own container for secrets, as GNOME Keyring names it. |
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | 計畫、研究、查詢、重現、實作、修正、維護、審查、維運、不明確 | Usage's kinds; step label「1 類型」. |
@@ -160,6 +164,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | model | 模型 | Standard. |
 | mount (a FUSE file system's, on Linux) | 掛載 | |
 | Mute / Unmute (on a call) | 靜音 / 取消靜音 | The call controls; 已靜音 while muted. |
+| Need (an idea tree level) | 需求 | A requirement, with its owner and its reason. |
 | Not now | 暫時不要 | The decline button. |
 | note (a comment pointed at part of a card) | 筆記 | The queued comment, counter 則: 「送出 2 則筆記」. |
 | Notifications (the phone's Settings row) | 通知 | Under This phone. |
@@ -170,9 +175,11 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Overruled (the Wrapped number) | 推翻建議 | |
 | pace (the crew's work, to a budget) | 控制工作節奏 | 依你設定的金額控制工作節奏. |
 | panel | 面板 | Counter 個. |
+| Part (an idea tree level) | 部分 |  |
 | part (of a task) | 部分 | 各個部分 for its parts. |
 | personal context (Knowledge) | 個人背景 | What the person tells the first mate about themselves. |
 | phone | 手機 | Standard. |
+| Piece (an idea tree level) | 小塊 | The smallest row, one that becomes a task. |
 | pin (a task) | 釘選 | Taiwan's word, as for a pinned model. |
 | place (a secret's, such as staging or production) | 用途場所 | Tells two secrets with the same name apart; the field is 用途場所（選填）. |
 | plan | 方案 | Taiwan's word for a subscription plan. |
@@ -196,6 +203,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | push | 推送 | Standard. |
 | put off (a card, until a time, an event or your word) | 已延後 | |
 | put off by you (sub-line under Working) | 你已延後 | |
+| Question (an idea tree step) | 質疑 | Step 1 of five. |
 | queued | 排入佇列 | Taiwan writes 佇列 for a queue; 队列 is mainland. |
 | Quick answer (a card's mark) | 快速回答 | The chip on a quick answer's card. |
 | quota, rate limit (never said) | 方案額度 | Never 配額. |
@@ -219,6 +227,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | repository (one of a project's) | 存放庫 | GitHub's own Traditional Chinese word; 「加入存放庫」「2 個存放庫」. Names one of a project's repositories, or the thing on GitHub. |
 | reset (Infinitary on this computer) | 重設 | Settings → General's row that deletes everything the app keeps on this computer; distinct from 清除, which clears tasks only. |
 | restore (Secrets from a backup) | 還原 | Kept apart from 復原, which the recovery key and recovery states use. |
+| Reverse (a choice the crew made alone) | 推翻 | Kept apart from the word for undo. |
 | review | 審查 | As in 已通過審查. |
 | reviewer (Automatic review's) | 審查者 | The decision model that checks an action under Automatic review. |
 | revision (of a record) | 修訂 | 修訂 {revision}. |
@@ -229,6 +238,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Save secret / Don't save (an ask for a secret) | 儲存機密 / 不儲存 | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | 已儲存的重設 | ChatGPT's saved resets for Codex, counted with 次; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | schedule (an automation's) | 排程 | As in 依排程. |
+| Secret (an idea tree level) | 秘密 | Something true that most people miss, not a kept secret. |
 | Secrets | 機密 | The Settings tab; 密鑰 and 秘密 are avoided. |
 | Secrets approvals (the phone's Settings row) | 機密核准 | Under This phone. |
 | send back (a change out of a batch) | 退回 | |
@@ -240,7 +250,9 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | shortcut | 快速鍵 | Taiwan's word; 快捷鍵 is mainland. |
 | sign in again | 重新登入 | Standard. |
 | sign-in / sign in | 登入 | Taiwan's word; 登錄 is mainland. |
+| Simplify (an idea tree step) | 簡化 | Step 3 of five. |
 | skills (an agent's) | 技能 | |
+| Speed up (an idea tree step) | 加速 | Step 4 of five. |
 | standing direction | 長期指引 | A direction meant to last; 指引 alone where the context is clear. |
 | standing reply (your words kept on a task, which pass its holds) | 有效回覆 | |
 | start | 開始 | Standard. |
@@ -284,10 +296,13 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | waiting on others (sub-line under Working) | 等待他人 | |
 | web search (Settings > Intelligence list) | 網頁搜尋 | Exa Free keeps its own name. |
 | where the project lives | 專案所在處 | Used for the host in general; a named host follows 在, as in 在 GitHub 合併. |
+| Who (an idea tree level) | 為誰 | The small group that badly wants it. |
+| why: missing (a need with no reason) | 原因：缺失 | Lowercase, as a tag on the row. |
 | workflow run (GitHub Actions) | 工作流程執行 | 「工作流程執行失敗」; the workflow itself is 工作流程. |
 | working copy | 工作副本 | Not 工作樹 (worktree). |
 | workspace (the personal workspace) | 工作區 | Taiwan's software word; 工作空間 is avoided. |
 | worktree (never said) | 工作副本 | Never 工作樹. |
+| World (an idea tree level) | 世界 | The top row: the change the idea makes. |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | 許可 | Pairs with the 允許 button; 正在等待許可 for Waiting for a yes, 結束全部許可 for End every yes. |
 | your plan's allowance | 方案額度 | Avoids 配額 and 速率限制 (quota, rate limit). |

@@ -1490,6 +1490,8 @@ public enum PhoneMessages {
     public static func `commandPanelNowGroupWords`() -> String { PhoneWords.format("commandPanelNowGroupWords", []) }
     public static func `commandPanelNowTagFilter`() -> String { PhoneWords.format("commandPanelNowTagFilter", []) }
     public static func `commandPanelNowTagFilterWords`() -> String { PhoneWords.format("commandPanelNowTagFilterWords", []) }
+    public static func `commandPanelPennyTreePanelOpen`() -> String { PhoneWords.format("commandPanelPennyTreePanelOpen", []) }
+    public static func `commandPanelPennyTreePanelOpenWords`() -> String { PhoneWords.format("commandPanelPennyTreePanelOpenWords", []) }
     public static func `commandProjectFocusClear`() -> String { PhoneWords.format("commandProjectFocusClear", []) }
     public static func `commandProjectFocusClearWords`() -> String { PhoneWords.format("commandProjectFocusClearWords", []) }
     public static func `commandProjectFocusOpen`() -> String { PhoneWords.format("commandProjectFocusOpen", []) }
@@ -3403,6 +3405,45 @@ public enum PhoneMessages {
     public static func `pastedFileMeta`(`kilobytes`: String, `lines`: String) -> String { PhoneWords.format("pastedFileMeta", [`kilobytes`, `lines`]) }
     public static func `pastedFileRemove`(`lines`: String) -> String { PhoneWords.format("pastedFileRemove", [`lines`]) }
     public static func `pastedFileRemoveNamed`(`name`: String) -> String { PhoneWords.format("pastedFileRemoveNamed", [`name`]) }
+    public static func `pennyPanelAddedBack`(`back`: String, `cut`: String) -> String { PhoneWords.format("pennyPanelAddedBack", [`back`, `cut`]) }
+    public static func `pennyPanelAfterSteps`() -> String { PhoneWords.format("pennyPanelAfterSteps", []) }
+    public static func `pennyPanelAskFirstMate`() -> String { PhoneWords.format("pennyPanelAskFirstMate", []) }
+    public static func `pennyPanelAskOptions`(`title`: String) -> String { PhoneWords.format("pennyPanelAskOptions", [`title`]) }
+    public static func `pennyPanelChoiceCard`(`rank`: String) -> String { PhoneWords.format("pennyPanelChoiceCard", [`rank`]) }
+    public static func `pennyPanelCrumbs`() -> String { PhoneWords.format("pennyPanelCrumbs", []) }
+    public static func `pennyPanelCutMore`(`percent`: String) -> String { PhoneWords.format("pennyPanelCutMore", [`percent`]) }
+    public static func `pennyPanelKeep`() -> String { PhoneWords.format("pennyPanelKeep", []) }
+    public static func `pennyPanelLevelNeed`() -> String { PhoneWords.format("pennyPanelLevelNeed", []) }
+    public static func `pennyPanelLevelPart`() -> String { PhoneWords.format("pennyPanelLevelPart", []) }
+    public static func `pennyPanelLevelPiece`() -> String { PhoneWords.format("pennyPanelLevelPiece", []) }
+    public static func `pennyPanelLevelSecret`() -> String { PhoneWords.format("pennyPanelLevelSecret", []) }
+    public static func `pennyPanelLevelWho`() -> String { PhoneWords.format("pennyPanelLevelWho", []) }
+    public static func `pennyPanelLevelWorld`() -> String { PhoneWords.format("pennyPanelLevelWorld", []) }
+    public static func `pennyPanelNext`() -> String { PhoneWords.format("pennyPanelNext", []) }
+    public static func `pennyPanelNotSaved`() -> String { PhoneWords.format("pennyPanelNotSaved", []) }
+    public static func `pennyPanelPercent`(`percent`: String) -> String { PhoneWords.format("pennyPanelPercent", [`percent`]) }
+    public static func `pennyPanelReachContributors`() -> String { PhoneWords.format("pennyPanelReachContributors", []) }
+    public static func `pennyPanelReachEveryone`() -> String { PhoneWords.format("pennyPanelReachEveryone", []) }
+    public static func `pennyPanelReachTag`(`who`: String) -> String { PhoneWords.format("pennyPanelReachTag", [`who`]) }
+    public static func `pennyPanelReachYou`() -> String { PhoneWords.format("pennyPanelReachYou", []) }
+    public static func `pennyPanelReverse`() -> String { PhoneWords.format("pennyPanelReverse", []) }
+    public static func `pennyPanelStepAutomate`() -> String { PhoneWords.format("pennyPanelStepAutomate", []) }
+    public static func `pennyPanelStepDelete`() -> String { PhoneWords.format("pennyPanelStepDelete", []) }
+    public static func `pennyPanelStepQuestion`() -> String { PhoneWords.format("pennyPanelStepQuestion", []) }
+    public static func `pennyPanelStepSimplify`() -> String { PhoneWords.format("pennyPanelStepSimplify", []) }
+    public static func `pennyPanelStepSpeedUp`() -> String { PhoneWords.format("pennyPanelStepSpeedUp", []) }
+    public static func `pennyPanelTell`() -> String { PhoneWords.format("pennyPanelTell", []) }
+    public static func `pennyPanelTitle`() -> String { PhoneWords.format("pennyPanelTitle", []) }
+    public static func `pennyPanelToTriage`(`count`: Int) -> String { PhoneWords.format("pennyPanelToTriage", [`count`]) }
+    public static func `pennyPanelUndoEasy`() -> String { PhoneWords.format("pennyPanelUndoEasy", []) }
+    public static func `pennyPanelUndoHard`() -> String { PhoneWords.format("pennyPanelUndoHard", []) }
+    public static func `pennyPanelUndoLast`() -> String { PhoneWords.format("pennyPanelUndoLast", []) }
+    public static func `pennyPanelUndoMedium`() -> String { PhoneWords.format("pennyPanelUndoMedium", []) }
+    public static func `pennyPanelUndoTag`(`how`: String) -> String { PhoneWords.format("pennyPanelUndoTag", [`how`]) }
+    public static func `pennyPanelWaitForYou`(`count`: Int) -> String { PhoneWords.format("pennyPanelWaitForYou", [`count`]) }
+    public static func `pennyPanelWhyMissing`() -> String { PhoneWords.format("pennyPanelWhyMissing", []) }
+    public static func `pennyPanelYouPicked`() -> String { PhoneWords.format("pennyPanelYouPicked", []) }
+    public static func `pennyPanelYouSaid`() -> String { PhoneWords.format("pennyPanelYouSaid", []) }
     public static func `phoneActivityEmpty`() -> String { PhoneWords.format("phoneActivityEmpty", []) }
     public static func `phoneActivityOpenTaskHint`() -> String { PhoneWords.format("phoneActivityOpenTaskHint", []) }
     public static func `phoneActivityProject`() -> String { PhoneWords.format("phoneActivityProject", []) }
@@ -6892,6 +6933,9 @@ public enum PhoneMessages {
     public static func `settingsRunbookNamingName`() -> String { PhoneWords.format("settingsRunbookNamingName", []) }
     public static func `settingsRunbookOutsideWorkItemsDescription`() -> String { PhoneWords.format("settingsRunbookOutsideWorkItemsDescription", []) }
     public static func `settingsRunbookOutsideWorkItemsName`() -> String { PhoneWords.format("settingsRunbookOutsideWorkItemsName", []) }
+    public static func `settingsRunbookPennyTreeDescription`() -> String { PhoneWords.format("settingsRunbookPennyTreeDescription", []) }
+    public static func `settingsRunbookPennyTreeName`() -> String { PhoneWords.format("settingsRunbookPennyTreeName", []) }
+    public static func `settingsRunbookPennyTreePanel`() -> String { PhoneWords.format("settingsRunbookPennyTreePanel", []) }
     public static func `settingsRunbookProgramsDescription`() -> String { PhoneWords.format("settingsRunbookProgramsDescription", []) }
     public static func `settingsRunbookProgramsName`() -> String { PhoneWords.format("settingsRunbookProgramsName", []) }
     public static func `settingsRunbookPullCommentsDescription`() -> String { PhoneWords.format("settingsRunbookPullCommentsDescription", []) }
@@ -10033,6 +10077,8 @@ extension PhoneWords {
         "commandPanelNowGroupWords": [],
         "commandPanelNowTagFilter": [],
         "commandPanelNowTagFilterWords": [],
+        "commandPanelPennyTreePanelOpen": [],
+        "commandPanelPennyTreePanelOpenWords": [],
         "commandProjectFocusClear": [],
         "commandProjectFocusClearWords": [],
         "commandProjectFocusOpen": [],
@@ -11946,6 +11992,45 @@ extension PhoneWords {
         "pastedFileMeta": ["kilobytes", "lines"],
         "pastedFileRemove": ["lines"],
         "pastedFileRemoveNamed": ["name"],
+        "pennyPanelAddedBack": ["back", "cut"],
+        "pennyPanelAfterSteps": [],
+        "pennyPanelAskFirstMate": [],
+        "pennyPanelAskOptions": ["title"],
+        "pennyPanelChoiceCard": ["rank"],
+        "pennyPanelCrumbs": [],
+        "pennyPanelCutMore": ["percent"],
+        "pennyPanelKeep": [],
+        "pennyPanelLevelNeed": [],
+        "pennyPanelLevelPart": [],
+        "pennyPanelLevelPiece": [],
+        "pennyPanelLevelSecret": [],
+        "pennyPanelLevelWho": [],
+        "pennyPanelLevelWorld": [],
+        "pennyPanelNext": [],
+        "pennyPanelNotSaved": [],
+        "pennyPanelPercent": ["percent"],
+        "pennyPanelReachContributors": [],
+        "pennyPanelReachEveryone": [],
+        "pennyPanelReachTag": ["who"],
+        "pennyPanelReachYou": [],
+        "pennyPanelReverse": [],
+        "pennyPanelStepAutomate": [],
+        "pennyPanelStepDelete": [],
+        "pennyPanelStepQuestion": [],
+        "pennyPanelStepSimplify": [],
+        "pennyPanelStepSpeedUp": [],
+        "pennyPanelTell": [],
+        "pennyPanelTitle": [],
+        "pennyPanelToTriage": ["count"],
+        "pennyPanelUndoEasy": [],
+        "pennyPanelUndoHard": [],
+        "pennyPanelUndoLast": [],
+        "pennyPanelUndoMedium": [],
+        "pennyPanelUndoTag": ["how"],
+        "pennyPanelWaitForYou": ["count"],
+        "pennyPanelWhyMissing": [],
+        "pennyPanelYouPicked": [],
+        "pennyPanelYouSaid": [],
         "phoneActivityEmpty": [],
         "phoneActivityOpenTaskHint": [],
         "phoneActivityProject": [],
@@ -15435,6 +15520,9 @@ extension PhoneWords {
         "settingsRunbookNamingName": [],
         "settingsRunbookOutsideWorkItemsDescription": [],
         "settingsRunbookOutsideWorkItemsName": [],
+        "settingsRunbookPennyTreeDescription": [],
+        "settingsRunbookPennyTreeName": [],
+        "settingsRunbookPennyTreePanel": [],
         "settingsRunbookProgramsDescription": [],
         "settingsRunbookProgramsName": [],
         "settingsRunbookPullCommentsDescription": [],
@@ -17218,6 +17306,8 @@ extension PhoneWords {
         "nowPanelSummaryWorking": "count",
         "panelFailingJob": "count",
         "panelFailingPlace": "count",
+        "pennyPanelToTriage": "count",
+        "pennyPanelWaitForYou": "count",
         "phoneAddressSweeping": "count",
         "phoneAskedLabelThrough": "count",
         "phoneCardsReplyTooLong": "count",

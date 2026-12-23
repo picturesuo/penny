@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "sort, tags, order",
   "commandPanelNowTagFilter": "Filter tasks by tag",
   "commandPanelNowTagFilterWords": "tags, label",
+  "commandPanelPennyTreePanelOpen": "Open idea tree",
+  "commandPanelPennyTreePanelOpenWords": "ideas, triage, choices, outline, vault, penny",
   "commandProjectFocusClear": "Show all projects",
   "commandProjectFocusClearWords": "filter, focus, project, clear",
   "commandProjectFocusOpen": "Focus on a project",

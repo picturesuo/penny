@@ -5,6 +5,7 @@ import type { FmEvent, FmUsage } from "@shared/events";
 import type { ForgeSignInState } from "@shared/forges";
 import type { ModelSlotsView } from "@shared/modelSlots";
 import type { ModelsCatalogView, QuotaSnapshotView, Slot } from "@shared/quota";
+import type { IdeaTreeDelegate } from "../../../penny/tree/ideaTreeTool";
 import type { CorrectionCaseRequest } from "../decisions/correctionCases";
 import type { StepRunner } from "../freeze/passSteps";
 import type { IntegrationsService } from "../integrations";
@@ -151,6 +152,8 @@ export type FirstmateAgentOptions = {
    * says how much is saved, never a saved word; absent, its tools and context are exactly as before.
    */
   knowledge?: KnowledgeService;
+  /** Penny's idea tree (docs/idea-tree.md): absent, idea_tree answers that it is not connected. */
+  ideaTree?: IdeaTreeDelegate;
   /** The cron-prompt scheduler (R3); absent = no scheduling tools. */
   scheduler?: import("./scheduler").Scheduler;
   /** Injectable project lookup (G-2); defaults to the real disk locator. */

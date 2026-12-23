@@ -39,6 +39,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Asks you (the other choice of that setting) | «يسألك» | |
 | audit event | حدث تدقيق | Plural "أحداث تدقيق". |
 | audit log (sent to an organization's collector) | سجل التدقيق | |
+| Automate (an idea tree step) | أتمتة | Step 5 of five, locked until the first four are done. |
 | Automatic review | مراجعة تلقائية | a Crew actions mode |
 | Automation | الأتمتة | |
 | backlog | قائمة المهام المؤجلة | |
@@ -84,6 +85,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | decisions / decision model | القرارات / نموذج القرارات | |
 | Default | افتراضي | |
 | default (a card question's option a skip sends) | افتراضي | The pill on the option a skipped card question sends, and the footer count "· 2 افتراضيان". |
+| Delete (an idea tree step) | حذف | Step 2 of five. |
 | demo / its recording | عرض توضيحي / التسجيل | Never "فيديو". |
 | developer console (X's, where a person makes an X app) | وحدة تحكم المطورين | «وحدة تحكم المطورين في X»; X's own labels on it stay English, since its console is English-only. |
 | device | جهاز | Only for the Devices list ("الأجهزة"). |
@@ -131,6 +133,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | hook (Claude Code's, run before or after a call) | خطاف | Plural "الخطافات", as Claude Code's Arabic docs name hooks; the setting is «الخطافات». |
 | How to get it (an ask for a secret) | كيف تحصل عليه | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | مركز وسيط | |
+| Idea tree | شجرة الأفكار | The tree of what the person is building; its runbook and its panel carry the same name. |
 | idle (a count under Working) | خامل | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | Infinitary | Infinitary | Never translated, written in Latin letters inside the Arabic sentence. |
 | inspector | التفاصيل | The side pane that shows one entry. |
@@ -139,6 +142,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Intelligence | الذكاء | |
 | issue (where the project lives) | بلاغ | |
 | job (one a computer's scheduler keeps running) | عملية | Plural "عمليات"; kept apart from "مهمة", a task. |
+| Keep (a choice the crew made alone) | إبقاء |  |
 | key (an integration's key) | مفتاح | Also a keyboard key; the sentence makes it clear. |
 | keyring (a Linux secret store's) | سلسلة المفاتيح | The store's own container for secrets, as GNOME Keyring names it. |
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | خطة، بحث، استعلام، إعادة إنتاج، تنفيذ، إصلاح، صيانة، مراجعة، عملية، غير واضح | Verbal nouns, the singular of Usage's kinds; step label «1 النوع». |
@@ -171,6 +175,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | model | نموذج | Plural "نماذج"; "نموذج أقوى" for a stronger model. |
 | Models board | جدول النماذج | Not "لوحة", which names a panel. |
 | mount (a FUSE file system's, on Linux) | نقطة ربط | Plural "نقاط الربط"; FUSE's limit is "حدّه من نقاط الربط". |
+| Need (an idea tree level) | الحاجة | A requirement, with its owner and its reason. |
 | Not now | ليس الآن | |
 | note (a comment pointed at part of a card) | ملاحظة | The queued comment, "إرسال ملاحظتين"; the same word as feedback in the singular, so the sentence names which. |
 | Notifications (the phone's Settings row) | الإشعارات | Under This phone. |
@@ -181,10 +186,12 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | out of reach | خارج المتناول | Chosen over "غير متصل", which is the "offline" the vocabulary avoids. |
 | Overruled (the Wrapped number) | خالفت التوصية | |
 | panel | لوحة | Plural "لوحات"; "لوحة المفاتيح" stays the keyboard. |
+| Part (an idea tree level) | الجزء |  |
 | part (of a task) | جزء | Plural "أجزاء"; the task that holds them is "المهمة الحاوية". |
 | passcode (iOS) | رمز الدخول | Apple's Arabic word. |
 | personal context | السياق الشخصي | |
 | phone | هاتف | |
+| Piece (an idea tree level) | القطعة | The smallest row, one that becomes a task. |
 | pin / unpin (a task) | تثبيت / إلغاء التثبيت | |
 | plan (a task's plan) | خطة | |
 | plan (what the person subscribes to) | باقة | Kept apart from a task's "خطة" so one word never names two things. |
@@ -207,6 +214,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | push | دفع | "دُفع الفرع" for "Pushed the branch". |
 | put off (a card, until a time, an event or your word) | مؤجَّلة | |
 | put off by you (sub-line under Working) | أجّلتَها | |
+| Question (an idea tree step) | مساءلة | Step 1 of five. |
 | queued | في قائمة الانتظار | |
 | Quick | سريع | |
 | Quick answer (a card's mark) | إجابة سريعة | The chip on a quick answer's card. |
@@ -226,6 +234,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | report (of a shared page, to Infinitary) | إبلاغ، بلاغ | The button "الإبلاغ عن هذه الصفحة"; the report sent is "بلاغ", kept apart from a crewmate's تقرير. |
 | repository (one of a project's) | مستودع | Plural مستودعات; "إضافة مستودع", "{count} مستودعات". Names one of a project's repositories, or the thing on GitHub. |
 | reset (Infinitary on this computer) | إعادة تعيين | Settings → General's row that deletes everything the app keeps on this computer; stronger than محو, which clears tasks only. |
+| Reverse (a choice the crew made alone) | نقض | Kept apart from the word for undo. |
 | review | المراجعة | |
 | Review carefully (a merge card's button) | «مراجعة متأنية» | Echoes "متأنٍّ" for Careful. |
 | reviewer (the one Automatic review uses) | مراجِع | "المراجِع"; with the kasra, as Settings writes it. |
@@ -238,6 +247,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Save secret / Don't save (an ask for a secret) | حفظ السر / عدم الحفظ | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | إعادة تعيين محفوظة | ChatGPT's saved resets for Codex; plural "إعادات تعيين محفوظة"; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | seconds (short unit) | ث | Durations read "{minutes} د {seconds} ث". |
+| Secret (an idea tree level) | السر | Something true that most people miss, not a kept secret. |
 | Secrets | الأسرار | |
 | Secrets approvals (the phone's Settings row) | موافقات الأسرار | Under This phone. |
 | send back (a change out of a batch) | إرجاع | A verbal noun on the button ("إرجاع مع ذكر السبب"). |
@@ -246,7 +256,9 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Set by your organization (Settings → General) | مضبوط من مؤسستك |  |
 | Settings | الإعدادات | |
 | sign-in / sign in | تسجيل الدخول / سجّل الدخول | The usual Arabic interface words. |
+| Simplify (an idea tree step) | تبسيط | Step 3 of five. |
 | skill (a runbook's, for crewmates) | مهارة | Plural "المهارات", as the Runbooks examples already say. |
+| Speed up (an idea tree step) | تسريع | Step 4 of five. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | ميزانية الإنفاق | "الميزانية" alone on the button, the row and the task's facts; the crew "يوزّع عمله" (paces) on it. |
 | standing direction | توجيه دائم | Plural "توجيهات دائمة". |
 | standing reply (your words kept on a task, which pass its holds) | الرد القائم | |
@@ -286,10 +298,13 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Waiting on you (board lane) | بانتظارك | |
 | web search (Settings > Intelligence list) | البحث على الويب | Exa Free keeps its own name. |
 | where the project lives | حيث يُستضاف المشروع | "مستضيف المشروع" for "the project's host". |
+| Who (an idea tree level) | لمن | The small group that badly wants it. |
+| why: missing (a need with no reason) | السبب: غير مذكور | Lowercase, as a tag on the row. |
 | workflow run (GitHub Actions) | تشغيل سير عمل | "يفشل تشغيل سير عمل"; the workflow itself is "سير العمل". |
 | working copy | نسخة العمل | |
 | workspace (the personal workspace) | مساحة العمل | The usual Arabic interface word; it builds in place ("بناء في المكان"). |
 | worktree (never said) | نسخة العمل | |
+| World (an idea tree level) | العالم | The top row: the change the idea makes. |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | موافقة | Pairs with the سماح button; «بانتظار موافقة على» for Waiting for a yes on, «إنهاء كل موافقة» for End every yes. |
 | your plan's allowance | رصيد باقتك | "الرصيد" alone on short labels such as "إعادة التحقق من الرصيد". |

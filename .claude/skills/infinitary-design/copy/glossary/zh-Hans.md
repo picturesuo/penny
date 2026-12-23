@@ -34,6 +34,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Ask first | 先询问 | a Crew actions mode |
 | Asks you (the other choice of that setting) | “询问你” | |
 | audit log / audit event (sent to an organization's collector) | 审计日志 / 审计事件 | What the crew did outside a person's projects, as the administrator guide names it. |
+| Automate (an idea tree step) | 自动化 | Step 5 of five, locked until the first four are done. |
 | Automatic review | 自动审查 | a Crew actions mode |
 | Automation / an automation | 自动化 | The Settings section and one scheduled prompt alike, counted with 项. |
 | backlog | 待办列表 | |
@@ -77,6 +78,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | decision (a card kind) | 决定 | |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 决定卡片 / 问我 / 推荐默认 / 自动决定 | |
 | default (a card question's option a skip sends) | 默认 | The option a skipped card question sends. |
+| Delete (an idea tree step) | 删除 | Step 2 of five. |
 | delivery | 交付方式 | |
 | demo / its recording | 演示 / 录制内容 | Used instead of video, clip or GIF. |
 | developer console (X's, where a person makes an X app) | 开发者控制台 | “X 开发者控制台”; X's own labels on it stay English, since its console is English-only. |
@@ -124,6 +126,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | hook (Claude Code's, run before or after a call) | 钩子 | As Claude Code's Simplified Chinese docs name it; the setting is “钩子”. |
 | How to get it (an ask for a secret) | 获取方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 中转服务 | |
+| Idea tree | 想法树 | The tree of what the person is building; its runbook and its panel carry the same name. |
 | idle (a count under Working) | 空闲 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | Infinitary | Infinitary | Never translated. |
 | inspector | 检查器 | The Knowledge pane that reads one entry, as Apple's apps say. |
@@ -132,6 +135,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Intelligence | 智能 | |
 | issue (where the project lives) | 议题 | |
 | join (the phone joins a computer) | 连接 |  |
+| Keep (a choice the crew made alone) | 保留 |  |
 | key (an integration's key) | 密钥 | Named by its place, such as Linear 密钥, instead of token or secret. |
 | keyring (a Linux secret store's) | 密钥环 | The store's own container for secrets, as GNOME Keyring names it. |
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | 计划、调研、查询、复现、实现、修复、维护、审查、运维、不明确 | Usage's kinds; step label “1 类型”. |
@@ -160,6 +164,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | model | 模型 | |
 | mount (a FUSE file system's, on Linux) | 挂载 | |
 | Mute / Unmute (on a call) | 静音 / 取消静音 | The call controls; 已静音 while muted. |
+| Need (an idea tree level) | 需求 | A requirement, with its owner and its reason. |
 | Not now | 暂不 | |
 | note (a card kind) | 便笺 | |
 | note (a comment pointed at part of a card) | 批注 | The queued comment, measure word 条: “发送 2 条批注”; a note card stays 便笺. |
@@ -171,10 +176,12 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Overruled (the Wrapped number) | 推翻建议 | |
 | pace (the crew's work, to a budget) | 控制工作节奏 | 按你设定的金额控制工作节奏. |
 | panel | 面板 | |
+| Part (an idea tree level) | 部分 |  |
 | part (of a program or task) | 部分 / 组成部分 | |
 | passcode (iOS) | 密码 | iOS's word. |
 | personal context | 个人背景 | What the person tells the first mate about themselves, kept in Knowledge. |
 | phone | 手机 | |
+| Piece (an idea tree level) | 小块 | The smallest row, one that becomes a task. |
 | pin (a task) | 固定 | As for a pinned model. |
 | plan | 套餐 | A subscription plan, distinct from a task's 计划. |
 | plan (a task's list of steps) | 计划 | |
@@ -199,6 +206,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Put aside (a card) | 放到一边 | The card's own button; a card set aside without an answer. |
 | put off (a card, until a time, an event or your word) | 已推迟 | |
 | put off by you (sub-line under Working) | 你已推迟 | |
+| Question (an idea tree step) | 质疑 | Step 1 of five. |
 | queued | 排队中 | |
 | Quick answer (a card's mark) | 快速回答 | The chip on a quick answer's card. |
 | rail | 侧栏 | |
@@ -215,6 +223,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | report (of a shared page, to Infinitary) | 举报 | A report about a shared page, kept apart from 汇报. |
 | repository (one of a project's) | 仓库 | GitHub's own Simplified Chinese word; 「添加仓库」「2 个仓库」. Names one of a project's repositories; what work belongs to stays 项目. |
 | reset (Infinitary on this computer) | 重置 | Settings → General's row that deletes everything the app keeps on this computer; distinct from 清除, which clears tasks only. |
+| Reverse (a choice the crew made alone) | 推翻 | Kept apart from the word for undo. |
 | review (the reviewer's pass) | 审查 | |
 | Review carefully (a merge card's button) | 仔细审查 | Raises the task to 谨慎. |
 | reviewer (Automatic review's) | 审查者 | The decision model that checks an action under Automatic review. |
@@ -225,6 +234,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Runs on | 运行于 | |
 | Save secret / Don't save (an ask for a secret) | 保存机密 / 不保存 | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | 已保存的重置 | ChatGPT's saved resets for Codex, counted with 次; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
+| Secret (an idea tree level) | 秘密 | Something true that most people miss, not a kept secret. |
 | Secrets (the Settings section) | 机密 | |
 | Secrets approvals (the phone's Settings row) | 机密批准 | Under This phone. |
 | send back (a change out of a batch) | 退回 | |
@@ -233,7 +243,9 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Settings | 设置 | |
 | sign-in / sign in | 登录 | Used instead of token, OAuth or credential. |
 | Signed-in sites (Settings → Secrets) | 已登录的网站 | The sites the crew's browser stays signed in to. |
+| Simplify (an idea tree step) | 简化 | Step 3 of five. |
 | skills (an agent's) | 技能 | |
+| Speed up (an idea tree step) | 加速 | Step 4 of five. |
 | standing direction | 长期指引 | 指引 with 长期 for standing. |
 | standing reply (your words kept on a task, which pass its holds) | 有效回复 | |
 | start | 开始 | |
@@ -275,9 +287,12 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | waiting on others (sub-line under Working) | 等待他人 | |
 | web search (Settings > Intelligence list) | 网页搜索 | Exa Free keeps its own name. |
 | where the project lives | 项目托管处 | Used instead of remote, origin or upstream. |
+| Who (an idea tree level) | 为谁 | The small group that badly wants it. |
+| why: missing (a need with no reason) | 原因：缺失 | Lowercase, as a tag on the row. |
 | workflow run (GitHub Actions) | 工作流运行 | 「工作流运行失败」; the workflow itself is 工作流. |
 | working copy | 工作副本 | Used instead of worktree. |
 | workspace (the personal workspace) | 工作区 | |
+| World (an idea tree level) | 世界 | The top row: the change the idea makes. |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | 许可 | Pairs with the 允许 button; 正在等待许可 for Waiting for a yes, 结束全部许可 for End every yes. |
 | your plan's allowance | 你的套餐额度 / 额度 | Used instead of quota, rate limit or usage window. |

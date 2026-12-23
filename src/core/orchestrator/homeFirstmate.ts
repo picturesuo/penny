@@ -1,4 +1,5 @@
 import type { FmEvent } from "@shared/events";
+import type { IdeaTreeDelegate } from "../../../penny/tree/ideaTreeTool";
 import type { AntigravityHome } from "../antigravity/antigravityHome";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
 import type { Batches } from "../batches/batches";
@@ -98,6 +99,7 @@ export function startHomeFirstmate({
   tasks,
   batches,
   knowledge,
+  ideaTree,
   scheduler,
   keptJobs,
   selfSourceDir,
@@ -162,6 +164,7 @@ export function startHomeFirstmate({
   /** The batch record's one writer, which records a held batch's repair. */
   batches: Pick<Batches, "markRepair">;
   knowledge: KnowledgeService;
+  ideaTree: IdeaTreeDelegate;
   scheduler: Scheduler;
   /** The jobs kept running past their task's close, which keep the Automation panel shown. */
   keptJobs: Pick<KeptJobs, "list">;
@@ -268,6 +271,7 @@ export function startHomeFirstmate({
     supervisor,
     tasks,
     knowledge,
+    ideaTree,
     scheduler,
     broadcastEvent,
     selfSourceDir,

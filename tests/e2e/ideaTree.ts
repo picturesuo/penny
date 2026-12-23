@@ -1,0 +1,220 @@
+import type { FrameLocator, Locator, Page } from "@playwright/test";
+import { IDEA_TREE_PANEL } from "../../penny/tree/ideaTree";
+import {
+  CHOICE_PREFIX,
+  type Choice,
+  choiceOf,
+  ROW_PREFIX,
+  type Row,
+  rowOf,
+  TOP_KEY,
+  VIEW_KEY,
+  type View,
+  viewOf,
+} from "../../resources/runbooks/penny-tree/panel/model";
+import { drawnFrame } from "./frames";
+import { readSavedData } from "./savedData";
+import { SHOWN_ENTRY } from "./stack";
+import { focusOn } from "./windowKeys";
+
+/**
+ * The idea tree's card (docs/idea-tree.md, "The card"), drawn in a page of
+ * its own like any panel's card and read inside that page by its stable
+ * hooks: a row by the title its fixture gave it, everything else by its
+ * `data-penny-*` name, never by the app's words. Every spec that reads the
+ * card goes through here.
+ */
+
+/** Its one command: puts the idea tree up at the front with the keyboard on its rows. */
+export const OPEN_IDEA_TREE = `panel:${IDEA_TREE_PANEL}/open`;
+
+const cardSelector = `[data-panel-card="${IDEA_TREE_PANEL}/tree"]`;
+
+export function treeCard(page: Page): Locator {
+  return page.locator(`${SHOWN_ENTRY} ${cardSelector}`);
+}
+
+/** The Idea tree panel on the rails: one row, shown once the tree has its World row. */
+export function treePanel(page: Page): Locator {
+  return page.locator(`[data-side-panel="${IDEA_TREE_PANEL}"]`);
+}
+
+export function treePage(page: Page): FrameLocator {
+  return drawnFrame(page, `${SHOWN_ENTRY} ${cardSelector} iframe`);
+}
+
+export function tree(page: Page): Locator {
+  return treePage(page).locator("[data-penny-tree]");
+}
+
+/** The rows' one Tab stop: the card's keys are pressed here. */
+export function rows(page: Page): Locator {
+  return tree(page).locator("[data-penny-rows]");
+}
+
+export function everyRow(page: Page): Locator {
+  return tree(page).locator("[data-penny-row]");
+}
+
+/** A row by its whole title, which the journey's own fixture wrote. */
+export function row(page: Page, title: string): Locator {
+  const whole = new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`);
+  return everyRow(page).filter({
+    has: treePage(page).locator("[data-penny-title]", { hasText: whole }),
+  });
+}
+
+export const rowTitle = (target: Locator) => target.locator("[data-penny-title]");
+
+/** A row's level tag: its hook's value is the level, its text the level's word. */
+export const rowLevel = (target: Locator) => target.locator("[data-penny-level]");
+
+/** Where a row came from, at its end: owner and source, or what the row lacks. */
+export const rowSource = (target: Locator) => target.locator("[data-penny-source]");
+
+/** The rank badges of the choices that hang on a row. */
+export const rowBadges = (target: Locator) => target.locator("[data-penny-badge]");
+
+export function selectedRow(page: Page): Locator {
+  return tree(page).locator("[data-penny-row][data-selected]");
+}
+
+/** The titles of the rows drawn, top to bottom. */
+export function titles(page: Page): Promise<string[]> {
+  return tree(page).locator("[data-penny-row] [data-penny-title]").allTextContents();
+}
+
+/** The branch at the top of the view: its row's id is the hook's value. */
+export function focusHead(page: Page): Locator {
+  return tree(page).locator("[data-penny-focus]");
+}
+
+/** The rank badges of the choices that hang on the row at the top of the view. */
+export const headBadges = (page: Page) => focusHead(page).locator("[data-penny-badge]");
+
+export function crumbs(page: Page): Locator {
+  return tree(page).locator("[data-penny-crumb]");
+}
+
+export function step(page: Page, index: number): Locator {
+  return tree(page).locator(`[data-penny-step="${index}"]`);
+}
+
+/** The add-back meter: its hook reads `<added back>/<cut>`, and `data-warn` is set under 10%. */
+export function meter(page: Page): Locator {
+  return tree(page).locator("[data-penny-meter]");
+}
+
+export function options(page: Page): Locator {
+  return tree(page).locator("[data-penny-option]");
+}
+
+/** The strip under the rows: the selected row's options, or the button that asks for them. */
+export function optionStrip(page: Page): Locator {
+  return tree(page).locator("[data-penny-options]");
+}
+
+export function askForOptions(page: Page): Locator {
+  return tree(page).locator("[data-penny-ask]");
+}
+
+/** The field every typed idea goes in. */
+export function ideaField(page: Page): Locator {
+  return tree(page).locator("#fm-penny-tree-say");
+}
+
+/** How many choices wait for triage, as the top line counts them. */
+export function triageCount(page: Page): Locator {
+  return tree(page).locator("[data-penny-triage]");
+}
+
+/** How many of the app's own cards wait for the captain, as the top line counts them. */
+export function waitingCount(page: Page): Locator {
+  return tree(page).locator("[data-penny-waiting]");
+}
+
+export function undoLast(page: Page): Locator {
+  return tree(page).locator("[data-penny-undo]");
+}
+
+export function badges(page: Page): Locator {
+  return tree(page).locator("[data-penny-badge]");
+}
+
+/** The one choice card open under its row. */
+export function choiceCard(page: Page): Locator {
+  return tree(page).locator("[data-penny-choice]");
+}
+
+export const keepButton = (page: Page) => choiceCard(page).locator("[data-penny-keep]");
+export const reverseButton = (page: Page) => choiceCard(page).locator("[data-penny-reverse]");
+
+export type SavedTree = { top: string | null; rows: Row[]; choices: Choice[]; view: View };
+
+/**
+ * The idea tree as the panel store holds it while the app runs
+ * (docs/saved-data-compatibility.md, "The idea tree"), read as the card
+ * reads it: what a press wrote, and what a restart will find.
+ */
+export function savedTree(userDataDir: string): SavedTree {
+  const entries = readSavedData(
+    userDataDir,
+    (db) =>
+      db
+        .prepare("SELECT key, value FROM plugin_kv WHERE extension_id = ? ORDER BY key")
+        .all(IDEA_TREE_PANEL) as { key: string; value: string }[],
+  ).map(({ key, value }) => ({ key, value: JSON.parse(value) as unknown }));
+  const under = (prefix: string) => entries.filter((entry) => entry.key.startsWith(prefix));
+  const top = entries.find((entry) => entry.key === TOP_KEY)?.value;
+  return {
+    top: typeof top === "string" ? top : null,
+    rows: under(ROW_PREFIX)
+      .map((entry) => rowOf(entry.key.slice(ROW_PREFIX.length), entry.value))
+      .filter((saved): saved is Row => saved !== null),
+    choices: under(CHOICE_PREFIX)
+      .map((entry) => choiceOf(entry.key.slice(CHOICE_PREFIX.length), entry.value))
+      .filter((saved): saved is Choice => saved !== null),
+    view: viewOf(entries.find((entry) => entry.key === VIEW_KEY)?.value),
+  };
+}
+
+/**
+ * A press on a control inside the card's page, dispatched in the page
+ * itself: Chromium hands a hidden window's native pointer to a sandboxed
+ * frame unreliably (docs/architecture.md, sharp edges).
+ */
+export async function pressIn(control: Locator): Promise<void> {
+  await control.evaluate((element) => (element as HTMLElement).click());
+}
+
+/**
+ * Holds `key` on `target`: the key goes down, repeats once as a held key
+ * does, and comes up.
+ */
+export async function holdKey(target: Locator, key: string): Promise<void> {
+  await focusOn(target);
+  const { keyboard } = target.page();
+  await keyboard.down(key);
+  await keyboard.down(key);
+  await keyboard.up(key);
+}
+
+/** A color token of the card's page as the browser resolves it, such as `rgb(242, 212, 92)`. */
+export function tokenColor(page: Page, token: string): Promise<string> {
+  return tree(page).evaluate((root, name) => {
+    const probe = root.ownerDocument.createElement("span");
+    probe.style.color = `var(${name})`;
+    root.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  }, token);
+}
+
+/** The color and width of a row's review bar, at its start edge. */
+export function reviewBar(target: Locator): Promise<{ color: string; width: string }> {
+  return target.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { color: style.borderInlineStartColor, width: style.borderInlineStartWidth };
+  });
+}

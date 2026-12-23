@@ -235,6 +235,11 @@ They were the catalog's `tasks.find`, `tasks.board`, `tasks.board-find`, `tasks.
 In a build with knowledge to show, the app's own Knowledge panel (`docs/knowledge.md`, "The browser") adds one command, `panel:knowledge/open`, Open Knowledge: it puts the knowledge browser up at the front with focus on its shown tab's own stop (`{ "focus": "pane" }`), and has no default key, so it is chosen by name (concepts, findings, graph, learned and evidence find it too).
 Inside the browser the graph is one Tab stop: the arrows choose concepts, Enter opens one in the inspector, Shift with the arrows orbits, + and − zoom, and Home resets the camera; the lists and the inspector's sections are one stop each, walked by the arrows; Escape goes from the inspector back to the pane, then clears Find, then hides the card.
 
+### The Idea tree panel's command
+
+While the Idea tree runbook is on, its panel (`docs/idea-tree.md`) adds one command, `panel:penny-tree-panel/open`, Open idea tree: it puts the idea tree's card up at the front with focus on its rows, and suggests ⌘T (ideas, triage, choices, outline, vault and penny find it too).
+Inside the card the rows are one Tab stop, and the card's own keys work wherever its focus is outside the idea field: the arrows move and open rows, Enter focuses a row and Backspace goes back up, 1 to 5 pick an option, D cuts or adds back, W marks reviewed, N opens the next choice, K keeps and R reverses it, and U takes the newest answer back (`docs/idea-tree.md`, "Keys").
+
 ## Chords
 
 A `KeyChord` is a key and the modifiers held with it.

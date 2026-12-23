@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "trier, étiquettes, ordre",
   "commandPanelNowTagFilter": "Filtrer les tâches par étiquette",
   "commandPanelNowTagFilterWords": "étiquettes, tags",
+  "commandPanelPennyTreePanelOpen": "Ouvrir l’arbre d’idées",
+  "commandPanelPennyTreePanelOpenWords": "idées, tri, triage, choix, plan, coffre, penny",
   "commandProjectFocusClear": "Afficher tous les projets",
   "commandProjectFocusClearWords": "filtre, concentrer, projet, effacer",
   "commandProjectFocusOpen": "Se concentrer sur un projet",

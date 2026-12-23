@@ -31,6 +31,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Ask first | 먼저 묻기 | a Crew actions mode |
 | Asks you (the other choice of that setting) | “매번 물어봄” | |
 | audit log / audit event | 감사 로그 / 감사 이벤트 | What Infinitary sends an organization's collector about what the crew did. |
+| Automate (an idea tree step) | 자동화 | Step 5 of five, locked until the first four are done. |
 | Automatic review | 자동 검토 | a Crew actions mode |
 | Automation | 자동화 | |
 | autonomy | (not used) | 알아서 병합 / 먼저 물어봄 instead |
@@ -75,6 +76,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | decision records | 결정 기록 | What Contribution sends; "redacted" is 민감한 내용을 가린 |
 | decisions / decision model | 결정 / 결정 모델 | The Decisions section |
 | default (a card question's option a skip sends) | 기본값 | The option a skipped card question sends. |
+| Delete (an idea tree step) | 삭제 | Step 2 of five. |
 | Delivery | 전달 방식 | Pull request, batched pull request, local merge, built in place |
 | demo / recording | 데모 / 녹화본 | Replaces video and clip |
 | developer console (X's, where a person makes an X app) | 개발자 콘솔 | "X 개발자 콘솔"; X's own labels on it stay English, since its console is English-only. |
@@ -119,6 +121,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | hook (Claude Code's, run before or after a call) | 훅 | As Claude Code's Korean docs name it; the setting is 훅. |
 | How to get it (an ask for a secret) | 받는 방법 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 허브 | |
+| Idea tree | 아이디어 트리 | The tree of what the person is building; its runbook and its panel carry the same name. |
 | idle (a count under Working) | 유휴 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | Infinitary | Infinitary | Never translated |
 | inspector | 상세 보기 | Avoids 검사, which is the checks |
@@ -127,6 +130,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Intelligence | 지능 | |
 | issue (where the project lives) | 이슈 | |
 | join (the phone joins a computer) | 연결하다 | Pairs with 나가기 for Leave. |
+| Keep (a choice the crew made alone) | 유지 |  |
 | key (an integration's key) | 키 | Named by its place, e.g. "Linear 키" |
 | keyring (a Linux secret store's) | 키링 | The store's own container for secrets, as GNOME Keyring names it. |
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | 계획, 조사, 찾아보기, 재현, 구현, 수정, 유지 관리, 검토, 운영, 불분명 | Usage's kinds; step label "1 종류". |
@@ -156,6 +160,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Models board | 모델 보드 | The board of models under Intelligence in Settings |
 | mount (a FUSE file system's, on Linux) | 마운트 | "마운트 한도" for FUSE's limit. |
 | Mute / Unmute (on a call) | 음소거 / 음소거 해제 | The call controls; 음소거됨 while muted. |
+| Need (an idea tree level) | 필요 | A requirement, with its owner and its reason. |
 | Not now | 나중에 | |
 | note (a comment pointed at part of a card) | 메모 | The queued comment, "메모 2개 보내기". |
 | Notifications (the phone's Settings row) | 알림 | Under This phone. |
@@ -167,9 +172,11 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Overruled (the Wrapped number) | 추천 변경 | |
 | pace (the crew's work, to a budget) | 작업 속도를 조절하다 | "정한 금액에 맞춰 작업 속도를 조절해요". |
 | panel | 패널 | |
+| Part (an idea tree level) | 부분 |  |
 | part (of a program) | 부분 | "Part of" is 상위 작업 |
 | passcode (iOS) | 암호 | iOS's own word. |
 | phone | 휴대폰 | |
+| Piece (an idea tree level) | 조각 | The smallest row, one that becomes a task. |
 | pin / unpin (a task) | 고정 / 고정 해제 | |
 | plan (a task's steps) | 계획 | "Why there was no plan" is 계획이 없었던 이유 |
 | plan (billing) | 요금제 | |
@@ -192,6 +199,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | push | 푸시 | "Pushed the branch" is 분기를 푸시했어요 |
 | put off (a card, until a time, an event or your word) | 미룸 | |
 | put off by you (sub-line under Working) | 선장님이 미룸 | |
+| Question (an idea tree step) | 의심 | Step 1 of five. |
 | queued / queue | 대기열 | |
 | Quick / Default / Careful | 빠르게 / 기본 / 신중하게 | |
 | Quick answer (a card's mark) | 빠른 답변 | The chip on a quick answer's card. |
@@ -215,6 +223,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | report (of a shared page, to Infinitary) | 신고 | "이 페이지 신고"; kept apart from 보고, a crewmate's report. |
 | repository (one of a project's) | 저장소 | GitHub's own Korean word; "저장소 추가", "저장소 2개". Names one of a project's repositories; what work belongs to stays 프로젝트. |
 | reset (Infinitary on this computer) | 재설정 | Settings → General's row that deletes everything the app keeps on this computer; distinct from 완전 삭제, which clears tasks only. |
+| Reverse (a choice the crew made alone) | 뒤집기 | Kept apart from the word for undo. |
 | review | 검토 | |
 | reviewer (the automatic review's) | 검토자 | The model that checks each action under 자동 검토, as Settings calls it. |
 | revision (of a knowledge entry) | 수정본 | "Revision 3" is 수정본 3; kept apart from 버전 |
@@ -226,6 +235,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Runs on | 실행 위치 | |
 | Save secret / Don't save (an ask for a secret) | 비밀 정보 저장 / 저장 안 함 | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | 저장된 재설정 | ChatGPT's saved resets for Codex, counted with 개; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
+| Secret (an idea tree level) | 비밀 | Something true that most people miss, not a kept secret. |
 | Secrets | 비밀 정보 | |
 | Secrets approvals (the phone's Settings row) | 비밀 정보 승인 | Under This phone. |
 | send back (a change out of a batch) | 돌려보내다 | 이유와 함께 돌려보내기 |
@@ -233,6 +243,8 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Set by your organization | 조직에서 설정함 | Settings → General's heading on a managed computer. |
 | Settings | 설정 | |
 | sign-in / sign in | 로그인 / 로그인하다 | Korean software uses 로그인 for both the noun and the verb |
+| Simplify (an idea tree step) | 단순화 | Step 3 of five. |
+| Speed up (an idea tree step) | 가속 | Step 4 of five. |
 | standing reply (your words kept on a task, which pass its holds) | 유효한 답장 | |
 | start | 시작 | |
 | starter | 시작 문구 | |
@@ -270,10 +282,13 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Waiting on you (board lane) | 선장님을 기다림 | |
 | web search (Settings > Intelligence list) | 웹 검색 | Exa Free keeps its own name. |
 | where the project lives | 프로젝트가 있는 곳 | "the project's host" is 프로젝트 호스트 |
+| Who (an idea tree level) | 누구 | The small group that badly wants it. |
+| why: missing (a need with no reason) | 이유: 없음 | Lowercase, as a tag on the row. |
 | workflow run (GitHub Actions) | 워크플로 실행 | "워크플로 실행이 실패함"; the workflow itself is 워크플로. |
 | working copy | 작업 사본 | |
 | workspace (the personal workspace) | 작업 공간 | The personal workspace is 개인 작업 공간 |
 | worktree | (not used) | 작업 사본 instead |
+| World (an idea tree level) | 세상 | The top row: the change the idea makes. |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | 허용 | Same word as the 허용 button; 허용 대기 중 for Waiting for a yes, 모든 허용 끝내기 for End every yes |
 | your plan's allowance | 사용 한도 | "allowance left" is 남은 한도; never 할당량 |

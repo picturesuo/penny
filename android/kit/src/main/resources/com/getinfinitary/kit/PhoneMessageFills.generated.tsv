@@ -1484,6 +1484,8 @@ commandPanelNowGroup
 commandPanelNowGroupWords		
 commandPanelNowTagFilter		
 commandPanelNowTagFilterWords		
+commandPanelPennyTreePanelOpen		
+commandPanelPennyTreePanelOpenWords		
 commandProjectFocusClear		
 commandProjectFocusClearWords		
 commandProjectFocusOpen		
@@ -3397,6 +3399,45 @@ pastEndingYouChose	label
 pastedFileMeta	kilobytes,lines	
 pastedFileRemove	lines	
 pastedFileRemoveNamed	name	
+pennyPanelAddedBack	back,cut	
+pennyPanelAfterSteps		
+pennyPanelAskFirstMate		
+pennyPanelAskOptions	title	
+pennyPanelChoiceCard	rank	
+pennyPanelCrumbs		
+pennyPanelCutMore	percent	
+pennyPanelKeep		
+pennyPanelLevelNeed		
+pennyPanelLevelPart		
+pennyPanelLevelPiece		
+pennyPanelLevelSecret		
+pennyPanelLevelWho		
+pennyPanelLevelWorld		
+pennyPanelNext		
+pennyPanelNotSaved		
+pennyPanelPercent	percent	
+pennyPanelReachContributors		
+pennyPanelReachEveryone		
+pennyPanelReachTag	who	
+pennyPanelReachYou		
+pennyPanelReverse		
+pennyPanelStepAutomate		
+pennyPanelStepDelete		
+pennyPanelStepQuestion		
+pennyPanelStepSimplify		
+pennyPanelStepSpeedUp		
+pennyPanelTell		
+pennyPanelTitle		
+pennyPanelToTriage	count	count
+pennyPanelUndoEasy		
+pennyPanelUndoHard		
+pennyPanelUndoLast		
+pennyPanelUndoMedium		
+pennyPanelUndoTag	how	
+pennyPanelWaitForYou	count	count
+pennyPanelWhyMissing		
+pennyPanelYouPicked		
+pennyPanelYouSaid		
 phoneActivityEmpty		
 phoneActivityOpenTaskHint		
 phoneActivityProject		
@@ -6886,6 +6927,9 @@ settingsRunbookNamingDescription
 settingsRunbookNamingName		
 settingsRunbookOutsideWorkItemsDescription		
 settingsRunbookOutsideWorkItemsName		
+settingsRunbookPennyTreeDescription		
+settingsRunbookPennyTreeName		
+settingsRunbookPennyTreePanel		
 settingsRunbookProgramsDescription		
 settingsRunbookProgramsName		
 settingsRunbookPullCommentsDescription		

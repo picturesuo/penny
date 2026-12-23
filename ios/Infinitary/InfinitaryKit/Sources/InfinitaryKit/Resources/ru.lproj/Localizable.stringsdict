@@ -2583,6 +2583,46 @@
       <string>Чтение из %2$@ не удаётся с %3$@: %1$ld попытки подряд.</string>
     </dict>
   </dict>
+  <key>pennyPanelToTriage</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld на разбор</string>
+      <key>few</key>
+      <string>%1$ld на разбор</string>
+      <key>many</key>
+      <string>%1$ld на разбор</string>
+      <key>other</key>
+      <string>%1$ld на разбор</string>
+    </dict>
+  </dict>
+  <key>pennyPanelWaitForYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ждёт вас</string>
+      <key>few</key>
+      <string>%1$ld ждут вас</string>
+      <key>many</key>
+      <string>%1$ld ждут вас</string>
+      <key>other</key>
+      <string>%1$ld ждут вас</string>
+    </dict>
+  </dict>
   <key>phoneAddressSweeping</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

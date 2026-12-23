@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "idea-tree",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "An idea tree: what you are building, broken down row by row",
+      "body": "Tell your first mate what you are building and it writes it as a tree, from the change it makes in the world down to single pieces. Open idea tree (⌘T) shows it one line a row. Enter puts a branch on top, where you work its five steps; Automate waits for the other four. D cuts a part or adds it back, and a meter warns when you add back under 10% of what you cut. Keys 1 to 5 pick one of five options, and what you type becomes a row. Choices the crew made alone hang on their rows, hardest to undo first, to keep or reverse. Merges, payments, sign-ins and public posts still wait for you.",
+      "picture": {
+        "dark": "idea-tree-dark.webp",
+        "light": "idea-tree-light.webp",
+        "alt": "The idea tree on one need of a week planner: three choices to triage, one card waiting for you, the five steps, the add-back meter at 0 of 10 warning to cut more, and an open choice under the Print view row, hard to undo and reaching everyone, with Keep and Reverse"
+      },
+      "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "ترتيب, وسوم, تصنيف",
   "commandPanelNowTagFilter": "تصفية المهام حسب الوسم",
   "commandPanelNowTagFilterWords": "وسوم, وسم, تصنيف",
+  "commandPanelPennyTreePanelOpen": "فتح شجرة الأفكار",
+  "commandPanelPennyTreePanelOpenWords": "أفكار, فرز, اختيارات, مخطط تفصيلي, خزنة, penny",
   "commandProjectFocusClear": "عرض كل المشاريع",
   "commandProjectFocusClearWords": "تصفية, تركيز, مشروع, مسح",
   "commandProjectFocusOpen": "التركيز على مشروع",

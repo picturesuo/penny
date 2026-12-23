@@ -33,6 +33,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Asks first | 先に確認 | Merge setting. |
 | Asks you (the other choice of that setting) | 「確認する」 | |
 | audit log / audit event | 監査ログ / 監査イベント | What Infinitary sends an organization's collector about what the crew did. |
+| Automate (an idea tree step) | 自動化 | Step 5 of five, locked until the first four are done. |
 | Automatic review | 自動レビュー | a Crew actions mode |
 | Automation | 自動化 | Settings section name. |
 | backlog | バックログ | Common in Japanese project tools. |
@@ -79,6 +80,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | decision model | 判断用モデル | The model that answers decision cards. |
 | Default | 標準 | Rigor level. |
 | default (a card question's option a skip sends) | 既定 | The option a skipped card question sends; 標準 stays the rigor level. |
+| Delete (an idea tree step) | 削除 | Step 2 of five. |
 | Delivery | 届け方 | Record label; 配信 or デプロイ would mislead. |
 | demo | デモ | Plain loanword. |
 | developer console (X's, where a person makes an X app) | 開発者コンソール | 「X の開発者コンソール」; X's own labels on it stay English, since its console is English-only. |
@@ -127,6 +129,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | hook (Claude Code's, run before or after a call) | フック | As Claude Code's Japanese docs name it; the setting is「フック」. |
 | How to get it (an ask for a secret) | 入手方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | ハブ | |
+| Idea tree | アイデアツリー | The tree of what the person is building; its runbook and its panel carry the same name. |
 | Idle (a task's state) | アイドル | 待機中 is Queued; both appear in one list. |
 | Infinitary | Infinitary | Never translated or written in katakana. |
 | inspector | インスペクター | The Knowledge pane that reads one entry. |
@@ -135,6 +138,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Intelligence | インテリジェンス | Settings section name. |
 | issue (where the project lives) | Issue | As GitHub's Japanese pages keep it. |
 | join (the phone joins a computer) | 接続する | 「{computer} に接続しますか？」 |
+| Keep (a choice the crew made alone) | 残す |  |
 | key (an integration's key) | キー | 「Linear キー」; never シークレット or トークン. |
 | keyring (a Linux secret store's) | キーリング | The store's own container for secrets, as GNOME Keyring names it. |
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | 計画、調査、調べもの、再現、実装、修正、メンテナンス、レビュー、運用、不明 | Usage's kinds; step label 「1 種類」. |
@@ -166,6 +170,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Motion (macOS's Accessibility page, macOS 26 and later) | 視差効果 | macOS's own Japanese name for the page, used only in the path to Reduce motion; never モーション. |
 | mount (a FUSE file system's, on Linux) | マウント | |
 | Mute / Unmute (on a call) | ミュート / ミュートを解除 | The call controls; 「ミュート中」 while muted. |
+| Need (an idea tree level) | 要件 | A requirement, with its owner and its reason. |
 | Not now | 今はしない | Consent button. |
 | note (a comment pointed at part of a card) | メモ | The queued comment, 「2件のメモを送信」; a note card stays お知らせ. |
 | note (card kind) | お知らせ | A note card carries a fact for the person; メモ is kept for a crewmate's own notes and first mate's noted lines. |
@@ -175,9 +180,11 @@ A number placeholder sits directly against its counter with no space (「{count}
 | out of reach | 連絡がつきません | Replaces offline; the short label is the same phrase. |
 | Overruled (the Wrapped number) | 推奨を変更 | |
 | panel | パネル | Plain loanword. |
+| Part (an idea tree level) | パート |  |
 | part (of a program) | パート | A program's sub-task. |
 | pause / paused | 一時停止 / 一時停止中 | Standard; 停止 stays for stop. |
 | phone | スマートフォン | 電話 would read as a call. |
+| Piece (an idea tree level) | ピース | The smallest row, one that becomes a task. |
 | pin (a task) | 固定 | 「タスクの先頭に固定」, as for a pinned model. |
 | plan | プラン | Standard billing word. |
 | planner / executor (the two models an Antigravity Orchestrator model pairs) | プランナー / エグゼキューター | Katakana, as Antigravity's own parts; never 計画. |
@@ -197,6 +204,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | push | プッシュ | 「ブランチをプッシュしました」. |
 | put off (a card, until a time, an event or your word) | 後回し | |
 | put off by you (sub-line under Working) | あなたが後回し | |
+| Question (an idea tree step) | 疑う | Step 1 of five. |
 | queued | 待機中 | The Queued lane. |
 | Quick | クイック | Rigor level. |
 | Quick answer (a card's mark) | クイック回答 | The chip on a quick answer's card. |
@@ -216,6 +224,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | report (flag a model's words, the phone's Report) | 報告 | 「このカードを報告」「報告を送信」. |
 | repository (one of a project's) | リポジトリ | 「リポジトリを追加」「2 個のリポジトリ」. Names one of a project's repositories, or GitHub's own; what work belongs to stays プロジェクト. |
 | reset (Infinitary on this computer) | リセット | Settings → General's row that deletes everything the app keeps on this computer; distinct from 消去, which clears tasks only. |
+| Reverse (a choice the crew made alone) | 覆す | Kept apart from the word for undo. |
 | review (the reviewer's pass) | レビュー | 「慎重なレビュー」 for a careful review; the rigor level stays 慎重. |
 | reviewer (the automatic review's) | レビュー担当 | The model that checks each action under 自動レビュー, as Settings calls it. |
 | revision (of a record) | 改訂 | 「改訂 {revision}」. |
@@ -225,6 +234,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Runs on | 実行先 | Record label. |
 | Save secret / Don't save (an ask for a secret) | シークレットを保存 / 保存しない | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | 保存済みのリセット | ChatGPT's saved resets for Codex, counted with 回分; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
+| Secret (an idea tree level) | 秘密 | Something true that most people miss, not a kept secret. |
 | Secrets (settings section) | シークレット | The section's own name. |
 | Secrets approvals (the phone's Settings row) | シークレットの承認 | Under This phone. |
 | send back (a change out of a batch) | 差し戻す | The usual word for returning work with a reason. |
@@ -232,6 +242,8 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Set by your organization | 組織による設定 | Settings → General's heading on a managed computer. |
 | Settings | 設定 | macOS Japanese. |
 | sign-in / sign in | サインイン / サインインする | Apple and GitHub Japanese use サインイン; never トークン or 認証情報. |
+| Simplify (an idea tree step) | 簡素化 | Step 3 of five. |
+| Speed up (an idea tree step) | 高速化 | Step 4 of five. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | 支出予算 | 「予算」 alone on the button, the row and the task's facts; the crew paces its work to it (作業ペースを配分). |
 | standing reply (your words kept on a task, which pass its holds) | 有効な返信 | |
 | start | 開始 | Standard. |
@@ -275,10 +287,13 @@ A number placeholder sits directly against its counter with no space (「{count}
 | web search (Settings > Intelligence list) | ウェブ検索 | Exa Free keeps its own name. |
 | Where changes go | 変更の届け先 | Row title in Settings → Projects; pairs with 届け方 for Delivery. |
 | where the project lives | プロジェクトの保管先 | Plain phrase for the remote; never リモート or オリジン. |
+| Who (an idea tree level) | 誰に | The small group that badly wants it. |
+| why: missing (a need with no reason) | 理由：なし | Lowercase, as a tag on the row. |
 | window | ウインドウ | Apple's Japanese spelling. |
 | workflow run (GitHub Actions) | ワークフローの実行 | 「ワークフローの実行が失敗」; the workflow itself is ワークフロー. |
 | working copy | 作業コピー | The isolated copy the app makes. |
 | workspace (the personal workspace) | ワークスペース | Plain loanword, standard in Japanese software. |
+| World (an idea tree level) | 世界 | The top row: the change the idea makes. |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | 許可 | Same word as the 許可 button; 許可待ち for Waiting for a yes, すべての許可を終了 for End every yes. |
 | your plan's allowance | プランの利用枠 | Replaces quota and rate limit; 「残り{percent}%」 for allowance left. |

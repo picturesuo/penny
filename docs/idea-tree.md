@@ -1,0 +1,155 @@
+# The idea tree
+
+The idea tree is Penny's own front end (`STRATEGY.md`, "The idea tree"): what a person is building, broken into smaller and smaller rows, with the choices the crew made alone hanging on the rows they serve.
+It is the Idea tree runbook (`resources/runbooks/penny-tree/`), a built-in runbook that is on in a fresh install and switched in Settings, Runbooks.
+While it is off, its panel, its card, its command and its guidance are gone, and the tree it saved stays.
+
+## Where its parts live
+
+| Part | Where |
+| --- | --- |
+| The runbook: its manifest, the first mate's guide and the crew's section | `resources/runbooks/penny-tree/` |
+| The panel on the rail and its card | `resources/runbooks/penny-tree/panel/` |
+| The tree's rules, shared by the card and the core | `resources/runbooks/penny-tree/panel/model.ts` |
+| The outline text and what the first mate may write | `penny/tree/outline.ts`, `penny/tree/ideaTree.ts` |
+| The first mate's `idea_tree` tool | `penny/tree/ideaTreeTool.ts` |
+| The review colors | `src/renderer/src/design/review.css` |
+| Unit tests | `tests/penny/` |
+| The journey | `tests/e2e/idea-tree.spec.ts` |
+
+The panel is an ordinary built-in runbook panel (`docs/runbooks.md`, "Built-in panels"), so the phone draws it from the same code.
+Infinitary's own files name the idea tree only where a list has to: the built-in panel and runbook lists, the first mate's tool list, the message catalog and the frame stylesheet.
+
+## The tree
+
+A row is one line: a level, a title, and where it came from.
+The levels run top down: World, Secret, Who, Need, Part and Piece.
+A row's own rows take the next level down, and a Piece breaks into Pieces.
+A tree has one World row.
+A Need names its owner and its source; one with no source reads "why: missing" until the first mate finds the reason.
+
+The 3 px bar at a row's start, the row at the top of the view included, says who stands behind it, in three tokens every frame's stylesheet carries (`src/renderer/src/design/review.css`):
+
+| Bar | Means | Set by |
+| --- | --- | --- |
+| White (`--review-yours`) | The captain reviewed the row | W, or picking an option |
+| Blue (`--review-ai`) | Nobody reviewed it yet | Every row the first mate writes, and a typed idea |
+| Yellow (`--review-changed`) | Something changed since it was reviewed | A new title on a row above it, or Reverse on one of its choices |
+
+No write of the first mate's marks a row reviewed.
+A change the first mate makes to what a reviewed row says turns it blue again.
+A cut row stays in the tree, struck through and closed over its own rows.
+
+## The card
+
+The card (`cards/tree.tsx`) is the whole front end: no second view, no side panel and no settings of its own.
+Open it with Open idea tree (⌘T, or by name in command search) or from the panel's row on the right rail.
+
+From the top it shows:
+
+1. One line of counts: choices to triage, and how many other things wait for the captain's answer, read from the task board.
+2. The path to the focused row, once the focus is below the World row.
+3. The focused row.
+4. The five steps of the focused branch: Question, Delete, Simplify, Speed up and Automate.
+   Automate opens once the four before it are done on that branch; undoing one of them undoes Automate; nothing else is locked.
+5. The add-back meter of the focused branch: rows added back over rows cut.
+   Under 10% it turns ember and says to cut more; it never blocks anything.
+6. The rows under the focused row, one line each.
+7. The selected row's options, up to five.
+8. One field to type an idea.
+
+An empty tree shows the field alone, and the first idea typed becomes the World row.
+
+### Keys
+
+The rows are one Tab stop and the keys below work anywhere in the card outside the idea field.
+A card its key or command search put up takes the keyboard on its rows, or on the idea field while the tree is empty; one a press on the rail put up leaves the keyboard where it was.
+
+| Key | Does |
+| --- | --- |
+| ↑ ↓ | Move the selection |
+| → ← | Open or close the selected row; ← on a closed row goes up a level |
+| ⏎ | Focus the selected row: it becomes the top of the view |
+| ⌫ | Go back up a level |
+| 1 to 5 | Pick an option: it becomes a white row under the selected row |
+| D | Cut the selected row, or add a cut row back |
+| W | Mark the selected row reviewed |
+| N | Open the next choice card |
+| K, R | Keep or reverse the open choice, while its card is drawn |
+| U | Take back the newest Keep or Reverse |
+
+A held key acts once, as it presses a control once everywhere in the app (`docs/keyboard.md`); only a held arrow keeps moving.
+A second click on the selected row focuses it, as Enter does.
+A press on a step of the path goes up to that row and keeps the row on the way back down selected, as ⌫ does one level at a time.
+An idea typed in the field becomes a blue row under the selected row.
+A row with no options shows one button that drafts a message asking the first mate for five; the captain sends it.
+
+### Choice cards
+
+A choice the crew made alone hangs on its row as a violet badge holding its rank; one on the row at the top of the view hangs on the head.
+Choices are ranked hardest to undo first, then by how many people they reach, then oldest first (`ranked`).
+The open choice shows what was chosen, why, how hard it is to undo, who it reaches, a link to its row, and Keep and Reverse.
+A choice that opens is brought into view under its row and stays open while the selection moves on; the list follows the selection, and K and R answer the open choice wherever the list stands.
+They answer it only while its card is drawn: a choice whose row is closed away or outside the focused branch waits until N or its badge brings it back.
+Keep records that the captain kept it.
+Reverse turns the row yellow and records the reversal, which the first mate reads at its next look at the tree and then undoes.
+
+Keep and Reverse write the tree's own record and nothing else.
+A merge, a payment, a sign-in and a public post are never choice cards: each keeps the card and the consent the app already asks for.
+The top line's second count is the tasks waiting on the captain, as the task board counts them, so a card that belongs to no task is not in it.
+
+## What the first mate writes
+
+The first mate reaches the tree through one tool, `idea_tree`, with five actions:
+
+| Action | Does |
+| --- | --- |
+| `read` | Answers the outline, each row with its id, then what waits: the selected row without options, the count of choices to triage, and each reversed choice with the task that made it. A cut row's own rows are counted, not listed, until `read` names that row |
+| `add` | Adds an outline's rows under a row, or the World row of an empty tree |
+| `set` | Edits one row: its title, owner, source, options, or cut and add back |
+| `choice` | Records a choice the crew already made alone, and the task that made it |
+| `undone` | Marks a reversed choice undone |
+
+`choice` takes the kind of thing chosen and refuses a merge, a payment, a sign-in and a public post, in words that say what does pass (`recordChoice`).
+A refusal names the line or the row and what fits, so the first mate can correct the call.
+While the runbook is off the tool answers that it is off and writes nothing.
+
+## The outline
+
+The tree is read and written as plain text, one row a line (`penny/tree/outline.ts`):
+
+```
+World: Anyone can build what they can explain
+  Secret: Most ideas die between steps
+    Who: Solo builders with a half-built product
+      Need: Every detail filled in from the ground up  [you · message of Dec 22]
+        Part: Idea tree
+        x Part: Graph view
+        + Part: Add-back meter
+```
+
+Two spaces indent a level.
+A row may leave its level out and takes the next one down; a level that is named has to be that one.
+Two spaces and a bracket give the owner and the source, `[owner · source]`, or the source alone.
+`x ` before a named level marks a cut row and `+ ` one that was cut and added back; a row with no level keeps them as part of its title.
+
+## What the first mate is told
+
+The runbook's guide (`guide.md`) is served as one index line and read whole when the captain explains what they are building or a report names a choice made alone.
+It says how to break an idea down, to find the real reason for a need before asking, to write options, the order of the five steps, to propose more cuts under 10%, and how to record and undo choices.
+The crew's section (`crew.md`) asks each crewmate, whatever its work or project, to name the choices it made alone in its report.
+It says a merge, a payment, a sign-in and a public post are never such choices: each keeps the card and the consent it has.
+What a model does with that guidance is its own judgment; the code holds only the typed rules above.
+
+## On the rail
+
+The panel (`panel.tsx`) is one row on the right rail: the World row's title and the count of choices to triage.
+It takes no room until the tree has a row.
+A phone draws the row on its Panels tab and the card on Home, from this same code (`docs/ios.md`, "Panels").
+There a tap selects a row, a second tap makes it the top, and the steps, the options, the idea field, Next, Undo, Keep and Reverse are pressed; cutting, adding back, marking reviewed and closing a row have keys only, so a phone without a keyboard cannot do them.
+
+## Saved data
+
+The tree is kept in the panel store under the panel's id, `penny-tree-panel` (`docs/saved-data-compatibility.md`, "The idea tree").
+Each row and each choice is its own key, so a write redraws one row and two writers never overwrite each other's rows.
+The store holds 1 MiB for a panel, about five thousand rows; a write past it is refused, the card says "not saved" and the tool says how far it got.

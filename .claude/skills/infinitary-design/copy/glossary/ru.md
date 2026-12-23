@@ -38,6 +38,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Asks first | Сначала спрашивает | |
 | Asks you (the other choice of that setting) | «Спрашивает вас» | |
 | audit log, audit event (sent to an organization's collector) | журнал аудита, событие аудита | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
+| Automate (an idea tree step) | Автоматизировать | Step 5 of five, locked until the first four are done. |
 | Automatic review | Автоматическое ревью | a Crew actions mode |
 | Automation | Автоматизация | The Settings section; one of them is "автоматизация", feminine. |
 | background job (a panel's) | фоновое задание | |
@@ -90,6 +91,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | decision records | записи решений | Kept apart from "журнал", the task record; "redacted" is "скрыто". |
 | decisions / decision model | решения / модель решений | |
 | default (a card question's option a skip sends) | вариант по умолчанию | The option a skipped card question sends; "Стандартно" stays the rigor level. |
+| Delete (an idea tree step) | Удалить | Step 2 of five. |
 | Delivery | Доставка | |
 | demo / its recording | демо / запись | |
 | developer console (X's, where a person makes an X app) | консоль разработчика | Feminine, «консоль разработчика X»; X's own labels on it stay English, since its console is English-only. |
@@ -139,6 +141,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | hook (Claude Code's, run before or after a call) | хук | Masculine, plural "хуки", the word Russian developers and Claude Code's Russian docs use; the setting is «Хуки». |
 | How to get it (an ask for a secret) | Как его получить | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (where an allowance reader reads from) | хаб | |
+| Idea tree | Дерево идей | The tree of what the person is building; its runbook and its panel carry the same name. |
 | idle (a task or crewmate count) | простаивает | |
 | Infinitary | Infinitary | Never translated or declined: "в Infinitary", "приложение Infinitary". |
 | intake round (a docs site guide) | разбор входящих | A scheduled task that reads new issues and pull requests and drafts replies. |
@@ -147,6 +150,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | issue (where the project lives) | issue | Kept in Latin letters as Russian developers say it, masculine: "новый issue". |
 | job (what a task is allowed to run, or a kept job) | задание | Kept apart from "задача"; "Продолжают работать" for kept running jobs. |
 | join (the phone joins a computer) | подключиться к | "Подключиться к компьютеру {computer}?", "Подключиться снова". |
+| Keep (a choice the crew made alone) | Оставить |  |
 | Kept working files | Хранимые рабочие файлы | The folder a closed task's working files move into. |
 | key (an integration's key) | ключ | "Ключ Linear", "ключ API". |
 | Keyboard (Settings section) | Клавиатура | |
@@ -183,6 +187,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | mount (a FUSE file system's, on Linux) | монтирование | "предел монтирований" for FUSE's limit. |
 | move (a task or a project to another computer) | перенос / перенести | |
 | Mute / Unmute / End call (a call's controls) | Выключить микрофон / Включить микрофон / Завершить звонок | The buttons a call shows by the message box; "Микрофон выключен" for Muted. |
+| Need (an idea tree level) | Нужно | A requirement, with its owner and its reason. |
 | Not now | Не сейчас | |
 | note (a comment pointed at part of a card) | пометка | The queued comment, "Отправить 2 пометки"; a note card stays "заметка". |
 | Notifications (the phone's Settings row) | Уведомления | Under This phone. |
@@ -193,10 +198,12 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | packages (software an update installs) | зависимости | "Пакет" names a batch; Infinitary's Ubuntu package is "пакет Infinitary для Ubuntu". |
 | pair / paired (a device) | сопряжение / сопряжённый | "Сопряжённые устройства", "без повторного сопряжения". |
 | panel | панель | Feminine. |
+| Part (an idea tree level) | Часть |  |
 | part (of a task) | часть | Plural "части", as in "Свернуть все части". |
 | passcode (iOS) | код-пароль | iOS Russian says "Face ID и код-пароль". |
 | phone | телефон | |
 | picture | изображение | |
+| Piece (an idea tree level) | Кусок | The smallest row, one that becomes a task. |
 | pin / unpin (a task) | закрепить / открепить | |
 | plan (a task's steps) | план | |
 | plan (subscription) | тариф | Kept apart from a task's "план". |
@@ -220,6 +227,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | put aside (a card) | убрать в сторону | "Убрана в сторону", "В стороне"; kept apart from "отложено", put off. |
 | put off (a card, until a time, an event or your word) | отложено | |
 | put off by you (sub-line under Working) | отложено вами | |
+| Question (an idea tree step) | Усомниться | Step 1 of five. |
 | queued | в очереди | |
 | Queued (board lane) | В очереди | |
 | Quick answer (a card's mark) | Быстрый ответ | The chip on a quick answer's card. |
@@ -239,6 +247,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | reset (Infinitary on this computer) | сбросить | Settings → General's row that deletes everything the app keeps on this computer; apart from "удалить безвозвратно", which clears tasks only. |
 | retire / Retired (a knowledge entry) | отозвать / Отозвано | |
 | Retry / Try again | Повторить / Попробовать снова | |
+| Reverse (a choice the crew made alone) | Откатить | Kept apart from the word for undo. |
 | review | ревью | Neuter and indeclinable ("ревью пройдено"), so it does not collide with "проверки". |
 | reviewer | ревьюер | The person asked to review a pull request. |
 | revision (of a knowledge entry) | редакция | "Редакция 3"; kept apart from "версия". |
@@ -250,6 +259,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | sandbox | песочница | Claude Code's and Codex's own; the key `sandbox` stays as written. |
 | Save secret / Don't save (an ask for a secret) | Сохранить секрет / Не сохранять | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | сохранённый сброс | ChatGPT's saved resets for Codex; one is «использован» only when the person chooses it, through Codex. |
+| Secret (an idea tree level) | Секрет | Something true that most people miss, not a kept secret. |
 | Secrets | Секреты | As GitHub's Russian docs name secrets. |
 | Secrets approvals (the phone's Settings row) | Одобрение секретов | Under This phone. |
 | send back (a change out of a batch) | вернуть | "Вернуть с объяснением"; the change "возвращается" to its crewmate. |
@@ -257,7 +267,9 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Settings | Настройки | Plural, so "Настройки открыты". |
 | Sharing (Settings section) | Общий доступ | As macOS Russian names Sharing. |
 | sign-in / sign in | вход / войти | "войти снова". |
+| Simplify (an idea tree step) | Упростить | Step 3 of five. |
 | skills (an agent's) | навыки | |
+| Speed up (an idea tree step) | Ускорить | Step 4 of five. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | бюджет расходов | «Бюджет» alone on the button, the row and the task's facts; the menu item says «Бюджет расходов» and the command «Задать бюджет расходов»; the crew «распределяет работу» (paces) within it. Kept apart from «лимит» (a plan's allowance). |
 | standing reply (your words kept on a task, which pass its holds) | постоянный ответ | |
 | start | запустить | |
@@ -301,9 +313,12 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | web search (Settings > Intelligence list) | веб-поиск | Exa Free keeps its own name. |
 | Website sign-ins | Входы на сайты | |
 | where the project lives | где размещён проект | "там, где размещён проект". |
+| Who (an idea tree level) | Кто | The small group that badly wants it. |
+| why: missing (a need with no reason) | причина: не указана | Lowercase, as a tag on the row. |
 | workflow run (GitHub Actions) | выполнение рабочего процесса | "Выполнение рабочего процесса завершилось сбоем"; the workflow itself is "рабочий процесс" (masculine). |
 | working copy | рабочая копия | Replaces worktree. |
 | workspace (the personal one) | рабочее пространство | Kept apart from "рабочая копия". |
+| World (an idea tree level) | Мир | The top row: the change the idea makes. |
 | Wrapped (Usage's shareable picture) | Wrapped | A feature name kept in Latin letters: «Открыть Wrapped». |
 | yes (a person's yes at a computer before another device drives it) | согласие | «Дать согласие» for the verb; pairs with the Разрешить button; «Отозвать все согласия» for End every yes. |
 | your plan's allowance | лимит вашего тарифа | "Лимит" replaces quota, rate limit and usage window. |

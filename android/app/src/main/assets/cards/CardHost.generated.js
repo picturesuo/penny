@@ -55320,6 +55320,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `tags, label`;
   }
+  function commandPanelPennyTreePanelOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح شجرة الأفكار`;
+      case "de":
+        return `Ideenbaum öffnen`;
+      case "es":
+        return `Abrir el árbol de ideas`;
+      case "fr":
+        return `Ouvrir l’arbre d’idées`;
+      case "ja":
+        return `アイデアツリーを開く`;
+      case "ko":
+        return `아이디어 트리 열기`;
+      case "pl":
+        return `Otwórz drzewo pomysłów`;
+      case "pt-BR":
+        return `Abrir a árvore de ideias`;
+      case "ru":
+        return `Открыть дерево идей`;
+      case "vi":
+        return `Mở cây ý tưởng`;
+      case "zh-Hans":
+        return `打开想法树`;
+      case "zh-Hant":
+        return `開啟想法樹`;
+      case "en-XA":
+        return `[Öþéñ îðéá ţŕéé ~~~~~]`;
+      case "ar-XB":
+        return `‮Open idea tree‬`;
+    }
+    return `Open idea tree`;
+  }
+  function commandPanelPennyTreePanelOpenWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أفكار, فرز, اختيارات, مخطط تفصيلي, خزنة, penny`;
+      case "de":
+        return `Ideen, sichten, Triage, Wahl, Gliederung, Tresor, penny`;
+      case "es":
+        return `ideas, clasificar, triaje, elecciones, esquema, bóveda, penny`;
+      case "fr":
+        return `idées, tri, triage, choix, plan, coffre, penny`;
+      case "ja":
+        return `アイデア, 仕分け, トリアージ, 選択, アウトライン, 保管庫, penny`;
+      case "ko":
+        return `아이디어, 분류, 선택, 개요, 보관소, penny`;
+      case "pl":
+        return `pomysły, selekcja, przegląd, wybory, konspekt, sejf, penny`;
+      case "pt-BR":
+        return `ideias, triagem, escolhas, esquema, cofre, penny`;
+      case "ru":
+        return `идеи, разбор, сортировка, выбор, структура, хранилище, penny`;
+      case "vi":
+        return `ý tưởng, phân loại, lựa chọn, dàn ý, kho lưu trữ, penny`;
+      case "zh-Hans":
+        return `想法, 分类, 过目, 选择, 大纲, 笔记库, penny`;
+      case "zh-Hant":
+        return `想法, 分類, 過目, 選擇, 大綱, 儲存庫, penny`;
+      case "en-XA":
+        return `[îðéáš, ţŕîáĝé, çĥöîçéš, öûţļîñé, ṽáûļţ, þéññý ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮ideas, triage, choices, outline, vault, penny‬`;
+    }
+    return `ideas, triage, choices, outline, vault, penny`;
+  }
   function commandProjectFocusClear() {
     switch (currentLanguage()) {
       case "ar":
@@ -205870,6 +205936,105 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Outside work items`;
   }
+  function settingsRunbookPennyTreeDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قسّم ما تبنيه إلى شجرة من صفوف أصغر فأصغر، ثم راجع بعد ذلك ما اختاره الطاقم وحده.`;
+      case "de":
+        return `Zerleg, was du baust, in einen Baum aus immer kleineren Zeilen, und sieh dir danach an, was deine Crew allein entschieden hat.`;
+      case "es":
+        return `Divide lo que estás construyendo en un árbol de filas cada vez más pequeñas y revisa después las elecciones que tu tripulación hizo por su cuenta.`;
+      case "fr":
+        return `Découpez ce que vous construisez en un arbre de lignes de plus en plus petites, puis passez en revue les choix que votre équipage a faits seul.`;
+      case "ja":
+        return `作っているものを、だんだん小さくなる行のツリーに分け、乗組員が独自に決めた選択をあとから見直します。`;
+      case "ko":
+        return `만들고 있는 것을 점점 더 작은 줄로 이어지는 트리로 나누고, 선원들이 스스로 내린 선택을 나중에 살펴봐요.`;
+      case "pl":
+        return `Rozbij to, co budujesz, na drzewo coraz mniejszych wierszy, a potem przejrzyj wybory, których twoja załoga dokonała sama.`;
+      case "pt-BR":
+        return `Divida o que você está construindo em uma árvore de linhas cada vez menores e revise depois as escolhas que sua tripulação fez sozinha.`;
+      case "ru":
+        return `Разбейте то, что создаёте, на дерево из всё более мелких строк, а потом просмотрите, что ваш экипаж выбрал сам.`;
+      case "vi":
+        return `Chia thứ bạn đang xây dựng thành một cây gồm các dòng nhỏ dần, rồi xem lại những lựa chọn mà thủy thủ đoàn đã tự đưa ra.`;
+      case "zh-Hans":
+        return `把你在做的东西拆成一棵树，一层比一层细，事后再查看船员自行做出的选择。`;
+      case "zh-Hant":
+        return `把你正在做的東西拆成一棵樹，一層比一層細，事後再檢視船員自行做出的選擇。`;
+      case "en-XA":
+        return `[Ɓŕéáķ ŵĥáţ ýöû áŕé ƀûîļðîñĝ îñţö á ţŕéé öƒ šɱáļļéŕ áñð šɱáļļéŕ ŕöŵš, áñð ŕéṽîéŵ ţĥé çĥöîçéš ýöûŕ çŕéŵ ɱáðé áļöñé áƒţéŕŵáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Break what you are building into a tree of smaller and smaller rows, and review the choices your crew made alone afterward.‬`;
+    }
+    return `Break what you are building into a tree of smaller and smaller rows, and review the choices your crew made alone afterward.`;
+  }
+  function settingsRunbookPennyTreeName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شجرة الأفكار`;
+      case "de":
+        return `Ideenbaum`;
+      case "es":
+        return `Árbol de ideas`;
+      case "fr":
+        return `Arbre d’idées`;
+      case "ja":
+        return `アイデアツリー`;
+      case "ko":
+        return `아이디어 트리`;
+      case "pl":
+        return `Drzewo pomysłów`;
+      case "pt-BR":
+        return `Árvore de ideias`;
+      case "ru":
+        return `Дерево идей`;
+      case "vi":
+        return `Cây ý tưởng`;
+      case "zh-Hans":
+        return `想法树`;
+      case "zh-Hant":
+        return `想法樹`;
+      case "en-XA":
+        return `[Îðéá ţŕéé ~~~]`;
+      case "ar-XB":
+        return `‮Idea tree‬`;
+    }
+    return `Idea tree`;
+  }
+  function settingsRunbookPennyTreePanel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شجرة الأفكار`;
+      case "de":
+        return `Ideenbaum`;
+      case "es":
+        return `Árbol de ideas`;
+      case "fr":
+        return `Arbre d’idées`;
+      case "ja":
+        return `アイデアツリー`;
+      case "ko":
+        return `아이디어 트리`;
+      case "pl":
+        return `Drzewo pomysłów`;
+      case "pt-BR":
+        return `Árvore de ideias`;
+      case "ru":
+        return `Дерево идей`;
+      case "vi":
+        return `Cây ý tưởng`;
+      case "zh-Hans":
+        return `想法树`;
+      case "zh-Hant":
+        return `想法樹`;
+      case "en-XA":
+        return `[Îðéá ţŕéé ~~~]`;
+      case "ar-XB":
+        return `‮Idea tree‬`;
+    }
+    return `Idea tree`;
+  }
   function settingsRunbookProgramsDescription() {
     switch (currentLanguage()) {
       case "ar":
@@ -265207,6 +265372,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandPanelNowGroupWords,
     commandPanelNowTagFilter,
     commandPanelNowTagFilterWords,
+    commandPanelPennyTreePanelOpen,
+    commandPanelPennyTreePanelOpenWords,
     commandProjectFocusClear,
     commandProjectFocusClearWords,
     commandProjectFocusOpen,
@@ -269381,6 +269548,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsRunbookNamingName,
     settingsRunbookOutsideWorkItemsDescription,
     settingsRunbookOutsideWorkItemsName,
+    settingsRunbookPennyTreeDescription,
+    settingsRunbookPennyTreeName,
+    settingsRunbookPennyTreePanel,
     settingsRunbookProgramsDescription,
     settingsRunbookProgramsName,
     settingsRunbookPullCommentsDescription,
@@ -272351,6 +272521,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandPanelNowGroupWords": [],
     "commandPanelNowTagFilter": [],
     "commandPanelNowTagFilterWords": [],
+    "commandPanelPennyTreePanelOpen": [],
+    "commandPanelPennyTreePanelOpenWords": [],
     "commandProjectFocusClear": [],
     "commandProjectFocusClearWords": [],
     "commandProjectFocusOpen": [],
@@ -276525,6 +276697,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsRunbookNamingName": [],
     "settingsRunbookOutsideWorkItemsDescription": [],
     "settingsRunbookOutsideWorkItemsName": [],
+    "settingsRunbookPennyTreeDescription": [],
+    "settingsRunbookPennyTreeName": [],
+    "settingsRunbookPennyTreePanel": [],
     "settingsRunbookProgramsDescription": [],
     "settingsRunbookProgramsName": [],
     "settingsRunbookPullCommentsDescription": [],
@@ -287362,7 +287537,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     "automation",
     "knowledge",
     "now",
-    "batches-panel"
+    "batches-panel",
+    "penny-tree-panel"
   ];
   const FRAME_SANDBOX_TOKENS = ["allow-scripts"];
   const FRAME_SANDBOX = FRAME_SANDBOX_TOKENS.join(" ");
@@ -291439,6 +291615,23 @@ details[open]::details-content {
     transform var(--dur-fast) var(--ease-out);
 }
 `;
+  const reviewCss = `/* Penny's review colors (.claude/skills/infinitary-design/readme.md, "Penny's review colors"):
+   what the 3 px bar on an idea tree row says about who stands behind the row.
+   They are tokens of their own because they name a state of a row, not the
+   one lit thing on a surface, so a view may draw them beside its accent.
+   --review-changed is the one color Infinitary's palette does not have. */
+:root {
+  --review-changed: #f2d45c; /* yellow - something above this row changed since it was reviewed */
+}
+[data-theme="light"] {
+  --review-changed: #b08a00;
+}
+:root,
+[data-theme="light"] {
+  --review-yours: var(--fg-1); /* white - the captain reviewed it */
+  --review-ai: var(--accent); /* blue - AI wrote it and nobody reviewed it */
+}
+`;
   const colorsCss = `/* Infinitary — color system. Dark ("deep space") is the default theme; light opts in via [data-theme="light"]. */
 :root {
   --bg-0: #05070d; /* void — the opaque fallback behind --material-tint */
@@ -292278,6 +292471,7 @@ a:hover {
   function frameStylesheet() {
     cached ??= [
       colorsCss,
+      reviewCss,
       typographyCss,
       spacingCss,
       effectsCss,
