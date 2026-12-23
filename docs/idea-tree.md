@@ -111,7 +111,8 @@ The first mate reaches the tree through one tool, `idea_tree`, with five actions
 | `undone` | Marks a reversed choice undone |
 
 `choice` takes the kind of thing chosen and refuses a merge, a payment, a sign-in and a public post, in words that say what does pass (`recordChoice`).
-A refusal names the line or the row and what fits, so the first mate can correct the call.
+What `set` changes and what `choice` records go in one open `fields` object: the guide spells it and the tool alone checks it, so the first mate's fixed prompt, sent with every request, carries none of it (`docs/orchestrator-contract.md`, "The fixed-context budget").
+A refusal names the line, the row or the field and what fits, so the first mate can correct the call.
 While the runbook is off the tool answers that it is off and writes nothing.
 
 ## The outline
@@ -136,7 +137,7 @@ Two spaces and a bracket give the owner and the source, `[owner · source]`, or 
 ## What the first mate is told
 
 The runbook's guide (`guide.md`) is served as one index line and read whole when the captain explains what they are building or a report names a choice made alone.
-It says how to break an idea down, to find the real reason for a need before asking, to write options, the order of the five steps, to propose more cuts under 10%, and how to record and undo choices.
+It says what each `idea_tree` action takes, how to break an idea down, to find the real reason for a need before asking, to write options, the order of the five steps, to propose more cuts under 10%, and how to record and undo choices.
 The crew's section (`crew.md`) asks each crewmate, whatever its work or project, to name the choices it made alone in its report.
 It says a merge, a payment, a sign-in and a public post are never such choices: each keeps the card and the consent it has.
 What a model does with that guidance is its own judgment; the code holds only the typed rules above.

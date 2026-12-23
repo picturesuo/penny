@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "trim-idea-tree-tool-text",
+      "reason": "Moves what each idea tree action takes from the first mate's always-served tool text into the runbook's guide, bringing the served prompt back under its budget; nothing a person sees changes."
+    }
+  ]
+}

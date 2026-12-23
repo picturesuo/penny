@@ -1,16 +1,16 @@
 import { randomUUID } from "node:crypto";
 import { Type } from "typebox";
+import { z } from "zod";
 import { REACH, UNDO } from "../../resources/runbooks/penny-tree/panel/model";
 import type { StoreSlice } from "../../src/core/personal/personalStore";
 import { boundTool, stringEnum } from "../../src/core/session/tools";
+import { zodRefusal } from "../../src/shared/zodRefusal";
 import {
   addRows,
   CHOICE_KINDS,
-  type ChoiceInput,
   IDEA_TREE_PANEL,
   IDEA_TREE_RUNBOOK,
   markUndone,
-  type RowPatch,
   readTree,
   recordChoice,
   setRow,
@@ -50,42 +50,42 @@ type Params = {
   action: (typeof ACTIONS)[number];
   row?: string;
   outline?: string;
-  title?: string;
-  owner?: string;
-  source?: string;
-  options?: string[];
-  cut?: "cut" | "back";
-  what?: string;
-  why?: string;
-  undo?: ChoiceInput["undo"];
-  reach?: ChoiceInput["reach"];
-  kind?: ChoiceInput["kind"];
-  task?: string;
+  fields?: unknown;
   choice?: string;
 };
+
+const SET_FIELDS = z.strictObject({
+  title: z.string().optional(),
+  owner: z.string().optional(),
+  source: z.string().optional(),
+  options: z.array(z.string()).optional(),
+  cut: z.enum(["cut", "back"]).optional(),
+});
+
+const CHOICE_FIELDS = z.strictObject({
+  what: z.string(),
+  why: z.string(),
+  undo: z.enum(UNDO),
+  reach: z.enum(REACH),
+  kind: z.enum(CHOICE_KINDS),
+  task: z.string().optional(),
+});
 
 export function createIdeaTreeTool(delegate: IdeaTreeDelegate | undefined) {
   return boundTool({
     name: "idea_tree",
     label: "Idea tree",
     description:
-      "The captain's idea tree; read its guide first. read answers the outline with row ids. add writes an outline's rows under row. set edits one row. choice records a choice the crew already made alone, for the captain to keep or reverse; never a merge, payment, sign-in or public post. undone marks a reversed choice undone.",
+      "The captain's idea tree; read its guide first. choice records a choice the crew already made alone, for the captain to keep or reverse; never a merge, payment, sign-in or public post.",
+    // The first mate is served this text on every request, so the Idea tree runbook's guide
+    // spells what each action takes and what goes in fields, and `run` refuses what does not
+    // fit by name.
     parameters: Type.Object({
       action: stringEnum(ACTIONS),
-      row: Type.Optional(Type.String({ description: "A row id" })),
-      outline: Type.Optional(Type.String({ description: "add: one row a line" })),
-      title: Type.Optional(Type.String()),
-      owner: Type.Optional(Type.String()),
-      source: Type.Optional(Type.String()),
-      options: Type.Optional(Type.Array(Type.String())),
-      cut: Type.Optional(stringEnum(["cut", "back"])),
-      what: Type.Optional(Type.String()),
-      why: Type.Optional(Type.String()),
-      undo: Type.Optional(stringEnum(UNDO)),
-      reach: Type.Optional(stringEnum(REACH)),
-      kind: Type.Optional(stringEnum(CHOICE_KINDS)),
-      task: Type.Optional(Type.String()),
-      choice: Type.Optional(Type.String({ description: "undone: a choice id" })),
+      row: Type.Optional(Type.String()),
+      outline: Type.Optional(Type.String()),
+      fields: Type.Optional(Type.Object({}, { additionalProperties: true })),
+      choice: Type.Optional(Type.String()),
     }),
     run: (params) => {
       const answer = run(delegate, params as Params);
@@ -93,6 +93,14 @@ export function createIdeaTreeTool(delegate: IdeaTreeDelegate | undefined) {
       return { text: answer.text };
     },
   });
+}
+
+/** An action's fields, or the refusal naming each one that does not fit. */
+function read<T>(schema: z.ZodType<T>, fields: unknown = {}): T | string {
+  const parsed = schema.safeParse(fields);
+  return parsed.success
+    ? parsed.data
+    : zodRefusal(parsed.error, { input: fields, prefix: "fields", root: "fields" });
 }
 
 function run(delegate: IdeaTreeDelegate | undefined, params: Params): TreeAnswer {
@@ -114,35 +122,23 @@ function run(delegate: IdeaTreeDelegate | undefined, params: Params): TreeAnswer
       return addRows(slice, params.row, params.outline, delegate.newId);
     case "set": {
       if (!params.row) return { ok: false, text: "set needs row: the id of the row to edit." };
-      const patch: RowPatch = {
-        ...(params.title !== undefined ? { title: params.title } : {}),
-        ...(params.owner !== undefined ? { owner: params.owner } : {}),
-        ...(params.source !== undefined ? { source: params.source } : {}),
-        ...(params.options !== undefined ? { options: params.options } : {}),
-        ...(params.cut !== undefined ? { cut: params.cut } : {}),
-      };
+      const patch = read(SET_FIELDS, params.fields);
+      if (typeof patch === "string") return { ok: false, text: patch };
       if (Object.keys(patch).length === 0) {
         return {
           ok: false,
-          text: "set needs something to change: title, owner, source, options or cut.",
+          text: "set needs something to change in fields: title, owner, source, options or cut.",
         };
       }
       return setRow(slice, params.row, patch);
     }
     case "choice": {
-      const { row, what, why, undo, reach, kind } = params;
-      if (!row || !what || !why || !undo || !reach || !kind) {
-        return {
-          ok: false,
-          text: "choice needs row, what, why, undo (easy, medium or hard), reach (you, contributors or everyone) and kind.",
-        };
+      if (!params.row) {
+        return { ok: false, text: "choice needs row: the id of the row the choice serves." };
       }
-      return recordChoice(
-        slice,
-        { row, what, why, undo, reach, kind, ...(params.task ? { task: params.task } : {}) },
-        delegate.newId,
-        delegate.now(),
-      );
+      const choice = read(CHOICE_FIELDS, params.fields);
+      if (typeof choice === "string") return { ok: false, text: choice };
+      return recordChoice(slice, { row: params.row, ...choice }, delegate.newId, delegate.now());
     }
     case "undone":
       if (!params.choice) {

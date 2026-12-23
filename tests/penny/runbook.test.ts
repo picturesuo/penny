@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { IDEA_TREE_RUNBOOK } from "../../penny/tree/ideaTree";
+import { CHOICE_KINDS, IDEA_TREE_RUNBOOK } from "../../penny/tree/ideaTree";
+import { REACH, UNDO } from "../../resources/runbooks/penny-tree/panel/model";
 import { Runbooks } from "../../src/core/runbooks/runbooks";
 import { openInMemoryDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
@@ -31,6 +32,9 @@ const CREW = "name each choice you made without asking that someone could want r
 const HOLDS =
   "a merge, a payment, a sign-in and a public post are never such choices, and each keeps the card and the consent it has now";
 
+const oneOf = (values: readonly string[]) =>
+  `${values.slice(0, -1).join(", ")} or ${values.at(-1)}`;
+
 describe("the Idea tree runbook", () => {
   it("is on in a fresh install and tells the first mate when to read its guide", () => {
     const fresh = books(true);
@@ -47,6 +51,21 @@ describe("the Idea tree runbook", () => {
       "question every requirement, delete every part or process you can, simplify what is left, speed up the cycle, automate last",
       "When under 10% of what was cut in a branch came back, too little was cut: propose more cuts, and never hold work on it.",
       "A merge, a payment, a sign-in and a public post are never choices",
+    ]) {
+      expect(guide).toContain(rule);
+    }
+  });
+
+  // docs/orchestrator-contract.md, "The fixed-context budget": a rule taken out of a tool's text is
+  // still said in one home. The idea_tree tool serves its fields open, so the guide spells them.
+  it("says in its guide what each idea_tree action does and which fields it takes", () => {
+    const guide = books(true).firstmateGuide(IDEA_TREE_RUNBOOK).text;
+    for (const rule of [
+      "read answers the outline with row ids; with row, only that row's branch.",
+      "add writes an outline's rows under row, from outline.",
+      "set edits one row, named by row; fields holds what changes: title, owner, source, options (a list) or cut (cut, or back to add it back).",
+      `fields holds what, why, undo (${oneOf(UNDO)}), reach (${oneOf(REACH)}), kind (${oneOf(CHOICE_KINDS)}) and task, the task that made it.`,
+      "undone marks a reversed choice undone; choice is its id.",
     ]) {
       expect(guide).toContain(rule);
     }
