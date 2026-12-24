@@ -13,6 +13,16 @@
       },
       "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
       "provenance": { "origin": "change" }
+    },
+    {
+      "id": "idea-tree-android-blank",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "The idea tree shows on an Android phone",
+      "body": "On an Android phone the idea tree opened as an empty card with only its title. Its rows now show there.",
+      "noPicture": "The touch buttons' own picture shows the card an Android phone now draws; before, the card held only its title.",
+      "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
+      "provenance": { "origin": "change" }
     }
   ],
   "exclusions": []
