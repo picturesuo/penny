@@ -38,7 +38,10 @@ export const PLANNER = {
 } as const;
 
 /** The owner and source the first mate gives the need it has a reason for. */
-export const WEEK_REASON = { owner: "Dana", source: "interview, Dec 3" } as const;
+export const WEEK_REASON = {
+  owner: "Dana",
+  source: "interview, Dec 3: I plan on paper, because no screen shows me the whole week",
+} as const;
 
 export const PLANNER_OUTLINE = [
   `World: ${PLANNER.world}`,

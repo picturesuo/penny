@@ -1382,4 +1382,5 @@ The idea tree (`docs/idea-tree.md`) is kept in the panel store, `plugin_kv`, und
 They are new keys in a table every build has, so no migration adds them, and turning the runbook off or on leaves them in place.
 A build without the idea tree never reads them, and a row or choice whose value does not parse is left out of the tree and kept as saved.
 A row whose parent is gone is not drawn and is not deleted.
+A source holds 120 characters; a build from when it held 40 shows the first 40 of a longer one, and shortens the saved one only if it writes that row.
 The format revision therefore stays at 1.

@@ -4,6 +4,7 @@ import {
   choiceOf,
   choiceValue,
   lastOrder,
+  NAME_MAX,
   OPTIONS_MAX,
   type Reach,
   ROW_PREFIX,
@@ -11,7 +12,6 @@ import {
   ranked,
   rowOf,
   rowValue,
-  SOURCE_MAX,
   TITLE_MAX,
   TOP_KEY,
   type Tree,
@@ -25,7 +25,7 @@ import {
   whyMissing,
 } from "../../resources/runbooks/penny-tree/panel/model";
 import type { StoreSlice } from "../../src/core/personal/personalStore";
-import { levelName, outlineLine, parseOutline } from "./outline";
+import { levelName, outlineLine, parseOutline, tooLong } from "./outline";
 
 /**
  * What the first mate may do to the idea tree (docs/idea-tree.md, "What the
@@ -228,22 +228,16 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
       `That title is ${title.length} characters: keep it to ${TITLE_MAX}, and break the rest into rows under it.`,
     );
   }
-  for (const [name, value] of [
-    ["owner", patch.owner],
-    ["source", patch.source],
-  ] as const) {
-    if (value !== undefined && value.trim().length > SOURCE_MAX) {
-      return refuse(`That ${name} is longer than ${SOURCE_MAX} characters: name it shortly.`);
-    }
-  }
+  const long = tooLong(patch.owner?.trim(), patch.source?.trim());
+  if (long) return refuse(`That ${long}`);
   const options = patch.options?.map((option) => option.trim()).filter(Boolean);
   if (options && options.length > OPTIONS_MAX) {
     return refuse(`A row holds ${OPTIONS_MAX} options at most; ${options.length} were sent.`);
   }
-  const long = options?.find((option) => option.length > TYPED_TITLE_MAX);
-  if (long) {
+  const longOption = options?.find((option) => option.length > TYPED_TITLE_MAX);
+  if (longOption) {
     return refuse(
-      `An option is one line of at most ${TYPED_TITLE_MAX} characters, and "${long.slice(0, 30)}..." is ${long.length}.`,
+      `An option is one line of at most ${TYPED_TITLE_MAX} characters, and "${longOption.slice(0, 30)}..." is ${longOption.length}.`,
     );
   }
   if (patch.cut && row.id === tree.top?.id) {
@@ -335,7 +329,7 @@ export function recordChoice(
   const taken = new Set(choices.map((choice) => choice.id));
   let id = newId();
   while (taken.has(id)) id = newId();
-  const task = input.task?.trim().slice(0, SOURCE_MAX);
+  const task = input.task?.trim().slice(0, NAME_MAX);
   const choice: Choice = {
     id,
     row: input.row,

@@ -386,6 +386,19 @@
   border-block-start: 1px solid var(--line-1);
 }
 
+/* The row above cuts its owner and source to one line; here they wrap, whole. */
+.fm-penny-tree-reason {
+  flex: 1 0 100%;
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+.fm-penny-tree-reason span {
+  color: var(--warn);
+}
+
 .fm-penny-tree button.fm-penny-tree-option {
   display: flex;
   align-items: center;

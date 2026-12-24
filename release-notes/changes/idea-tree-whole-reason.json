@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "idea-tree-whole-reason",
+      "kind": "improvement",
+      "area": "firstmate",
+      "title": "Read the whole reason behind each need in the idea tree",
+      "body": "Select a row in the idea tree and a line above its options shows who asked for it, where they said it and why, in full. Rows stay one line each. The reason now has room for 120 characters instead of 40, so it keeps the person's own words. Reasons saved earlier stay as they are.",
+      "picture": {
+        "dark": "idea-tree-whole-reason-dark.webp",
+        "light": "idea-tree-whole-reason-light.webp",
+        "alt": "The idea tree of a food pantry app with the need Counting the stock takes five minutes at most selected: its row stays one line, and a line above Ask for five options reads Marcus, Elm Street volunteer, phone call of Dec 9: any longer and nobody will do it"
+      },
+      "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
