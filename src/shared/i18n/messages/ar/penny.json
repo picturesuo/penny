@@ -15,7 +15,9 @@
   "pennyPanelLevelSecret": "السر",
   "pennyPanelLevelWho": "لمن",
   "pennyPanelLevelWorld": "العالم",
+  "pennyPanelNewIdea": "فكرة جديدة",
   "pennyPanelNext": "التالي",
+  "pennyPanelNoProject": "بلا مشروع",
   "pennyPanelNotSaved": "لم يُحفظ",
   "pennyPanelPercent": "{percent}%",
   "pennyPanelReachContributors": "المساهمون",
@@ -29,6 +31,7 @@
   "pennyPanelStepQuestion": "مساءلة",
   "pennyPanelStepSimplify": "تبسيط",
   "pennyPanelStepSpeedUp": "تسريع",
+  "pennyPanelSwitchTree": "تبديل الشجرة، الحالية {name}",
   "pennyPanelTell": "أخبر Penny بفكرة",
   "pennyPanelTitle": "شجرة الأفكار",
   "pennyPanelToTriage": {

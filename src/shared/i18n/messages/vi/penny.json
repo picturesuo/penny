@@ -15,7 +15,9 @@
   "pennyPanelLevelSecret": "Bí mật",
   "pennyPanelLevelWho": "Ai",
   "pennyPanelLevelWorld": "Thế giới",
+  "pennyPanelNewIdea": "ý tưởng mới",
   "pennyPanelNext": "tiếp theo",
+  "pennyPanelNoProject": "chưa có dự án",
   "pennyPanelNotSaved": "chưa lưu",
   "pennyPanelPercent": "{percent}%",
   "pennyPanelReachContributors": "người đóng góp",
@@ -29,6 +31,7 @@
   "pennyPanelStepQuestion": "Chất vấn",
   "pennyPanelStepSimplify": "Đơn giản hóa",
   "pennyPanelStepSpeedUp": "Tăng tốc",
+  "pennyPanelSwitchTree": "Đổi cây, hiện là {name}",
   "pennyPanelTell": "Cho Penny biết một ý tưởng",
   "pennyPanelTitle": "Cây ý tưởng",
   "pennyPanelToTriage": {

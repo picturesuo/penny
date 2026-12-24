@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "idea-trees-per-project",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Each project has its own idea tree",
+      "body": "Give every project a tree of its own, and one to an idea that has no project yet. The idea tree's top line now starts with the project whose tree you see. Press P, or tap that name on a touch screen, to list the trees one line each with what waits in every one, then Enter or a tap opens it. Pick a project with no tree and the next idea you type starts it. Explain an idea to the first mate and it writes to the tree of the project you mean. The tree you have now keeps its rows and review colors.",
+      "picture": {
+        "dark": "idea-trees-per-project-dark.webp",
+        "light": "idea-trees-per-project-light.webp",
+        "alt": "The idea tree card listing its trees, one line each: the bakery project's tree, a week planner with no project and 3 choices to triage, and a line to start a new idea for the florist project"
+      },
+      "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

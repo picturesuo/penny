@@ -39,6 +39,11 @@ export function treePanel(page: Page): Locator {
   return page.locator(`[data-side-panel="${IDEA_TREE_PANEL}"]`);
 }
 
+/** What that row says, in the panel's own page. */
+export function railRow(page: Page): Locator {
+  return drawnFrame(page, `[data-side-panel="${IDEA_TREE_PANEL}"] iframe`).locator("body");
+}
+
 export function treePage(page: Page): FrameLocator {
   return drawnFrame(page, `${SHOWN_ENTRY} ${cardSelector} iframe`);
 }
@@ -91,6 +96,43 @@ export function focusHead(page: Page): Locator {
 
 /** The rank badges of the choices that hang on the row at the top of the view. */
 export const headBadges = (page: Page) => focusHead(page).locator("[data-penny-badge]");
+
+/** The top line's press that names the tree shown and lists the others. */
+export function switchButton(page: Page): Locator {
+  return tree(page).locator("[data-penny-switch]");
+}
+
+/** The list of trees, in the rows' place while it is up. */
+export function treeList(page: Page): Locator {
+  return tree(page).locator("[data-penny-list]");
+}
+
+/** The lines of the list of trees; one with no tree yet holds a new idea's words for a title. */
+export function treeSlots(page: Page): Locator {
+  return treeList(page).locator("[data-penny-slot]");
+}
+
+/** A line of the list of trees by its project's name and its title. */
+export function treeSlot(page: Page, owner: string, title: string): Locator {
+  const inside = treePage(page);
+  return treeSlots(page)
+    .filter({ has: inside.locator("[data-penny-owner]", { hasText: owner }) })
+    .filter({ has: inside.locator("[data-penny-title]", { hasText: title }) });
+}
+
+/** Each line of the list of trees as its project's name and its title, top down. */
+export function slotWords(page: Page): Promise<string[][]> {
+  return treeSlots(page).evaluateAll((drawn) =>
+    drawn.map((slot) =>
+      ["[data-penny-owner]", "[data-penny-title]"].map(
+        (part) => slot.querySelector(part)?.textContent ?? "",
+      ),
+    ),
+  );
+}
+
+/** How many choices wait in a listed tree. */
+export const slotCount = (slot: Locator) => slot.locator("[data-penny-count]");
 
 export function crumbs(page: Page): Locator {
   return tree(page).locator("[data-penny-crumb]");

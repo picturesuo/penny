@@ -64,7 +64,7 @@ export function tooLong(owner = "", source = ""): string | null {
  * Reads an outline whose top rows hang under a row of `parentLevel`, or are
  * the tree's one World row when it is null. A row with no level takes the
  * next level down; a row that names one must name that same level, so a tree
- * never skips from a need to a piece.
+ * never skips from a need to a piece. A World row always names its level.
  */
 export function parseOutline(source: string, parentLevel: Level | null): OutlineResult {
   const rows: OutlineRow[] = [];
@@ -93,7 +93,9 @@ export function parseOutline(source: string, parentLevel: Level | null): Outline
     const above = depth === 0 ? parentLevel : (levels[depth - 1] ?? null);
     const expected = above === null ? "world" : childLevel(above);
     const level = named ? levelOf(named) : expected;
-    if (level !== expected) {
+    // A World row starts a tree of its own, so it is always named: an outline
+    // sent without the row it belongs under never starts one by accident.
+    if (level !== expected || (above === null && !named)) {
       return {
         error:
           above === null

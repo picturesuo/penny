@@ -4102,7 +4102,9 @@
     <string name="pennyPanelLevelSecret">Секрет</string>
     <string name="pennyPanelLevelWho">Кто</string>
     <string name="pennyPanelLevelWorld">Мир</string>
+    <string name="pennyPanelNewIdea">новая идея</string>
     <string name="pennyPanelNext">далее</string>
+    <string name="pennyPanelNoProject">без проекта</string>
     <string name="pennyPanelNotSaved">не сохранено</string>
     <string name="pennyPanelPercent">%1$s %%</string>
     <string name="pennyPanelReachContributors">участники</string>
@@ -4116,6 +4118,7 @@
     <string name="pennyPanelStepQuestion">Усомниться</string>
     <string name="pennyPanelStepSimplify">Упростить</string>
     <string name="pennyPanelStepSpeedUp">Ускорить</string>
+    <string name="pennyPanelSwitchTree">Сменить дерево, сейчас %1$s</string>
     <string name="pennyPanelTell">Поделитесь идеей с Penny</string>
     <string name="pennyPanelTitle">Дерево идей</string>
     <plurals name="pennyPanelToTriage">

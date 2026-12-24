@@ -10,7 +10,9 @@ import {
   CHOICE_KINDS,
   IDEA_TREE_PANEL,
   IDEA_TREE_RUNBOOK,
+  type KeyedProject,
   markUndone,
+  namedProject,
   readTree,
   recordChoice,
   setRow,
@@ -28,28 +30,42 @@ export type IdeaTreeDelegate = {
   isOn: () => boolean;
   newId: () => string;
   now: () => number;
+  /** Every project of the captain's, for the one a call names. */
+  projects: () => readonly KeyedProject[];
   /** Called after a write that changed the tree. */
   wrote?: () => void;
 };
 
+type SavedProject = Omit<KeyedProject, "archived"> & { kind: string; archivedAt: number | null };
+
 export function ideaTreeDelegate(
   store: { forExtension(id: string): StoreSlice },
   runbooks: { isOn(id: string): boolean },
+  projects: { list(): readonly SavedProject[] },
 ): IdeaTreeDelegate {
   return {
     slice: () => store.forExtension(IDEA_TREE_PANEL),
     isOn: () => runbooks.isOn(IDEA_TREE_RUNBOOK),
     newId: () => randomUUID().slice(0, 8),
     now: Date.now,
+    projects: () =>
+      projects
+        .list()
+        .filter((project) => project.kind !== "scratch")
+        .map(({ id, key, name, archivedAt }) => ({ id, key, name, archived: archivedAt !== null })),
   };
 }
 
 type Params = { action?: string; fields?: unknown };
 
 /** What each action takes in `fields`, as the guide spells it. */
-const READ = z.strictObject({ row: z.string().optional() });
+const READ = z.strictObject({ row: z.string().optional(), project: z.string().optional() });
 
-const ADD = z.strictObject({ row: z.string().optional(), outline: z.string() });
+const ADD = z.strictObject({
+  row: z.string().optional(),
+  project: z.string().optional(),
+  outline: z.string(),
+});
 
 const SET = z.strictObject({
   row: z.string(),
@@ -58,6 +74,7 @@ const SET = z.strictObject({
   source: z.string().optional(),
   options: z.array(z.string()).optional(),
   cut: z.enum(["cut", "back"]).optional(),
+  project: z.string().optional(),
 });
 
 const CHOICE = z.strictObject({
@@ -101,6 +118,11 @@ function read<T>(schema: z.ZodType<T>, fields: unknown = {}): T | string {
     : zodRefusal(parsed.error, { input: fields, prefix: "fields", root: "fields" });
 }
 
+const ROW_OR_PROJECT: TreeAnswer = {
+  ok: false,
+  text: "fields takes row or project, not both: a row already names its tree.",
+};
+
 function run(delegate: IdeaTreeDelegate | undefined, params: Params): TreeAnswer {
   if (!delegate) return { ok: false, text: "The idea tree is not connected." };
   if (!delegate.isOn()) {
@@ -110,28 +132,38 @@ function run(delegate: IdeaTreeDelegate | undefined, params: Params): TreeAnswer
     };
   }
   const slice = delegate.slice();
+  const projects = delegate.projects();
+  const named = (name?: string) => (name === undefined ? undefined : namedProject(projects, name));
   switch (params.action) {
     case "read": {
       const fields = read(READ, params.fields);
       if (typeof fields === "string") return { ok: false, text: fields };
-      return readTree(slice, fields.row);
+      if (fields.row && fields.project) return ROW_OR_PROJECT;
+      const project = named(fields.project);
+      if (project && "ok" in project) return project;
+      return readTree(slice, fields.row, { ...(project ? { project } : {}), projects });
     }
     case "add": {
       const fields = read(ADD, params.fields);
       if (typeof fields === "string") return { ok: false, text: fields };
-      return addRows(slice, fields.row, fields.outline, delegate.newId);
+      if (fields.row && fields.project) return ROW_OR_PROJECT;
+      const project = named(fields.project);
+      if (project && "ok" in project) return project;
+      return addRows(slice, fields.row, fields.outline, delegate.newId, project);
     }
     case "set": {
       const fields = read(SET, params.fields);
       if (typeof fields === "string") return { ok: false, text: fields };
-      const { row, ...patch } = fields;
-      if (Object.keys(patch).length === 0) {
+      const { row, project: name, ...patch } = fields;
+      if (name === undefined && Object.keys(patch).length === 0) {
         return {
           ok: false,
-          text: "set needs something to change in fields: title, owner, source, options or cut.",
+          text: "set needs something to change in fields: title, owner, source, options, cut or project.",
         };
       }
-      return setRow(slice, row, patch);
+      const project = name?.trim() === "" ? null : named(name);
+      if (project && "ok" in project) return project;
+      return setRow(slice, row, { ...patch, ...(project === undefined ? {} : { project }) });
     }
     case "choice": {
       const fields = read(CHOICE, params.fields);

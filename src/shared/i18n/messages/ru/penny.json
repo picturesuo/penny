@@ -15,7 +15,9 @@
   "pennyPanelLevelSecret": "Секрет",
   "pennyPanelLevelWho": "Кто",
   "pennyPanelLevelWorld": "Мир",
+  "pennyPanelNewIdea": "новая идея",
   "pennyPanelNext": "далее",
+  "pennyPanelNoProject": "без проекта",
   "pennyPanelNotSaved": "не сохранено",
   "pennyPanelPercent": "{percent} %",
   "pennyPanelReachContributors": "участники",
@@ -29,6 +31,7 @@
   "pennyPanelStepQuestion": "Усомниться",
   "pennyPanelStepSimplify": "Упростить",
   "pennyPanelStepSpeedUp": "Ускорить",
+  "pennyPanelSwitchTree": "Сменить дерево, сейчас {name}",
   "pennyPanelTell": "Поделитесь идеей с Penny",
   "pennyPanelTitle": "Дерево идей",
   "pennyPanelToTriage": {

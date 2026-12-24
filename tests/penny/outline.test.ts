@@ -80,6 +80,10 @@ describe("the idea tree's outline", () => {
       error:
         "Line 1 is the top row, which is the World row: one line saying the change the idea makes in the world.",
     });
+    expect(parseOutline("Ideas die between steps", null)).toEqual({
+      error:
+        "Line 1 is the top row, which is the World row: one line saying the change the idea makes in the world.",
+    });
     expect(parseOutline("World: One\nWorld: Two", null)).toEqual({
       error: "Line 2 is a second top row: a tree has one World row.",
     });

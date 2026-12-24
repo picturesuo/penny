@@ -22,8 +22,11 @@ import {
   isOpen,
   type Level,
   lastAnswered,
+  lastWorld,
   meterOf,
+  NEW_SLOT,
   nextChoice,
+  type Project,
   pathTo,
   ROW_PREFIX,
   type Row,
@@ -31,9 +34,12 @@ import {
   restoredRow,
   reversedRow,
   rowValue,
+  type Slot,
+  slotsOf,
   stepsAfterPress,
   stepsOf,
   TOP_KEY,
+  type Tree,
   TYPED_TITLE_MAX,
   treeOf,
   under,
@@ -42,6 +48,7 @@ import {
   viewOf,
   visible,
   whyMissing,
+  worldOf,
 } from "../model";
 import styles from "../panel.css";
 import { type Saved, useSaved, type Write } from "../saved";
@@ -51,7 +58,9 @@ import { type Saved, useSaved, type Write } from "../saved";
  * One line a row, the branch the captain focused on at the top, the five
  * steps and the add-back meter of that branch above its rows, the selected
  * row's whole reason and five options under them and one field to type an
- * idea. A choice the crew made alone hangs on its row as a numbered badge and
+ * idea. P, or a press on the project's name on the top line, puts the list of
+ * trees in the rows' place, one line a tree, and a pick there opens one.
+ * A choice the crew made alone hangs on its row as a numbered badge and
  * opens under it.
  * On a touch screen the selected row's cut and review marks are buttons
  * before its options; anywhere else D and W alone do them.
@@ -109,6 +118,13 @@ function keptOf(value: unknown): Kept | null {
   };
 }
 
+/** The saved place, while it is in the tree a card opens on, or that tree's World row. */
+function placeIn(tree: Tree, saved: View): View {
+  return tree.top && worldOf(tree, saved.focus)?.id !== tree.top.id
+    ? { ...saved, focus: tree.top.id, sel: null }
+    : saved;
+}
+
 function newId(): string {
   return crypto.randomUUID().slice(0, 8);
 }
@@ -129,7 +145,11 @@ function wholeReason(row: Row): { from: string; missing: boolean } | null {
   return from || missing ? { from, missing } : null;
 }
 
+/** What stands in the name column of the list of trees, and before the counts of the top line. */
+const ownerOf = (slot: Slot | undefined) => slot?.project?.name ?? m.pennyPanelNoProject();
+
 const SAY_ID = "fm-penny-tree-say";
+const idField = () => document.getElementById(SAY_ID);
 const rowDomId = (id: string) => `fm-penny-row-${id}`;
 
 /** Any touch screen, so a laptop that has one beside its keys and pointer counts too. */
@@ -162,6 +182,9 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   const [view, setView] = useState<View | null>(born?.view ?? null);
   const [open, setOpen] = useState<string | null>(born?.open ?? null);
   const [waiting, setWaiting] = useState(0);
+  const [projects, setProjects] = useState<Project[]>([]);
+  /** The slot selected in the list of trees; null while a tree is drawn. */
+  const [at, setAt] = useState<string | null>(null);
   const [idea, setIdea] = useState("");
   const touch = useSyncExternalStore(onTouchChange, hasTouch);
   const rowsRef = useRef<HTMLDivElement>(null);
@@ -170,17 +193,23 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
 
   useEffect(
     () =>
-      reads.subscribe("tasks.board", { closed: false }, (board) =>
-        setWaiting(board.projects.reduce((sum, project) => sum + project.counts.waitingOnYou, 0)),
-      ),
+      reads.subscribe("tasks.board", { closed: false }, (board) => {
+        setWaiting(board.projects.reduce((sum, project) => sum + project.counts.waitingOnYou, 0));
+        // Scratch, the one with no repository, holds loose tasks and is no project of its own.
+        const next = board.projects
+          .filter((project) => project.repo !== null)
+          .map(({ id, name, archived }) => ({ id, name, archived }));
+        // The board is pushed on every task's change; the card draws again only for a project's.
+        setProjects((now) => (JSON.stringify(now) === JSON.stringify(next) ? now : next));
+      }),
     [reads],
   );
 
-  // A card born again starts from the place it kept; a card put up fresh
-  // starts from the place the tree last saved, which the first mate reads
-  // the selected row from.
-  const place = view ?? saved?.view ?? null;
   const tree = useMemo(() => treeOf(saved?.rows ?? [], saved?.top ?? null), [saved]);
+  // A card born again starts from the place it kept; a card put up fresh
+  // starts from the place last saved, which the first mate reads the selected
+  // row from, or at the World row of a tree started since.
+  const place = view ?? (saved ? placeIn(tree, saved.view) : null);
   const flipped = useMemo(() => new Set(place?.flipped ?? []), [place?.flipped]);
   const focusRow = (place?.focus ? tree.byId.get(place.focus) : undefined) ?? tree.top ?? undefined;
   const lines = useMemo(
@@ -192,6 +221,10 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       ? place.sel
       : (lines[0]?.row.id ?? focusRow?.id ?? null);
   const selRow = selId ? tree.byId.get(selId) : undefined;
+  const world = worldOf(tree, focusRow?.id ?? null);
+  const slots = useMemo(() => slotsOf(tree, projects), [tree, projects]);
+  const listing = at !== null;
+  const slot = slots.find((entry) => entry.id === (at ?? world?.id ?? NEW_SLOT));
   const onTop = selRow !== undefined && selRow.id === focusRow?.id;
   // A choice whose row is gone has nowhere to hang, so it is not counted.
   const order = useMemo(
@@ -203,12 +236,23 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   // that row is the top of the view or drawn under it. K and R answer no other.
   const shownChoice =
     openChoice &&
+    !listing &&
     (openChoice.row === focusRow?.id || lines.some((line) => line.row.id === openChoice.row))
       ? openChoice
       : null;
   const undoable = useMemo(() => lastAnswered(saved?.choices ?? []), [saved]);
 
-  const show = (next: View) => setView(next);
+  const show = (next: View) => {
+    setAt(null);
+    setView(next);
+  };
+
+  // An open card stays on its tree when the first mate starts another.
+  const top = tree.top;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: settles once, when the first tree draws
+  useEffect(() => {
+    if (!view && top && place) setView(place);
+  }, [view, top]);
 
   // The place is kept on the card for a page born again, and saved with the
   // tree a moment after it settles, so holding an arrow key writes once.
@@ -218,6 +262,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     card?.keep({ view, open, answered: answered.current });
     const timer = setTimeout(() => {
       void store.set(VIEW_KEY, view).catch(() => {});
+      if (world && world.id !== saved?.top) void store.set(TOP_KEY, world.id).catch(() => {});
     }, 300);
     return () => clearTimeout(timer);
   }, [view, open]);
@@ -230,8 +275,8 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     if (!saved || revision <= answered.current) return;
     answered.current = revision;
     card?.keep({ view: place ?? viewOf(null), open, answered: revision });
-    const hasRows = saved.top !== null;
-    focusWhenAble(() => (hasRows ? rowsRef.current : document.getElementById(SAY_ID)));
+    const hasRows = tree.top !== null;
+    focusWhenAble(() => (hasRows ? rowsRef.current : idField()));
   }, [saved, revision]);
 
   // The list follows the selection wherever the keys take it, and a choice
@@ -248,6 +293,17 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     selected.scrollIntoView({ block: "nearest" });
     stripRef.current?.querySelector("button")?.scrollIntoView({ block: "nearest" });
   }, [selId, focusId]);
+  useLayoutEffect(() => {
+    if (at) document.getElementById(rowDomId(at))?.scrollIntoView({ block: "nearest" });
+  }, [at]);
+  // The list and the tree draw rows of their own, so the keyboard goes along;
+  // an idea being typed keeps it.
+  const listed = useRef(listing);
+  useLayoutEffect(() => {
+    if (listed.current === listing) return;
+    listed.current = listing;
+    if (document.activeElement !== idField()) rowsRef.current?.focus();
+  }, [listing]);
   useLayoutEffect(() => {
     if (!open) return;
     rowsRef.current
@@ -311,6 +367,22 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     show({ ...here(), focus: id, sel: below?.id ?? id });
   };
 
+  // A tree opens; a slot with none yet takes the idea typed next.
+  const choose = (picked: Slot | undefined) => {
+    if (!picked) return;
+    if (picked.world) return focusOn(picked.world.id);
+    setAt(picked.id);
+    idField()?.focus();
+  };
+
+  const switchTree = () => setAt(listing ? null : (slot?.id ?? NEW_SLOT));
+
+  const moveSlot = (by: number) => {
+    const index = slots.findIndex((entry) => entry.id === slot?.id) + by;
+    const next = slots[Math.max(0, Math.min(slots.length - 1, index))];
+    if (next) setAt(next.id);
+  };
+
   // The row at the top of the view stands before the first line, at -1.
   const move = (by: number) => {
     const at = lines.findIndex((line) => line.row.id === selId) + by;
@@ -336,7 +408,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     write([{ ...rest, review: "reviewed" }], [], []);
   };
 
-  const addUnder = (parent: Row, title: string, mine: "picked" | "said") => {
+  const addUnder = (parent: Row, title: string, mine: "picked" | "said", from = here()) => {
     const row: Row = {
       id: newId(),
       parent: parent.id,
@@ -347,7 +419,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       mark: mine,
     };
     write([row], [], []);
-    show(setOpenRow(parent, true));
+    show(setOpenRow(parent, true, from));
   };
 
   const pick = (index: number) => {
@@ -360,18 +432,29 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     const title = idea.trim().slice(0, TYPED_TITLE_MAX);
     if (!title) return;
     setIdea("");
-    if (!selRow) {
-      const id = newId();
-      write(
-        [{ id, parent: null, order: 0, level: "world", title, review: "unreviewed", mark: "said" }],
-        [],
-        [{ key: TOP_KEY, value: id }],
-        id,
+    const parent = listing ? slot?.world : selRow;
+    if (parent) {
+      addUnder(
+        parent,
+        title,
+        "said",
+        listing ? { ...here(), focus: parent.id, sel: parent.id } : here(),
       );
-      show({ focus: id, sel: id, flipped: [] });
       return;
     }
-    addUnder(selRow, title, "said");
+    const id = newId();
+    const started: Row = {
+      id,
+      parent: null,
+      order: lastWorld(tree),
+      level: "world",
+      title,
+      review: "unreviewed",
+      mark: "said",
+      ...(slot?.project ? { project: slot.project.id } : {}),
+    };
+    write([started], [], [{ key: TOP_KEY, value: id }], id);
+    show({ ...here(), focus: id, sel: id });
   };
 
   const openCard = (choice: Choice) => {
@@ -435,7 +518,17 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       return;
     }
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-    const acts = new Map<string, () => void>([
+    const anywhere: [string, () => void][] = [
+      ["n", next],
+      ["u", undo],
+      ["p", switchTree],
+    ];
+    const inList: [string, () => void][] = [
+      ["ArrowDown", () => moveSlot(1)],
+      ["ArrowUp", () => moveSlot(-1)],
+      ["Enter", () => choose(slot)],
+    ];
+    const inTree: [string, () => void][] = [
       ["ArrowDown", () => move(1)],
       ["ArrowUp", () => move(-1)],
       ["ArrowRight", () => selRow && show(setOpenRow(selRow, true))],
@@ -451,16 +544,17 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       ["Backspace", up],
       ["d", cut],
       ["w", review],
-      ["n", next],
       ["k", () => shownChoice && resolve(shownChoice, "kept")],
       ["r", () => shownChoice && resolve(shownChoice, "reversed")],
-      ["u", undo],
-    ]);
-    const act = /^[1-5]$/.test(key) ? () => pick(Number(key) - 1) : acts.get(key);
+    ];
+    const acts = new Map([...anywhere, ...(listing ? inList : inTree)]);
+    const act = !listing && /^[1-5]$/.test(key) ? () => pick(Number(key) - 1) : acts.get(key);
     if (!act) return;
     if (!event.repeat || key.startsWith("Arrow")) act();
     event.preventDefault();
-    if (document.activeElement !== rowsRef.current && rowsRef.current) {
+    // An act that went to the idea field, as a pick of an empty slot does, leaves the keyboard there.
+    const focused = document.activeElement;
+    if (rowsRef.current && focused !== rowsRef.current && focused !== idField()) {
       focusWithRing(rowsRef.current);
     }
   };
@@ -542,48 +636,114 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   const meter = focusRow ? meterOf(tree, focusRow.id) : null;
   const crumbs = focusRow?.parent ? pathTo(tree, focusRow.id) : [];
   const selCut = selRow?.cut === "cut";
+  const owner = ownerOf(slot);
   const options = selRow && !selCut ? (selRow.options ?? []) : [];
   const reason = selRow ? wholeReason(selRow) : null;
+
+  const topLine = (
+    <div className="fm-penny-tree-top" data-penny-top="">
+      {projects.length > 0 || tree.worlds.length > 1 ? (
+        <button
+          type="button"
+          className="fm-penny-tree-topkey fm-penny-tree-switch"
+          data-penny-switch=""
+          aria-expanded={listing}
+          aria-label={m.pennyPanelSwitchTree({ name: owner })}
+          title={m.pennyPanelSwitchTree({ name: owner })}
+          onClick={switchTree}
+        >
+          <kbd>P</kbd> <span>{owner}</span>
+        </button>
+      ) : null}
+      {tree.top ? (
+        <span data-penny-triage={order.length}>
+          {m.pennyPanelToTriage({ count: order.length })}
+        </span>
+      ) : null}
+      {order.length > 0 ? (
+        <button type="button" className="fm-penny-tree-topkey" onClick={next}>
+          <kbd>N</kbd> {m.pennyPanelNext()}
+        </button>
+      ) : null}
+      {undoable ? (
+        <button type="button" className="fm-penny-tree-topkey" data-penny-undo="" onClick={undo}>
+          <kbd>U</kbd> {m.pennyPanelUndoLast()}
+        </button>
+      ) : null}
+      {tree.top ? (
+        <span data-penny-waiting={waiting}>{m.pennyPanelWaitForYou({ count: waiting })}</span>
+      ) : null}
+      {refused ? (
+        <span className="fm-penny-tree-refused" role="status">
+          {m.pennyPanelNotSaved()}
+        </span>
+      ) : null}
+    </div>
+  );
+
+  const list = (
+    <div
+      className="fm-penny-tree-rows fm-penny-tree-list"
+      data-penny-list=""
+      ref={rowsRef}
+      role="listbox"
+      tabIndex={0}
+      aria-label={m.pennyPanelTitle()}
+      aria-activedescendant={slot ? rowDomId(slot.id) : undefined}
+    >
+      {slots.map((entry) => {
+        const count = entry.world
+          ? order.filter((choice) => worldOf(tree, choice.row)?.id === entry.id).length
+          : 0;
+        return (
+          // biome-ignore lint/a11y/useKeyWithClickEvents: the card's own keys move and open it
+          <div
+            key={entry.id}
+            id={rowDomId(entry.id)}
+            className="fm-penny-tree-row"
+            role="option"
+            tabIndex={-1}
+            aria-selected={entry.id === slot?.id}
+            data-penny-slot={entry.id}
+            data-review={entry.world?.review}
+            data-selected={entry.id === slot?.id ? "" : undefined}
+            onClick={() => choose(entry)}
+          >
+            <span className="fm-penny-tree-owner" data-penny-owner="">
+              {ownerOf(entry)}
+            </span>
+            <span className="fm-penny-tree-what">
+              <span className="fm-penny-tree-title" data-penny-title="">
+                {entry.world?.title ?? m.pennyPanelNewIdea()}
+              </span>
+              {count > 0 ? (
+                <span className="fm-penny-tree-source" data-penny-count={count} data-kind="note">
+                  {m.pennyPanelToTriage({ count })}
+                </span>
+              ) : null}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: the card's keys are heard from wherever its focus is
     <div
       className="fm-penny-tree"
       data-penny-tree=""
-      data-empty={focusRow ? undefined : ""}
+      data-empty={focusRow || listing ? undefined : ""}
       data-touch={touch ? "" : undefined}
       onKeyDown={onKey}
       style={{ "--penny-level-chars": LEVEL_CHARS() } as CSSProperties}
     >
       <style>{styles}</style>
-      {focusRow ? (
+      {topLine}
+      {listing ? (
+        list
+      ) : focusRow ? (
         <>
-          <div className="fm-penny-tree-top" data-penny-top="">
-            <span data-penny-triage={order.length}>
-              {m.pennyPanelToTriage({ count: order.length })}
-            </span>
-            {order.length > 0 ? (
-              <button type="button" className="fm-penny-tree-topkey" onClick={next}>
-                <kbd>N</kbd> {m.pennyPanelNext()}
-              </button>
-            ) : null}
-            {undoable ? (
-              <button
-                type="button"
-                className="fm-penny-tree-topkey"
-                data-penny-undo=""
-                onClick={undo}
-              >
-                <kbd>U</kbd> {m.pennyPanelUndoLast()}
-              </button>
-            ) : null}
-            <span data-penny-waiting={waiting}>{m.pennyPanelWaitForYou({ count: waiting })}</span>
-            {refused ? (
-              <span className="fm-penny-tree-refused" role="status">
-                {m.pennyPanelNotSaved()}
-              </span>
-            ) : null}
-          </div>
           {crumbs.length > 0 ? (
             <nav className="fm-penny-tree-crumbs" aria-label={m.pennyPanelCrumbs()}>
               {crumbs.map((row) => (

@@ -3319,7 +3319,9 @@
 "pennyPanelLevelSecret" = "السر";
 "pennyPanelLevelWho" = "لمن";
 "pennyPanelLevelWorld" = "العالم";
+"pennyPanelNewIdea" = "فكرة جديدة";
 "pennyPanelNext" = "التالي";
+"pennyPanelNoProject" = "بلا مشروع";
 "pennyPanelNotSaved" = "لم يُحفظ";
 "pennyPanelPercent" = "%1$@%%";
 "pennyPanelReachContributors" = "المساهمون";
@@ -3333,6 +3335,7 @@
 "pennyPanelStepQuestion" = "مساءلة";
 "pennyPanelStepSimplify" = "تبسيط";
 "pennyPanelStepSpeedUp" = "تسريع";
+"pennyPanelSwitchTree" = "تبديل الشجرة، الحالية %1$@";
 "pennyPanelTell" = "أخبر Penny بفكرة";
 "pennyPanelTitle" = "شجرة الأفكار";
 "pennyPanelUndoEasy" = "سهل";

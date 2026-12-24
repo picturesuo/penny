@@ -3319,7 +3319,9 @@
 "pennyPanelLevelSecret" = "Secret";
 "pennyPanelLevelWho" = "Who";
 "pennyPanelLevelWorld" = "World";
+"pennyPanelNewIdea" = "new idea";
 "pennyPanelNext" = "next";
+"pennyPanelNoProject" = "no project";
 "pennyPanelNotSaved" = "not saved";
 "pennyPanelPercent" = "%1$@%%";
 "pennyPanelReachContributors" = "contributors";
@@ -3333,6 +3335,7 @@
 "pennyPanelStepQuestion" = "Question";
 "pennyPanelStepSimplify" = "Simplify";
 "pennyPanelStepSpeedUp" = "Speed up";
+"pennyPanelSwitchTree" = "Switch tree, now %1$@";
 "pennyPanelTell" = "Tell Penny an idea";
 "pennyPanelTitle" = "Idea tree";
 "pennyPanelUndoEasy" = "easy";

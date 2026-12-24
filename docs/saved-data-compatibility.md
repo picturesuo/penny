@@ -1385,10 +1385,12 @@ The format revision stays at 1.
 
 ## The idea tree
 
-The idea tree (`docs/idea-tree.md`) is kept in the panel store, `plugin_kv`, under the id `penny-tree-panel`: `top` names the World row, each row is `row:<id>`, each choice the crew made alone is `choice:<id>`, and `view` holds the focused and selected rows.
+The idea tree (`docs/idea-tree.md`) is kept in the panel store, `plugin_kv`, under the id `penny-tree-panel`: `top` names the World row of the tree a card opens on, each row is `row:<id>`, each choice the crew made alone is `choice:<id>`, and `view` holds the focused and selected rows.
 They are new keys in a table every build has, so no migration adds them, and turning the runbook off or on leaves them in place.
 A build without the idea tree never reads them, and a row or choice whose value does not parse is left out of the tree and kept as saved.
 A row whose parent is gone is not drawn and is not deleted.
+Every row saved with no parent at the World level is a tree, and `project` on it is the id of the project the tree belongs to; a World row saved before there was more than one tree has none and reads as a tree with no project, its rows and review marks as they were.
+A build from before then draws the tree `top` names and leaves the others as saved; it takes `project` off a World row only if it writes that row, and the tree then has no project.
 A source holds 120 characters; a build from when it held 40 shows the first 40 of a longer one, and shortens the saved one only if it writes that row.
 The format revision therefore stays at 1.
 

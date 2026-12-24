@@ -3712,7 +3712,9 @@
     <string name="pennyPanelLevelSecret">秘密</string>
     <string name="pennyPanelLevelWho">为谁</string>
     <string name="pennyPanelLevelWorld">世界</string>
+    <string name="pennyPanelNewIdea">新想法</string>
     <string name="pennyPanelNext">下一个</string>
+    <string name="pennyPanelNoProject">无项目</string>
     <string name="pennyPanelNotSaved">未保存</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">贡献者</string>
@@ -3726,6 +3728,7 @@
     <string name="pennyPanelStepQuestion">质疑</string>
     <string name="pennyPanelStepSimplify">简化</string>
     <string name="pennyPanelStepSpeedUp">加速</string>
+    <string name="pennyPanelSwitchTree">切换想法树，当前为 %1$s</string>
     <string name="pennyPanelTell">告诉 Penny 一个想法</string>
     <string name="pennyPanelTitle">想法树</string>
     <plurals name="pennyPanelToTriage">

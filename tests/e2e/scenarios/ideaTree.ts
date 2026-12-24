@@ -156,3 +156,29 @@ export const ideaTree: Scenario =
     ];
     return { calls };
   };
+
+/** The mock first mate told about another project's idea: it starts that project's own tree by its name. */
+export const BAKERY_PROMPT_MARKER = "the bakery app takes orders the night before";
+
+export const BAKERY = {
+  project: "bakery",
+  world: "Fresh bread is ready when the shop opens",
+  secret: "Bakers guess tomorrow's orders",
+} as const;
+
+export const bakeryTree: Scenario =
+  () =>
+  ({ isFirstmate, wantsStream, latestUserTail, body }) => {
+    if (!isFirstmate || !wantsStream) return undefined;
+    if (!latestUserTail.includes(BAKERY_PROMPT_MARKER)) return undefined;
+    if (sinceLastUser(body).results.length > 0) return { text: MOCK_FM_DONE_TEXT };
+    const outline = `World: ${BAKERY.world}\n  Secret: ${BAKERY.secret}`;
+    return {
+      calls: [
+        {
+          name: "idea_tree",
+          args: { action: "add", fields: { project: BAKERY.project, outline } },
+        },
+      ],
+    };
+  };

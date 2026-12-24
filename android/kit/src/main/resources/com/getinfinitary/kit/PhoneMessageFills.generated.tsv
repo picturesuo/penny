@@ -3448,7 +3448,9 @@ pennyPanelLevelPiece
 pennyPanelLevelSecret		
 pennyPanelLevelWho		
 pennyPanelLevelWorld		
+pennyPanelNewIdea		
 pennyPanelNext		
+pennyPanelNoProject		
 pennyPanelNotSaved		
 pennyPanelPercent	percent	
 pennyPanelReachContributors		
@@ -3462,6 +3464,7 @@ pennyPanelStepDelete
 pennyPanelStepQuestion		
 pennyPanelStepSimplify		
 pennyPanelStepSpeedUp		
+pennyPanelSwitchTree	name	
 pennyPanelTell		
 pennyPanelTitle		
 pennyPanelToTriage	count	count

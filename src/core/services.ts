@@ -1328,7 +1328,7 @@ export async function createServices(
     tasks,
     batches,
     knowledge,
-    ideaTree: ideaTreeDelegate(personalStore, runbooks),
+    ideaTree: ideaTreeDelegate(personalStore, runbooks, tasks.projects),
     scheduler,
     keptJobs: placed.keptJobs,
     selfSourceDir,
