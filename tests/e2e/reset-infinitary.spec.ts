@@ -62,7 +62,7 @@ function infinitarySettings(repo: string, userDataDir: string) {
   const git = gitIn(repo);
   let marks: string[] = [];
   try {
-    marks = git("config", "--local", "--name-only", "--get-regexp", "infinitarytask").split("\n");
+    marks = git("config", "--local", "--name-only", "--get-regexp", "pennytask").split("\n");
   } catch {
     // git answers 1 when no key matches.
   }

@@ -2,7 +2,7 @@ import { DIAGNOSTIC_EVENT_NAMES } from "@shared/diagnostics";
 import * as m from "@shared/i18n/messages.generated";
 import { DIAGNOSTICS_SUMMARY, type SharingPreview, type SharingView } from "@shared/sharing";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   channelsAwaitingView,
   renderTerms,
@@ -10,6 +10,15 @@ import {
   SharingSectionView,
   sharingRowDescription,
 } from "./SharingSection";
+
+// Penny's own page, which it does not have yet, so a test stands one in.
+const { privacyPage } = vi.hoisted(() => ({ privacyPage: { now: null as string | null } }));
+vi.mock("@shared/sitePages", async (original) => ({
+  ...(await original<typeof import("@shared/sitePages")>()),
+  get PRIVACY_POLICY_PAGE() {
+    return privacyPage.now;
+  },
+}));
 
 /**
  * The Sharing section's rendering contract (roadmap 1.4): the contribution
@@ -98,6 +107,10 @@ function render(
   );
 }
 
+beforeEach(() => {
+  privacyPage.now = null;
+});
+
 describe("SharingSectionView", () => {
   it("shows one switch while the terms are unpublished, and the second once they are", () => {
     const unpublished = render(OFF, null);
@@ -152,12 +165,19 @@ describe("SharingSectionView", () => {
   // The App Store listing's piece of its approved plan: Settings links the
   // privacy policy, whatever the switches say.
   it("offers the privacy policy beside the switches, with Diagnostics on or off", () => {
+    privacyPage.now = "https://penny.example/privacy";
     for (const view of [OFF, ON, null]) {
       const html = render(view, null);
       expect(html).toMatch(
         new RegExp(`data-sharing-privacy[^>]*><button[^>]*>${m.settingsSharingPrivacyPolicy()}<`),
       );
     }
+  });
+
+  // Infinitary's policy names who gets Infinitary's data, so Penny never offers it as its own.
+  it("offers no privacy policy while Penny has none", () => {
+    for (const view of [OFF, ON, null])
+      expect(render(view, null)).not.toContain(m.settingsSharingPrivacyPolicy());
   });
 
   it("the viewer shows the install ID, every record in full, and every event and field that can leave", () => {

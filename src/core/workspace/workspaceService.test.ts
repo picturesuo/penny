@@ -224,7 +224,7 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
 
     await workspace.removeTaskWorktree({ ...made, branch: "inf/tidy-docs-renamed" });
     expect(await workspace.listTaskBranches(repo)).toEqual([]);
-    expect(await git(repo, ["config", "--get-regexp", "infinitarytask"]).catch(() => "")).toBe("");
+    expect(await git(repo, ["config", "--get-regexp", "pennytask"]).catch(() => "")).toBe("");
   });
 });
 

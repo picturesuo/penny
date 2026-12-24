@@ -159,7 +159,7 @@ describe("the served starter list", () => {
       await createServedStarters({ settings, fetchImpl, now: clock }).refresh();
       slots.reconcile();
 
-      expect(calls).toEqual(["https://picturesuo.github.io/infinitary-starters.json"]);
+      expect(calls).toEqual(["https://picturesuo.github.io/feeds/infinitary-starters.json"]);
       expect(slots.slotsOf({ provider: "openai-codex", id: "gpt-6.1-terra" })).toEqual(
         STARTER_SLOTS["openai-codex"]?.["gpt-6.1-terra"],
       );

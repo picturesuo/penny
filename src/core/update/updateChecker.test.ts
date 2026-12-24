@@ -55,7 +55,7 @@ function target(version: string): UpdateTarget {
 }
 
 /** What Penny's own builds file names for a version, where the targets file above names the tap's. */
-function published(version: string): UpdateTarget {
+function pennyTarget(version: string): UpdateTarget {
   return buildUpdateTarget(
     {
       version,
@@ -483,7 +483,7 @@ describe("the installed app's checker", () => {
     const requests: string[] = [];
     const version = "0.1.25-alpha.10";
     const chip = thisDeviceSystem("win32").chip ?? process.arch;
-    const release = published(version);
+    const release = pennyTarget(version);
     const updates = createInstalledUpdateChecker({
       app: { version: "0.1.24", packaged: true, userDataDir: alphaRoot(), platform: "win32" },
       openExternal: () => {},
@@ -628,7 +628,7 @@ describe("saving the crew's work before an in-app Linux update", () => {
     url: buildDownloadUrl("0.6.3", "infinitary-0.6.3-linux-amd64.deb", PUBLIC_RELEASE_NAMES),
     sha256: "b".repeat(64),
   };
-  const release = published("0.6.3");
+  const release = pennyTarget("0.6.3");
   const fetchImpl = (async () =>
     Response.json({
       schemaVersion: 1,
@@ -724,7 +724,7 @@ describe("saving the crew's work before an in-app Linux update", () => {
 describe("Install on Linux reads first", () => {
   const BUILDS = "https://builds.example.invalid/infinitary-builds.json";
   function builds(version: string) {
-    const release = published(version);
+    const release = pennyTarget(version);
     return {
       schemaVersion: 1,
       channels: {
@@ -793,7 +793,7 @@ describe("Install on Linux reads first", () => {
 // password, offers the one line that allows them with none, and Turn off.
 describe("updates with no password on a deb", () => {
   const BUILDS = "https://builds.example.invalid/infinitary-builds.json";
-  const release = published("0.6.3");
+  const release = pennyTarget("0.6.3");
   const fetchImpl = (async () =>
     Response.json({
       schemaVersion: 1,
@@ -1056,7 +1056,7 @@ describe("updates on Windows", () => {
     sha256: "d".repeat(64),
   });
   function entry(version: string, withWindows = true) {
-    const release = published(version);
+    const release = pennyTarget(version);
     return {
       version,
       releaseUrl: release.releaseUrl,
@@ -1143,7 +1143,7 @@ describe("updates on Windows", () => {
         version: "0.8.3-alpha.4",
         channel: "alpha",
         download: setupOf("0.8.3-alpha.4"),
-        page: published("0.8.3-alpha.4").releaseUrl,
+        page: pennyTarget("0.8.3-alpha.4").releaseUrl,
       },
     ]);
   });
@@ -1157,7 +1157,7 @@ describe("updates on Windows", () => {
         version: "0.8.4",
         channel: "stable",
         download: setupOf("0.8.4"),
-        page: published("0.8.4").releaseUrl,
+        page: pennyTarget("0.8.4").releaseUrl,
       },
     ]);
   });
@@ -1259,7 +1259,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
     const linuxChip = thisDeviceSystem("linux").chip ?? process.arch;
     const channels: Record<string, unknown> = {};
     for (const [channel, version] of Object.entries(entries)) {
-      const release = published(version);
+      const release = pennyTarget(version);
       channels[channel] = {
         version,
         releaseUrl: release.releaseUrl,
@@ -1306,7 +1306,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
       channelChoice: true,
       latestVersion: "0.8.13",
       updateAvailable: true,
-      releaseUrl: published("0.8.13").releaseUrl,
+      releaseUrl: pennyTarget("0.8.13").releaseUrl,
     });
     expect(savedMarker(userDataDir)).toEqual({ schemaVersion: 1, channel: "stable" });
     const restarted = createInstalledUpdateChecker({
@@ -1378,8 +1378,8 @@ describe("choosing Stable or Alpha outside a Mac", () => {
           channels: {
             alpha: {
               version: "0.8.14-alpha.106",
-              releaseUrl: published("0.8.14-alpha.106").releaseUrl,
-              sourceCommit: published("0.8.14-alpha.106").sourceCommit,
+              releaseUrl: pennyTarget("0.8.14-alpha.106").releaseUrl,
+              sourceCommit: pennyTarget("0.8.14-alpha.106").sourceCommit,
               systems: { windows: { x64: { exe: exeOf("0.8.14-alpha.106") } } },
             },
           },
@@ -1410,8 +1410,8 @@ describe("choosing Stable or Alpha outside a Mac", () => {
       channels: {
         alpha: {
           version: "0.8.14-alpha.106",
-          releaseUrl: published("0.8.14-alpha.106").releaseUrl,
-          sourceCommit: published("0.8.14-alpha.106").sourceCommit,
+          releaseUrl: pennyTarget("0.8.14-alpha.106").releaseUrl,
+          sourceCommit: pennyTarget("0.8.14-alpha.106").sourceCommit,
           systems: { windows: { x64: { exe: exeOf("0.8.14-alpha.106") } } },
         },
       },
@@ -1542,7 +1542,7 @@ describe("a copy whose organization locks the update channel", () => {
     function published(entries: Record<UpdateChannel, string>) {
       const channels: Record<string, unknown> = {};
       for (const [channel, version] of Object.entries(entries)) {
-        const release = published(version);
+        const release = pennyTarget(version);
         channels[channel] = {
           version,
           releaseUrl: release.releaseUrl,
