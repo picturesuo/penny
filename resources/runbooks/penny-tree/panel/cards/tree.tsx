@@ -113,12 +113,13 @@ function newId(): string {
   return crypto.randomUUID().slice(0, 8);
 }
 
-function provenance(row: Row): { text: string; missing: boolean } | null {
-  if (whyMissing(row)) return { text: m.pennyPanelWhyMissing(), missing: true };
-  if (row.mark === "picked") return { text: m.pennyPanelYouPicked(), missing: false };
-  if (row.mark === "said") return { text: m.pennyPanelYouSaid(), missing: false };
+/** `reason` is the row's own owner and source, which the selected row's line shows whole; the rest are short notes. */
+function provenance(row: Row): { text: string; kind: "missing" | "note" | "reason" } | null {
+  if (whyMissing(row)) return { text: m.pennyPanelWhyMissing(), kind: "missing" };
+  if (row.mark === "picked") return { text: m.pennyPanelYouPicked(), kind: "note" };
+  if (row.mark === "said") return { text: m.pennyPanelYouSaid(), kind: "note" };
   const text = wholeReason(row)?.from;
-  return text ? { text, missing: false } : null;
+  return text ? { text, kind: "reason" } : null;
 }
 
 /** All a row says of where it came from: its row cuts this to fit, the selected row's line never does. */
@@ -652,7 +653,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
               <span>
                 {m.pennyPanelAddedBack({ back: String(meter.back), cut: String(meter.cut) })}
               </span>
-              <span className="fm-penny-tree-bar" aria-hidden="true">
+              <span className="fm-penny-tree-bar" data-penny-track="" aria-hidden="true">
                 <span style={{ inlineSize: `${Math.min(meter.percent, 100)}%` }} />
                 <i />
               </span>
@@ -712,18 +713,20 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
                     <span className="fm-penny-tree-level" data-penny-level={row.level}>
                       {LEVEL_WORDS[row.level]()}
                     </span>
-                    <span className="fm-penny-tree-title" data-penny-title="">
-                      {row.title}
-                    </span>
-                    {from ? (
-                      <span
-                        className="fm-penny-tree-source"
-                        data-penny-source=""
-                        data-missing={from.missing ? "" : undefined}
-                      >
-                        {from.text}
+                    <span className="fm-penny-tree-what">
+                      <span className="fm-penny-tree-title" data-penny-title="">
+                        {row.title}
                       </span>
-                    ) : null}
+                      {from ? (
+                        <span
+                          className="fm-penny-tree-source"
+                          data-penny-source=""
+                          data-kind={from.kind}
+                        >
+                          {from.text}
+                        </span>
+                      ) : null}
+                    </span>
                     {badgesOf(row)}
                   </div>
                   {cardOf(row)}
