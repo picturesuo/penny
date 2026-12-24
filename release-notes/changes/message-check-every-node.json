@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "message-check-every-node",
+      "reason": "Internal: the check of the app's message files keeps its own list of each language's plural forms instead of asking the running Node, so it gives the same answer on every Node version the project allows. No message changes."
+    }
+  ]
+}
