@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "idea-tree-ring-in-its-journeys",
+      "reason": "Internal: the idea tree's tests now check that the selected row draws its keyboard ring, and no longer lose it to the window focus they emulate. The app itself is unchanged: in a really focused window the ring was drawn every time."
+    }
+  ]
+}

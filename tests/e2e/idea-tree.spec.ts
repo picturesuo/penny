@@ -32,6 +32,7 @@ import {
   cutButton,
   cutOptions,
   cutTitles,
+  drawsRing,
   everyRow,
   fillOver,
   focusHead,
@@ -327,6 +328,19 @@ const untilTreeHoldsKeys = (page: Page) =>
     .poll(() => tree(page).evaluate((root) => root.contains(root.ownerDocument.activeElement)))
     .toBe(true);
 
+/**
+ * Hands the keyboard from the card to the message box and back, and checks the ring. The launch emulates
+ * the window's focus in a card's page (`emulateFocusInFrames`). When that lands after the window gave the
+ * page its focus, Chromium says the page has focus but matches no `:focus` in it, so the selected row
+ * draws no ring until focus leaves the page and returns. A person's window has real focus, never this.
+ */
+async function handKeysBack(page: Page): Promise<void> {
+  const hasRows = (await rows(page).count()) > 0;
+  await focusOn(promptInput(page));
+  await focusOn(hasRows ? rows(page) : ideaField(page));
+  if (hasRows) await expect.poll(() => drawsRing(page)).toBe(true);
+}
+
 async function openTree(launched: LaunchedApp): Promise<void> {
   await resizeWindow(launched.app, launched.page, WINDOW);
   await runFromSearch(launched.app, launched.page, OPEN_IDEA_TREE);
@@ -335,6 +349,7 @@ async function openTree(launched: LaunchedApp): Promise<void> {
   // moment, and on Linux the key can then miss the rows. A person's window has its focus already, so a
   // Shift, which the tree has no use for, takes that turn.
   await untilTreeHoldsKeys(launched.page);
+  await handKeysBack(launched.page);
   await launched.page.keyboard.press("Shift");
   await untilTreeHoldsKeys(launched.page);
 }
@@ -405,6 +420,7 @@ test("a row is one line that says its level, its title, where it came from and w
       await expect(treeCard(page)).toBeVisible();
       await expect(everyRow(page)).toHaveCount(PLANNER_ROWS.length);
       await untilFocused(rows(page));
+      await handKeysBack(page);
       expect(await titles(page)).toEqual(PLANNER_ROWS);
       await expect(focusHead(page)).toContainText(m.pennyPanelLevelWorld());
       await expect(focusHead(page)).toContainText(PLANNER.world);

@@ -345,6 +345,19 @@ export function tokenColor(page: Page, token: string): Promise<string> {
   }, token);
 }
 
+/** Whether the selected row draws the ring that says the keyboard is in the tree. */
+export function drawsRing(page: Page): Promise<boolean> {
+  return tree(page).evaluate((root) => {
+    const probe = root.ownerDocument.createElement("span");
+    probe.style.boxShadow = "var(--focus-ring-inset)";
+    root.append(probe);
+    const ring = getComputedStyle(probe).boxShadow;
+    probe.remove();
+    const selected = root.querySelector("[data-selected]");
+    return ring !== "none" && selected !== null && getComputedStyle(selected).boxShadow === ring;
+  });
+}
+
 /** The words of `drawn` that need more room than they are drawn in, so the card cuts them short. */
 function cutShort(drawn: Locator): Promise<string[]> {
   return drawn.evaluateAll((all) =>
