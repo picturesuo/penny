@@ -3399,12 +3399,14 @@ pastEndingYouChose	label
 pastedFileMeta	kilobytes,lines	
 pastedFileRemove	lines	
 pastedFileRemoveNamed	name	
+pennyPanelAddBack		
 pennyPanelAddedBack	back,cut	
 pennyPanelAfterSteps		
 pennyPanelAskFirstMate		
 pennyPanelAskOptions	title	
 pennyPanelChoiceCard	rank	
 pennyPanelCrumbs		
+pennyPanelCut		
 pennyPanelCutMore	percent	
 pennyPanelKeep		
 pennyPanelLevelNeed		
@@ -3421,6 +3423,7 @@ pennyPanelReachEveryone
 pennyPanelReachTag	who	
 pennyPanelReachYou		
 pennyPanelReverse		
+pennyPanelReviewed		
 pennyPanelStepAutomate		
 pennyPanelStepDelete		
 pennyPanelStepQuestion		

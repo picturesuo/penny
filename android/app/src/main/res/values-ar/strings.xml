@@ -4306,12 +4306,14 @@
     <string name="pastedFileMeta">ملف · %2$s · %1$s ك.ب</string>
     <string name="pastedFileRemove">إزالة الملف، %1$s</string>
     <string name="pastedFileRemoveNamed">إزالة %1$s</string>
+    <string name="pennyPanelAddBack">إعادة</string>
     <string name="pennyPanelAddedBack">أُعيدت %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">بعد الخطوات من 1 إلى 4</string>
     <string name="pennyPanelAskFirstMate">طلب خمسة خيارات</string>
     <string name="pennyPanelAskOptions">أعطني خمسة خيارات لـ «%1$s» في شجرة أفكاري.</string>
     <string name="pennyPanelChoiceCard">الاختيار %1$s</string>
     <string name="pennyPanelCrumbs">المسار</string>
+    <string name="pennyPanelCut">حذف</string>
     <string name="pennyPanelCutMore">%1$s%% · أقل من 10%%: احذف المزيد</string>
     <string name="pennyPanelKeep">إبقاء</string>
     <string name="pennyPanelLevelNeed">الحاجة</string>
@@ -4328,6 +4330,7 @@
     <string name="pennyPanelReachTag">المتأثرون: %1$s</string>
     <string name="pennyPanelReachYou">أنت</string>
     <string name="pennyPanelReverse">نقض</string>
+    <string name="pennyPanelReviewed">تمت المراجعة</string>
     <string name="pennyPanelStepAutomate">أتمتة</string>
     <string name="pennyPanelStepDelete">حذف</string>
     <string name="pennyPanelStepQuestion">مساءلة</string>

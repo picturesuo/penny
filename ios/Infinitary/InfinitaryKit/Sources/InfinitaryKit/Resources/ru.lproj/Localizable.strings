@@ -3271,12 +3271,14 @@
 "pastedFileMeta" = "файл · %2$@ · %1$@ КБ";
 "pastedFileRemove" = "Удалить файл, %1$@";
 "pastedFileRemoveNamed" = "Удалить %1$@";
+"pennyPanelAddBack" = "Вернуть";
 "pennyPanelAddedBack" = "возвращено %1$@/%2$@";
 "pennyPanelAfterSteps" = "После шагов с 1 по 4";
 "pennyPanelAskFirstMate" = "Запросить пять вариантов";
 "pennyPanelAskOptions" = "Дай мне пять вариантов для строки «%1$@» в моём дереве идей.";
 "pennyPanelChoiceCard" = "Выбор %1$@";
 "pennyPanelCrumbs" = "Путь";
+"pennyPanelCut" = "Убрать";
 "pennyPanelCutMore" = "%1$@ %% · меньше 10 %%: уберите больше";
 "pennyPanelKeep" = "Оставить";
 "pennyPanelLevelNeed" = "Нужно";
@@ -3293,6 +3295,7 @@
 "pennyPanelReachTag" = "охват: %1$@";
 "pennyPanelReachYou" = "вы";
 "pennyPanelReverse" = "Откатить";
+"pennyPanelReviewed" = "Проверено";
 "pennyPanelStepAutomate" = "Автоматизировать";
 "pennyPanelStepDelete" = "Удалить";
 "pennyPanelStepQuestion" = "Усомниться";

@@ -3661,12 +3661,14 @@
     <string name="pastedFileMeta">ファイル · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">ファイルを削除（%1$s）</string>
     <string name="pastedFileRemoveNamed">%1$s を削除</string>
+    <string name="pennyPanelAddBack">戻す</string>
     <string name="pennyPanelAddedBack">戻した行 %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">ステップ1から4の完了後</string>
     <string name="pennyPanelAskFirstMate">選択肢を5つ頼む</string>
     <string name="pennyPanelAskOptions">アイデアツリーの「%1$s」について、選択肢を5つ出してください。</string>
     <string name="pennyPanelChoiceCard">選択 %1$s</string>
     <string name="pennyPanelCrumbs">パス</string>
+    <string name="pennyPanelCut">削る</string>
     <string name="pennyPanelCutMore">%1$s%% · 10%%未満：もっと削る</string>
     <string name="pennyPanelKeep">残す</string>
     <string name="pennyPanelLevelNeed">要件</string>
@@ -3683,6 +3685,7 @@
     <string name="pennyPanelReachTag">影響：%1$s</string>
     <string name="pennyPanelReachYou">あなた</string>
     <string name="pennyPanelReverse">覆す</string>
+    <string name="pennyPanelReviewed">確認済み</string>
     <string name="pennyPanelStepAutomate">自動化</string>
     <string name="pennyPanelStepDelete">削除</string>
     <string name="pennyPanelStepQuestion">疑う</string>

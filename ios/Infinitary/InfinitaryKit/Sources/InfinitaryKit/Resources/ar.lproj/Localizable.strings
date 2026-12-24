@@ -3271,12 +3271,14 @@
 "pastedFileMeta" = "ملف · %2$@ · %1$@ ك.ب";
 "pastedFileRemove" = "إزالة الملف، %1$@";
 "pastedFileRemoveNamed" = "إزالة %1$@";
+"pennyPanelAddBack" = "إعادة";
 "pennyPanelAddedBack" = "أُعيدت %1$@/%2$@";
 "pennyPanelAfterSteps" = "بعد الخطوات من 1 إلى 4";
 "pennyPanelAskFirstMate" = "طلب خمسة خيارات";
 "pennyPanelAskOptions" = "أعطني خمسة خيارات لـ «%1$@» في شجرة أفكاري.";
 "pennyPanelChoiceCard" = "الاختيار %1$@";
 "pennyPanelCrumbs" = "المسار";
+"pennyPanelCut" = "حذف";
 "pennyPanelCutMore" = "%1$@%% · أقل من 10%%: احذف المزيد";
 "pennyPanelKeep" = "إبقاء";
 "pennyPanelLevelNeed" = "الحاجة";
@@ -3293,6 +3295,7 @@
 "pennyPanelReachTag" = "المتأثرون: %1$@";
 "pennyPanelReachYou" = "أنت";
 "pennyPanelReverse" = "نقض";
+"pennyPanelReviewed" = "تمت المراجعة";
 "pennyPanelStepAutomate" = "أتمتة";
 "pennyPanelStepDelete" = "حذف";
 "pennyPanelStepQuestion" = "مساءلة";

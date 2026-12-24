@@ -3271,12 +3271,14 @@
 "pastedFileMeta" = "파일 · %2$@ · %1$@ KB";
 "pastedFileRemove" = "파일 제거, %1$@";
 "pastedFileRemoveNamed" = "%1$@ 제거";
+"pennyPanelAddBack" = "다시 추가";
 "pennyPanelAddedBack" = "다시 추가 %1$@/%2$@";
 "pennyPanelAfterSteps" = "1~4단계를 마친 뒤";
 "pennyPanelAskFirstMate" = "선택지 다섯 개 요청";
 "pennyPanelAskOptions" = "내 아이디어 트리의 “%1$@”에 대한 선택지 다섯 개를 주세요.";
 "pennyPanelChoiceCard" = "선택 %1$@";
 "pennyPanelCrumbs" = "경로";
+"pennyPanelCut" = "덜어내기";
 "pennyPanelCutMore" = "%1$@%% · 10%% 미만: 더 덜어내세요";
 "pennyPanelKeep" = "유지";
 "pennyPanelLevelNeed" = "필요";
@@ -3293,6 +3295,7 @@
 "pennyPanelReachTag" = "영향: %1$@";
 "pennyPanelReachYou" = "나";
 "pennyPanelReverse" = "뒤집기";
+"pennyPanelReviewed" = "검토함";
 "pennyPanelStepAutomate" = "자동화";
 "pennyPanelStepDelete" = "삭제";
 "pennyPanelStepQuestion" = "의심";

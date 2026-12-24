@@ -24,6 +24,7 @@ import {
   badges,
   choiceCard,
   crumbs,
+  cutButton,
   everyRow,
   focusHead,
   headBadges,
@@ -32,12 +33,15 @@ import {
   keepButton,
   meter,
   OPEN_IDEA_TREE,
+  openMark,
   optionStrip,
   options,
+  pressAt,
   pressIn,
   reasonLine,
   reverseButton,
   reviewBar,
+  reviewButton,
   row,
   rowBadges,
   rowLevel,
@@ -46,6 +50,7 @@ import {
   rowTitle,
   savedTree,
   selectedRow,
+  setTouchScreen,
   step,
   titles,
   tokenColor,
@@ -86,8 +91,8 @@ import {
 /**
  * The idea tree (docs/idea-tree.md; STRATEGY.md, "The idea tree"), in the
  * built app over the real panel store: the card's rows and what each says,
- * its keys, the five steps of a branch, the add-back meter, options and
- * typed ideas, the choices the crew made alone with Keep and Reverse, and
+ * its keys, its touch controls, the five steps of a branch, the add-back
+ * meter, options and typed ideas, the choices the crew made alone with Keep and Reverse, and
  * the first mate filling the open tree through its `idea_tree` tool.
  *
  * The tree is a week planner for small shops, written before the app starts
@@ -577,6 +582,87 @@ test("a branch keeps its own five steps with only Automate locked, its meter war
   }
 });
 
+/**
+ * docs/idea-tree.md, "Touch": cutting a row, adding it back, marking it
+ * reviewed and closing it had keys only, so a phone could do none of them.
+ */
+test("a press on a row's open mark closes it, and on a touch screen the selected row is cut, added back and reviewed without a key", async () => {
+  const userDataDir = scratchDir("infinitary-idea-tree-touch-");
+  seedPlanner(userDataDir);
+  const launched = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    const { page } = launched;
+    await openTree(launched);
+    const board = row(page, PLANNER.board);
+    const print = row(page, PLANNER.print);
+
+    await test.step("a click on the open mark closes and opens its row and never makes it the top", async () => {
+      await pressIn(openMark(board));
+      await expect(row(page, PLANNER.drag)).toHaveCount(0);
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.board);
+      await pressIn(openMark(board));
+      await expect(row(page, PLANNER.drag)).toHaveCount(1);
+      await expect(focusHead(page)).toContainText(PLANNER.world);
+      await expect(openMark(print)).toHaveCount(0);
+    });
+
+    await test.step("with no touch screen the selected row has its options alone", async () => {
+      await expect(options(page)).toHaveCount(BOARD_OPTIONS.length);
+      await expect(cutButton(page)).toHaveCount(0);
+      await expect(reviewButton(page)).toHaveCount(0);
+    });
+
+    await setTouchScreen(page, true);
+
+    await test.step("a finger that lands 40 px in, near the row's foot, still closes and opens it", async () => {
+      await pressAt(board, 40, 40);
+      await expect(row(page, PLANNER.drag)).toHaveCount(0);
+      await expect(board).toHaveAttribute("aria-expanded", "false");
+      await picture(page, "touch-closed");
+      await pressAt(board, 40, 40);
+      await expect(row(page, PLANNER.drag)).toHaveCount(1);
+      await expect(focusHead(page)).toContainText(PLANNER.world);
+    });
+
+    await test.step("Cut strikes the selected row through and reads Add back, which brings the row back", async () => {
+      await picture(page, "touch-selected");
+      const evidence = evidenceDir();
+      if (evidence) {
+        await heroShot(launched.app, page, { region: shownEntry(page), name: "idea-tree-touch" });
+      }
+      await expect(cutButton(page)).toHaveText(m.pennyPanelCut());
+      await pressIn(cutButton(page));
+      await expect(board).toHaveAttribute("data-cut", "");
+      await expect(meter(page)).toHaveAttribute("data-penny-meter", "0/11");
+      await expect(cutButton(page)).toHaveText(m.pennyPanelAddBack());
+      await expect(options(page)).toHaveCount(0);
+      await expect(reviewButton(page)).toHaveCount(0);
+      await picture(page, "touch-cut");
+      await pressIn(cutButton(page));
+      await expect(board).not.toHaveAttribute("data-cut");
+      await expect(meter(page)).toHaveAttribute("data-penny-meter", "1/11");
+      await expect(cutButton(page)).toHaveText(m.pennyPanelCut());
+    });
+
+    await test.step("Reviewed turns the row's bar white, stays lit and is saved", async () => {
+      await pressIn(print);
+      await expect(reviewButton(page)).toHaveText(m.pennyPanelReviewed());
+      await expect(reviewButton(page)).not.toHaveAttribute("aria-disabled");
+      await pressIn(reviewButton(page));
+      await expect(print).toHaveAttribute("data-review", "reviewed");
+      await expect(reviewButton(page)).toHaveAttribute("aria-disabled", "true");
+      await picture(page, "touch-reviewed");
+      await expect
+        .poll(
+          () => savedTree(userDataDir).rows.find((saved) => saved.title === PLANNER.print)?.review,
+        )
+        .toBe("reviewed");
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
 test("choices open by rank, Keep and Reverse answer only the tree while a merge card keeps waiting, and a restart brings the tree back as it was", async () => {
   const userDataDir = scratchDir("infinitary-idea-tree-choices-");
   seedPlanner(userDataDir, { choices: true, waitingMerge: true });
@@ -812,6 +898,10 @@ test("an empty tree shows only its field, the first idea typed is the World row,
       await expect(meter(page)).not.toHaveAttribute("data-warn");
       await key(page, "d");
       await expect(meter(page)).toHaveAttribute("data-penny-meter", "0/0");
+      await setTouchScreen(page, true);
+      await expect(reviewButton(page)).toBeVisible();
+      await expect(cutButton(page)).toHaveCount(0);
+      await setTouchScreen(page, false);
       await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "0");
       await expect(waitingCount(page)).toHaveAttribute("data-penny-waiting", "0");
     });

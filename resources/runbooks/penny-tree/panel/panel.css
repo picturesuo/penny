@@ -224,6 +224,7 @@
 }
 
 .fm-penny-tree-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -284,6 +285,15 @@
   color: var(--fg-3);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
+}
+
+/* The open mark's press area: the row's whole height, from its edge to the level word. */
+.fm-penny-tree-twisty[data-penny-mark]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 22px;
 }
 
 .fm-penny-tree-source {
@@ -411,9 +421,17 @@
   text-align: start;
 }
 
-.fm-penny-tree button.fm-penny-tree-option[data-penny-ask] {
+.fm-penny-tree button.fm-penny-tree-act {
   padding-inline: 8px;
   color: var(--fg-2);
+}
+
+/* A reviewed row's own button, lit as a done step is. */
+.fm-penny-tree button.fm-penny-tree-act[data-on] {
+  border-color: transparent;
+  background: var(--ok-dim);
+  color: var(--fg-1);
+  cursor: default;
 }
 
 .fm-penny-tree button.fm-penny-tree-option:hover {
@@ -449,6 +467,20 @@
   margin-block-start: 0;
   padding-block-start: 0;
   border-block-start: 0;
+}
+
+/* On a touch screen a row, its open mark and the presses under the rows are a finger's size. */
+.fm-penny-tree[data-touch] .fm-penny-tree-row,
+.fm-penny-tree[data-touch] .fm-penny-tree-option {
+  min-block-size: 44px;
+}
+
+.fm-penny-tree[data-touch] .fm-penny-tree-twisty[data-penny-mark]::before {
+  inline-size: 44px;
+}
+
+.fm-penny-tree[data-touch] button.fm-penny-tree-act {
+  padding-inline: 14px;
 }
 
 /* The rail's one line (./panel.tsx): the tree's top row and what waits in it. */

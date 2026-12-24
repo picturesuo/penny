@@ -8,6 +8,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import * as m from "../messages.generated";
 import {
@@ -52,6 +53,8 @@ import { type Saved, useSaved, type Write } from "../saved";
  * row's whole reason and five options under them and one field to type an
  * idea. A choice the crew made alone hangs on its row as a numbered badge and
  * opens under it.
+ * On a touch screen the selected row's cut and review marks are buttons
+ * before its options; anywhere else D and W alone do them.
  *
  * Every press writes only the tree's own rows and choices. Keep and Reverse
  * answer nothing else: a merge, a payment, a sign-in or a public post is
@@ -127,6 +130,15 @@ function wholeReason(row: Row): { from: string; missing: boolean } | null {
 
 const SAY_ID = "fm-penny-tree-say";
 
+/** Any touch screen, so a laptop that has one beside its keys and pointer counts too. */
+const TOUCH = "(any-pointer: coarse)";
+const hasTouch = () => matchMedia(TOUCH).matches;
+function onTouchChange(changed: () => void): () => void {
+  const screen = matchMedia(TOUCH);
+  screen.addEventListener("change", changed);
+  return () => screen.removeEventListener("change", changed);
+}
+
 /**
  * Focuses what `find` names once this page may take focus: the app gives the
  * card's page focus a moment after a key put the card up, and until then a
@@ -149,6 +161,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   const [open, setOpen] = useState<string | null>(born?.open ?? null);
   const [waiting, setWaiting] = useState(0);
   const [idea, setIdea] = useState("");
+  const touch = useSyncExternalStore(onTouchChange, hasTouch);
   const rowsRef = useRef<HTMLDivElement>(null);
   const answered = useRef(born?.answered ?? 0);
 
@@ -522,7 +535,8 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   const steps = focusRow ? stepsOf(focusRow) : [];
   const meter = focusRow ? meterOf(tree, focusRow.id) : null;
   const crumbs = focusRow?.parent ? pathTo(tree, focusRow.id) : [];
-  const options = selRow && selRow.cut !== "cut" ? (selRow.options ?? []) : [];
+  const selCut = selRow?.cut === "cut";
+  const options = selRow && !selCut ? (selRow.options ?? []) : [];
   const reason = selRow ? wholeReason(selRow) : null;
 
   return (
@@ -531,6 +545,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       className="fm-penny-tree"
       data-penny-tree=""
       data-empty={focusRow ? undefined : ""}
+      data-touch={touch ? "" : undefined}
       onKeyDown={onKey}
       style={{ "--penny-level-chars": LEVEL_CHARS() } as CSSProperties}
     >
@@ -661,13 +676,20 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
                     data-cut={row.cut === "cut" ? "" : undefined}
                     data-selected={row.id === selId ? "" : undefined}
                     style={{ marginInlineStart: depth * 14 }}
-                    onClick={() => {
-                      if (row.id === selId && kids) focusOn(row.id);
-                      else show({ ...here(), sel: row.id });
+                    onClick={(event) => {
+                      const onMark = (event.target as Element).closest("[data-penny-mark]");
+                      const chosen = { ...here(), sel: row.id };
+                      if (onMark && kids) show(setOpenRow(row, !rowOpen, chosen));
+                      else if (row.id === selId && kids) focusOn(row.id);
+                      else show(chosen);
                       if (rowsRef.current) rowsRef.current.focus();
                     }}
                   >
-                    <span className="fm-penny-tree-twisty" aria-hidden="true">
+                    <span
+                      className="fm-penny-tree-twisty"
+                      data-penny-mark={kids ? "" : undefined}
+                      aria-hidden="true"
+                    >
                       {kids ? (rowOpen ? "\u02c5" : "\u203a") : ""}
                     </span>
                     <span className="fm-penny-tree-level" data-penny-level={row.level}>
@@ -692,7 +714,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
               );
             })}
           </div>
-          {selRow && (reason || selRow.cut !== "cut") ? (
+          {selRow && (touch || reason || !selCut) ? (
             <div className="fm-penny-tree-options" data-penny-options="">
               {reason ? (
                 <div className="fm-penny-tree-reason" data-penny-reason="">
@@ -701,7 +723,29 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
                   {reason.missing ? <span>{m.pennyPanelWhyMissing()}</span> : null}
                 </div>
               ) : null}
-              {selRow.cut === "cut" ? null : options.length > 0 ? (
+              {touch && selRow.id !== focusRow.id ? (
+                <button
+                  type="button"
+                  className="fm-penny-tree-option fm-penny-tree-act"
+                  data-penny-cut=""
+                  onClick={cut}
+                >
+                  {selCut ? m.pennyPanelAddBack() : m.pennyPanelCut()}
+                </button>
+              ) : null}
+              {touch && !selCut ? (
+                <button
+                  type="button"
+                  className="fm-penny-tree-option fm-penny-tree-act"
+                  data-penny-review=""
+                  data-on={selRow.review === "reviewed" ? "" : undefined}
+                  aria-disabled={selRow.review === "reviewed" || undefined}
+                  onClick={review}
+                >
+                  {m.pennyPanelReviewed()}
+                </button>
+              ) : null}
+              {selCut ? null : options.length > 0 ? (
                 options.map((option, index) => (
                   <button
                     type="button"
@@ -718,7 +762,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
               ) : (
                 <button
                   type="button"
-                  className="fm-penny-tree-option"
+                  className="fm-penny-tree-option fm-penny-tree-act"
                   data-penny-ask=""
                   onClick={askOptions}
                 >

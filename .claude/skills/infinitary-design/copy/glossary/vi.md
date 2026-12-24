@@ -16,6 +16,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | About (the phone's Settings row) | Giới thiệu | Under This phone; holds the app's version and the privacy policy. |
 | account | tài khoản | |
 | action (an integration's) | thao tác | "Các thao tác của {name}"; kept apart from "tác vụ" (task). |
+| Add back (a cut idea tree row) | Thêm lại | |
 | administrative template (Windows) | mẫu quản trị | The Group Policy editor's own folder names (Administrative Templates, Computer Configuration, Enabled) stay in English, as most administrators see them. |
 | agent plugins | plugin tác nhân | Only the plugins turned on in the person's coding agent; a panel stays "bảng". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | tác nhân dùng AI | "các tác nhân AI" for AI agents in general. |
@@ -80,6 +81,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | crew's browser (a task's own browser) | trình duyệt của thủy thủ đoàn | |
 | crewmate | thủy thủ | Pairs directly with thuyền trưởng, thuyền phó and thủy thủ đoàn. |
 | custom API | API tùy chỉnh | |
+| Cut (an idea tree row) | Cắt | The row stays, struck through, until it is added back. |
 | decision record | bản ghi quyết định | What Contribution sends; "đã ẩn thông tin riêng" for redacted. |
 | default (a card question's option a skip sends) | mặc định | The option a skipped card question sends: "{count} mặc định". |
 | Delete (an idea tree step) | Xóa | Step 2 of five. |
@@ -238,6 +240,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | retire (a direction) | ngừng dùng | "Đã ngừng dùng"; kept apart from "gỡ bỏ" (Remove). |
 | Reverse (a choice the crew made alone) | Đảo ngược | Kept apart from the word for undo. |
 | review | rà soát | "Đã qua rà soát". |
+| Reviewed (an idea tree row) | Đã rà soát | The person's own mark on a row; the button that sets it reads the same once it is set. |
 | reviewer (the one Automatic review uses) | trình rà soát | As Settings says it; "người rà soát" stays for a person who reviews a pull request. |
 | revision (of a knowledge record) | phiên bản | Kept apart from "rà soát" (review). |
 | rigor levels: Quick, Default, Careful | Nhanh, Mặc định, Cẩn thận | The setting is "Độ kỹ lưỡng"; "{care} rigor" is "Độ kỹ lưỡng {care}". |

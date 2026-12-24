@@ -58,7 +58,7 @@ From the top it shows:
    Under 10% it turns ember and says to cut more; it never blocks anything.
 6. The rows under the focused row, one line each.
 7. The selected row's whole owner and source, wrapped, where its own line cuts them to fit; a cut row shows them too, and a need with no source says "why: missing".
-8. The selected row's options, up to five; a cut row shows none.
+8. The selected row's options, up to five, after its touch buttons on a touch screen ("Touch"); a cut row shows none.
 9. One field to type an idea.
 
 An empty tree shows the field alone, and the first idea typed becomes the World row.
@@ -82,10 +82,20 @@ A card its key or command search put up takes the keyboard on its rows, or on th
 | U | Take back the newest Keep or Reverse |
 
 A held key acts once, as it presses a control once everywhere in the app (`docs/keyboard.md`); only a held arrow keeps moving.
+A click on a row's open mark closes or opens that row and selects it.
 A second click on the selected row focuses it, as Enter does.
 A press on a step of the path goes up to that row and keeps the row on the way back down selected, as ⌫ does one level at a time.
 An idea typed in the field becomes a blue row under the selected row.
 A row with no options shows one button that drafts a message asking the first mate for five; the captain sends it.
+
+### Touch
+
+Everything a key does, a finger can do.
+A tap selects a row, a second tap makes it the top, and a tap on its open mark closes or opens it.
+On a touch screen two buttons sit under the rows, before the selected row's options: Cut, which reads Add back on a cut row, and Reviewed, which stays lit once the row is reviewed.
+They do what D and W do, so Cut is not there for the row at the top of the view.
+A computer with any touch screen has them, beside its keys and pointer (`any-pointer: coarse`); a window with none draws the card without them.
+There each row, its open mark and each press under the rows is at least 44 px high.
 
 ### Choice cards
 
@@ -150,7 +160,7 @@ What a model does with that guidance is its own judgment; the code holds only th
 The panel (`panel.tsx`) is one row on the right rail: the World row's title and the count of choices to triage.
 It takes no room until the tree has a row.
 A phone draws the row on its Panels tab and the card on Home, from this same code (`docs/ios.md`, "Panels").
-There a tap selects a row, a second tap makes it the top, and the steps, the options, the idea field, Next, Undo, Keep and Reverse are pressed; cutting, adding back, marking reviewed and closing a row have keys only, so a phone without a keyboard cannot do them.
+There it is worked by touch alone ("Touch").
 
 ## Saved data
 

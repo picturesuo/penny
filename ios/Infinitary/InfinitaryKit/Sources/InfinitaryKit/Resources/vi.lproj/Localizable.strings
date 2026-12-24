@@ -3271,12 +3271,14 @@
 "pastedFileMeta" = "tệp · %2$@ · %1$@ KB";
 "pastedFileRemove" = "Gỡ tệp, %1$@";
 "pastedFileRemoveNamed" = "Gỡ %1$@";
+"pennyPanelAddBack" = "Thêm lại";
 "pennyPanelAddedBack" = "thêm lại %1$@/%2$@";
 "pennyPanelAfterSteps" = "Sau các bước 1 đến 4";
 "pennyPanelAskFirstMate" = "Xin năm phương án";
 "pennyPanelAskOptions" = "Cho tôi năm phương án cho “%1$@” trong cây ý tưởng của tôi.";
 "pennyPanelChoiceCard" = "Lựa chọn %1$@";
 "pennyPanelCrumbs" = "Đường dẫn";
+"pennyPanelCut" = "Cắt";
 "pennyPanelCutMore" = "%1$@%% · dưới 10%%: cắt thêm";
 "pennyPanelKeep" = "Giữ lại";
 "pennyPanelLevelNeed" = "Cần";
@@ -3293,6 +3295,7 @@
 "pennyPanelReachTag" = "ảnh hưởng: %1$@";
 "pennyPanelReachYou" = "bạn";
 "pennyPanelReverse" = "Đảo ngược";
+"pennyPanelReviewed" = "Đã rà soát";
 "pennyPanelStepAutomate" = "Tự động hóa";
 "pennyPanelStepDelete" = "Xóa";
 "pennyPanelStepQuestion" = "Chất vấn";

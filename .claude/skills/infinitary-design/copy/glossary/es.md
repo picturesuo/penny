@@ -18,6 +18,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | About (the phone's Settings row) | Acerca de | Under This phone; holds the app's version and the privacy policy. |
 | account | cuenta | |
 | add | agregar | Chosen over "añadir" for consistency with "computadora". |
+| Add back (a cut idea tree row) | Recuperar | |
 | administrative template (Windows) | plantilla administrativa | Windows' own Spanish word; the Group Policy editor's folder is «Plantillas administrativas». |
 | agent plugins | plugins de agente | Only the plugins turned on in the person's coding agent; a panel stays "panel". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | agente con IA | "agentes de IA" for AI agents in general. |
@@ -73,6 +74,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Crew use (a secret's label for Always allowed or Asks you) | Uso por la tripulación | |
 | crewmate | tripulante | Masculine by default ("el tripulante", "los tripulantes"). |
 | custom API | API personalizada | Feminine: "una API personalizada"; a connection the person adds to a server of their own. |
+| Cut (an idea tree row) | Recortar | The row stays, struck through, until it is added back. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Tarjetas de decisión / Preguntarme / Recomendar por defecto / Decidir automáticamente | |
 | decision record | registro de decisiones | What Contribution sends; "anonimizados" for redacted. |
 | default (a card question's option a skip sends) | predeterminada | The option a skipped card question sends; feminine, agreeing with "opción". |
@@ -219,6 +221,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | resets (an allowance) | se renueva | "se renueva: 14:32". |
 | Reverse (a choice the crew made alone) | Revertir | Kept apart from the word for undo. |
 | review | revisión | "Superó su revisión". |
+| Reviewed (an idea tree row) | Revisada | The person's own mark on a row; the button that sets it reads the same once it is set. |
 | reviewer (the one Automatic review uses) | revisor | As Settings' Crew actions description says it. |
 | revision (of a knowledge record) | versión | Kept apart from "revisión", which is review. |
 | rigor levels: Quick, Default, Careful | Rápido, Predeterminado, Cuidadoso | Masculine, agreeing with "cuidado": "Cuidado: Rápido". |
