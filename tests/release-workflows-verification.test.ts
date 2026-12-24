@@ -36,6 +36,7 @@ import {
   loadYamlFile,
   PUBLISHES,
   root,
+  runStep,
   secretRead,
   signedChannel,
   VERIFY_E2E_RUN,
@@ -153,10 +154,7 @@ describe("the signed channel workflow", () => {
     for (const repository of ["infinitary-labs/infinitary", "infinitary-labs/infinitary-apps"]) {
       for (const ref of ["refs/heads/main", "refs/heads/inf/rehearsal"]) {
         const allowed = workflowString(guard?.env?.ALLOWED ?? "", { github: { repository, ref } });
-        const result = spawnSync("bash", ["-c", guard?.run ?? ""], {
-          env: { ALLOWED: allowed },
-          encoding: "utf8",
-        });
+        const result = runStep(guard, { ALLOWED: allowed });
         const permitted = repository === "infinitary-labs/infinitary" || ref === "refs/heads/main";
         expect(result.status).toBe(permitted ? 0 : 1);
         if (!permitted)

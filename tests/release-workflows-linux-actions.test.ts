@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -14,7 +13,7 @@ import {
   SOURCE_PNPM,
   type Step,
 } from "./helpers/releaseLocalActions";
-import { loadYamlFile, workflowString } from "./helpers/releaseWorkflows";
+import { loadYamlFile, runStep, workflowString } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // release.yml's linux job calls linux-packages.yml with the release's source
@@ -98,11 +97,7 @@ describe("linux-packages.yml's virtual screen", () => {
         }),
       ]),
     );
-    const result = spawnSync("bash", ["-e", "-c", String(install?.run)], {
-      cwd: workspace,
-      env: { PATH: process.env.PATH, ...env },
-      encoding: "utf8",
-    });
+    const result = runStep(install, env, workspace);
     expect(result.status, result.stderr).toBe(0);
     return result.stdout.split("\n").filter((arg) => arg !== "" && !arg.startsWith("-"));
   };
