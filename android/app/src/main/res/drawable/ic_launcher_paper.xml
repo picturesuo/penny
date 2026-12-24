@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The paper tile of penny/assets/app-icon.svg. It runs to the layer's edge, past the 72dp a mask shows, because launchers
+     slide the layers apart. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#FAF9F6" />
+</shape>

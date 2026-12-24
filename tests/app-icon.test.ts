@@ -118,6 +118,69 @@ it("supplies a rounded, inset icon to macOS versions that do not apply a system 
   expect(alpha(512, 512)).toBe(255);
 });
 
+// PENN-52, the captain's ask for the icon Penny had before: a painted orange
+// disc holding a white thought bubble with two dots under it, on the paper
+// tile his earlier touch icon used. Each picture a generator writes from
+// penny/assets/app-icon.svg is read at points measured on the icon's flat 1024
+// drawing, where the paint above the bubble is at (512, 200), the bubble at
+// (512, 460) and the larger dot at (389, 706): the Mac package's picture holds
+// that drawing in the middle 824, Google Play's at half size, and the top bar's
+// holds the mark alone, 784 of those units across from 120.
+it("draws Penny's earlier mark in the pictures made from the app icon", () => {
+  const paper = [250, 249, 246];
+  const pictures = [
+    {
+      name: "the Mac package's icon",
+      png: macIcon().get("ic10") ?? Buffer.alloc(0),
+      tile: [148, 512],
+      paint: [512, 261],
+      bubble: [512, 470],
+      dot: [413, 668],
+    },
+    {
+      name: "the iPhone's icon",
+      png: readFileSync(
+        resolve("ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png"),
+      ),
+      tile: [60, 512],
+      paint: [512, 200],
+      bubble: [512, 460],
+      dot: [389, 706],
+    },
+    {
+      name: "Google Play's icon",
+      png: readFileSync(resolve("packaging/play-store/listings/en-US/graphics/icon/icon.png")),
+      tile: [30, 256],
+      paint: [256, 100],
+      bubble: [256, 230],
+      dot: [194, 353],
+    },
+    {
+      name: "the top bar's icon",
+      png: readFileSync(resolve("src/main/assets/trayIcon.png")),
+      paint: [32, 6],
+      bubble: [32, 27],
+      dot: [22, 47],
+    },
+  ];
+  for (const { name, png, tile, paint, bubble, dot } of pictures) {
+    const { alpha, premultiplied } = iconPixels(png);
+    const colour = ([x, y]: number[]) => [0, 1, 2].map((c) => premultiplied(x ?? 0, y ?? 0, c));
+    if (tile) expect(colour(tile), `${name}: the paper tile`).toEqual(paper);
+    else expect(alpha(0, 0), `${name}: no tile behind the mark`).toBe(0);
+    const [red = 0, green = 0, blue = 0] = colour(paint);
+    expect(red, `${name}: the paint's red`).toBeGreaterThan(220);
+    expect(green, `${name}: the paint's green`).toBeGreaterThan(80);
+    expect(green, `${name}: the paint's green`).toBeLessThan(150);
+    expect(blue, `${name}: the paint's blue`).toBeLessThan(50);
+    for (const white of [bubble, dot]) {
+      for (const channel of colour(white)) {
+        expect(channel, `${name}: white at ${white}`).toBeGreaterThan(245);
+      }
+    }
+  }
+});
+
 // The captain's report (INF-1782): the icon drew as a striped square in
 // System Settings' Privacy & Security list. electron-builder 26.15's icon tool
 // stored the 16-64px sizes as PNG in icp4/icp5/icp6, which macOS's icon
