@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "linux-check-image-mac-timeout",
+      "reason": "Internal: the tests of the script that pulls a Linux package check's image now run on a Mac without the timeout command. Only that test file and its row in the docs change."
+    }
+  ]
+}
