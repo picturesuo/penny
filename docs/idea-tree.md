@@ -70,8 +70,8 @@ A card its key or command search put up takes the keyboard on its rows, or on th
 
 | Key | Does |
 | --- | --- |
-| ↑ ↓ | Move the selection |
-| → ← | Open or close the selected row; ← on a closed row goes up a level |
+| ↑ ↓ | Move the selection; ↑ on the first row selects the row at the top of the view |
+| → ← | Open or close the selected row; ← on a closed row or the row at the top goes up a level |
 | ⏎ | Focus the selected row: it becomes the top of the view |
 | ⌫ | Go back up a level |
 | 1 to 5 | Pick an option: it becomes a white row under the selected row |
@@ -82,6 +82,7 @@ A card its key or command search put up takes the keyboard on its rows, or on th
 | U | Take back the newest Keep or Reverse |
 
 A held key acts once, as it presses a control once everywhere in the app (`docs/keyboard.md`); only a held arrow keeps moving.
+A click on a row selects it, the row at the top of the view included, so the World row is reviewed as any other.
 A click on a row's open mark closes or opens that row and selects it.
 A second click on the selected row focuses it, as Enter does.
 A press on a step of the path goes up to that row and keeps the row on the way back down selected, as ⌫ does one level at a time.
@@ -95,7 +96,7 @@ A tap selects a row, a second tap makes it the top, and a tap on its open mark c
 On a touch screen two buttons sit under the rows, before the selected row's options: Cut, which reads Add back on a cut row, and Reviewed, which stays lit once the row is reviewed.
 They do what D and W do, so Cut is not there for the row at the top of the view.
 A computer with any touch screen has them, beside its keys and pointer (`any-pointer: coarse`); a window with none draws the card without them.
-There each row, its open mark and each press under the rows is at least 44 px high.
+There each row, the one at the top of the view included, its open mark and each press under the rows is at least 44 px high.
 However short the card, as on a small phone, two and a half such rows stay in view, a pressed row brings the first button under the rows with it, and the page scrolls for the rest.
 
 ### Choice cards

@@ -211,6 +211,10 @@ function seedPlanner(
 
 const key = (page: Page, name: string) => pressKey(rows(page), name);
 
+/** A row's review mark as the store holds it, by its title: what a restart will find. */
+const savedReview = (userDataDir: string, title: string) =>
+  savedTree(userDataDir).rows.find((saved) => saved.title === title)?.review;
+
 async function expectBar(target: Locator, color: string): Promise<void> {
   await expect.poll(() => reviewBar(target)).toEqual({ color, width: "3px" });
 }
@@ -380,6 +384,43 @@ test("a row is one line that says its level, its title, where it came from and w
       // At the top of the tree there is nowhere to go.
       await key(page, "Backspace");
       await expect(focusHead(page)).toContainText(PLANNER.world);
+      await expect(everyRow(page)).toHaveCount(PLANNER_ROWS.length);
+    });
+
+    // docs/idea-tree.md, "Keys": with rows under it the World row stands at the top of the view,
+    // where no key reached it, so one the first mate wrote stayed blue for good.
+    await test.step("the up arrow goes on from the first row to the World row, where W marks it reviewed and D and the left arrow do nothing", async () => {
+      const world = focusHead(page);
+      await expect(world).toHaveAttribute("data-review", "unreviewed");
+      await key(page, "ArrowUp");
+      await expect(world).toHaveAttribute("data-selected", "");
+      await expect(selectedRow(page)).toHaveCount(0);
+      await expect(rows(page)).toHaveAttribute(
+        "aria-activedescendant",
+        (await world.getAttribute("id")) ?? "",
+      );
+      await key(page, "w");
+      await expectBar(world, await tokenColor(page, "--fg-1"));
+      await expect.poll(() => savedReview(userDataDir, PLANNER.world)).toBe("reviewed");
+      expect(savedReview(userDataDir, PLANNER.secret)).toBe("unreviewed");
+      await key(page, "d");
+      await key(page, "ArrowLeft");
+      await expect(world).not.toHaveAttribute("data-cut");
+      await expect(everyRow(page)).toHaveCount(PLANNER_ROWS.length);
+      await picture(page, "world-row-reviewed");
+      await key(page, "ArrowDown");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.secret);
+      await expect(world).not.toHaveAttribute("data-selected");
+    });
+
+    await test.step("on a branch's own row at the top of the view, the left arrow goes up a level", async () => {
+      await key(page, "Enter");
+      await expect(focusHead(page)).toContainText(PLANNER.secret);
+      await key(page, "ArrowUp");
+      await expect(focusHead(page)).toHaveAttribute("data-selected", "");
+      await key(page, "ArrowLeft");
+      await expect(focusHead(page)).toContainText(PLANNER.world);
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.secret);
       await expect(everyRow(page)).toHaveCount(PLANNER_ROWS.length);
     });
 
@@ -653,11 +694,23 @@ test("a press on a row's open mark closes it, and on a touch screen the selected
       await expect(print).toHaveAttribute("data-review", "reviewed");
       await expect(reviewButton(page)).toHaveAttribute("aria-disabled", "true");
       await picture(page, "touch-reviewed");
-      await expect
-        .poll(
-          () => savedTree(userDataDir).rows.find((saved) => saved.title === PLANNER.print)?.review,
-        )
-        .toBe("reviewed");
+      await expect.poll(() => savedReview(userDataDir, PLANNER.print)).toBe("reviewed");
+    });
+
+    // docs/idea-tree.md, "Touch": a press on the World row did nothing while it had rows under it.
+    await test.step("a finger on the World row selects it with Reviewed alone, which marks it", async () => {
+      const world = focusHead(page);
+      // Near its foot, 40 px down, as a finger lands.
+      await pressAt(world, 120, 40);
+      await expect(world).toHaveAttribute("data-selected", "");
+      await expect(selectedRow(page)).toHaveCount(0);
+      await expect(cutButton(page)).toHaveCount(0);
+      await expect(world).toHaveAttribute("data-review", "unreviewed");
+      await pressIn(reviewButton(page));
+      await expectBar(world, await tokenColor(page, "--fg-1"));
+      await expect(reviewButton(page)).toHaveAttribute("aria-disabled", "true");
+      await picture(page, "touch-world-row-reviewed");
+      await expect.poll(() => savedReview(userDataDir, PLANNER.world)).toBe("reviewed");
     });
 
     await test.step("on a small phone, where the card is shorter than what stands around its rows, a pressed row shows with its reason and its buttons, cut or not", async () => {
