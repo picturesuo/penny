@@ -17,6 +17,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | a stronger model | 更强的模型 | Used instead of escalation. |
 | About (the phone's Settings row) | 关于 | Under This phone; holds the app's version and the privacy policy. |
 | account | 账户 | |
+| Add back (a cut idea tree row) | 加回 | |
 | address (a server's) | 地址 | |
 | address (of a computer) | 地址 | The address used with SSH; also a browser page's address. |
 | administrative template (Windows) | 管理模板 | Microsoft's own Simplified Chinese name, as Group Policy's “管理模板” node shows it. |
@@ -75,6 +76,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Crew use (a secret's label for Always allowed or Asks you) | 船员使用 | |
 | crewmate | 船员 | One helper of the first mate. |
 | custom API (a connection the person adds) | 自定义 API | The Accounts form and its chip; a saved one is a 连接 (connection), and Disconnect is 断开连接. |
+| Cut (an idea tree row) | 删减 | The row stays, struck through, until it is added back. |
 | decision (a card kind) | 决定 | |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 决定卡片 / 问我 / 推荐默认 / 自动决定 | |
 | default (a card question's option a skip sends) | 默认 | The option a skipped card question sends. |
@@ -226,6 +228,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Reverse (a choice the crew made alone) | 推翻 | Kept apart from the word for undo. |
 | review (the reviewer's pass) | 审查 | |
 | Review carefully (a merge card's button) | 仔细审查 | Raises the task to 谨慎. |
+| Reviewed (an idea tree row) | 已审阅 | The person's own mark on a row; the button that sets it reads the same once it is set. |
 | reviewer (Automatic review's) | 审查者 | The decision model that checks an action under Automatic review. |
 | revision (of a record) | 修订 | 修订 {revision}. |
 | rigor levels: Quick, Default, Careful | 快速、默认、谨慎 | A record cell reads 快速把关, and a settings line reads 把关：谨慎. |

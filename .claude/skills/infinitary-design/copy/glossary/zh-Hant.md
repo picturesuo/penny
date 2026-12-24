@@ -16,6 +16,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | a stronger model | 更強的模型 | As in 已改用更強的模型. |
 | About (the phone's Settings row) | 關於 | Under This phone; holds the app's version and the privacy policy. |
 | account | 帳號 | Taiwan's word; 賬戶 or 账号 forms are avoided. |
+| Add back (a cut idea tree row) | 加回 | |
 | address (a server's) | 位址 | Taiwan's word for a network address, as in 伺服器位址. |
 | address (of a computer) | 位址 | A computer's SSH address; a browser page's address is 網址. |
 | administrative template (Windows) | 系統管理範本 | Microsoft's own Taiwan name, as Group Policy's「系統管理範本」node shows it. |
@@ -76,6 +77,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Crew use (a secret's label for Always allowed or Asks you) | 船員使用 | |
 | crewmate | 船員 | Same word as crew; context and the 位 counter carry the singular. |
 | custom API (a connection the person adds) | 自訂 API | Taiwan writes 自訂, not 自定義; a saved one is a 連線, and Disconnect is 中斷連線. |
+| Cut (an idea tree row) | 刪減 | The row stays, struck through, until it is added back. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 決定卡片 / 問我 / 推薦預設 / 自動決定 | |
 | default (a card question's option a skip sends) | 預設 | The option a skipped card question sends. |
 | Delete (an idea tree step) | 刪除 | Step 2 of five. |
@@ -229,6 +231,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | restore (Secrets from a backup) | 還原 | Kept apart from 復原, which the recovery key and recovery states use. |
 | Reverse (a choice the crew made alone) | 推翻 | Kept apart from the word for undo. |
 | review | 審查 | As in 已通過審查. |
+| Reviewed (an idea tree row) | 已審閱 | The person's own mark on a row; the button that sets it reads the same once it is set. |
 | reviewer (Automatic review's) | 審查者 | The decision model that checks an action under Automatic review. |
 | revision (of a record) | 修訂 | 修訂 {revision}. |
 | rigor levels (Quick, Default, Careful) | 快速、預設、謹慎 | The dimension itself is 謹慎度, as in 謹慎度：快速. |

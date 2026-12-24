@@ -4048,12 +4048,14 @@
     <string name="pastedFileMeta">plik · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">Usuń plik, %1$s</string>
     <string name="pastedFileRemoveNamed">Usuń plik %1$s</string>
+    <string name="pennyPanelAddBack">Przywróć</string>
     <string name="pennyPanelAddedBack">przywrócono %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">Po krokach od 1 do 4</string>
     <string name="pennyPanelAskFirstMate">Poproś o pięć opcji</string>
     <string name="pennyPanelAskOptions">Podaj mi pięć opcji dla wiersza „%1$s” w moim drzewie pomysłów.</string>
     <string name="pennyPanelChoiceCard">Wybór %1$s</string>
     <string name="pennyPanelCrumbs">Ścieżka</string>
+    <string name="pennyPanelCut">Skreśl</string>
     <string name="pennyPanelCutMore">%1$s%% · poniżej 10%%: skreśl więcej</string>
     <string name="pennyPanelKeep">Zachowaj</string>
     <string name="pennyPanelLevelNeed">Wymóg</string>
@@ -4070,6 +4072,7 @@
     <string name="pennyPanelReachTag">zasięg: %1$s</string>
     <string name="pennyPanelReachYou">ty</string>
     <string name="pennyPanelReverse">Wycofaj</string>
+    <string name="pennyPanelReviewed">Sprawdzone</string>
     <string name="pennyPanelStepAutomate">Zautomatyzuj</string>
     <string name="pennyPanelStepDelete">Usuń</string>
     <string name="pennyPanelStepQuestion">Zakwestionuj</string>

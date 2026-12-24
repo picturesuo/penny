@@ -20,6 +20,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | About (the phone's Settings row) | О программе | Under This phone; holds the app's version and the privacy policy. |
 | account | аккаунт | The everyday word, as Google and most services say it. |
 | action (an integration action) | действие | |
+| Add back (a cut idea tree row) | Вернуть | |
 | administrative template (Windows) | административный шаблон | Windows' own Russian word; the Group Policy editor's folder is «Административные шаблоны». |
 | agent plugins | плагины агента | Only the plugins turned on in the person's coding agent; a panel stays "панель". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | агент на базе ИИ | "ИИ-агенты" for AI agents in general. |
@@ -86,6 +87,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Crew use (a secret's label for Always allowed or Asks you) | Использование экипажем | |
 | crewmate | член экипажа | Masculine, plural "члены экипажа"; "его член экипажа". |
 | custom API | свой API | A connection to a model server the person adds; "Добавить свой API". |
+| Cut (an idea tree row) | Убрать | The row stays, struck through, until it is added back. |
 | decision / note (card kinds) | решение / заметка | |
 | Decision cards (a project setting) | «Карточки решений» | Its values: «Спрашивать меня», «Рекомендовать варианты», «Решать автоматически». |
 | decision records | записи решений | Kept apart from "журнал", the task record; "redacted" is "скрыто". |
@@ -249,6 +251,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Retry / Try again | Повторить / Попробовать снова | |
 | Reverse (a choice the crew made alone) | Откатить | Kept apart from the word for undo. |
 | review | ревью | Neuter and indeclinable ("ревью пройдено"), so it does not collide with "проверки". |
+| Reviewed (an idea tree row) | Проверено | The person's own mark on a row; the button that sets it reads the same once it is set. |
 | reviewer | ревьюер | The person asked to review a pull request. |
 | revision (of a knowledge entry) | редакция | "Редакция 3"; kept apart from "версия". |
 | rigor levels: Quick, Default, Careful | Быстро, Стандартно, Тщательно | Adverbs, so no gender agreement; "{care} rigor" is "Тщательность: {care}". |

@@ -5,6 +5,8 @@ import android.content.Context
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.view.ViewGroup
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.accessibility.AccessibilityManager
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
@@ -138,6 +140,9 @@ class PanelPage(
         val served = Assets(context, mount)
         assets = served
         val web = PressWebView(context)
+        // Compose adds a view without layout parameters as one that wraps its content, and in such a WebView a page's 100%
+        // height reads 0 (as in CardMedia): the frame of a card that fills its room would be 0 high, and the card blank.
+        web.layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
         web.settings.javaScriptEnabled = true
         web.settings.allowFileAccess = false
         web.settings.allowContentAccess = false

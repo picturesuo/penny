@@ -3661,12 +3661,14 @@
     <string name="pastedFileMeta">文件 · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">移除文件，%1$s</string>
     <string name="pastedFileRemoveNamed">移除 %1$s</string>
+    <string name="pennyPanelAddBack">加回</string>
     <string name="pennyPanelAddedBack">已加回 %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">完成第 1 到 4 步后</string>
     <string name="pennyPanelAskFirstMate">要五个选项</string>
     <string name="pennyPanelAskOptions">就我想法树里的“%1$s”给我五个选项。</string>
     <string name="pennyPanelChoiceCard">选择 %1$s</string>
     <string name="pennyPanelCrumbs">路径</string>
+    <string name="pennyPanelCut">删减</string>
     <string name="pennyPanelCutMore">%1$s%% · 低于 10%%：再多删减一些</string>
     <string name="pennyPanelKeep">保留</string>
     <string name="pennyPanelLevelNeed">需求</string>
@@ -3683,6 +3685,7 @@
     <string name="pennyPanelReachTag">影响：%1$s</string>
     <string name="pennyPanelReachYou">你</string>
     <string name="pennyPanelReverse">推翻</string>
+    <string name="pennyPanelReviewed">已审阅</string>
     <string name="pennyPanelStepAutomate">自动化</string>
     <string name="pennyPanelStepDelete">删除</string>
     <string name="pennyPanelStepQuestion">质疑</string>

@@ -17,6 +17,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | About (the phone's Settings row) | حول | Under This phone; holds the app's version and the privacy policy. |
 | account | حساب | |
 | action (an integration action) | إجراء | Plural "إجراءات". |
+| Add back (a cut idea tree row) | إعادة | |
 | administrative template (Windows) | قالب إداري | Windows' own Arabic word; the Group Policy editor's folder is «القوالب الإدارية». |
 | agent plugins | إضافات الوكلاء | Only the plugins turned on in the person's coding agent; a panel stays "لوحة". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | وكيل مدعوم بالذكاء الاصطناعي | "وكلاء الذكاء الاصطناعي" for AI agents in general. |
@@ -80,6 +81,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | crew's browser | متصفح الطاقم | |
 | crewmate | فرد الطاقم | Plural "أفراد الطاقم"; masculine default. |
 | custom API | API مخصصة | A connection to a model server the person adds; "اتصال API مخصص" for the connection itself. |
+| Cut (an idea tree row) | حذف | The same word as the Delete step, which is where rows are cut. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | بطاقات القرار / اسألني / اقتراح الافتراضيات / القرار تلقائيًا | |
 | decision records | سجلات القرارات | What Contribution sends; "redacted" is "منقّحة". |
 | decisions / decision model | القرارات / نموذج القرارات | |
@@ -237,6 +239,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Reverse (a choice the crew made alone) | نقض | Kept apart from the word for undo. |
 | review | المراجعة | |
 | Review carefully (a merge card's button) | «مراجعة متأنية» | Echoes "متأنٍّ" for Careful. |
+| Reviewed (an idea tree row) | تمت المراجعة | The person's own mark on a row; the button that sets it reads the same once it is set. |
 | reviewer (the one Automatic review uses) | مراجِع | "المراجِع"; with the kasra, as Settings writes it. |
 | revision (of a knowledge entry) | التعديل | "التعديل 3"; kept apart from "نسخة" and from "المراجعة" (review). |
 | revision (of a knowledge entry) | التعديل | "التعديل {revision}"; "المراجعة" is the review and "نسخة" a version. |

@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
  * panel built from the app's own parts that reads the computer's board, shows its own store's tally, adds one through
  * its background work on a press, and can end that work, so the phone shows its drawing, live data, a press and a stop.
  * Its title row has a button that puts up its note card and one that asks the panel itself, which it counts; its own
- * press puts up a note card and opens the seeded task. It shows whether the computer's music is on (`settings.current`),
+ * press puts up a note card and opens the seeded task, and another puts up a card as tall as the room Home gives it. It shows whether the computer's music is on (`settings.current`),
  * so the phone shows a settings read arriving and following the computer. Its last two presses start the captain's next
  * message (`point.draft`) and open Settings at Automation (`point.openSettings`), the two pointings every panel has;
  * the row under them opens the desktop's General and Devices, which the phone shows as About and the computer's page.
@@ -63,6 +63,15 @@ export default function Panel({ id, reads, store, invoke, cards, asks, point, vi
           Raise a note
         </Button>
         <Button onClick={() => void point.openTask("phone-fixture")}>Open the task</Button>
+      </div>
+      <div style={{ display: "flex", gap: "var(--space-2)" }}>
+        <Button
+          onClick={() =>
+            void cards.emit({ id: "room", view: "room", title: "Full card", height: "fill" })
+          }
+        >
+          Raise a full card
+        </Button>
       </div>
       <div style={{ display: "flex", gap: "var(--space-2)" }}>
         <Button onClick={() => void point.draft("Tell me about the tally")}>Start a message</Button>

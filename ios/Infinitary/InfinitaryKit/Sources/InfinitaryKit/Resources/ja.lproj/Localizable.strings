@@ -3271,12 +3271,14 @@
 "pastedFileMeta" = "ファイル · %2$@ · %1$@ KB";
 "pastedFileRemove" = "ファイルを削除（%1$@）";
 "pastedFileRemoveNamed" = "%1$@ を削除";
+"pennyPanelAddBack" = "戻す";
 "pennyPanelAddedBack" = "戻した行 %1$@/%2$@";
 "pennyPanelAfterSteps" = "ステップ1から4の完了後";
 "pennyPanelAskFirstMate" = "選択肢を5つ頼む";
 "pennyPanelAskOptions" = "アイデアツリーの「%1$@」について、選択肢を5つ出してください。";
 "pennyPanelChoiceCard" = "選択 %1$@";
 "pennyPanelCrumbs" = "パス";
+"pennyPanelCut" = "削る";
 "pennyPanelCutMore" = "%1$@%% · 10%%未満：もっと削る";
 "pennyPanelKeep" = "残す";
 "pennyPanelLevelNeed" = "要件";
@@ -3293,6 +3295,7 @@
 "pennyPanelReachTag" = "影響：%1$@";
 "pennyPanelReachYou" = "あなた";
 "pennyPanelReverse" = "覆す";
+"pennyPanelReviewed" = "確認済み";
 "pennyPanelStepAutomate" = "自動化";
 "pennyPanelStepDelete" = "削除";
 "pennyPanelStepQuestion" = "疑う";

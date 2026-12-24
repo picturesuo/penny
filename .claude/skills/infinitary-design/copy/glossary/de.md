@@ -18,6 +18,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | About (the phone's Settings row) | Über | Under This phone; holds the app's version and the privacy policy. |
 | account | Konto | |
 | action (an integration action) | Aktion | |
+| Add back (a cut idea tree row) | Zurückholen | |
 | administrative template (Windows) | administrative Vorlage | Windows' own German word; the Group Policy editor's folder is „Administrative Vorlagen“. |
 | agent plugins | Agenten-Plugins | Only the plugins turned on in the person's coding agent; a panel stays "Panel". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | KI-gestützter Agent | "KI-Agenten" for AI agents in general. |
@@ -79,6 +80,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Crew use (a secret's label for Always allowed or Asks you) | Nutzung durch die Crew | |
 | crewmate | Crewmitglied | Neuter, so "sein Crewmitglied", "es". |
 | custom API | eigene API | A connection to a model server the person adds; "Eigene API hinzufügen". |
+| Cut (an idea tree row) | Streichen | The row stays, struck through, until it is added back. |
 | decision / note (card kinds) | Entscheidung / Notiz | |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Entscheidungskarten / Mich fragen / Standards vorschlagen / Automatisch entscheiden | |
 | decision records | Entscheidungsaufzeichnungen | Kept apart from "Protokoll", the task record; "redacted" is "geschwärzt". |
@@ -224,6 +226,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | reset (Infinitary on this computer) | zurücksetzen | Settings → General's row that deletes everything the app keeps on this computer; apart from "endgültig löschen", which clears tasks only. |
 | Reverse (a choice the crew made alone) | Zurücknehmen | Kept apart from the word for undo. |
 | review | Review | Neuter ("das Review"), so it does not collide with "Überprüfungen". |
+| Reviewed (an idea tree row) | Geprüft | The person's own mark on a row; the button that sets it reads the same once it is set. |
 | reviewer (the one Automatic review uses) | Reviewer | Masculine ("der Reviewer"), matching "das Review". |
 | revision (of a knowledge entry) | Revision | "Revision 3"; kept apart from "Version" |
 | rigor levels: Quick, Default, Careful | Schnell, Standard, Sorgfältig | "{care} rigor" is "Sorgfalt: {care}". |

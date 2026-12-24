@@ -3271,12 +3271,14 @@
 "pastedFileMeta" = "Datei · %2$@ · %1$@ KB";
 "pastedFileRemove" = "Datei entfernen, %1$@";
 "pastedFileRemoveNamed" = "%1$@ entfernen";
+"pennyPanelAddBack" = "Zurückholen";
 "pennyPanelAddedBack" = "zurückgeholt %1$@/%2$@";
 "pennyPanelAfterSteps" = "Nach den Schritten 1 bis 4";
 "pennyPanelAskFirstMate" = "Fünf Optionen anfordern";
 "pennyPanelAskOptions" = "Gib mir fünf Optionen für „%1$@“ in meinem Ideenbaum.";
 "pennyPanelChoiceCard" = "Wahl %1$@";
 "pennyPanelCrumbs" = "Pfad";
+"pennyPanelCut" = "Streichen";
 "pennyPanelCutMore" = "%1$@ %% · unter 10 %%: mehr streichen";
 "pennyPanelKeep" = "Behalten";
 "pennyPanelLevelNeed" = "Bedarf";
@@ -3293,6 +3295,7 @@
 "pennyPanelReachTag" = "betrifft: %1$@";
 "pennyPanelReachYou" = "dich";
 "pennyPanelReverse" = "Zurücknehmen";
+"pennyPanelReviewed" = "Geprüft";
 "pennyPanelStepAutomate" = "Automatisieren";
 "pennyPanelStepDelete" = "Löschen";
 "pennyPanelStepQuestion" = "Hinterfragen";

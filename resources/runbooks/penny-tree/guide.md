@@ -22,7 +22,7 @@ When the captain explains what they are building, or an idea for it:
 
 The five steps apply to the branch the captain is working on, in this order: question every requirement, delete every part or process you can, simplify what is left, speed up the cycle, automate last.
 Propose automating a branch only once its first four steps are done.
-Cut with set cut; a cut row stays in the tree, struck through, and the captain adds it back with one key.
+Cut with set cut; a cut row stays in the tree, struck through, and the captain adds it back with one press.
 When under 10% of what was cut in a branch came back, too little was cut: propose more cuts, and never hold work on it.
 
 Choices the crew made alone.

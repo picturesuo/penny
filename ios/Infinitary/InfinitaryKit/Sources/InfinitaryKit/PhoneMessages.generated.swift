@@ -3405,12 +3405,14 @@ public enum PhoneMessages {
     public static func `pastedFileMeta`(`kilobytes`: String, `lines`: String) -> String { PhoneWords.format("pastedFileMeta", [`kilobytes`, `lines`]) }
     public static func `pastedFileRemove`(`lines`: String) -> String { PhoneWords.format("pastedFileRemove", [`lines`]) }
     public static func `pastedFileRemoveNamed`(`name`: String) -> String { PhoneWords.format("pastedFileRemoveNamed", [`name`]) }
+    public static func `pennyPanelAddBack`() -> String { PhoneWords.format("pennyPanelAddBack", []) }
     public static func `pennyPanelAddedBack`(`back`: String, `cut`: String) -> String { PhoneWords.format("pennyPanelAddedBack", [`back`, `cut`]) }
     public static func `pennyPanelAfterSteps`() -> String { PhoneWords.format("pennyPanelAfterSteps", []) }
     public static func `pennyPanelAskFirstMate`() -> String { PhoneWords.format("pennyPanelAskFirstMate", []) }
     public static func `pennyPanelAskOptions`(`title`: String) -> String { PhoneWords.format("pennyPanelAskOptions", [`title`]) }
     public static func `pennyPanelChoiceCard`(`rank`: String) -> String { PhoneWords.format("pennyPanelChoiceCard", [`rank`]) }
     public static func `pennyPanelCrumbs`() -> String { PhoneWords.format("pennyPanelCrumbs", []) }
+    public static func `pennyPanelCut`() -> String { PhoneWords.format("pennyPanelCut", []) }
     public static func `pennyPanelCutMore`(`percent`: String) -> String { PhoneWords.format("pennyPanelCutMore", [`percent`]) }
     public static func `pennyPanelKeep`() -> String { PhoneWords.format("pennyPanelKeep", []) }
     public static func `pennyPanelLevelNeed`() -> String { PhoneWords.format("pennyPanelLevelNeed", []) }
@@ -3427,6 +3429,7 @@ public enum PhoneMessages {
     public static func `pennyPanelReachTag`(`who`: String) -> String { PhoneWords.format("pennyPanelReachTag", [`who`]) }
     public static func `pennyPanelReachYou`() -> String { PhoneWords.format("pennyPanelReachYou", []) }
     public static func `pennyPanelReverse`() -> String { PhoneWords.format("pennyPanelReverse", []) }
+    public static func `pennyPanelReviewed`() -> String { PhoneWords.format("pennyPanelReviewed", []) }
     public static func `pennyPanelStepAutomate`() -> String { PhoneWords.format("pennyPanelStepAutomate", []) }
     public static func `pennyPanelStepDelete`() -> String { PhoneWords.format("pennyPanelStepDelete", []) }
     public static func `pennyPanelStepQuestion`() -> String { PhoneWords.format("pennyPanelStepQuestion", []) }
@@ -11992,12 +11995,14 @@ extension PhoneWords {
         "pastedFileMeta": ["kilobytes", "lines"],
         "pastedFileRemove": ["lines"],
         "pastedFileRemoveNamed": ["name"],
+        "pennyPanelAddBack": [],
         "pennyPanelAddedBack": ["back", "cut"],
         "pennyPanelAfterSteps": [],
         "pennyPanelAskFirstMate": [],
         "pennyPanelAskOptions": ["title"],
         "pennyPanelChoiceCard": ["rank"],
         "pennyPanelCrumbs": [],
+        "pennyPanelCut": [],
         "pennyPanelCutMore": ["percent"],
         "pennyPanelKeep": [],
         "pennyPanelLevelNeed": [],
@@ -12014,6 +12019,7 @@ extension PhoneWords {
         "pennyPanelReachTag": ["who"],
         "pennyPanelReachYou": [],
         "pennyPanelReverse": [],
+        "pennyPanelReviewed": [],
         "pennyPanelStepAutomate": [],
         "pennyPanelStepDelete": [],
         "pennyPanelStepQuestion": [],

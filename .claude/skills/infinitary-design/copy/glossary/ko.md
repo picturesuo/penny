@@ -17,6 +17,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | About (the phone's Settings row) | 정보 | Under This phone; holds the app's version and the privacy policy. |
 | account | 계정 | |
 | action (an integration action) | 동작 | Kept apart from 작업 (task) |
+| Add back (a cut idea tree row) | 다시 추가 | |
 | administrative template (Windows) | 관리 템플릿 | Windows's own Korean name in the Group Policy editor. |
 | agent plugins | 에이전트 플러그인 | Only the plugins turned on in the person's coding agent; a panel stays 패널. |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | AI 기반 에이전트 | "AI 에이전트" for AI agents in general. |
@@ -71,6 +72,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Crew use (a secret's label for Always allowed or Asks you) | 선원들의 사용 | |
 | crewmate | 선원 | One helper; "Crewmate" as a tab label is 선원 |
 | custom API | 사용자 지정 API | A connection to a model server the person adds themselves; macOS Korean says 사용자 지정 |
+| Cut (an idea tree row) | 덜어내기 | The row stays, struck through, until it is added back. |
 | Decision / Note / Attention | 결정 / 알림 / 주의 | Card kinds |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 결정 카드 / 나에게 묻기 / 기본값 추천 / 자동으로 결정 | |
 | decision records | 결정 기록 | What Contribution sends; "redacted" is 민감한 내용을 가린 |
@@ -225,6 +227,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | reset (Infinitary on this computer) | 재설정 | Settings → General's row that deletes everything the app keeps on this computer; distinct from 완전 삭제, which clears tasks only. |
 | Reverse (a choice the crew made alone) | 뒤집기 | Kept apart from the word for undo. |
 | review | 검토 | |
+| Reviewed (an idea tree row) | 검토함 | The person's own mark on a row; the button that sets it reads the same once it is set. |
 | reviewer (the automatic review's) | 검토자 | The model that checks each action under 자동 검토, as Settings calls it. |
 | revision (of a knowledge entry) | 수정본 | "Revision 3" is 수정본 3; kept apart from 버전 |
 | revision (of a knowledge entry) | 수정본 | 수정본 {revision}; 버전 stays for a project version |

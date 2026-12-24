@@ -264,11 +264,27 @@ class PanelsTabJourney : TalkJourney() {
         pressPage("Raise a note")
         requireWordsOnPage("Note from the panel", "The panel's own note shows on Home", 60_000)
         requireVisible(By.res("panel-card-phone-tally-card-1"), "the panel's own note")
+        verifyFullCard()
         pressCtrl(KeyEvent.KEYCODE_4)
         pressPage("Open the task")
         requireWords(By.res("task-record-title"), "Check the phone connection", "The panel's tap opens the seeded task's record", 20_000)
         tap(By.res("record-back"))
         requireThat(waitForGone(By.res("task-record-title")), "The record's back closes it")
+    }
+
+    /** A card of `fill` height, as Penny's idea tree is (docs/idea-tree.md, "On the rail"), draws down to the foot of its room. */
+    private fun verifyFullCard() {
+        pressCtrl(KeyEvent.KEYCODE_4)
+        pressPage("Raise a full card")
+        val card = requireVisible(By.res("panel-card-phone-tally-room"), "the full card on Home", 20_000)
+        requireWordsOnPage("Foot of the room", "The full card's page draws", 60_000)
+        val margin = (48 * instrumentation.targetContext.resources.displayMetrics.density).toInt()
+        requireSoon("The full card's last line never stood at its foot, ${card.visibleBounds.bottom}") {
+            pageParts().any { it.words == "Foot of the room" && it.place.bottom > card.visibleBounds.bottom - margin }
+        }
+        picture("panel-card-full")
+        tap(By.res("panel-card-hide"))
+        requireThat(waitForGone(By.res("panel-card-phone-tally-room")), "Hide takes the full card away")
     }
 
     /**

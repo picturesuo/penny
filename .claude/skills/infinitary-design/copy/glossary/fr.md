@@ -16,6 +16,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | a stronger model | un modèle plus puissant | "Passée à un modèle plus puissant". |
 | About (the phone's Settings row) | À propos | Under This phone; holds the app's version and the privacy policy. |
 | account | compte | |
+| Add back (a cut idea tree row) | Rétablir | |
 | administrative template (Windows) | modèle d’administration | Windows’s own French name; the Group Policy editor shows « Modèles d’administration ». |
 | agent plugins | plugins d’agent | Only the plugins turned on in the person's coding agent; a panel stays "panneau". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | agent basé sur l’IA | "agents d’IA" for AI agents in general. |
@@ -75,6 +76,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Crew use (a secret's label for Always allowed or Asks you) | Utilisation par l’équipage | |
 | crewmate | équipier | Masculine; shorter than "membre d’équipage" and natural for one member of a crew. |
 | custom API | API personnalisée | Feminine: "une API personnalisée". |
+| Cut (an idea tree row) | Couper | The row stays, struck through, until it is added back. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartes de décision / Me demander / Proposer les choix par défaut / Décider automatiquement | |
 | decision record | fiche de décision | What Contribution sends, as "fiche" already names a record; "anonymisées" for redacted. |
 | default (a card question's option a skip sends) | par défaut | The option a skipped card question sends: "2 par défaut". |
@@ -222,6 +224,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | resets | se renouvelle | "se renouvelle ven."; the allowance comes back, nothing is erased. |
 | Reverse (a choice the crew made alone) | Revenir dessus | Kept apart from the word for undo. |
 | review | revue | "Revue réussie". |
+| Reviewed (an idea tree row) | Relue | The person's own mark on a row; the button that sets it reads the same once it is set. |
 | reviewer (the one Automatic review uses) | relecteur | As Settings' Crew actions description says it. |
 | revision (of a knowledge record) | révision | Kept apart from "revue", which is review. |
 | rigor levels: Quick, Default, Careful | Rapide, Par défaut, Minutieux | The rigor label reads "Soin : {care}". |

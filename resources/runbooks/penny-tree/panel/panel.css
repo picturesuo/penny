@@ -76,8 +76,11 @@
   text-transform: lowercase;
 }
 
-.fm-penny-tree-crumbs button:hover {
-  color: var(--fg-1);
+/* A touch screen keeps the last touched spot hovered, which would light a button nobody pressed. */
+@media (hover: hover) {
+  .fm-penny-tree-crumbs button:hover {
+    color: var(--fg-1);
+  }
 }
 
 .fm-penny-tree-crumbs button + button::before {
@@ -186,9 +189,11 @@
   background: var(--warn);
 }
 
+/* On a small phone what stands around the rows is taller than the whole card, so the rows keep
+   two and a half finger-high rows and the page scrolls for the rest. */
 .fm-penny-tree-rows {
   flex: 1;
-  min-block-size: 0;
+  min-block-size: 110px;
   margin-inline: -4px;
   padding-inline: 4px;
   padding-block: 1px;
@@ -224,6 +229,7 @@
 }
 
 .fm-penny-tree-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -235,8 +241,10 @@
   cursor: pointer;
 }
 
-.fm-penny-tree-row:hover {
-  background: var(--bg-2);
+@media (hover: hover) {
+  .fm-penny-tree-row:hover {
+    background: var(--bg-2);
+  }
 }
 
 .fm-penny-tree-row[data-selected] {
@@ -284,6 +292,28 @@
   color: var(--fg-3);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
+}
+
+/* An open row turns the closed row's mark: Android has no letter for a down mark. The turn sits on
+   the mark's own element, since a turned box would hold the press area below in place of the row,
+   and reads left to right, since Arabic mirrors the mark and the turn would point it up. */
+.fm-penny-tree-twisty i {
+  display: inline-block;
+  font-style: normal;
+}
+
+.fm-penny-tree-twisty i[data-open] {
+  direction: ltr;
+  transform: rotate(90deg);
+}
+
+/* The open mark's press area: the row's whole height, from its edge to the level word. */
+.fm-penny-tree-twisty[data-penny-mark]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 22px;
 }
 
 .fm-penny-tree-source {
@@ -411,14 +441,24 @@
   text-align: start;
 }
 
-.fm-penny-tree button.fm-penny-tree-option[data-penny-ask] {
+.fm-penny-tree button.fm-penny-tree-act {
   padding-inline: 8px;
   color: var(--fg-2);
 }
 
-.fm-penny-tree button.fm-penny-tree-option:hover {
-  border-color: var(--line-2);
-  background: var(--bg-2);
+/* A reviewed row's own button, lit as a done step is. */
+.fm-penny-tree button.fm-penny-tree-act[data-on] {
+  border-color: transparent;
+  background: var(--ok-dim);
+  color: var(--fg-1);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .fm-penny-tree button.fm-penny-tree-option:hover {
+    border-color: var(--line-2);
+    background: var(--bg-2);
+  }
 }
 
 .fm-penny-tree-option span {
@@ -449,6 +489,20 @@
   margin-block-start: 0;
   padding-block-start: 0;
   border-block-start: 0;
+}
+
+/* On a touch screen a row, its open mark and the presses under the rows are a finger's size. */
+.fm-penny-tree[data-touch] .fm-penny-tree-row,
+.fm-penny-tree[data-touch] .fm-penny-tree-option {
+  min-block-size: 44px;
+}
+
+.fm-penny-tree[data-touch] .fm-penny-tree-twisty[data-penny-mark]::before {
+  inline-size: 44px;
+}
+
+.fm-penny-tree[data-touch] button.fm-penny-tree-act {
+  padding-inline: 14px;
 }
 
 /* The rail's one line (./panel.tsx): the tree's top row and what waits in it. */

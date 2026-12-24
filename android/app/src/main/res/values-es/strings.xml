@@ -3919,12 +3919,14 @@
     <string name="pastedFileMeta">archivo · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">Quitar archivo, %1$s</string>
     <string name="pastedFileRemoveNamed">Quitar %1$s</string>
+    <string name="pennyPanelAddBack">Recuperar</string>
     <string name="pennyPanelAddedBack">recuperadas: %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">Después de los pasos 1 a 4</string>
     <string name="pennyPanelAskFirstMate">Pedir cinco opciones</string>
     <string name="pennyPanelAskOptions">Dame cinco opciones para «%1$s» en mi árbol de ideas.</string>
     <string name="pennyPanelChoiceCard">Elección %1$s</string>
     <string name="pennyPanelCrumbs">Ruta</string>
+    <string name="pennyPanelCut">Recortar</string>
     <string name="pennyPanelCutMore">%1$s %% · menos del 10 %%: recorta más</string>
     <string name="pennyPanelKeep">Conservar</string>
     <string name="pennyPanelLevelNeed">Necesidad</string>
@@ -3941,6 +3943,7 @@
     <string name="pennyPanelReachTag">alcance: %1$s</string>
     <string name="pennyPanelReachYou">tú</string>
     <string name="pennyPanelReverse">Revertir</string>
+    <string name="pennyPanelReviewed">Revisada</string>
     <string name="pennyPanelStepAutomate">Automatizar</string>
     <string name="pennyPanelStepDelete">Eliminar</string>
     <string name="pennyPanelStepQuestion">Cuestionar</string>

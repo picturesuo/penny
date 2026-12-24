@@ -3271,12 +3271,14 @@
 "pastedFileMeta" = "文件 · %2$@ · %1$@ KB";
 "pastedFileRemove" = "移除文件，%1$@";
 "pastedFileRemoveNamed" = "移除 %1$@";
+"pennyPanelAddBack" = "加回";
 "pennyPanelAddedBack" = "已加回 %1$@/%2$@";
 "pennyPanelAfterSteps" = "完成第 1 到 4 步后";
 "pennyPanelAskFirstMate" = "要五个选项";
 "pennyPanelAskOptions" = "就我想法树里的“%1$@”给我五个选项。";
 "pennyPanelChoiceCard" = "选择 %1$@";
 "pennyPanelCrumbs" = "路径";
+"pennyPanelCut" = "删减";
 "pennyPanelCutMore" = "%1$@%% · 低于 10%%：再多删减一些";
 "pennyPanelKeep" = "保留";
 "pennyPanelLevelNeed" = "需求";
@@ -3293,6 +3295,7 @@
 "pennyPanelReachTag" = "影响：%1$@";
 "pennyPanelReachYou" = "你";
 "pennyPanelReverse" = "推翻";
+"pennyPanelReviewed" = "已审阅";
 "pennyPanelStepAutomate" = "自动化";
 "pennyPanelStepDelete" = "删除";
 "pennyPanelStepQuestion" = "质疑";

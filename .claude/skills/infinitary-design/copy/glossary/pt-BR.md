@@ -16,6 +16,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | a stronger model | um modelo mais forte | |
 | About (the phone's Settings row) | Sobre | Under This phone; holds the app's version and the privacy policy. |
 | account | conta | |
+| Add back (a cut idea tree row) | Restaurar | |
 | administrative template (Windows) | modelo administrativo | Windows' own Brazilian word; the Group Policy editor's folder is “Modelos Administrativos”. |
 | agent plugins | plugins de agente | Only the plugins turned on in the person's coding agent; a panel stays "painel". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | agente com IA | "agentes de IA" for AI agents in general. |
@@ -72,6 +73,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | crew's browser (a task's own browser) | navegador da tripulação | |
 | crewmate | tripulante | Masculine by default ("o tripulante"). |
 | custom API | API personalizada | Feminine: "uma API personalizada". |
+| Cut (an idea tree row) | Cortar | The row stays, struck through, until it is added back. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartões de decisão / Me perguntar / Recomendar padrões / Decidir automaticamente | |
 | decision record | registro de decisões | What Contribution sends; "anonimizados" for redacted. |
 | default (a card question's option a skip sends) | padrão | The option a skipped card question sends. |
@@ -217,6 +219,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | resets | renova | "renova sex." for an allowance. |
 | Reverse (a choice the crew made alone) | Reverter | Kept apart from the word for undo. |
 | review | revisão | |
+| Reviewed (an idea tree row) | Revisada | The person's own mark on a row; the button that sets it reads the same once it is set. |
 | reviewer (the automatic review's) | revisor | The model that checks each action under Revisão automática, as Settings calls it. |
 | revision (of a knowledge record) | versão | Kept apart from "revisão", which is review. |
 | rigor levels | Rápido, Padrão, Cuidadoso | "{care} rigor" is "Cuidado {care}"; the feed says "cuidado: Rápido". |

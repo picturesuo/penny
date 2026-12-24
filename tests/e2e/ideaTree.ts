@@ -1,4 +1,4 @@
-import type { FrameLocator, Locator, Page } from "@playwright/test";
+import { expect, type FrameLocator, type Locator, type Page } from "@playwright/test";
 import { IDEA_TREE_PANEL } from "../../penny/tree/ideaTree";
 import {
   CHOICE_PREFIX,
@@ -12,7 +12,7 @@ import {
   type View,
   viewOf,
 } from "../../resources/runbooks/penny-tree/panel/model";
-import { drawnFrame } from "./frames";
+import { drawnFrame, drawnFrameIn } from "./frames";
 import { readSavedData } from "./savedData";
 import { SHOWN_ENTRY } from "./stack";
 import { focusOn } from "./windowKeys";
@@ -123,6 +123,19 @@ export function askForOptions(page: Page): Locator {
   return tree(page).locator("[data-penny-ask]");
 }
 
+/** The mark at a row's start that closes or opens it, on a row with rows under it. */
+export const openMark = (target: Locator) => target.locator("[data-penny-mark]");
+
+/** The selected row's Cut, or Add back once it is cut: drawn on a touch screen alone. */
+export function cutButton(page: Page): Locator {
+  return optionStrip(page).locator("[data-penny-cut]");
+}
+
+/** The selected row's Reviewed: drawn on a touch screen alone. */
+export function reviewButton(page: Page): Locator {
+  return optionStrip(page).locator("[data-penny-review]");
+}
+
 /** The field every typed idea goes in. */
 export function ideaField(page: Page): Locator {
   return tree(page).locator("#fm-penny-tree-say");
@@ -190,6 +203,59 @@ export function savedTree(userDataDir: string): SavedTree {
  */
 export async function pressIn(control: Locator): Promise<void> {
   await control.evaluate((element) => (element as HTMLElement).click());
+}
+
+/**
+ * Gives the card's page a touch screen, or takes it away, as Chromium tells
+ * a page which pointers its computer has, and answers once the card has
+ * redrawn for it, since its rows change height. A card's frame can be a
+ * process of its own, which has its own debugger session; one in the
+ * window's process shares the window's.
+ */
+export async function setTouchScreen(page: Page, enabled: boolean): Promise<void> {
+  const element = await tree(page).elementHandle();
+  const frame = await element?.ownerFrame();
+  await element?.dispose();
+  if (!frame) throw new Error("The idea tree's card is not drawn");
+  const context = page.context();
+  const session = await context.newCDPSession(frame).catch(() => context.newCDPSession(page));
+  await session.send("Emulation.setTouchEmulationEnabled", { enabled });
+  const touch = expect(tree(page));
+  await (enabled ? touch : touch.not).toHaveAttribute("data-touch");
+}
+
+/**
+ * Gives the card's page the room a phone's card has, in CSS px, and answers once the page has it: a
+ * frame's page hears its new size after the frame has it, and a press before then scrolls by the old one.
+ */
+export async function setCardSize(page: Page, width: number, height: number): Promise<void> {
+  await drawnFrameIn(treeCard(page)).evaluate(
+    (frame, size) => {
+      const { style } = frame as HTMLElement;
+      style.setProperty("width", `${size.width}px`, "important");
+      style.setProperty("height", `${size.height}px`, "important");
+    },
+    { width, height },
+  );
+  await expect
+    .poll(() => tree(page).evaluate(() => [window.innerWidth, window.innerHeight]))
+    .toEqual([width, height]);
+}
+
+/**
+ * Presses whatever the card draws at a point of `target`, in px from its
+ * start edge and its top, as a finger that lands there does.
+ */
+export async function pressAt(target: Locator, x: number, y: number): Promise<void> {
+  await target.evaluate(
+    (element, at) => {
+      const box = element.getBoundingClientRect();
+      const hit = element.ownerDocument.elementFromPoint(box.left + at.x, box.top + at.y);
+      if (!(hit instanceof HTMLElement)) throw new Error("Nothing is drawn at that point");
+      hit.click();
+    },
+    { x, y },
+  );
 }
 
 /**

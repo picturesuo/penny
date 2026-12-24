@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "id": "idea-tree-touch",
+      "kind": "improvement",
+      "area": "firstmate",
+      "title": "Work the idea tree by touch",
+      "body": "On your phone, or any computer with a touch screen, the row you tap in the idea tree now has buttons under it: Cut or Add back, and Reviewed. Rows are taller there, so a finger lands on the right one, and they keep their room on a small phone. Press the mark in front of a row to close it or open it again, by touch or with the mouse. D, W and the arrows work as before, and a computer with no touch screen shows no new buttons.",
+      "picture": {
+        "dark": "idea-tree-touch-dark.webp",
+        "light": "idea-tree-touch-light.webp",
+        "alt": "The idea tree of a week planner on a touch screen: tall rows from the secret down to the pieces, the Week board row selected, and under the rows large Cut and Reviewed buttons before the row's five options"
+      },
+      "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
+      "provenance": { "origin": "change" }
+    },
+    {
+      "id": "idea-tree-android-blank",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "The idea tree shows on an Android phone",
+      "body": "On an Android phone the idea tree opened as an empty card with only its title. Its rows now show there.",
+      "noPicture": "The touch buttons' own picture shows the card an Android phone now draws; before, the card held only its title.",
+      "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

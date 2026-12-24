@@ -20,6 +20,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | About (the phone's Settings row) | O aplikacji | Under This phone; holds the app's version and the privacy policy. |
 | account | konto | |
 | action (an integration action) | działanie | |
+| Add back (a cut idea tree row) | Przywróć | |
 | administrative template (Windows) | szablon administracyjny | Windows' own Polish word; the Group Policy editor's folder is „Szablony administracyjne”. |
 | agent plugins | wtyczki agenta | Only the plugins turned on in the person's coding agent; a panel stays "panel". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | agent oparty na AI | "Agenci AI" for AI agents in general; AI stays AI, never SI. |
@@ -86,6 +87,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Crew use (a secret's label for Always allowed or Asks you) | Użycie przez załogę | |
 | crewmate | członek załogi | Masculine, plural "członkowie załogi"; "załogant" is sailing slang. |
 | custom API | własne API | A connection to a model server the person adds; "Dodaj własne API". |
+| Cut (an idea tree row) | Skreśl | The row stays, struck through, until it is added back. |
 | decision / note (card kinds) | decyzja / notatka | |
 | Decision cards (a project setting) | „Karty decyzji” | Its values: „Pytaj mnie”, „Polecaj opcje”, „Decyduj automatycznie”. |
 | decision records | zapisy decyzji | Kept apart from "dziennik", the task record; "redacted" is "ukryto". |
@@ -244,6 +246,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Retry / Try again | Ponów / Spróbuj ponownie | |
 | Reverse (a choice the crew made alone) | Wycofaj | Kept apart from the word for undo. |
 | review | recenzja | Feminine, as GitHub's Polish pages name a review; kept apart from "kontrole". |
+| Reviewed (an idea tree row) | Sprawdzone | The person's own mark on a row; the button that sets it reads the same once it is set. |
 | reviewer | recenzent | The person asked to review a pull request. |
 | revision (of a knowledge entry) | rewizja | "Rewizja 3"; kept apart from "wersja". |
 | rigor levels: Quick, Default, Careful | Szybko, Standardowo, Starannie | Adverbs, so no gender agreement; "{care} rigor" is "Staranność: {care}". |
