@@ -1,0 +1,43 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { expect, it } from "vitest";
+import { requested, select } from "../../scripts/affected-journeys.ts";
+
+const at = (path: string) => new URL(`../../${path}`, import.meta.url);
+const read = (file: string) => {
+  try {
+    return readFileSync(at(file), "utf8");
+  } catch {
+    return undefined;
+  }
+};
+const filesIn = (folder: string, name: RegExp) =>
+  readdirSync(at(folder), { encoding: "utf8", recursive: true })
+    .filter((file) => name.test(file))
+    .map((file) => folder + file);
+
+// Pull request 22 edited penny/tree/ideaTree.ts and its branch check ran no
+// journey. All of penny/'s code counts, not only penny/tree/, so code in a new
+// folder there fails this until the chooser covers it.
+it("requests the idea tree journey for every code file of Penny's idea tree", () => {
+  const files = [
+    ...filesIn("penny/", /\.tsx?$/),
+    ...filesIn("resources/runbooks/penny-tree/", /\.\w+$/),
+  ];
+  expect(files).toEqual(
+    expect.arrayContaining([
+      "penny/tree/ideaTree.ts",
+      "penny/tree/ideaTreeTool.ts",
+      "resources/runbooks/penny-tree/guide.md",
+      "resources/runbooks/penny-tree/panel/cards/tree.tsx",
+      "resources/runbooks/penny-tree/panel/panel.css",
+    ]),
+  );
+  const specs = filesIn("tests/e2e/", /^[\w-]+\.spec\.ts$/);
+  const missed = files.filter(
+    (file) =>
+      !requested(select({ changed: [file], sourceDiff: "", specs, read })).has(
+        "tests/e2e/idea-tree.spec.ts",
+      ),
+  );
+  expect(missed).toEqual([]);
+});

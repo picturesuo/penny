@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "idea-tree-changes-run-their-journey",
+      "reason": "Checks only: a change to the idea tree's own code now runs the idea tree's app test before it merges. People using the app notice nothing."
+    }
+  ]
+}
