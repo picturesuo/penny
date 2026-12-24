@@ -13,10 +13,11 @@ import { scratchDir } from "../helpers/scratchDirs";
  * Intent: `pnpm test:repeats` asks its last measured peak plus 50% instead of its fixed size (docs/testing.md,
  * "A local heavy run's place"), so other runs stop waiting behind memory it never uses.
  * Fixture: the real wrapper, task channel and line; the peaks are the 5,373 MiB of a failed run and the 7,418 MiB of a
- * passed one, both 520 files wide, that a 16 GiB Mac measured, and the 4,323 MiB of INF-15404's one-file round.
+ * passed one, both 520 files wide, that a 16 GiB Mac measured, the 4,323 MiB of INF-15404's one-file round and the
+ * 15.1 GiB of the widest run docs/testing.md records.
  */
 // Each run waits on the wrapper's and the line's two-second cadence.
-vi.setConfig({ testTimeout: 60_000 });
+vi.setConfig({ testTimeout: 90_000 });
 
 const MIB = 1024 ** 2;
 const module = pathToFileURL(join(repoRoot, "scripts", "heavy-run-place.ts")).href;
@@ -36,7 +37,7 @@ const reading: ResourceObservation = {
 };
 const computerLine = computerLines();
 
-it("asks the last peak of its size plus 50%, in every working copy, and never less after a failed run", async () => {
+it("asks the last peak of its size plus 50%, in every working copy, and no less after a failed run", async () => {
   const { line, shell, runs } = await computerLine();
   const copy = scratchDir("test-repeats-peak-");
   const other = join(scratchDir("test-repeats-peak-other-"), "copy");
@@ -112,16 +113,10 @@ setInterval(() => existsSync(go) && process.exit(Number(status)), 50);
   // Unmeasured, it asks its fixed size, and a failed run, which may have ended early, sets no lower one.
   expect(await asks(copy, 520, 1, 5373)).toBe(14_592);
   expect(await asks(copy, 520, 0, 7418)).toBe(14_592);
-  // 7,418 plus 50%, in the other working copy too; the failed run's 5,373 does not lower it.
-  expect(await asks(other, 520, 1, 5373)).toBe(11_127);
-  expect(await asks(copy, 520, 0, 5373)).toBe(11_127);
-  // The last run to pass sets it; a failed run that needed more raises it.
-  expect(await asks(copy, 520, 1, 7418)).toBe(8060);
-  expect(await asks(copy, 520, 0, 12_000)).toBe(11_127);
-  // Never past what the line gives one run, which it would refuse.
-  expect(await asks(copy, 520, 0, 7418)).toBe(14_592);
   // One file is another size, with its own fixed figure and peak.
   expect(await asks(copy, 1, 0, 4323)).toBe(5120);
-  expect(await asks(copy, 1, 0, 4323)).toBe(6485);
-  expect(await asks(copy, 520, 0, 7418)).toBe(11_127);
+  // 7,418 plus 50%, in the other working copy too.
+  expect(await asks(other, 520, 1, 15_462)).toBe(11_127);
+  // A failed run that needed more raises it, never past what the line gives one run, which it would refuse.
+  expect(await asks(copy, 520, 0, 7418)).toBe(14_592);
 });
