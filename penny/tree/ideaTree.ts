@@ -4,8 +4,10 @@ import {
   choiceOf,
   choiceValue,
   lastOrder,
+  lastWorld,
   NAME_MAX,
   OPTIONS_MAX,
+  type Project,
   type Reach,
   ROW_PREFIX,
   type Row,
@@ -23,13 +25,15 @@ import {
   viewOf,
   WHY_MAX,
   whyMissing,
+  worldOf,
 } from "../../resources/runbooks/penny-tree/panel/model";
 import type { StoreSlice } from "../../src/core/personal/personalStore";
 import { levelName, outlineLine, parseOutline, tooLong } from "./outline";
 
 /**
- * What the first mate may do to the idea tree (docs/idea-tree.md, "What the
- * first mate writes"): read it as an outline, add rows, edit a row, record a
+ * What the first mate may do to the idea trees (docs/idea-tree.md, "What the
+ * first mate writes"): read one as an outline, start one for a project or for
+ * an idea with none, add rows, edit a row, record a
  * choice the crew made alone, and mark a reversed choice undone. It writes
  * the idea tree panel's own slice of the panel store, the same rows the card
  * draws, so the card follows each write as it lands.
@@ -81,21 +85,60 @@ function unknownRow(id: string): TreeAnswer {
   return refuse(`No row has the id ${id}. Read the tree for its rows' ids.`);
 }
 
+/** The project a call names, by its name, task key or id, or the refusal that lists the names. */
+export function namedProject(
+  projects: readonly KeyedProject[],
+  name: string,
+): KeyedProject | TreeAnswer {
+  const wanted = name.trim().toLowerCase();
+  const live = projects.filter((project) => !project.archived);
+  const found = live.find((project) =>
+    [project.name, project.key, project.id].some((word) => word.toLowerCase() === wanted),
+  );
+  if (found) return found;
+  return refuse(
+    live.length > 0
+      ? `No project is named ${name}. The projects are ${live.map((project) => project.name).join(", ")}.`
+      : `No project is named ${name}, and there is no project yet: leave project out for an idea with none.`,
+  );
+}
+
+/** A project with the key its tasks carry, which the first mate may name it by. */
+export type KeyedProject = Project & { key: string };
+
+const worldFor = (tree: Tree, project: string) =>
+  tree.worlds.find((world) => world.project === project);
+
 /**
- * The tree as the first mate reads it: the outline with each row's id after
- * `#`, then what is waiting. Read from the top, a cut row's own rows are
- * counted, not listed, so the cut parts of a large tree cost one line each;
- * reading that row lists them.
+ * A tree as the first mate reads it: the outline with each row's id after
+ * `#`, then what is waiting. It is the tree of the row or the project named,
+ * or the one the captain has open, which also lists each other tree in a
+ * line. Read from the top, a cut row's own rows are counted, not listed, so
+ * the cut parts of a large tree cost one line each; reading that row lists
+ * them.
  */
-export function readTree(slice: StoreSlice, from?: string): TreeAnswer {
+export function readTree(
+  slice: StoreSlice,
+  from?: string,
+  { project, projects = [] }: { project?: Project; projects?: readonly Project[] } = {},
+): TreeAnswer {
   const { tree, choices } = load(slice);
   if (!tree.top) {
     return done(
       "The idea tree is empty. Add its World row first: action add with a one-line outline, the change the idea makes in the world.",
     );
   }
-  const start = from ? tree.byId.get(from) : tree.top;
+  const start = from ? tree.byId.get(from) : project ? worldFor(tree, project.id) : tree.top;
+  if (!start && project) {
+    return done(
+      `${project.name} has no idea tree yet. Start it: action add with project and an outline whose first line is its World row.`,
+    );
+  }
   if (!start) return unknownRow(from ?? "");
+  const owner = (world: Row) => {
+    const name = projects.find((entry) => entry.id === world.project)?.name;
+    return name ? [`project ${name}`] : [];
+  };
   const view = viewOf(slice.get(VIEW_KEY));
   const lines: string[] = [];
   const walk = (row: Row, depth: number) => {
@@ -104,6 +147,7 @@ export function readTree(slice: StoreSlice, from?: string): TreeAnswer {
     const hidden = folded ? under(tree, row.id).length : 0;
     const marks = [
       `#${row.id}`,
+      ...owner(row),
       ...(row.review === "reviewed" ? ["reviewed"] : []),
       ...(row.review === "changed" ? ["changed above"] : []),
       ...(whyMissing(row) ? ["why: missing"] : []),
@@ -121,7 +165,12 @@ export function readTree(slice: StoreSlice, from?: string): TreeAnswer {
   const waiting = ranked(choices);
   const reversed = choices.filter((choice) => choice.state === "reversed" && !choice.undone);
   const selected = view.sel ? tree.byId.get(view.sel) : undefined;
+  const others = from || project ? [] : tree.worlds.filter((world) => world.id !== start.id);
   const notes = [
+    ...others.map(
+      (world) =>
+        `Another tree: ${outlineLine(world)}  ${[`#${world.id}`, ...owner(world)].join(", ")}`,
+    ),
     ...(selected && !selected.options?.length && selected.cut !== "cut"
       ? [`The selected row #${selected.id} has no options yet.`]
       : []),
@@ -135,8 +184,9 @@ export function readTree(slice: StoreSlice, from?: string): TreeAnswer {
 }
 
 /**
- * Adds an outline's rows under `parent`, or as the World row of an empty
- * tree. Rows are written parents first, so a write the store refuses part way
+ * Adds an outline's rows under `parent`, or as a new tree: `project`'s, which
+ * has one at most, or that of an idea with no project. The card opens on a
+ * tree it started. Rows are written parents first, so a write the store refuses part way
  * leaves a whole tree and the answer says how far it got.
  */
 export function addRows(
@@ -144,15 +194,23 @@ export function addRows(
   parent: string | undefined,
   outline: string,
   newId: () => string,
+  project?: Project,
 ): TreeAnswer {
   const { tree, rows: saved } = load(slice);
   const parentRow = parent ? tree.byId.get(parent) : undefined;
   if (parent && !parentRow) return unknownRow(parent);
-  if (!parent && tree.top) {
-    return refuse("Name the row to add under: row takes a row's id from the tree you read.");
+  const world = project && worldFor(tree, project.id);
+  if (!parent && project && world) {
+    return refuse(
+      `${project.name} has an idea tree already, and a project has one. Add under one of its rows instead: its World row is #${world.id}.`,
+    );
   }
   const parsed = parseOutline(outline, parentRow ? parentRow.level : null);
-  if ("error" in parsed) return refuse(parsed.error);
+  if ("error" in parsed) {
+    const under =
+      !parent && tree.top ? " To add to a tree there is, name the row to add under." : "";
+    return refuse(`${parsed.error}${under}`);
+  }
   const taken = new Set(saved.map((row) => row.id));
   const fresh = () => {
     for (;;) {
@@ -172,7 +230,7 @@ export function addRows(
       const id = fresh();
       const order =
         above === null
-          ? 0
+          ? lastWorld(tree)
           : (next.get(above) ?? (above === parentRow?.id ? lastOrder(tree, above) : 0));
       if (above !== null) next.set(above, order + 1);
       const row: Row = {
@@ -185,6 +243,7 @@ export function addRows(
         ...(item.owner ? { owner: item.owner } : {}),
         ...(item.source ? { source: item.source } : {}),
         ...(item.cut ? { cut: item.cut } : {}),
+        ...(above === null && project ? { project: project.id } : {}),
       };
       slice.set(`${ROW_PREFIX}${id}`, rowValue(row));
       if (above === null) slice.set(TOP_KEY, id);
@@ -200,7 +259,7 @@ export function addRows(
   }
   const first = written[0];
   return done(
-    `Added ${written.length} ${written.length === 1 ? "row" : "rows"}${parentRow ? ` under #${parentRow.id}` : ""}, each marked as written by AI and not reviewed. First: ${first ? `#${first.id} ${levelName(first.level)}: ${first.title}` : "none"}.`,
+    `Added ${written.length} ${written.length === 1 ? "row" : "rows"}${parentRow ? ` under #${parentRow.id}` : project ? ` as ${project.name}'s tree` : ""}, each marked as written by AI and not reviewed. First: ${first ? `#${first.id} ${levelName(first.level)}: ${first.title}` : "none"}.`,
   );
 }
 
@@ -210,6 +269,8 @@ export type RowPatch = {
   source?: string;
   options?: string[];
   cut?: "cut" | "back";
+  /** The project a World row's tree is given to; null takes it from the one it has. */
+  project?: Project | null;
 };
 
 /**
@@ -248,6 +309,18 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
   }
   if (patch.cut === "cut" && row.cut === "cut") return refuse("That row is already cut.");
 
+  if (patch.project !== undefined && row.level !== "world") {
+    return refuse(
+      `A project belongs to a whole tree: set it on the World row, #${worldOf(tree, id)?.id}.`,
+    );
+  }
+  const taken = patch.project && worldFor(tree, patch.project.id);
+  if (patch.project && taken && taken.id !== id) {
+    return refuse(
+      `${patch.project.name} has an idea tree already, and a project has one: its World row is #${taken.id}.`,
+    );
+  }
+
   const retitled = title !== undefined && title !== row.title;
   const said =
     retitled ||
@@ -260,12 +333,14 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
     options: _options,
     cut: _cut,
     before: _before,
+    project: _project,
     ...kept
   } = row;
   const owner = patch.owner !== undefined ? patch.owner.trim() : row.owner;
   const source = patch.source !== undefined ? patch.source.trim() : row.source;
   const cut = patch.cut ?? row.cut;
   const nextOptions = options ?? row.options;
+  const project = patch.project === undefined ? row.project : patch.project?.id;
   const next: Row = {
     ...kept,
     title: title ?? row.title,
@@ -275,6 +350,7 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
     ...(cut ? { cut } : {}),
     ...(nextOptions?.length ? { options: nextOptions } : {}),
     ...(!said && row.before ? { before: row.before } : {}),
+    ...(project ? { project } : {}),
   };
   slice.set(`${ROW_PREFIX}${id}`, rowValue(next));
   let stale = 0;

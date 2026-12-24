@@ -3287,7 +3287,9 @@
 "pennyPanelLevelSecret" = "秘密";
 "pennyPanelLevelWho" = "为谁";
 "pennyPanelLevelWorld" = "世界";
+"pennyPanelNewIdea" = "新想法";
 "pennyPanelNext" = "下一个";
+"pennyPanelNoProject" = "无项目";
 "pennyPanelNotSaved" = "未保存";
 "pennyPanelPercent" = "%1$@%%";
 "pennyPanelReachContributors" = "贡献者";
@@ -3301,6 +3303,7 @@
 "pennyPanelStepQuestion" = "质疑";
 "pennyPanelStepSimplify" = "简化";
 "pennyPanelStepSpeedUp" = "加速";
+"pennyPanelSwitchTree" = "切换想法树，当前为 %1$@";
 "pennyPanelTell" = "告诉 Penny 一个想法";
 "pennyPanelTitle" = "想法树";
 "pennyPanelUndoEasy" = "容易";

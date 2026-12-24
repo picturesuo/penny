@@ -41,6 +41,7 @@ import {
   options,
   pressAt,
   pressIn,
+  railRow,
   reasonLine,
   reverseButton,
   reviewBar,
@@ -55,12 +56,17 @@ import {
   selectedRow,
   setCardSize,
   setTouchScreen,
+  slotCount,
+  slotWords,
   step,
+  switchButton,
   titles,
   tokenColor,
   tree,
   treeCard,
+  treeList,
   treePanel,
+  treeSlot,
   triageCount,
   undoLast,
   waitingCount,
@@ -70,9 +76,13 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { heroShot, regionShot } from "./pictures";
+import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import {
+  BAKERY,
+  BAKERY_PROMPT_MARKER,
   BOARD_OPTIONS,
+  bakeryTree,
   CHOICES,
   IDEA_TREE_PROMPT_MARKER,
   ideaTree,
@@ -163,11 +173,16 @@ function mergeCard(): Card {
  * The planner's tree, written before the app starts as the first mate writes
  * it: the outline, five options on the Week board row, and with `choices`
  * the three choices the crew made alone. `waitingMerge` adds a finished task
- * whose merge card waits for the captain.
+ * whose merge card waits for the captain, and `projects` adds a project of
+ * each name, none with a tree of its own.
  */
 function seedPlanner(
   userDataDir: string,
-  { choices = false, waitingMerge = false }: { choices?: boolean; waitingMerge?: boolean } = {},
+  {
+    choices = false,
+    waitingMerge = false,
+    projects = [],
+  }: { choices?: boolean; waitingMerge?: boolean; projects?: readonly string[] } = {},
 ): void {
   const db = openDatabase(userDataDir);
   try {
@@ -190,6 +205,11 @@ function seedPlanner(
           recordChoice(slice, { row: idOf(on), kind: "ordinary", ...choice }, newId, Date.now()),
         );
       }
+    }
+    for (const [index, name] of projects.entries()) {
+      const path = join(userDataDir, "projects", name);
+      mkdirSync(path, { recursive: true });
+      seedProject(db, { id: `repo-${name}`, name, path, addedAt: index + 1 });
     }
     if (waitingMerge) {
       const tasks = new TaskService({ db });
@@ -216,6 +236,12 @@ function seedPlanner(
 }
 
 const key = (page: Page, name: string) => pressKey(rows(page), name);
+
+/** The World row of the saved tree a card opens on. */
+const savedOpenTree = (userDataDir: string) => {
+  const saved = savedTree(userDataDir);
+  return saved.rows.find((entry) => entry.id === saved.top)?.title;
+};
 
 /** A row's review mark as the store holds it, by its title: what a restart will find. */
 const savedReview = (userDataDir: string, title: string) =>
@@ -949,6 +975,140 @@ test("choices open by rank, Keep and Reverse answer only the tree while a merge 
       await expect(undoLast(again)).toBeVisible();
       await expect(waitingCount(again)).toHaveAttribute("data-penny-waiting", "1");
       expect(await mergeWaits(again)).toEqual({ status: "ready", minimized: false });
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+/**
+ * docs/idea-tree.md, "The trees" (the captain's pick of Dec 24: a tree for
+ * each project). The planner is saved as every tree was before there was more
+ * than one: a World row that names no project.
+ */
+test("each project has its own tree beside one with no project, and the captain switches by keys and by touch while the first mate writes to the project it names", async () => {
+  const userDataDir = scratchDir("infinitary-idea-trees-");
+  seedPlanner(userDataDir, { choices: true, projects: [BAKERY.project, "florist"] });
+  let launched = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    scenarios: [bakeryTree],
+  });
+  const FLORIST_WORLD = "Every bouquet lasts a week";
+  const none = m.pennyPanelNoProject();
+  const fresh = m.pennyPanelNewIdea();
+  try {
+    const { page } = launched;
+    await openTree(launched);
+
+    await test.step("the first mate starts the tree of the project it names, and the open card stays on its own tree", async () => {
+      await expect(switchButton(page)).toContainText(none);
+      await key(page, "w");
+      await expect.poll(() => savedReview(userDataDir, PLANNER.secret)).toBe("reviewed");
+      await askFirstmate(page, `Penny, ${BAKERY_PROMPT_MARKER}`);
+      await expect
+        .poll(() => savedTree(userDataDir).rows.find((saved) => saved.title === BAKERY.secret))
+        .toBeDefined();
+      const world = savedTree(userDataDir).rows.find((saved) => saved.title === BAKERY.world);
+      expect(world?.project).toBeTruthy();
+      await expect(focusHead(page)).toContainText(PLANNER.world);
+      expect(await titles(page)).toEqual(PLANNER_ROWS);
+    });
+
+    await test.step("P lists the trees one line each, the one shown selected, with what waits in each", async () => {
+      await focusOn(rows(page));
+      await key(page, "p");
+      await expect(treeList(page)).toBeFocused();
+      const words = await slotWords(page);
+      expect(words.slice(0, 2)).toEqual([
+        [BAKERY.project, BAKERY.world],
+        [none, PLANNER.world],
+      ]);
+      expect(words).toContainEqual(["florist", fresh]);
+      expect(words.at(-1)).toEqual([none, fresh]);
+      const planner = treeSlot(page, none, PLANNER.world);
+      await expect(planner).toHaveAttribute("data-selected", "");
+      await expect(slotCount(planner)).toHaveAttribute("data-penny-count", "3");
+      await expect(slotCount(treeSlot(page, BAKERY.project, BAKERY.world))).toHaveCount(0);
+      await expect(everyRow(page)).toHaveCount(0);
+      await picture(page, "trees");
+      if (evidenceDir()) {
+        await heroShot(launched.app, page, { region: shownEntry(page), name: "idea-trees" });
+      }
+    });
+
+    const listKey = (name: string) => pressKey(treeList(page), name);
+
+    await test.step("P again goes back, and an arrow and Enter open another project's tree, which the rail then names", async () => {
+      await listKey("p");
+      await expect(focusHead(page)).toContainText(PLANNER.world);
+      await expect(rows(page)).toBeFocused();
+      await key(page, "p");
+      await listKey("ArrowUp");
+      await listKey("Enter");
+      await expect(focusHead(page)).toContainText(BAKERY.world);
+      expect(await titles(page)).toEqual([BAKERY.secret]);
+      await expect(switchButton(page)).toContainText(BAKERY.project);
+      await expect(rows(page)).toBeFocused();
+      await expect(railRow(page)).toContainText(BAKERY.world);
+      await picture(page, "project-tree");
+    });
+
+    await test.step("Enter on a project with no tree takes the next idea typed as its World row", async () => {
+      await key(page, "p");
+      while (
+        !(await treeSlot(page, "florist", fresh).getAttribute("aria-selected"))?.includes("true")
+      ) {
+        await listKey("ArrowDown");
+      }
+      await listKey("Enter");
+      await expect(ideaField(page)).toBeFocused();
+      await typeInto(ideaField(page), FLORIST_WORLD);
+      await pressKey(ideaField(page), "Enter");
+      await expect(focusHead(page)).toContainText(FLORIST_WORLD);
+      await expect(switchButton(page)).toContainText("florist");
+      await expect
+        .poll(() => {
+          const saved = savedTree(userDataDir);
+          const world = saved.rows.find((entry) => entry.title === FLORIST_WORLD);
+          return { ownProject: Boolean(world?.project), opensHere: saved.top === world?.id };
+        })
+        .toEqual({ ownProject: true, opensHere: true });
+    });
+
+    await test.step("N opens the next choice whatever tree it hangs in", async () => {
+      await key(page, "n");
+      await expect(choiceCard(page)).toContainText(CHOICES.print.what);
+      await expect(focusHead(page)).toContainText(PLANNER.week);
+      await expect(switchButton(page)).toContainText(none);
+    });
+
+    await test.step("by touch, one press lists the trees and one opens a tree", async () => {
+      await setTouchScreen(page, true);
+      await pressIn(switchButton(page));
+      const bakery = treeSlot(page, BAKERY.project, BAKERY.world);
+      await picture(page, "trees-touch");
+      // What a 411 by 914 Android phone leaves the card's page.
+      await setCardSize(page, 348, 610);
+      await picture(page, "trees-phone");
+      await pressIn(bakery);
+      await expect(focusHead(page)).toContainText(BAKERY.world);
+      await expect.poll(() => savedOpenTree(userDataDir)).toBe(BAKERY.world);
+    });
+
+    await launched.close();
+    launched = await launchApp({ userDataDir, withMockProvider: true });
+
+    await test.step("after a restart the card opens on the last tree shown, and the planner keeps its rows and its review colors", async () => {
+      const again = launched.page;
+      await openTree(launched);
+      await expect(focusHead(again)).toContainText(BAKERY.world);
+      await key(again, "p");
+      await pressIn(treeSlot(again, none, PLANNER.world));
+      await expect(focusHead(again)).toContainText(PLANNER.world);
+      expect(await titles(again)).toEqual(PLANNER_ROWS);
+      await expectBar(row(again, PLANNER.secret), await tokenColor(again, "--fg-1"));
+      await expectBar(row(again, PLANNER.board), await tokenColor(again, "--accent"));
     });
   } finally {
     await launched.close();

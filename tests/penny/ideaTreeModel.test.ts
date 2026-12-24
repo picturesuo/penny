@@ -9,10 +9,12 @@ import {
   ranked,
   restoredRow,
   reversedRow,
+  slotsOf,
   stepsAfterPress,
   treeOf,
   visible,
   whyMissing,
+  worldOf,
 } from "../../resources/runbooks/penny-tree/panel/model";
 
 /**
@@ -201,6 +203,39 @@ describe("the idea tree's rules", () => {
     expect(lastAnswered([kept, reversed])?.id).toBe("reversed");
     expect(lastAnswered([kept, { ...reversed, undone: true }])?.id).toBe("kept");
     expect(lastAnswered([choice("waiting", "easy", "you", 3)])).toBeNull();
+  });
+
+  // docs/idea-tree.md, "The trees": the list stands in the board's order and offers what has no tree yet.
+  it("lists each project's tree, then the ones with none, then where a new one can start", () => {
+    const project = (id: string, archived = false) => ({ id, name: id, archived });
+    const world = (id: string, order: number, owner?: string) =>
+      row(id, null, order, { level: "world", ...(owner ? { project: owner } : {}) });
+    const trees = treeOf(
+      [
+        world("loose", 0),
+        world("chum-world", 1, "chum"),
+        world("gone-world", 2, "gone"),
+        world("loon-world", 3, "loon"),
+        row("loon-secret", "loon-world", 0, { level: "secret" }),
+      ],
+      "loose",
+    );
+    const slots = slotsOf(trees, [
+      project("loon"),
+      project("chum"),
+      project("site"),
+      project("old", true),
+    ]);
+    expect(slots.map((slot) => [slot.project?.name, slot.world?.id])).toEqual([
+      ["loon", "loon-world"],
+      ["chum", "chum-world"],
+      [undefined, "loose"],
+      [undefined, "gone-world"],
+      ["site", undefined],
+      [undefined, undefined],
+    ]);
+    expect(worldOf(trees, "loon-secret")?.id).toBe("loon-world");
+    expect(trees.top?.id).toBe("loose");
   });
 
   it("leaves out a row whose parent is gone", () => {

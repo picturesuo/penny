@@ -3287,7 +3287,9 @@
 "pennyPanelLevelSecret" = "秘密";
 "pennyPanelLevelWho" = "誰に";
 "pennyPanelLevelWorld" = "世界";
+"pennyPanelNewIdea" = "新しいアイデア";
 "pennyPanelNext" = "次へ";
+"pennyPanelNoProject" = "プロジェクトなし";
 "pennyPanelNotSaved" = "未保存";
 "pennyPanelPercent" = "%1$@%%";
 "pennyPanelReachContributors" = "コントリビューター";
@@ -3301,6 +3303,7 @@
 "pennyPanelStepQuestion" = "疑う";
 "pennyPanelStepSimplify" = "簡素化";
 "pennyPanelStepSpeedUp" = "高速化";
+"pennyPanelSwitchTree" = "ツリーを切り替える（現在: %1$@）";
 "pennyPanelTell" = "Penny にアイデアを伝える";
 "pennyPanelTitle" = "アイデアツリー";
 "pennyPanelUndoEasy" = "簡単";

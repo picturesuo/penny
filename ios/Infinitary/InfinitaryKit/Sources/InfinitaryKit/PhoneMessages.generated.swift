@@ -3421,7 +3421,9 @@ public enum PhoneMessages {
     public static func `pennyPanelLevelSecret`() -> String { PhoneWords.format("pennyPanelLevelSecret", []) }
     public static func `pennyPanelLevelWho`() -> String { PhoneWords.format("pennyPanelLevelWho", []) }
     public static func `pennyPanelLevelWorld`() -> String { PhoneWords.format("pennyPanelLevelWorld", []) }
+    public static func `pennyPanelNewIdea`() -> String { PhoneWords.format("pennyPanelNewIdea", []) }
     public static func `pennyPanelNext`() -> String { PhoneWords.format("pennyPanelNext", []) }
+    public static func `pennyPanelNoProject`() -> String { PhoneWords.format("pennyPanelNoProject", []) }
     public static func `pennyPanelNotSaved`() -> String { PhoneWords.format("pennyPanelNotSaved", []) }
     public static func `pennyPanelPercent`(`percent`: String) -> String { PhoneWords.format("pennyPanelPercent", [`percent`]) }
     public static func `pennyPanelReachContributors`() -> String { PhoneWords.format("pennyPanelReachContributors", []) }
@@ -3435,6 +3437,7 @@ public enum PhoneMessages {
     public static func `pennyPanelStepQuestion`() -> String { PhoneWords.format("pennyPanelStepQuestion", []) }
     public static func `pennyPanelStepSimplify`() -> String { PhoneWords.format("pennyPanelStepSimplify", []) }
     public static func `pennyPanelStepSpeedUp`() -> String { PhoneWords.format("pennyPanelStepSpeedUp", []) }
+    public static func `pennyPanelSwitchTree`(`name`: String) -> String { PhoneWords.format("pennyPanelSwitchTree", [`name`]) }
     public static func `pennyPanelTell`() -> String { PhoneWords.format("pennyPanelTell", []) }
     public static func `pennyPanelTitle`() -> String { PhoneWords.format("pennyPanelTitle", []) }
     public static func `pennyPanelToTriage`(`count`: Int) -> String { PhoneWords.format("pennyPanelToTriage", [`count`]) }
@@ -12011,7 +12014,9 @@ extension PhoneWords {
         "pennyPanelLevelSecret": [],
         "pennyPanelLevelWho": [],
         "pennyPanelLevelWorld": [],
+        "pennyPanelNewIdea": [],
         "pennyPanelNext": [],
+        "pennyPanelNoProject": [],
         "pennyPanelNotSaved": [],
         "pennyPanelPercent": ["percent"],
         "pennyPanelReachContributors": [],
@@ -12025,6 +12030,7 @@ extension PhoneWords {
         "pennyPanelStepQuestion": [],
         "pennyPanelStepSimplify": [],
         "pennyPanelStepSpeedUp": [],
+        "pennyPanelSwitchTree": ["name"],
         "pennyPanelTell": [],
         "pennyPanelTitle": [],
         "pennyPanelToTriage": ["count"],

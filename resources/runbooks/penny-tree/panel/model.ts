@@ -31,6 +31,7 @@ export const NAME_MAX = 40;
 export const SOURCE_MAX = 120;
 export const WHY_MAX = 240;
 
+/** Names the World row of the tree a card opens on. */
 export const TOP_KEY = "top";
 export const VIEW_KEY = "view";
 export const ROW_PREFIX = "row:";
@@ -53,6 +54,8 @@ export type Row = {
   options?: string[];
   steps?: boolean[];
   mark?: "picked" | "said";
+  /** On a World row, the id of the project the tree belongs to; none for an idea with no project. */
+  project?: string;
 };
 
 export type Choice = {
@@ -113,6 +116,7 @@ export function rowOf(id: string, value: unknown): Row | null {
   const before = oneOf(["reviewed", "unreviewed", "changed"] as const, value.before);
   const cut = oneOf(["cut", "back"] as const, value.cut);
   const mark = oneOf(["picked", "said"] as const, value.mark);
+  const project = level === "world" && typeof value.project === "string" ? value.project : "";
   const options = Array.isArray(value.options)
     ? [
         ...new Set(
@@ -137,6 +141,7 @@ export function rowOf(id: string, value: unknown): Row | null {
     ...(options.length > 0 ? { options } : {}),
     ...(steps?.some(Boolean) ? { steps } : {}),
     ...(mark ? { mark } : {}),
+    ...(project ? { project } : {}),
   };
 }
 
@@ -185,18 +190,21 @@ export function viewOf(value: unknown): View {
   };
 }
 
+/** Every saved tree together: a row's id is its own across them all. */
 export type Tree = {
+  /** The World row of the tree a card opens on. */
   top: Row | null;
+  /** Every tree's World row, oldest first. */
+  worlds: readonly Row[];
   byId: ReadonlyMap<string, Row>;
   kids: (id: string) => readonly Row[];
 };
 
 /**
- * The tree the saved rows make. Only rows that hang from the top row are in
- * it, so a row whose parent is gone, or a loop a bad write made, is left out.
+ * The trees the saved rows make. Only rows that hang from a World row are in
+ * them, so a row whose parent is gone, or a loop a bad write made, is left out.
  */
 export function treeOf(rows: readonly Row[], topId: string | null): Tree {
-  const all = new Map(rows.map((row) => [row.id, row]));
   const children = new Map<string, Row[]>();
   for (const row of rows) {
     if (row.parent === null) continue;
@@ -204,20 +212,20 @@ export function treeOf(rows: readonly Row[], topId: string | null): Tree {
     if (list) list.push(row);
     else children.set(row.parent, [row]);
   }
-  for (const list of children.values()) {
-    list.sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  }
-  const top = topId === null ? null : (all.get(topId) ?? null);
+  const byOrder = (a: Row, b: Row) => a.order - b.order || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  for (const list of children.values()) list.sort(byOrder);
+  const worlds = rows.filter((row) => row.parent === null && row.level === "world").sort(byOrder);
   const byId = new Map<string, Row>();
   const walk = (row: Row) => {
     if (byId.has(row.id)) return;
     byId.set(row.id, row);
     for (const kid of children.get(row.id) ?? []) walk(kid);
   };
-  if (top && top.parent === null) walk(top);
+  for (const world of worlds) walk(world);
   const none: readonly Row[] = [];
   return {
-    top: byId.size > 0 ? top : null,
+    top: worlds.find((world) => world.id === topId) ?? worlds[0] ?? null,
+    worlds,
     byId,
     kids: (id) => (byId.has(id) ? (children.get(id) ?? none) : none),
   };
@@ -243,6 +251,49 @@ export function pathTo(tree: Tree, id: string): Row[] {
     path.unshift(row);
   }
   return path;
+}
+
+/** The World row of the tree `id` is in. */
+export function worldOf(tree: Tree, id: string | null): Row | null {
+  return (id && pathTo(tree, id)[0]) || null;
+}
+
+/** A place after every World row, so the trees keep the order they were started in. */
+export function lastWorld(tree: Tree): number {
+  return Math.max(-1, ...tree.worlds.map((world) => world.order)) + 1;
+}
+
+/** A project as the tree needs it. */
+export type Project = { id: string; name: string; archived: boolean };
+
+/** One line of the list of trees: a tree, or a place where the next idea typed starts one. */
+export type Slot = { id: string; project: Project | null; world: Row | null };
+
+/** The slot of an idea that has neither a project nor a World row yet. */
+export const NEW_SLOT = "new";
+
+/**
+ * The list of trees: each project's tree, then the trees with no project,
+ * then a slot for each project without one and a slot for a new idea with no
+ * project. A tree whose project is gone stands with those that have none.
+ */
+export function slotsOf(tree: Tree, projects: readonly Project[]): Slot[] {
+  const at = (world: Row) => projects.findIndex((project) => project.id === world.project);
+  const trees = tree.worlds.map((world) => ({ world, at: at(world) }));
+  const owned = trees.filter((entry) => entry.at >= 0).sort((a, b) => a.at - b.at);
+  const loose = trees.filter((entry) => entry.at < 0);
+  const has = new Set(owned.map((entry) => entry.at));
+  return [
+    ...[...owned, ...loose].map(({ world, at }) => ({
+      id: world.id,
+      project: projects[at] ?? null,
+      world,
+    })),
+    ...projects
+      .filter((project, index) => !project.archived && !has.has(index))
+      .map((project) => ({ id: `${NEW_SLOT}:${project.id}`, project, world: null })),
+    { id: NEW_SLOT, project: null, world: null },
+  ];
 }
 
 export function isOpen(row: Row, flipped: ReadonlySet<string>): boolean {

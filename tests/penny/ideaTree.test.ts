@@ -223,6 +223,79 @@ describe("the first mate's writes to the idea tree", () => {
   });
 });
 
+// The captain's pick of Dec 24: a tree for each project, and one for an idea with no project yet.
+describe("a tree for each project", () => {
+  const LOON = { id: "p-loon", key: "LOON", name: "Loon", archived: false };
+  const CHUM = { id: "p-chum", key: "CHUM", name: "Chum", archived: false };
+  const projects = [LOON, CHUM];
+  const BROWSER = "World: Browsing feels as calm as reading\n  Secret: Tabs pile up unread";
+
+  it("starts a project's tree beside the others, and the rows of the ones there stay as they were", () => {
+    const { slice, newId } = tree();
+    review(slice, byTitle(slice, "Idea tree"));
+    const before = rowsOf(slice);
+    expect(addRows(slice, undefined, BROWSER, newId, LOON).text).toBe(
+      "Added 2 rows as Loon's tree, each marked as written by AI and not reviewed. First: #r9 World: Browsing feels as calm as reading.",
+    );
+    expect(rowsOf(slice).filter((row) => before.some((old) => old.id === row.id))).toEqual(before);
+    expect(byTitle(slice, "Browsing feels as calm as reading")).toMatchObject({
+      parent: null,
+      project: "p-loon",
+    });
+    // A card opens on the tree started last.
+    expect(slice.get("top")).toBe("r9");
+  });
+
+  it("reads the tree the captain has open and names each other one, or the project's alone", () => {
+    const { slice, newId } = tree();
+    addRows(slice, undefined, BROWSER, newId, LOON);
+    const loon = [
+      "World: Browsing feels as calm as reading  #r9, project Loon",
+      "  Secret: Tabs pile up unread  #r10",
+    ];
+    expect(readTree(slice, undefined, { projects }).text.split("\n")).toEqual([
+      ...loon,
+      "",
+      "Another tree: World: Anyone can build what they can explain  #r1",
+    ]);
+    expect(readTree(slice, undefined, { projects, project: LOON }).text.split("\n")).toEqual(loon);
+    expect(readTree(slice, undefined, { projects, project: CHUM }).text).toBe(
+      "Chum has no idea tree yet. Start it: action add with project and an outline whose first line is its World row.",
+    );
+  });
+
+  it("holds a project to one tree, and gives a tree with none to a project from its World row alone", () => {
+    const { slice, newId } = tree();
+    addRows(slice, undefined, BROWSER, newId, LOON);
+    const second = "World: Reading feels as calm as browsing";
+    expect(addRows(slice, undefined, second, newId, LOON)).toEqual({
+      ok: false,
+      text: "Loon has an idea tree already, and a project has one. Add under one of its rows instead: its World row is #r9.",
+    });
+    expect(setRow(slice, "r1", { project: LOON })).toEqual({
+      ok: false,
+      text: "Loon has an idea tree already, and a project has one: its World row is #r9.",
+    });
+    expect(setRow(slice, "r2", { project: CHUM })).toEqual({
+      ok: false,
+      text: "A project belongs to a whole tree: set it on the World row, #r1.",
+    });
+    expect(setRow(slice, "r1", { project: CHUM }).text).toBe("Row #r1 saved.");
+    expect(byTitle(slice, "Anyone can build what they can explain").project).toBe("p-chum");
+    setRow(slice, "r1", { project: null });
+    expect(byTitle(slice, "Anyone can build what they can explain").project).toBeUndefined();
+  });
+
+  it("starts no tree from an outline sent without the row it belongs under", () => {
+    const { slice, newId } = tree();
+    expect(addRows(slice, undefined, "Offline cache", newId)).toEqual({
+      ok: false,
+      text: "Line 1 is the top row, which is the World row: one line saying the change the idea makes in the world. To add to a tree there is, name the row to add under.",
+    });
+    expect(rowsOf(slice)).toHaveLength(8);
+  });
+});
+
 describe("choices the crew made alone", () => {
   const input = {
     what: "Rows are kept one key a row in the panel store",
@@ -297,11 +370,18 @@ describe("choices the crew made alone", () => {
 });
 
 describe("the idea_tree tool", () => {
+  // As the project store lists them: Scratch, which holds loose tasks, is no project of the captain's.
+  const PROJECTS = [
+    { id: "p-scratch", key: "SCR", name: "Scratch", kind: "scratch", archivedAt: null },
+    { id: "p-loon", key: "LOON", name: "Loon", kind: "repo", archivedAt: null },
+    { id: "p-old", key: "OLD", name: "Crescent", kind: "repo", archivedAt: 900 },
+  ];
+
   function tool(on: boolean) {
     const store = new PersonalStore(openInMemoryDatabase(), () => 1_000);
     const wrote: string[] = [];
     const bound = createIdeaTreeTool({
-      ...ideaTreeDelegate(store, { isOn: () => on }),
+      ...ideaTreeDelegate(store, { isOn: () => on }, { list: () => PROJECTS }),
       wrote: () => wrote.push("wrote"),
     });
     // Each call passes the served schema's own check first, as every seat's does, so what
@@ -385,7 +465,7 @@ describe("the idea_tree tool", () => {
       'fields.undo is "maybe"; use one of: "easy", "medium", "hard". fields.reach is required; use one of: "you", "contributors", "everyone". fields.kind is required; use one of: "ordinary", "merge", "payment", "sign-in", "public-post".',
     );
     expect(await run({ action: "set", fields: { row: top } })).toBe(
-      "set needs something to change in fields: title, owner, source, options or cut.",
+      "set needs something to change in fields: title, owner, source, options, cut or project.",
     );
     expect(await run({ action: "undone" })).toBe("fields.choice is required (text).");
     expect(await run({ fields: { row: top } })).toBe(
@@ -393,6 +473,24 @@ describe("the idea_tree tool", () => {
     );
     expect(store.list(IDEA_TREE_PANEL, CHOICE_PREFIX)).toEqual([]);
     expect(wrote).toEqual(["wrote"]);
+  });
+
+  // docs/idea-tree.md, "What the first mate writes": a call names a project as the captain says it.
+  it("takes a project by name, and refuses one there is not or a row beside it", async () => {
+    const { store, run } = tool(true);
+    const outline = "World: Browsing feels as calm as reading";
+    expect(await run({ action: "add", fields: { project: "Crescent", outline } })).toBe(
+      "No project is named Crescent. The projects are Loon.",
+    );
+    await run({ action: "add", fields: { project: "loon", outline } });
+    const top = String(store.get(IDEA_TREE_PANEL, "top"));
+    expect(rowOf(top, store.get(IDEA_TREE_PANEL, `${ROW_PREFIX}${top}`))?.project).toBe("p-loon");
+    expect(await run({ action: "read", fields: { project: "Loon" } })).toBe(
+      `${outline}  #${top}, project Loon`,
+    );
+    expect(await run({ action: "read", fields: { project: "Loon", row: top } })).toBe(
+      "fields takes row or project, not both: a row already names its tree.",
+    );
   });
 
   it("edits a row and records an ordinary choice from what fields holds", async () => {

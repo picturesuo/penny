@@ -56,6 +56,15 @@
   font-weight: 600;
 }
 
+/* The tree shown, by its project's name: the press that lists the others. */
+.fm-penny-tree-switch {
+  max-inline-size: 100%;
+  overflow: hidden;
+  color: var(--fg-1);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .fm-penny-tree-refused {
   color: var(--warn);
 }
@@ -346,14 +355,52 @@
   color: var(--warn);
 }
 
+/* The list of trees: the names share a column as wide as the longest, up to its share of the card. */
+.fm-penny-tree-list {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  align-content: start;
+}
+
+.fm-penny-tree-list .fm-penny-tree-row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  column-gap: 12px;
+}
+
+.fm-penny-tree-list .fm-penny-tree-what {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+.fm-penny-tree-owner {
+  overflow: hidden;
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A slot no tree has filled yet. */
+.fm-penny-tree-row[data-penny-slot]:not([data-review]) .fm-penny-tree-title {
+  color: var(--fg-3);
+}
+
 /* On a card as narrow as a phone's the title has the row's whole width and up to two lines, which
    fit a finger-high row. The owner and source stand whole under the rows for the selected row
    alone; a short note, such as a missing reason, stands under its title. */
 @media (max-width: 480px) {
-  .fm-penny-tree-what {
+  .fm-penny-tree-what,
+  .fm-penny-tree-list .fm-penny-tree-what {
     display: flex;
     flex: 1;
     flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     min-inline-size: 0;
     line-height: 1.25;
   }
@@ -373,6 +420,16 @@
 
   .fm-penny-tree-source[data-kind="reason"] {
     display: none;
+  }
+
+  /* The project's name has a line of its own, so the counts after it stay on one. */
+  .fm-penny-tree-top > .fm-penny-tree-switch {
+    flex: 1 0 100%;
+    text-align: start;
+  }
+
+  .fm-penny-tree-top > .fm-penny-tree-switch + *::before {
+    content: none;
   }
 }
 
@@ -541,6 +598,17 @@
 .fm-penny-tree[data-touch] .fm-penny-tree-row,
 .fm-penny-tree[data-touch] .fm-penny-tree-option {
   min-block-size: 44px;
+}
+
+/* The press reaches up into the card's own padding, so the line grows by little. */
+.fm-penny-tree[data-touch] .fm-penny-tree-top:has(> .fm-penny-tree-switch) {
+  margin-block: -12px 0;
+}
+
+.fm-penny-tree[data-touch] button.fm-penny-tree-switch {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  text-align: start;
 }
 
 /* Padded, not centered, so a title that wraps keeps its level word on its first line. */

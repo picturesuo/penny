@@ -15,7 +15,9 @@
   "pennyPanelLevelSecret": "秘密",
   "pennyPanelLevelWho": "為誰",
   "pennyPanelLevelWorld": "世界",
+  "pennyPanelNewIdea": "新想法",
   "pennyPanelNext": "下一個",
+  "pennyPanelNoProject": "沒有專案",
   "pennyPanelNotSaved": "未儲存",
   "pennyPanelPercent": "{percent}%",
   "pennyPanelReachContributors": "貢獻者",
@@ -29,6 +31,7 @@
   "pennyPanelStepQuestion": "質疑",
   "pennyPanelStepSimplify": "簡化",
   "pennyPanelStepSpeedUp": "加速",
+  "pennyPanelSwitchTree": "切換想法樹，目前為 {name}",
   "pennyPanelTell": "告訴 Penny 一個想法",
   "pennyPanelTitle": "想法樹",
   "pennyPanelToTriage": {
