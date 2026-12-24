@@ -50,6 +50,7 @@ import {
   rowTitle,
   savedTree,
   selectedRow,
+  setCardSize,
   setTouchScreen,
   step,
   titles,
@@ -657,6 +658,24 @@ test("a press on a row's open mark closes it, and on a touch screen the selected
           () => savedTree(userDataDir).rows.find((saved) => saved.title === PLANNER.print)?.review,
         )
         .toBe("reviewed");
+    });
+
+    await test.step("on a small phone, where the card is shorter than what stands around its rows, a pressed row shows with its reason and its buttons, cut or not", async () => {
+      const week = row(page, PLANNER.week);
+      const inView = async () => {
+        for (const part of [week, reasonLine(page), cutButton(page)]) {
+          await expect(part).toBeInViewport({ ratio: 0.99 });
+        }
+      };
+      // What a 320 by 640 Android phone leaves the card's page.
+      await setCardSize(page, 256, 335);
+      await pressIn(week);
+      await inView();
+      await expect(reviewButton(page)).toBeInViewport({ ratio: 0.99 });
+      await picture(page, "touch-small-phone");
+      await pressIn(cutButton(page));
+      await expect(cutButton(page)).toHaveText(m.pennyPanelAddBack());
+      await inView();
     });
   } finally {
     await launched.close();

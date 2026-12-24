@@ -12,7 +12,7 @@ import {
   type View,
   viewOf,
 } from "../../resources/runbooks/penny-tree/panel/model";
-import { drawnFrame } from "./frames";
+import { drawnFrame, drawnFrameIn } from "./frames";
 import { readSavedData } from "./savedData";
 import { SHOWN_ENTRY } from "./stack";
 import { focusOn } from "./windowKeys";
@@ -222,6 +222,18 @@ export async function setTouchScreen(page: Page, enabled: boolean): Promise<void
   await session.send("Emulation.setTouchEmulationEnabled", { enabled });
   const touch = expect(tree(page));
   await (enabled ? touch : touch.not).toHaveAttribute("data-touch");
+}
+
+/** Gives the card's page the room a phone's card has, in CSS px. */
+export async function setCardSize(page: Page, width: number, height: number): Promise<void> {
+  await drawnFrameIn(treeCard(page)).evaluate(
+    (frame, size) => {
+      const { style } = frame as HTMLElement;
+      style.setProperty("width", `${size.width}px`, "important");
+      style.setProperty("height", `${size.height}px`, "important");
+    },
+    { width, height },
+  );
 }
 
 /**

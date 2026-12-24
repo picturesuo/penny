@@ -96,6 +96,7 @@ On a touch screen two buttons sit under the rows, before the selected row's opti
 They do what D and W do, so Cut is not there for the row at the top of the view.
 A computer with any touch screen has them, beside its keys and pointer (`any-pointer: coarse`); a window with none draws the card without them.
 There each row, its open mark and each press under the rows is at least 44 px high.
+However short the card, as on a small phone, two and a half such rows stay in view, a pressed row brings the first button under the rows with it, and the page scrolls for the rest.
 
 ### Choice cards
 

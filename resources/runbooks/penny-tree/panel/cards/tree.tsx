@@ -163,6 +163,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   const [idea, setIdea] = useState("");
   const touch = useSyncExternalStore(onTouchChange, hasTouch);
   const rowsRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
   const answered = useRef(born?.answered ?? 0);
 
   useEffect(
@@ -234,13 +235,15 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   // that opens is brought into view after its row, so both show. In this
   // order: opening a choice also selects its row. Neither runs on a live
   // update, so rows the first mate adds never move the list under a reader.
+  // Where the card is too short for the row and what it can do, the first press
+  // under the rows comes into view with it.
   const focusId = focusRow?.id ?? null;
   // biome-ignore lint/correctness/useExhaustiveDependencies: follows the selection and the branch alone
   useLayoutEffect(() => {
-    if (!selId) return;
-    rowsRef.current
-      ?.querySelector<HTMLElement>(`[data-penny-row="${selId}"]`)
-      ?.scrollIntoView({ block: "nearest" });
+    const selected = rowsRef.current?.querySelector(`[data-penny-row="${selId}"]`);
+    if (!selected) return;
+    selected.scrollIntoView({ block: "nearest" });
+    stripRef.current?.querySelector("button")?.scrollIntoView({ block: "nearest" });
   }, [selId, focusId]);
   useLayoutEffect(() => {
     if (!open) return;
@@ -715,7 +718,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
             })}
           </div>
           {selRow && (touch || reason || !selCut) ? (
-            <div className="fm-penny-tree-options" data-penny-options="">
+            <div className="fm-penny-tree-options" data-penny-options="" ref={stripRef}>
               {reason ? (
                 <div className="fm-penny-tree-reason" data-penny-reason="">
                   {reason.from}

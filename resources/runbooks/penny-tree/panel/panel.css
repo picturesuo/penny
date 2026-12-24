@@ -186,9 +186,11 @@
   background: var(--warn);
 }
 
+/* On a small phone what stands around the rows is taller than the whole card, so the rows keep
+   two and a half finger-high rows and the page scrolls for the rest. */
 .fm-penny-tree-rows {
   flex: 1;
-  min-block-size: 0;
+  min-block-size: 110px;
   margin-inline: -4px;
   padding-inline: 4px;
   padding-block: 1px;
