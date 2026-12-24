@@ -1,18 +1,24 @@
 import { describe, expect, it } from "vitest";
 import {
+  addedPress,
   type Choice,
+  changedFields,
   cutToggled,
   lastAnswered,
   meterOf,
   nextChoice,
+  type Press,
+  pressesOf,
   type Row,
   ranked,
   restoredRow,
   reversedRow,
   slotsOf,
   stepsAfterPress,
+  takeBack,
   taskStateOf,
   treeOf,
+  uncutFrom,
   visible,
   whyMissing,
   worldOf,
@@ -217,6 +223,105 @@ describe("the idea tree's rules", () => {
     expect(lastAnswered([kept, reversed])?.id).toBe("reversed");
     expect(lastAnswered([kept, { ...reversed, undone: true }])?.id).toBe("kept");
     expect(lastAnswered([choice("waiting", "easy", "you", 3)])).toBeNull();
+  });
+
+  // docs/idea-tree.md, "Keys": a typed idea under a cut row was read by nobody.
+  it("finds the nearest row above that no cut row holds", () => {
+    const nested = treeOf(
+      [...rows, row("graph-pan", "graph-zoom", 0, { level: "piece" })],
+      "world",
+    );
+    expect(uncutFrom(nested, "graph-pan")?.id).toBe("need");
+    expect(uncutFrom(nested, "graph")?.id).toBe("need");
+    expect(uncutFrom(nested, "meter")?.id).toBe("meter");
+  });
+
+  // docs/idea-tree.md, "Taking back a press": U takes back the last press, whatever it was.
+  describe("taking back the last press", () => {
+    const pressOn = (before: Row, after: Row, more: Partial<Press> = {}): Press => {
+      const changed = changedFields(before, after);
+      if (!changed) throw new Error("The press changed nothing");
+      return { row: before.id, ...changed, ...more };
+    };
+    const withRow = (changed: Row) =>
+      treeOf(
+        rows.map((entry) => (entry.id === changed.id ? changed : entry)),
+        "world",
+      );
+    const part = row("tree", "need", 0, { title: "Idea tree" });
+
+    it("puts back what the press changed and leaves what the first mate changed since", () => {
+      const cut = cutToggled(part);
+      const sourced: Row = { ...cut, source: "message of Dec 22" };
+      expect(takeBack(withRow(sourced), [], [pressOn(part, cut)])?.row).toEqual({
+        ...part,
+        source: "message of Dec 22",
+      });
+    });
+
+    it("leaves a review alone once the row was reworded, and takes back no older press in its place", () => {
+      const reviewed: Row = { ...part, review: "reviewed" };
+      const older = pressOn(row("meter", "need", 3), row("meter", "need", 3, { cut: "back" }));
+      const reworded: Row = { ...part, title: "A tree of ideas" };
+      expect(takeBack(withRow(reworded), [], [older, pressOn(part, reviewed)])).toBeNull();
+    });
+
+    it("takes an added row away until something hangs on it", () => {
+      const added = addedPress(part);
+      expect(takeBack(withRow(part), [], [added])?.gone).toEqual(part);
+      expect(takeBack(withRow(part), [choice("on-it", "easy", "you", 1)], [added])).toBeNull();
+      const broken = treeOf(
+        [...withRow(part).byId.values(), row("piece", "tree", 0, { level: "piece" })],
+        "world",
+      );
+      expect(takeBack(broken, [], [added])).toBeNull();
+    });
+
+    it.each<[string, Partial<Row>]>([
+      ["a new title", { title: "A tree of ideas" }],
+      ["an owner", { owner: "Dana" }],
+      ["a source", { source: "message of Dec 22" }],
+      ["options", { options: ["Draw it as a graph"] }],
+      ["a cut", { cut: "cut" }],
+      ["a task", { task: "PENN-12" }],
+    ])("leaves an added row alone once it has %s, and takes back no older press", (_, since) => {
+      const typed = row("typed", "need", 9, { level: "piece", mark: "said" });
+      const older = pressOn(part, { ...part, review: "reviewed" });
+      const presses = [older, addedPress(typed)];
+      const holding = (now: Row) =>
+        treeOf([...withRow({ ...part, review: "reviewed" }).byId.values(), now], "world");
+      expect(takeBack(holding(typed), [], presses)?.gone).toEqual(typed);
+      expect(takeBack(holding({ ...typed, ...since }), [], presses)).toBeNull();
+    });
+
+    it("gives a reversed choice and its row back, and never once the crew undid it", () => {
+      const waiting = choice("graph-library", "easy", "you", 1);
+      const answer: Choice = { ...waiting, state: "reversed", answeredAt: 20 };
+      const yellow = reversedRow(part);
+      const press = pressOn(part, yellow, { choice: waiting.id });
+      expect(takeBack(withRow(yellow), [answer], [press])).toEqual({
+        row: part,
+        gone: null,
+        choice: waiting,
+      });
+      expect(takeBack(withRow(yellow), [{ ...answer, undone: true }], [press])).toBeNull();
+    });
+
+    it("takes back the newest answer of a tree saved before its presses were", () => {
+      const waiting = choice("graph-library", "easy", "you", 1);
+      const answer: Choice = { ...waiting, state: "reversed", answeredAt: 20 };
+      expect(takeBack(withRow(reversedRow(part)), [answer], [])).toEqual({
+        row: part,
+        gone: null,
+        choice: waiting,
+      });
+    });
+
+    it("reads its presses back as saved and leaves a damaged one out", () => {
+      const press = pressOn(part, cutToggled(part), { open: false });
+      expect(pressesOf([press, { row: "tree" }, "cut"])).toEqual([press]);
+      expect(pressesOf(undefined)).toEqual([]);
+    });
   });
 
   // docs/idea-tree.md, "The trees": the list stands in the board's order and offers what has no tree yet.

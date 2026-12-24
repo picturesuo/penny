@@ -42,7 +42,8 @@ The 3 px bar at a row's start, the row at the top of the view included, says who
 No write of the first mate's marks a row reviewed.
 A change the first mate makes to what a reviewed row says turns it blue again.
 A row whose title the first mate changes no longer says "you said" or "you picked", since the words are no longer the captain's.
-A cut row stays in the tree, struck through and closed over its own rows.
+A cut row stays in the tree, struck through and closed over its own rows, whether it stood open or closed before; at the top of the view it is struck through too.
+Adding it back opens it.
 
 ## The trees
 
@@ -95,26 +96,41 @@ A card its key or command search put up takes the keyboard on its rows, or on th
 
 | Key | Does |
 | --- | --- |
-| ↑ ↓ | Move the selection; ↑ on the first row selects the row at the top of the view |
+| ↑ ↓, K J | Move the selection; ↑ on the first row selects the row at the top of the view |
 | → ← | Open or close the selected row; ← on a closed row or the row at the top goes up a level |
 | ⏎ | Focus the selected row: it becomes the top of the view |
 | ⌫ | Go back up a level |
-| 1 to 5 | Pick an option: it becomes a white row under the selected row |
-| D | Cut the selected row, or add a cut row back |
+| 1 to 5 | Pick an option: it becomes a white row under the selected row, once however often it is picked |
+| D | Cut the selected row, or add a cut row back, at the top of the view too; a World row is never cut |
 | W | Mark the selected row reviewed |
 | T | On a Piece, ask for a task, or open the task it became |
-| P | List the trees, or go back to the one drawn; in the list ↑ ↓ move and ⏎ opens |
+| P | List the trees, or go back to the one drawn; in the list ↑ ↓, or K J, move and ⏎ opens |
 | N | Open the next choice card |
-| K, R | Keep or reverse the open choice, while its card is drawn |
-| U | Take back the newest Keep or Reverse |
+| K, R | Keep or reverse the open choice, while its own row is selected; on any other row K moves up and R is the app's key |
+| U | Take back the last press that changed the tree ("Taking back a press") |
 
-A held key acts once, as it presses a control once everywhere in the app (`docs/keyboard.md`); only a held arrow keeps moving.
+A held key acts once, as it presses a control once everywhere in the app (`docs/keyboard.md`); only an arrow, J or K keeps moving while held, and a held K stops at the open choice's row.
 A click on a row selects it, the row at the top of the view included, so the World row is reviewed as any other.
 A click on a row's open mark closes or opens that row and selects it.
 A second click on the selected row focuses it, as Enter does.
 A press on a step of the path goes up to that row and keeps the row on the way back down selected, as ⌫ does one level at a time.
+A press that takes its own button away, as Keep, Reverse and World in the path can, leaves the keyboard on the rows.
 An idea typed in the field becomes a blue row under the selected row, or under the World row of the tree selected in the list.
+With a cut row selected, or a row inside a cut branch, it goes under the nearest row above that is not cut and in no cut branch, since the first mate's `read` lists nothing under a cut row.
+An idea the store refuses goes back in the field.
 A row with no options shows one button that drafts a message asking the first mate for five; the captain sends it.
+
+### Taking back a press
+
+U, or a press on undo in the top line, takes back the last press that changed the tree, whatever it was: a cut or an add back, a review mark, a step, a picked option, a typed idea, an ask for a task, or Keep and Reverse.
+Moving, opening and closing rows change no tree and are not taken back.
+Pressed again it takes back the one before, up to 20 (`PRESSES_MAX`), and brings the row it changed into view.
+The presses are saved with the tree, so U works the same after a restart and on another computer or phone.
+It puts back only what the press changed, so what the first mate changed on the row since stays (`takeBack` in `panel/model.ts`).
+A picked option or a typed idea goes away only while its row still reads as the press made it: once the first mate gave it a reason, options or a new title, it stays.
+Undo is gone from the top line while the last press is past taking back, and never offers an older one in its place: the crew undid the reversal, rows or a choice hang on the added row, or the row was changed again since, such as a Piece given its task.
+A task the first mate is already filing when its ask is taken back is still filed; it waits and starts nothing.
+A tree saved before its presses were offers its newest Keep or Reverse until the next press.
 
 ### Touch
 
@@ -123,7 +139,7 @@ A tap selects a row, a second tap makes it the top, and a tap on its open mark c
 A tap on the project's name lists the trees, and one tap there opens a tree.
 On a touch screen two buttons sit under the rows, after a Piece's task button and before the selected row's options: Cut, which reads Add back on a cut row, and Reviewed, which stays lit once the row is reviewed.
 A Piece's task button stands before them.
-They do what D and W do, so Cut is not there for the row at the top of the view.
+They do what D and W do, so Cut is not there for a World row.
 A computer with any touch screen has them, beside its keys and pointer (`any-pointer: coarse`); a window with none draws the card without them.
 There each row, the one at the top of the view included, its open mark, the project's name and each press under the rows is at least 44 px high.
 However short the card, as on a small phone, two and a half such rows stay in view, a pressed row brings the first button under the rows with it, and the page scrolls for the rest.
@@ -131,6 +147,7 @@ However short the card, as on a small phone, two and a half such rows stay in vi
 ### On a phone
 
 On a card 480 px wide or less, as every phone's is upright, a row's title has the row's whole width and wraps to a second line, which fits the same 44 px; in the list of trees it shares the width with the project's name.
+An option wraps, so its words show whole.
 A row leaves its owner and source to the selected row's line under the rows.
 A short note (why: missing, you picked, you said, a Piece's task) stands under its title.
 The selected row's fill and the meter's track are clear tints, so they show on any card: an Android phone's card has the color `--bg-3`, an iPhone's and a computer's `--bg-2`.
@@ -160,8 +177,9 @@ Until a key is set, `read` marks the Piece "task asked for" and says it waits, s
 A choice the crew made alone hangs on its row as a violet badge holding its rank; one on the row at the top of the view hangs on the head.
 Choices are ranked hardest to undo first, then by how many people they reach, then oldest first (`ranked`).
 The open choice shows what was chosen, why, how hard it is to undo, who it reaches, a link to its row, and Keep and Reverse.
-A choice that opens is brought into view under its row and stays open while the selection moves on; the list follows the selection, and K and R answer the open choice wherever the list stands.
-They answer it only while its card is drawn: a choice whose row is closed away or outside the focused branch waits until N or its badge brings it back.
+A choice that opens is brought into view under its row and stays open while the selection moves on; the list follows the selection.
+K and R answer it only while its own row is selected, and Keep and Reverse name their keys only then; the two buttons answer it wherever the selection is.
+A choice whose row is closed away or outside the focused branch waits until N or its badge brings it back.
 Keep records that the captain kept it.
 Reverse turns the row yellow and records the reversal, which the first mate reads at its next look at the tree and then undoes.
 

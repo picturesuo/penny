@@ -12,39 +12,45 @@ import {
 } from "react";
 import * as m from "../messages.generated";
 import {
+  addedPress,
   automateOpen,
-  canBecomeTask,
   CHOICE_PREFIX,
   type Choice,
+  canBecomeTask,
+  changedFields,
   childLevel,
   choiceValue,
   cutToggled,
   firstOrder,
   isOpen,
   type Level,
-  lastAnswered,
   lastWorld,
   meterOf,
   NEW_SLOT,
   nextChoice,
+  PRESSES_KEY,
+  PRESSES_MAX,
+  type Press,
   type Project,
   pathTo,
   ROW_PREFIX,
   type Row,
   ranked,
-  restoredRow,
   reversedRow,
   rowValue,
   type Slot,
   slotsOf,
   stepsAfterPress,
   stepsOf,
+  type TakenBack,
   type TaskState,
   TOP_KEY,
-  taskStateOf,
   type Tree,
   TYPED_TITLE_MAX,
+  takeBack,
+  taskStateOf,
   treeOf,
+  uncutFrom,
   under,
   VIEW_KEY,
   type View,
@@ -54,7 +60,7 @@ import {
   worldOf,
 } from "../model";
 import styles from "../panel.css";
-import { type Saved, useSaved, type Write } from "../saved";
+import { type Saved, useSaved } from "../saved";
 import { type LinkedTask, useLinkedTasks } from "../tasks";
 
 /**
@@ -259,14 +265,21 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   );
   const openChoice = order.find((choice) => choice.id === open) ?? null;
   // The open choice's card hangs under its row, so it is on the card only while
-  // that row is the top of the view or drawn under it. K and R answer no other.
+  // that row is the top of the view or drawn under it.
   const shownChoice =
     openChoice &&
     !listing &&
     (openChoice.row === focusRow?.id || lines.some((line) => line.row.id === openChoice.row))
       ? openChoice
       : null;
-  const undoable = useMemo(() => lastAnswered(saved?.choices ?? []), [saved]);
+  // K and R answer it while its own row is selected; on any other row K moves up and R is the app's key.
+  const answering = shownChoice?.row === selId ? shownChoice : null;
+  const undoable = useMemo(
+    () => (saved ? takeBack(tree, saved.choices, saved.presses) : null),
+    [saved, tree],
+  );
+  // D cuts every row but a World row, which is its tree; one the first mate cut can be added back.
+  const canCut = selRow !== undefined && (selRow.parent !== null || selRow.cut === "cut");
 
   const show = (next: View) => {
     setAt(null);
@@ -337,28 +350,57 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       ?.scrollIntoView({ block: "nearest" });
   }, [open]);
 
+  // A new row is brought into view: an idea typed after a cut can land above the selection.
+  const fresh = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const drawn = fresh.current && document.getElementById(rowDomId(fresh.current));
+    if (!drawn) return;
+    fresh.current = null;
+    drawn.scrollIntoView({ block: "nearest" });
+  });
+  // A press can take its own button away, as Keep does, and the keyboard would go with it: the rows take it.
+  const held = useRef<Element | null>(null);
+  useLayoutEffect(() => {
+    if (!held.current || held.current.isConnected) return;
+    held.current = null;
+    if (document.hasFocus() && document.activeElement === document.body) {
+      (rowsRef.current ?? idField())?.focus();
+    }
+  });
+
   if (!saved) return <style>{styles}</style>;
 
-  const write = (rows: Row[], choices: Choice[], writes: Write[], top = saved.top) => {
-    const changedRows = new Map(rows.map((row) => [row.id, row]));
-    const changedChoices = new Map(choices.map((choice) => [choice.id, choice]));
+  /** Draws and saves one row, or takes it away, with the choice answered on it and the presses U can take back. */
+  const save = (
+    { row = null, gone = null, choice = null }: Partial<TakenBack>,
+    presses: Press[],
+    top = saved.top,
+  ): Promise<boolean> => {
+    const others = saved.rows.filter((old) => old.id !== gone?.id);
+    const isNew = row !== null && !others.some((old) => old.id === row.id);
     const next: Saved = {
       ...saved,
       top,
-      rows: [
-        ...saved.rows.map((row) => changedRows.get(row.id) ?? row),
-        ...rows.filter((row) => !saved.rows.some((old) => old.id === row.id)),
-      ],
-      choices: saved.choices.map((choice) => changedChoices.get(choice.id) ?? choice),
+      presses,
+      rows: isNew ? [...others, row] : others.map((old) => (old.id === row?.id ? row : old)),
+      choices: saved.choices.map((old) => (old.id === choice?.id ? choice : old)),
     };
-    change(next, [
-      ...rows.map((row) => ({ key: `${ROW_PREFIX}${row.id}`, value: rowValue(row) })),
-      ...choices.map((choice) => ({
-        key: `${CHOICE_PREFIX}${choice.id}`,
-        value: choiceValue(choice),
-      })),
-      ...writes,
+    return change(next, [
+      ...(row ? [{ key: `${ROW_PREFIX}${row.id}`, value: rowValue(row) }] : []),
+      ...(gone ? [{ key: `${ROW_PREFIX}${gone.id}` }] : []),
+      ...(choice ? [{ key: `${CHOICE_PREFIX}${choice.id}`, value: choiceValue(choice) }] : []),
+      ...(top === saved.top ? [] : [{ key: TOP_KEY, value: top }]),
+      { key: PRESSES_KEY, value: presses },
     ]);
+  };
+
+  const remember = (press: Press) => [...saved.presses, press].slice(-PRESSES_MAX);
+
+  /** A press that edits a row; one that changes nothing is no press to take back. */
+  const edit = (row: Row, more: Pick<Press, "open"> = {}) => {
+    const before = tree.byId.get(row.id);
+    const changed = before && changedFields(before, row);
+    if (changed) void save({ row }, remember({ row: row.id, ...changed, ...more }));
   };
 
   const here = (): View => ({
@@ -420,18 +462,21 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     if (!focusRow) return;
     const steps = stepsAfterPress(stepsOf(focusRow), index);
     const { steps: _steps, ...rest } = focusRow;
-    write([steps.some(Boolean) ? { ...rest, steps } : rest], [], []);
+    edit(steps.some(Boolean) ? { ...rest, steps } : rest);
   };
 
   const cut = () => {
-    if (!selRow || onTop) return;
-    write([cutToggled(selRow)], [], []);
+    if (!selRow || !canCut) return;
+    const next = cutToggled(selRow);
+    edit(next, { open: isOpen(selRow, flipped) });
+    // A cut row stands closed and an added back one open, whatever it was before.
+    show(setOpenRow(next, next.cut !== "cut"));
   };
 
   const review = () => {
     if (!selRow) return;
     const { before: _before, ...rest } = selRow;
-    write([{ ...rest, review: "reviewed" }], [], []);
+    edit({ ...rest, review: "reviewed" });
   };
 
   const addUnder = (parent: Row, title: string, mine: "picked" | "said", from = here()) => {
@@ -444,29 +489,47 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       review: mine === "picked" ? "reviewed" : "unreviewed",
       mark: mine,
     };
-    write([row], [], []);
+    fresh.current = row.id;
     show(setOpenRow(parent, true, from));
+    return save({ row }, remember(addedPress(row)));
   };
 
   const pick = (index: number) => {
     const option = selRow?.options?.[index];
     if (!selRow || !option || selRow.cut === "cut") return;
-    addUnder(selRow, option, "picked");
+    const there = tree.kids(selRow.id).find((kid) => kid.title === option);
+    if (there) {
+      fresh.current = there.id;
+      show(setOpenRow(selRow, true));
+      return;
+    }
+    void addUnder(selRow, option, "picked");
   };
 
   const say = () => {
     const title = idea.trim().slice(0, TYPED_TITLE_MAX);
     if (!title) return;
     setIdea("");
-    const parent = listing ? slot?.world : selRow;
+    void addIdea(title).then((kept) => {
+      if (kept) return;
+      // Refused by the store: the words go back in the field, unless new ones are there, on the line they were typed for.
+      setIdea((now) => now || idea);
+      setAt(at);
+      setView(view);
+    });
+  };
+
+  /** Puts a typed idea in the tree; answers whether the store kept it. */
+  const addIdea = (title: string): Promise<boolean> => {
+    if (listing && slot?.world) {
+      const { id } = slot.world;
+      return addUnder(slot.world, title, "said", { ...here(), focus: id, sel: id });
+    }
+    const parent = !listing && selRow && uncutFrom(tree, selRow.id);
     if (parent) {
-      addUnder(
-        parent,
-        title,
-        "said",
-        listing ? { ...here(), focus: parent.id, sel: parent.id } : here(),
-      );
-      return;
+      const from = here();
+      const drawn = parent.id === focusRow?.id || lines.some((line) => line.row.id === parent.id);
+      return addUnder(parent, title, "said", drawn ? from : { ...from, focus: parent.id });
     }
     const id = newId();
     const started: Row = {
@@ -479,19 +542,24 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       mark: "said",
       ...(slot?.project ? { project: slot.project.id } : {}),
     };
-    write([started], [], [{ key: TOP_KEY, value: id }], id);
     show({ ...here(), focus: id, sel: id });
+    const press = addedPress(started);
+    return save({ row: started }, remember(tree.top ? { ...press, top: tree.top.id } : press), id);
+  };
+
+  /** The place with a row selected and in sight, in its own tree. */
+  const reveal = (row: Row): View => {
+    let next = here();
+    const inFocus = focusRow && under(tree, focusRow.id).some((entry) => entry.id === row.id);
+    if (!inFocus && focusRow?.id !== row.id) next = { ...next, focus: row.parent ?? row.id };
+    for (const above of pathTo(tree, row.id).slice(0, -1)) next = setOpenRow(above, true, next);
+    return { ...next, sel: row.id };
   };
 
   const openCard = (choice: Choice) => {
     const row = tree.byId.get(choice.row);
     setOpen(choice.id);
-    if (!row) return;
-    let next = here();
-    const inFocus = focusRow && under(tree, focusRow.id).some((entry) => entry.id === row.id);
-    if (!inFocus && focusRow?.id !== row.id) next = { ...next, focus: row.parent ?? row.id };
-    for (const above of pathTo(tree, row.id).slice(0, -1)) next = setOpenRow(above, true, next);
-    show({ ...next, sel: row.id });
+    if (row) show(reveal(row));
   };
 
   const next = () => {
@@ -501,10 +569,11 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
 
   const resolve = (choice: Choice, state: "kept" | "reversed") => {
     const row = tree.byId.get(choice.row);
-    write(
-      state === "reversed" && row ? [reversedRow(row)] : [],
-      [{ ...choice, state, answeredAt: Date.now() }],
-      [],
+    if (!row) return;
+    const changed = state === "reversed" ? changedFields(row, reversedRow(row)) : null;
+    void save(
+      { row: changed && reversedRow(row), choice: { ...choice, state, answeredAt: Date.now() } },
+      remember({ row: row.id, choice: choice.id, ...(changed ?? { was: {}, now: {} }) }),
     );
     const left = order.filter((entry) => entry.id !== choice.id);
     const first = left[0];
@@ -514,14 +583,15 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
 
   const undo = () => {
     if (!undoable) return;
-    const { state, answeredAt: _answeredAt, ...pending } = undoable;
-    const row = tree.byId.get(undoable.row);
-    const othersReversed = saved.choices.some(
-      (choice) =>
-        choice.id !== undoable.id && choice.row === undoable.row && choice.state === "reversed",
-    );
-    write(state === "reversed" && row && !othersReversed ? [restoredRow(row)] : [], [pending], []);
-    openCard(pending);
+    const { row, gone, choice } = undoable;
+    const press = saved.presses.at(-1);
+    // A World row taken away gives the card back to the tree it opened on before.
+    void save(undoable, saved.presses.slice(0, -1), press?.top);
+    if (choice) return openCard(choice);
+    const seen = row ?? tree.byId.get(gone?.parent ?? press?.top ?? "");
+    if (!seen) return show({ ...here(), focus: null, sel: null });
+    const back = reveal(seen);
+    show(press?.open === undefined ? back : setOpenRow(seen, press.open, back));
   };
 
   const askOptions = () => {
@@ -532,14 +602,15 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   const linked = selRow?.task ? tasks.get(selRow.task) : undefined;
   const toTask = () => {
     if (linked) void point.openTask(linked.id).catch(() => false);
-    else if (selRow && canBecomeTask(selRow)) write([{ ...selRow, asked: Date.now() }], [], []);
+    else if (selRow && canBecomeTask(selRow)) edit({ ...selRow, asked: Date.now() });
   };
 
   // The card's keys work wherever its focus is, as the tree's own, except
   // in the idea field, which keeps every key, and on a button, which keeps
   // Enter and Space for its own press. A held key acts once
-  // (docs/keyboard.md): only the arrows, which walk the rows, repeat, and a
-  // repeat that does nothing is still kept from the app.
+  // (docs/keyboard.md): only the keys that walk the rows repeat, so a held K
+  // stops at a choice's own row, and a repeat that does nothing is still kept
+  // from the app.
   const onKey = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.nativeEvent.isComposing) return;
     const target = event.target as HTMLElement;
@@ -558,11 +629,16 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     const inList: [string, () => void][] = [
       ["ArrowDown", () => moveSlot(1)],
       ["ArrowUp", () => moveSlot(-1)],
+      ["j", () => moveSlot(1)],
+      ["k", () => moveSlot(-1)],
       ["Enter", () => choose(slot)],
     ];
     const inTree: [string, () => void][] = [
       ["ArrowDown", () => move(1)],
       ["ArrowUp", () => move(-1)],
+      // Left to the app, Vim's J and K would start its text cursor in the card and never walk the rows.
+      ["j", () => move(1)],
+      ["k", () => move(-1)],
       ["ArrowRight", () => selRow && show(setOpenRow(selRow, true))],
       [
         "ArrowLeft",
@@ -577,13 +653,19 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       ["d", cut],
       ["w", review],
       ["t", toTask],
-      ["k", () => shownChoice && resolve(shownChoice, "kept")],
-      ["r", () => shownChoice && resolve(shownChoice, "reversed")],
+      ...(answering
+        ? ([
+            ["k", () => resolve(answering, "kept")],
+            ["r", () => resolve(answering, "reversed")],
+          ] satisfies [string, () => void][])
+        : []),
     ];
     const acts = new Map([...anywhere, ...(listing ? inList : inTree)]);
     const act = !listing && /^[1-5]$/.test(key) ? () => pick(Number(key) - 1) : acts.get(key);
     if (!act) return;
-    if (!event.repeat || key.startsWith("Arrow")) act();
+    const walks =
+      key.startsWith("Arrow") || key === "j" || (key === "k" && (listing || !answering));
+    if (!event.repeat || walks) act();
     event.preventDefault();
     // An act that went to the idea field, as a pick of an empty slot does, leaves the keyboard there.
     const focused = document.activeElement;
@@ -646,7 +728,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
           <Button
             variant="primary"
             size="sm"
-            keys="K"
+            {...(answering ? { keys: "K" } : {})}
             data-penny-keep=""
             onClick={() => resolve(openChoice, "kept")}
           >
@@ -655,7 +737,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
           <Button
             variant="secondary"
             size="sm"
-            keys="R"
+            {...(answering ? { keys: "R" } : {})}
             data-penny-reverse=""
             onClick={() => resolve(openChoice, "reversed")}
           >
@@ -778,6 +860,9 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       data-empty={focusRow || listing ? undefined : ""}
       data-touch={touch ? "" : undefined}
       onKeyDown={onKey}
+      onFocus={(event) => {
+        held.current = event.target;
+      }}
       style={{ "--penny-level-chars": LEVEL_CHARS() } as CSSProperties}
     >
       <style>{styles}</style>
@@ -821,7 +906,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
             }}
           >
             <span className="fm-penny-tree-level">{LEVEL_WORDS[focusRow.level]()}</span>
-            <span>{focusRow.title}</span>
+            <span data-penny-title="">{focusRow.title}</span>
             {headNote ? (
               <span className="fm-penny-tree-source" data-penny-source="" data-kind="note">
                 {headNote}
@@ -941,7 +1026,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
               );
             })}
           </div>
-          {selRow && (reason || taskPress || !selCut || (touch && !onTop)) ? (
+          {selRow && (reason || taskPress || !selCut || (touch && canCut)) ? (
             <div className="fm-penny-tree-options" data-penny-options="" ref={stripRef}>
               {reason ? (
                 <div className="fm-penny-tree-reason" data-penny-reason="">
@@ -963,7 +1048,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
                   <span>{taskPress}</span>
                 </button>
               ) : null}
-              {touch && !onTop ? (
+              {touch && canCut ? (
                 <button
                   type="button"
                   className="fm-penny-tree-option fm-penny-tree-act"

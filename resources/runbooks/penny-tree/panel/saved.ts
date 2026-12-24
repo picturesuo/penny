@@ -4,6 +4,9 @@ import {
   CHOICE_PREFIX,
   type Choice,
   choiceOf,
+  PRESSES_KEY,
+  type Press,
+  pressesOf,
   ROW_PREFIX,
   type Row,
   rowOf,
@@ -13,16 +16,23 @@ import {
   viewOf,
 } from "./model";
 
-export type Saved = { rows: Row[]; top: string | null; choices: Choice[]; view: View };
+export type Saved = {
+  rows: Row[];
+  top: string | null;
+  choices: Choice[];
+  presses: Press[];
+  view: View;
+};
 
 /** One key to write; no value deletes it. */
 export type Write = { key: string; value?: StoreValue };
 
 async function read(store: PanelStore): Promise<Saved> {
-  const [rows, choices, top, view] = await Promise.all([
+  const [rows, choices, top, presses, view] = await Promise.all([
     store.list(ROW_PREFIX),
     store.list(CHOICE_PREFIX),
     store.get(TOP_KEY),
+    store.get(PRESSES_KEY),
     store.get(VIEW_KEY),
   ]);
   return {
@@ -33,6 +43,7 @@ async function read(store: PanelStore): Promise<Saved> {
       .map((entry) => choiceOf(entry.key.slice(CHOICE_PREFIX.length), entry.value))
       .filter((choice): choice is Choice => choice !== null),
     top: typeof top === "string" ? top : null,
+    presses: pressesOf(presses),
     view: viewOf(view),
   };
 }
@@ -47,7 +58,8 @@ export function useSaved(store: PanelStore): {
   saved: Saved | null;
   /** True after a write the store refused, until one succeeds. */
   refused: boolean;
-  change: (next: Saved, writes: Write[]) => void;
+  /** Draws `next` and writes it; answers whether the first write, the press's own row, was kept. */
+  change: (next: Saved, writes: Write[]) => Promise<boolean>;
 } {
   const [saved, setSaved] = useState<Saved | null>(null);
   const [refused, setRefused] = useState(false);
@@ -79,19 +91,17 @@ export function useSaved(store: PanelStore): {
   }, [store, reload]);
 
   const change = useCallback(
-    (next: Saved, writes: Write[]) => {
+    async (next: Saved, writes: Write[]) => {
       changes.current += 1;
       setSaved(next);
-      Promise.all(
+      const written = await Promise.allSettled(
         writes.map((write) =>
           write.value === undefined ? store.delete(write.key) : store.set(write.key, write.value),
         ),
-      )
-        .then(
-          () => setRefused(false),
-          () => setRefused(true),
-        )
-        .finally(reload);
+      );
+      setRefused(written.some((write) => write.status === "rejected"));
+      reload();
+      return written[0]?.status !== "rejected";
     },
     [store, reload],
   );
