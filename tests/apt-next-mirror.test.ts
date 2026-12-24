@@ -108,8 +108,11 @@ async function fetchWith(
       'pace="$(printf "%s\\n" "$PACES" | awk -v m="$first" \'$1 == m { print $2, $3, $4 }\')"',
       'read -r kib seconds status <<<"$pace"',
       "for ((s = 0; s < seconds; s++)); do",
-      '  head -c $((kib * 1024)) /dev/zero >> "$FOLDER/lists/partial/$RANDOM"',
+      // Each second's download lands as that second ends, so the last one falls
+      // in the window apt-get ends in. Landing first, it could fall in the window
+      // before, and the empty one apt-get was still ending in read as a slow mirror.
       "  sleep 1",
+      '  head -c $((kib * 1024)) /dev/zero >> "$FOLDER/lists/partial/$RANDOM"',
       "done",
       'exit "$status"',
     ].join("\n"),
