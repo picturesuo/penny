@@ -68,6 +68,7 @@ describe("the Idea tree runbook", () => {
   it("says in its guide what each idea_tree action does and which fields it takes", () => {
     const guide = books(true).firstmateGuide(IDEA_TREE_RUNBOOK).text;
     for (const rule of [
+      "Call idea_tree with an action and, in fields, everything that action takes, row, outline and choice included",
       "read answers the outline with row ids; with row, only that row's branch.",
       "add writes an outline's rows under row, from outline.",
       "set edits one row, named by row; fields holds what changes: title, owner, source, options (a list) or cut (cut, or back to add it back).",

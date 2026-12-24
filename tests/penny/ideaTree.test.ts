@@ -17,6 +17,7 @@ import {
   rowValue,
 } from "../../resources/runbooks/penny-tree/panel/model";
 import { PersonalStore, type StoreSlice } from "../../src/core/personal/personalStore";
+import { validateToolArgs } from "../../src/core/session/toolArgs";
 import { openInMemoryDatabase } from "../../src/core/storage/db";
 
 /**
@@ -303,13 +304,22 @@ describe("the idea_tree tool", () => {
       ...ideaTreeDelegate(store, { isOn: () => on }),
       wrote: () => wrote.push("wrote"),
     });
-    return { store, wrote, run: async (params: object) => (await bound.run(params)).text };
+    // Each call passes the served schema's own check first, as every seat's does, so what
+    // `fields` holds has to survive it.
+    const run = async (params: object) => {
+      const checked = validateToolArgs(bound, params);
+      return checked.ok ? (await bound.run(checked.data)).text : checked.message;
+    };
+    return { store, wrote, run };
   }
 
   it("answers that the runbook is off, and writes nothing, while it is off", async () => {
     const { store, wrote, run } = tool(false);
     expect(
-      await run({ action: "add", outline: "World: Anyone can build what they can explain" }),
+      await run({
+        action: "add",
+        fields: { outline: "World: Anyone can build what they can explain" },
+      }),
     ).toBe(
       "The Idea tree runbook is off, so there is no idea tree to read or write. The captain turns it on in Settings, Runbooks.",
     );
@@ -320,20 +330,26 @@ describe("the idea_tree tool", () => {
   it("counts a write that changed the tree as the turn's action, and no read or refusal", async () => {
     const { wrote, run } = tool(true);
     await run({ action: "read" });
-    await run({ action: "add", outline: "Need: A need with no world above it" });
+    await run({ action: "add", fields: { outline: "Need: A need with no world above it" } });
     expect(wrote).toEqual([]);
-    await run({ action: "add", outline: "World: Anyone can build what they can explain" });
+    await run({
+      action: "add",
+      fields: { outline: "World: Anyone can build what they can explain" },
+    });
     expect(wrote).toEqual(["wrote"]);
   });
 
   it("refuses a merge recorded through the tool, in words that say what passes", async () => {
     const { store, run } = tool(true);
-    await run({ action: "add", outline: "World: Anyone can build what they can explain" });
+    await run({
+      action: "add",
+      fields: { outline: "World: Anyone can build what they can explain" },
+    });
     const top = store.get(IDEA_TREE_PANEL, "top");
     const answer = await run({
       action: "choice",
-      row: top,
       fields: {
+        row: top,
         what: "Merged the tree view",
         why: "Checks passed",
         undo: "hard",
@@ -351,12 +367,15 @@ describe("the idea_tree tool", () => {
   // leaves fields open, so the tool alone holds their shape.
   it("refuses fields that do not fit, naming each and what passes, and records nothing", async () => {
     const { store, wrote, run } = tool(true);
-    await run({ action: "add", outline: "World: Anyone can build what they can explain" });
+    await run({
+      action: "add",
+      fields: { outline: "World: Anyone can build what they can explain" },
+    });
     const top = store.get(IDEA_TREE_PANEL, "top");
     const answer = await run({
       action: "choice",
-      row: top,
       fields: {
+        row: top,
         what: "Rows are saved one key a row",
         why: "Two writers never clash",
         undo: "maybe",
@@ -365,8 +384,12 @@ describe("the idea_tree tool", () => {
     expect(answer).toBe(
       'fields.undo is "maybe"; use one of: "easy", "medium", "hard". fields.reach is required; use one of: "you", "contributors", "everyone". fields.kind is required; use one of: "ordinary", "merge", "payment", "sign-in", "public-post".',
     );
-    expect(await run({ action: "set", row: top, title: "Anyone can build anything" })).toBe(
+    expect(await run({ action: "set", fields: { row: top } })).toBe(
       "set needs something to change in fields: title, owner, source, options or cut.",
+    );
+    expect(await run({ action: "undone" })).toBe("fields.choice is required (text).");
+    expect(await run({ fields: { row: top } })).toBe(
+      "action is one of read, add, set, choice or undone.",
     );
     expect(store.list(IDEA_TREE_PANEL, CHOICE_PREFIX)).toEqual([]);
     expect(wrote).toEqual(["wrote"]);
@@ -374,12 +397,14 @@ describe("the idea_tree tool", () => {
 
   it("edits a row and records an ordinary choice from what fields holds", async () => {
     const { store, run } = tool(true);
-    await run({ action: "add", outline: "World: Anyone can build what they can explain" });
+    await run({
+      action: "add",
+      fields: { outline: "World: Anyone can build what they can explain" },
+    });
     const top = String(store.get(IDEA_TREE_PANEL, "top"));
     await run({
       action: "set",
-      row: top,
-      fields: { owner: "Dana", options: ["Start with shops"] },
+      fields: { row: top, owner: "Dana", options: ["Start with shops"] },
     });
     expect(rowOf(top, store.get(IDEA_TREE_PANEL, `${ROW_PREFIX}${top}`))).toMatchObject({
       owner: "Dana",
@@ -387,8 +412,8 @@ describe("the idea_tree tool", () => {
     });
     await run({
       action: "choice",
-      row: top,
       fields: {
+        row: top,
         what: "Rows are saved one key a row",
         why: "Two writers never clash",
         undo: "medium",

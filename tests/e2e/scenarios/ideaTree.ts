@@ -114,7 +114,11 @@ export const ideaTree: Scenario =
     if (!latestUserTail.includes(IDEA_TREE_PROMPT_MARKER)) return undefined;
     const { results } = sinceLastUser(body);
     if (results.length === 0) {
-      return { calls: [{ name: "idea_tree", args: { action: "add", outline: PLANNER_OUTLINE } }] };
+      return {
+        calls: [
+          { name: "idea_tree", args: { action: "add", fields: { outline: PLANNER_OUTLINE } } },
+        ],
+      };
     }
     if (results.length === 1) return { calls: [{ name: "idea_tree", args: { action: "read" } }] };
     if (results.length > 2) return { text: MOCK_FM_DONE_TEXT };
@@ -123,20 +127,20 @@ export const ideaTree: Scenario =
     const calls: ScriptedCall[] = [
       {
         name: "idea_tree",
-        args: { action: "set", row: row(PLANNER.board), fields: { options: [...BOARD_OPTIONS] } },
+        args: { action: "set", fields: { row: row(PLANNER.board), options: [...BOARD_OPTIONS] } },
       },
       ...Object.values(CHOICES).map(
         ({ on, ...choice }): ScriptedCall => ({
           name: "idea_tree",
-          args: { action: "choice", row: row(on), fields: { kind: "ordinary", ...choice } },
+          args: { action: "choice", fields: { row: row(on), kind: "ordinary", ...choice } },
         }),
       ),
       {
         name: "idea_tree",
         args: {
           action: "choice",
-          row: row(PLANNER.board),
           fields: {
+            row: row(PLANNER.board),
             what: MERGE_AS_CHOICE,
             why: "Its checks passed",
             undo: "hard",
@@ -147,7 +151,7 @@ export const ideaTree: Scenario =
       },
       {
         name: "idea_tree",
-        args: { action: "add", row: MISSING_ROW, outline: "Part: Offline cache" },
+        args: { action: "add", fields: { row: MISSING_ROW, outline: "Part: Offline cache" } },
       },
     ];
     return { calls };

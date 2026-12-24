@@ -61,4 +61,4 @@ Served sentences removed or altered by the six wording cuts:
 In the trim taken whole, `create_task`'s `doer` also loses words its own file marks kept: dropped "(start_now, the captain's Start, or blocked_by closing for when-ready)"; `start_policy` still says "when-ready starts when blocks/holds clear".
 
 It stops at 60 tokens of room rather than the 90% target (19,638 tokens): what is left is Infinitary's text, which Infinitary trims, and a second wording of it here would meet every weekly merge.
-Infinitary's own core read 21,736 when this was written, so the next weekly merge puts Penny's about 49 over again: `idea_tree` costs about 133 tokens and Infinitary leaves 84.
+What the next weekly merge brings is in `idea-tree-tool-one-fields-object.md`, which also cuts `idea_tree` further.
