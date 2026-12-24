@@ -101,6 +101,9 @@ import {
   PLANNER,
   PLANNER_OUTLINE,
   pieceTask,
+  TYPED_IDEA,
+  TYPED_IDEA_PROMPT_MARKER,
+  typedIdeaReason,
   WEEK_REASON,
 } from "./scenarios/ideaTree";
 import { shownEntry } from "./stack";
@@ -1542,6 +1545,43 @@ test("a cut keeps a closed row closed and works at the top of the view, an idea 
       await key(again, "u");
       await expect(tablet).toHaveAttribute("data-review", "unreviewed");
     });
+  } finally {
+    await launched.close();
+  }
+});
+
+// docs/idea-tree.md, "Taking back a press": what the first mate changed since stays.
+test("a typed idea the first mate has since given a reason stays when U is pressed", async () => {
+  const userDataDir = scratchDir("infinitary-idea-tree-kept-");
+  seedPlanner(userDataDir);
+  const launched = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    scenarios: [typedIdeaReason],
+  });
+  const { title, source } = TYPED_IDEA;
+  try {
+    const { page } = launched;
+    await openTree(launched);
+    await pressIn(row(page, PLANNER.week));
+    await focusOn(ideaField(page));
+    await typeInto(ideaField(page), title);
+    await pressKey(ideaField(page), "Enter");
+    await expect(row(page, title)).toHaveCount(1);
+    await expect(undoLast(page)).toHaveCount(1);
+
+    await askFirstmate(page, `Penny, ${TYPED_IDEA_PROMPT_MARKER}`);
+    await pressIn(row(page, title));
+    await expect(reasonLine(page)).toContainText(source);
+
+    await key(page, "u");
+    // The next key's answer is drawn after U's, so a row U took away is gone by then.
+    await key(page, "ArrowUp");
+    await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.week);
+    await picture(page, "typed-idea-with-a-reason");
+    await expect(row(page, title)).toHaveCount(1);
+    await expect(undoLast(page)).toHaveCount(0);
+    expect(savedTree(userDataDir).rows.find((saved) => saved.title === title)?.source).toBe(source);
   } finally {
     await launched.close();
   }

@@ -157,6 +157,30 @@ export const ideaTree: Scenario =
     return { calls };
   };
 
+/** The mock first mate told why the captain wants an idea they typed: it finds the row and gives it that reason. */
+export const TYPED_IDEA_PROMPT_MARKER = "the shop's lead asked for the barcode";
+
+export const TYPED_IDEA = {
+  title: "Scan the barcode instead",
+  owner: "Dana",
+  source: "call of Dec 9: typing each shift takes too long",
+} as const;
+
+export const typedIdeaReason: Scenario =
+  () =>
+  ({ isFirstmate, wantsStream, latestUserTail, body }) => {
+    if (!isFirstmate || !wantsStream) return undefined;
+    if (!latestUserTail.includes(TYPED_IDEA_PROMPT_MARKER)) return undefined;
+    const { results } = sinceLastUser(body);
+    if (results.length === 0) return { calls: [{ name: "idea_tree", args: { action: "read" } }] };
+    if (results.length > 1) return { text: MOCK_FM_DONE_TEXT };
+    const { title, owner, source } = TYPED_IDEA;
+    const row = idsByTitle(results[0] ?? "").get(title) ?? MISSING_ROW;
+    return {
+      calls: [{ name: "idea_tree", args: { action: "set", fields: { row, owner, source } } }],
+    };
+  };
+
 /** The mock first mate told about another project's idea: it starts that project's own tree by its name. */
 export const BAKERY_PROMPT_MARKER = "the bakery app takes orders the night before";
 
