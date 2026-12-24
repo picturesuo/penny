@@ -34,6 +34,8 @@ export const WHY_MAX = 240;
 /** Names the World row of the tree a card opens on. */
 export const TOP_KEY = "top";
 export const VIEW_KEY = "view";
+/** The captain's newest presses, for U. */
+export const PRESSES_KEY = "presses";
 export const ROW_PREFIX = "row:";
 export const CHOICE_PREFIX = "choice:";
 
@@ -154,6 +156,13 @@ export function rowOf(id: string, value: unknown): Row | null {
     ...(task ? { task } : {}),
     ...(asked === undefined ? {} : { asked }),
   };
+}
+
+/** The nearest row, `id` itself or one above it, with no cut row on its path: what is added under a cut row is read by nobody. */
+export function uncutFrom(tree: Tree, id: string): Row | null {
+  const path = pathTo(tree, id);
+  const cutAt = path.findIndex((row) => row.cut === "cut");
+  return (cutAt < 0 ? path.at(-1) : path[Math.max(0, cutAt - 1)]) ?? null;
 }
 
 /** What a row is saved as: everything but its id, which is its key. */
@@ -438,14 +447,123 @@ export function nextChoice(order: readonly Choice[], open: string | null): Choic
 }
 
 /**
- * The answer Undo takes back: the captain's newest keep or reverse. A
- * reversal the crew already undid is past taking back.
+ * The captain's newest keep or reverse. A reversal the crew already undid is
+ * past taking back.
  */
 export function lastAnswered(choices: readonly Choice[]): Choice | null {
   const answered = choices
     .filter((choice) => choice.state !== undefined && !choice.undone)
     .sort((a, b) => (b.answeredAt ?? 0) - (a.answeredAt ?? 0));
   return answered[0] ?? null;
+}
+
+/** Some of a row's saved fields; null is one the row does not have. */
+type Fields = { [field: string]: Saved };
+
+/**
+ * One press of the captain's that changed the tree, as U takes it back: the
+ * fields of its row that it changed, so a change somebody else made to the
+ * row since stays.
+ */
+export type Press = {
+  row: string;
+  /** The press made the row. */
+  added?: true;
+  was: Fields;
+  now: Fields;
+  /** Whether the row stood open, for a cut, which closes it. */
+  open?: boolean;
+  /** The choice it answered. */
+  choice?: string;
+  /** For a World row it made, the World row of the tree the card opened on before. */
+  top?: string;
+};
+
+/** How many presses U can take back, one after another. */
+export const PRESSES_MAX = 20;
+
+const same = (a: Saved | undefined, b: Saved | undefined) =>
+  JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+
+/** What a press changed on a row, or null when it changed nothing there. */
+export function changedFields(before: Row, after: Row): Pick<Press, "was" | "now"> | null {
+  const [old, next] = [rowValue(before), rowValue(after)];
+  const fields = [...new Set([...Object.keys(old), ...Object.keys(next)])].filter(
+    (field) => !same(old[field], next[field]),
+  );
+  const pick = (from: SavedRecord): Fields =>
+    Object.fromEntries(fields.map((field) => [field, from[field] ?? null]));
+  return fields.length > 0 ? { was: pick(old), now: pick(next) } : null;
+}
+
+/** The saved presses read back, oldest first; a damaged one is left out. */
+export function pressesOf(value: unknown): Press[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((press): Press[] => {
+    if (!isJson(press) || typeof press.row !== "string") return [];
+    if (!isJson(press.was) || !isJson(press.now)) return [];
+    return [
+      {
+        row: press.row,
+        was: press.was as Fields,
+        now: press.now as Fields,
+        ...(press.added === true ? { added: true } : {}),
+        ...(typeof press.open === "boolean" ? { open: press.open } : {}),
+        ...(typeof press.choice === "string" ? { choice: press.choice } : {}),
+        ...(typeof press.top === "string" ? { top: press.top } : {}),
+      },
+    ];
+  });
+}
+
+/** What U writes: the row and the choice as they were, and the added row it takes away. */
+export type TakenBack = { row: Row | null; gone: Row | null; choice: Choice | null };
+
+/**
+ * What U does to the newest press, or null once it is past taking back: the
+ * crew undid the reversal, something hangs on the added row, or the row no
+ * longer says what the press made it say. An older press is not taken back in
+ * its place, since that is not what the captain just did.
+ */
+export function takeBack(
+  tree: Tree,
+  choices: readonly Choice[],
+  presses: readonly Press[],
+): TakenBack | null {
+  const press = presses.at(-1);
+  if (!press) return oldAnswer(tree, choices);
+  const row = tree.byId.get(press.row);
+  if (!row) return null;
+  if (press.added) {
+    const holds = tree.kids(row.id).length > 0 || choices.some((choice) => choice.row === row.id);
+    return holds || row.task ? null : { row: null, gone: row, choice: null };
+  }
+  const value = rowValue(row);
+  const stands = Object.entries(press.now).every(([field, now]) => same(value[field], now));
+  const back = stands ? rowOf(row.id, { ...value, ...press.was }) : null;
+  if (press.choice === undefined) return back && { row: back, gone: null, choice: null };
+  const choice = choices.find((entry) => entry.id === press.choice);
+  if (!choice?.state || choice.undone) return null;
+  return { row: back, gone: null, choice: waitingAgain(choice) };
+}
+
+/** The newest Keep or Reverse of a tree saved before its presses were. */
+function oldAnswer(tree: Tree, choices: readonly Choice[]): TakenBack | null {
+  const answer = lastAnswered(choices);
+  const row = answer && tree.byId.get(answer.row);
+  if (!row) return null;
+  const alone = !choices.some(
+    (choice) => choice.id !== answer.id && choice.row === row.id && choice.state === "reversed",
+  );
+  return {
+    row: answer.state === "reversed" && alone ? restoredRow(row) : null,
+    gone: null,
+    choice: waitingAgain(answer),
+  };
+}
+
+function waitingAgain({ state: _state, answeredAt: _answeredAt, ...choice }: Choice): Choice {
+  return choice;
 }
 
 /** A row after Reverse on one of its choices: yellow, keeping what it was for Undo. */

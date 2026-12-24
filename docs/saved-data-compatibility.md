@@ -1392,6 +1392,7 @@ A row whose parent is gone is not drawn and is not deleted.
 Every row saved with no parent at the World level is a tree, and `project` on it is the id of the project the tree belongs to; a World row saved before there was more than one tree has none and reads as a tree with no project, its rows and review marks as they were.
 A build from before then draws the tree `top` names and leaves the others as saved; it takes `project` off a World row only if it writes that row, and the tree then has no project.
 On a Piece, `task` is the key of the task it became and `asked` the time the captain asked for one; rows saved before have neither, and an older build leaves both off a row it writes, which unlinks the row and changes no task.
+`presses` holds the captain's newest presses, 20 at most, for U (`docs/idea-tree.md`, "Taking back a press"); a tree saved before has none, a damaged one is left out, and a build from before never reads them, so what is pressed there is not among them.
 A source holds 120 characters; a build from when it held 40 shows the first 40 of a longer one, and shortens the saved one only if it writes that row.
 The format revision therefore stays at 1.
 

@@ -306,7 +306,7 @@
   white-space: nowrap;
 }
 
-.fm-penny-tree-row[data-cut] .fm-penny-tree-title {
+.fm-penny-tree [data-cut] [data-penny-title] {
   color: var(--fg-3);
   text-decoration: line-through;
 }
@@ -569,10 +569,10 @@
   }
 }
 
+/* An option's words show nowhere else, so on a narrow card they wrap, whole. */
 .fm-penny-tree-option span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .fm-penny-tree-option kbd {
