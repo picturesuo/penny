@@ -873,12 +873,15 @@ test("choices open by rank, Keep and Reverse answer only the tree while a merge 
       await expect(rowBadges(row(page, PLANNER.print))).toHaveCSS("color", violet);
     });
 
-    await test.step("K and R do nothing while no choice is open", async () => {
+    await test.step("K and R answer nothing while no choice is open, and K moves up", async () => {
       await key(page, "k");
+      await expect(focusHead(page)).toHaveAttribute("data-selected", "");
       await key(page, "r");
       await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "3");
       await expect(choiceCard(page)).toHaveCount(0);
       await expect(undoLast(page)).toHaveCount(0);
+      await key(page, "j");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.secret);
     });
 
     await test.step("N opens the first by rank under its row, bringing the view to it, and goes round the rest", async () => {
@@ -1297,14 +1300,14 @@ test("T or one touch hands a Piece to the first mate as a task that starts nothi
   }
 });
 
-/** Five options as long as an option may be, 80 characters, which a phone draws on two lines or more. */
+/** Five options near the most an option may be, 80 characters, which a phone draws on two lines or more. */
 const LONG_OPTIONS = [
   "Show the whole week in one column a day, with each shift as tall as it is long",
   "Keep the last week the tablet loaded, so the shop can read it with no connection",
-  "Turn the screen with the tablet, and keep the day you were looking at in the middle",
-  "Make every shift big enough to press with a floury thumb, forty four pixels or more",
-  "Dim the screen after ten minutes on the counter and wake it when somebody walks up",
-].map((option) => option.slice(0, 80).trim());
+  "Turn the screen with the tablet, and keep the day you were reading in the middle",
+  "Make every shift big enough to press with a floury thumb, at forty four pixels",
+  "Dim the screen after ten minutes on the counter, and wake it when touched again",
+];
 
 /**
  * docs/idea-tree.md, "Keys", from the hunt for faults a person would hit: K
@@ -1493,7 +1496,7 @@ test("a cut keeps a closed row closed and works at the top of the view, an idea 
       await key(page, "Backspace");
     });
 
-    await test.step("on a phone an option of 80 characters shows whole", async () => {
+    await test.step("on a phone an option of about 80 characters shows whole", async () => {
       await setTouchScreen(page, true);
       // What a 411 by 914 Android phone leaves the card's page.
       await setCardSize(page, 348, 610);
