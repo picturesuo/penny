@@ -12,6 +12,7 @@ import { type PieceTaskWake, watchPieceAsks } from "../../penny/tree/pieceTask";
 import {
   CHOICE_PREFIX,
   choiceOf,
+  choiceValue,
   ROW_PREFIX,
   type Row,
   rowOf,
@@ -121,6 +122,25 @@ describe("the first mate's writes to the idea tree", () => {
       options: ["Outline first", "Cards first"],
     });
   });
+
+  // PENN-37's fault 3: a row the first mate reworded still said "you said" or "you picked" over its words.
+  it.each([
+    ["said", "the captain typed it"],
+    ["picked", "the captain picked it"],
+  ] as const)(
+    "stops calling a row the captain %s theirs once the first mate rewords it",
+    (mark, says) => {
+      const { slice } = tree();
+      const part = byTitle(slice, "Idea tree");
+      slice.set(`${ROW_PREFIX}${part.id}`, rowValue({ ...part, mark }));
+      // The captain's own words still stand after an edit that leaves the title as it is.
+      setRow(slice, part.id, { title: "Idea tree", source: "message of Dec 22" });
+      expect(readTree(slice, part.id).text).toContain(says);
+      setRow(slice, part.id, { title: "Outline of the idea in one card" });
+      expect(readTree(slice, part.id).text).not.toContain(says);
+      expect(byTitle(slice, "Outline of the idea in one card")).not.toHaveProperty("mark");
+    },
+  );
 
   // Design brief: yellow is "something above this row changed since it was reviewed".
   it("turns the reviewed rows under a retitled row yellow", () => {
@@ -432,7 +452,8 @@ describe("choices the crew made alone", () => {
   it("records an ordinary choice on its row and says where it ranks", () => {
     const { slice } = tree();
     const row = byTitle(slice, "Idea tree").id;
-    recordChoice(slice, { ...input, row, kind: "ordinary", undo: "easy" }, () => "c1", 5_000);
+    const easy = { ...input, what: "The rail row shows the World title", undo: "easy" } as const;
+    recordChoice(slice, { ...easy, row, kind: "ordinary" }, () => "c1", 5_000);
     expect(recordChoice(slice, { ...input, row, kind: "ordinary" }, () => "c2", 6_000)).toEqual({
       ok: true,
       text: `Recorded choice c2 on row #${row}, number 1 of 2 waiting for the captain's triage.`,
@@ -443,6 +464,69 @@ describe("choices the crew made alone", () => {
       ...input,
       at: 6_000,
     });
+  });
+
+  // PENN-37's fault 4: read gave only a count, so the first mate could put one choice to the captain twice.
+  it("lists each choice on the rows it reads, with its task and the captain's answer", () => {
+    const { slice } = tree();
+    const row = byTitle(slice, "Idea tree").id;
+    const cut = byTitle(slice, "Graph view").id;
+    const record = (id: string, on: string, what: string, at: number, task?: string) =>
+      recordChoice(
+        slice,
+        { ...input, row: on, what, kind: "ordinary", ...(task ? { task } : {}) },
+        () => id,
+        at,
+      );
+    // The captain's own K and R keys, as the card writes them.
+    const answer = (id: string, state: "kept" | "reversed") => {
+      const saved = choiceOf(id, slice.get(`${CHOICE_PREFIX}${id}`));
+      if (!saved) throw new Error(`no choice ${id}`);
+      slice.set(`${CHOICE_PREFIX}${id}`, choiceValue({ ...saved, state, answeredAt: 9_000 }));
+    };
+    record("c4", row, "One key a row", 1_000, "PEN-12");
+    record("c3", row, "Titles hold 120 characters", 2_000, "PEN-13");
+    record("c2", row, "Rows wrap on a phone", 3_000);
+    record("c1", cut, "Graph drawn with a library", 4_000, "PEN-14");
+    answer("c4", "kept");
+    answer("c3", "reversed");
+    markUndone(slice, "c3");
+    const kept = `Choice c4 on row #${row}, made in task PEN-12: "One key a row". The captain kept it.`;
+    const undone = `Choice c3 on row #${row}, made in task PEN-13: "Titles hold 120 characters". The captain reversed it, and it is undone.`;
+    const waits = `Choice c2 on row #${row}: "Rows wrap on a phone". It waits for the captain's triage.`;
+    const count = "2 choices wait for the captain's triage.";
+    const notes = (from?: string) => readTree(slice, from).text.split("\n\n")[1]?.split("\n");
+    expect(notes()).toEqual([
+      count,
+      kept,
+      undone,
+      waits,
+      `Choice c1 on row #${cut}, made in task PEN-14: "Graph drawn with a library". It waits for the captain's triage.`,
+    ]);
+    expect(notes(row)).toEqual([count, kept, undone, waits]);
+  });
+
+  it("refuses a choice its row already has, saying what became of it, and takes it on another row", () => {
+    const { slice, newId } = tree();
+    const row = byTitle(slice, "Idea tree").id;
+    const choice = { ...input, row, kind: "ordinary", task: "PEN-12" } as const;
+    recordChoice(slice, choice, () => "c1", 5_000);
+    expect(
+      recordChoice(slice, { ...choice, what: ` ${input.what} `, task: "PEN-20" }, newId, 6_000),
+    ).toEqual({
+      ok: false,
+      text: `Row #${row} has that choice already: choice c1, made in task PEN-12. It waits for the captain's triage.`,
+    });
+    const saved = choiceOf("c1", slice.get(`${CHOICE_PREFIX}c1`));
+    if (!saved) throw new Error("the choice was not saved");
+    slice.set(`${CHOICE_PREFIX}c1`, choiceValue({ ...saved, state: "kept", answeredAt: 7_000 }));
+    expect(recordChoice(slice, choice, newId, 8_000)).toEqual({
+      ok: false,
+      text: `Row #${row} has that choice already: choice c1, made in task PEN-12. The captain kept it.`,
+    });
+    expect(slice.list(CHOICE_PREFIX)).toHaveLength(1);
+    const other = byTitle(slice, "One line a row").id;
+    expect(recordChoice(slice, { ...choice, row: other }, newId, 9_000).ok).toBe(true);
   });
 
   it("marks only a choice the captain reversed as undone", () => {
