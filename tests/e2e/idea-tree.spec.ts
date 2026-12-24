@@ -1033,7 +1033,10 @@ test("each project has its own tree beside one with no project, and the captain 
       await expect(everyRow(page)).toHaveCount(0);
       await picture(page, "trees");
       if (evidenceDir()) {
-        await heroShot(launched.app, page, { region: shownEntry(page), name: "idea-trees" });
+        await heroShot(launched.app, page, {
+          region: shownEntry(page),
+          name: "idea-trees-per-project",
+        });
       }
     });
 
