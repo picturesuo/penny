@@ -693,7 +693,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
                       data-penny-mark={kids ? "" : undefined}
                       aria-hidden="true"
                     >
-                      {kids ? (rowOpen ? "\u02c5" : "\u203a") : ""}
+                      {kids ? <i data-open={rowOpen ? "" : undefined}>{"\u203a"}</i> : null}
                     </span>
                     <span className="fm-penny-tree-level" data-penny-level={row.level}>
                       {LEVEL_WORDS[row.level]()}

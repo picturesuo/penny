@@ -76,8 +76,11 @@
   text-transform: lowercase;
 }
 
-.fm-penny-tree-crumbs button:hover {
-  color: var(--fg-1);
+/* A touch screen keeps the last touched spot hovered, which would light a button nobody pressed. */
+@media (hover: hover) {
+  .fm-penny-tree-crumbs button:hover {
+    color: var(--fg-1);
+  }
 }
 
 .fm-penny-tree-crumbs button + button::before {
@@ -238,8 +241,10 @@
   cursor: pointer;
 }
 
-.fm-penny-tree-row:hover {
-  background: var(--bg-2);
+@media (hover: hover) {
+  .fm-penny-tree-row:hover {
+    background: var(--bg-2);
+  }
 }
 
 .fm-penny-tree-row[data-selected] {
@@ -287,6 +292,19 @@
   color: var(--fg-3);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
+}
+
+/* An open row turns the closed row's mark: Android has no letter for a down mark. The turn sits on
+   the mark's own element, since a turned box would hold the press area below in place of the row,
+   and reads left to right, since Arabic mirrors the mark and the turn would point it up. */
+.fm-penny-tree-twisty i {
+  display: inline-block;
+  font-style: normal;
+}
+
+.fm-penny-tree-twisty i[data-open] {
+  direction: ltr;
+  transform: rotate(90deg);
 }
 
 /* The open mark's press area: the row's whole height, from its edge to the level word. */
@@ -436,9 +454,11 @@
   cursor: default;
 }
 
-.fm-penny-tree button.fm-penny-tree-option:hover {
-  border-color: var(--line-2);
-  background: var(--bg-2);
+@media (hover: hover) {
+  .fm-penny-tree button.fm-penny-tree-option:hover {
+    border-color: var(--line-2);
+    background: var(--bg-2);
+  }
 }
 
 .fm-penny-tree-option span {
