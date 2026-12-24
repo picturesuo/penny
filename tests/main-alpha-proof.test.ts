@@ -844,7 +844,9 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
 
   // INF-2492: main runs no phone check, so only a passed main check starts a
   // cut; one started by hand starts none.
-  it("dispatches the alpha only from a passed main check a push started", () => {
+  // Penny's alpha from its first passing main check failed (run 51015906511): it has
+  // no release secrets, so its passing main starts no alpha.
+  it("dispatches the alpha only from a passed main check a push started in Infinitary's own project", () => {
     const main = loadYamlFile(".github/workflows/main.yml") as {
       jobs: Record<string, { if?: string; needs?: string[] }>;
     };
@@ -855,10 +857,16 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
         .sort(),
     );
     const condition = alpha.if!.replace(/^\$\{\{\s*|\s*\}\}$/g, "");
-    const decide = (event_name: string, kind: string, failed = false, cancelled = false) =>
+    const decide = (
+      event_name: string,
+      kind: string,
+      failed = false,
+      cancelled = false,
+      repository = "infinitary-labs/infinitary-apps",
+    ) =>
       workflowValue(
         condition,
-        { github: { event_name }, needs: { sort: { outputs: { kind } } } },
+        { github: { event_name, repository }, needs: { sort: { outputs: { kind } } } },
         { success: !failed && !cancelled, failure: failed, always: true, cancelled },
       );
     // The sort's two answers: main's own full check ran, or a batch's run
@@ -870,6 +878,7 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
     // A sort that failed named no kind, and its failure cuts nothing.
     expect(decide("push", "", true)).toBe(false);
     expect(decide("workflow_dispatch", "full")).toBe(false);
+    expect(decide("push", "full", false, false, "picturesuo/penny")).toBe(false);
   });
 
   // The captain on INF-2508: "Keep every journey in the batch, and let an

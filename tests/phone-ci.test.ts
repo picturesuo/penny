@@ -85,6 +85,9 @@ type Step = {
 type Plain = { [key: string]: string | number | boolean | Plain | readonly unknown[] };
 const STATUS = ["success", "always", "cancelled", "failure"];
 
+// A project whose MAC_QUEUES names a phone queue, as every case here is unless it says otherwise.
+const PHONE_MAC = { MAC_QUEUES: JSON.stringify({ phone: "mini-mac-phone" }) };
+
 function toData(value: Plain): data.Dictionary {
   return JSON.parse(JSON.stringify(value), data.reviver) as data.Dictionary;
 }
@@ -101,6 +104,7 @@ function holds(
     steps: {},
     inputs: {},
     matrix: { device: "iphone" },
+    vars: PHONE_MAC,
     ...contexts,
   };
   const bare = expression.replace(/^\$\{\{\s*|\s*\}\}$/g, "");
@@ -1104,10 +1108,11 @@ describe("affected request routing", () => {
 // only an affected request of the whole change on every device carries the title the finder looks for, and a branch
 // request that names no last pass hands the found one to the chooser.
 describe("a phone request's last pass", () => {
-  const title = (inputs: Plain) => {
+  const title = (inputs: Plain, vars: Plain = PHONE_MAC) => {
     const bare = String(workflow["run-name"]).replace(/^\$\{\{\s*|\s*\}\}$/g, "");
-    const ast = new Parser(new Lexer(bare).lex().tokens, ["github", "inputs"], []).parse();
+    const ast = new Parser(new Lexer(bare).lex().tokens, ["github", "inputs", "vars"], []).parse();
     const contexts = {
+      vars,
       github: { event_name: "workflow_dispatch" },
       inputs: { parts: "", device: "", evidence_run: "", waits: false, tools: false, ...inputs },
     };
@@ -1130,6 +1135,10 @@ describe("a phone request's last pass", () => {
       { affected: true, tools: true },
     ] as Plain[])
       expect(title(inputs), JSON.stringify(inputs)).toBe("phone");
+  });
+
+  it("never titles a request that checked nothing, with no phone queue, as a pass a later request takes", () => {
+    expect(title({ affected: true }, {})).toBe("phone");
   });
 
   it("looks for the last pass on a branch, never on main, before the chooser reads it", () => {
@@ -1192,6 +1201,33 @@ it("uses the dealt jobs and skips native work when Linux selects none", () => {
   expect(workflowValue(native.strategy.matrix.include, { inputs: {}, needs: {} })).toEqual([
     { device: "every", key: "every" },
   ]);
+});
+
+// Penny run 51213656310: with no MAC_QUEUES variable GitHub could not choose the phone job's machine and failed the run.
+// The maintainer's ask was that such runs stop failing; the phone release's call still must not pass unchecked.
+describe("a project with no phone queue", () => {
+  const native = workflow.jobs[NATIVE_JOB];
+  const steps = workflow.jobs.request.steps as Step[];
+  const says = steps.find((step) => step.name === "Say that no phone Mac is set up")!;
+  const needs = { request: { outputs: { jobs: JSON.stringify(FULL_JOBS) } } };
+  const source = "0123456789abcdef0123456789abcdef01234567";
+  const github = { event_name: "workflow_dispatch" };
+  it.each([
+    ["no variable", {}],
+    ["no phone kind", { MAC_QUEUES: '{"check":"mini-mac-check"}' }],
+  ])("skips a request's phone jobs and warns that nothing was checked, with %s", (_, vars) => {
+    expect(holds(native.if, { needs, vars, inputs: { evidence_run: "" } })).toBe(false);
+    expect(holds(says.if!, { github, vars, inputs: { evidence_run: "" } })).toBe(true);
+  });
+  it("runs the phone jobs and says nothing once a phone queue is named", () => {
+    expect(holds(native.if, { needs, inputs: { evidence_run: "" } })).toBe(true);
+    expect(holds(says.if!, { github, inputs: { evidence_run: "" } })).toBe(false);
+  });
+  it("never skips the phone release's call", () => {
+    const inputs = { evidence_run: "", source_commit: source };
+    expect(holds(native.if, { needs, vars: {}, inputs })).toBe(true);
+    expect(holds(says.if!, { github, vars: {}, inputs })).toBe(false);
+  });
 });
 
 // INF-7079's fix 1 (the captain's "When the phone places are full, start phone checks of one or two jobs before bigger

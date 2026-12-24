@@ -675,6 +675,7 @@ describe("the dispatched workflow's gate", () => {
       inputs,
       needs: {},
       github: { sha: source, event_name: "workflow_dispatch", ref: "refs/heads/main" },
+      vars: {},
       env: {},
       steps: {},
       // The called workflow's one job of every device for this call (INF-4241 piece 8).

@@ -199,8 +199,7 @@ describe.skipIf(!onMacOS)("a routine `pnpm dev` never opens the signing keychain
     const verifyCount = join(dir, "verify-count");
     writeFileSync(verifyCount, "0");
     const keychain = join(dir, "infinitary-local.keychain-db");
-    const requirement =
-      'identifier "com.getinfinitary.infinitary.dev" and certificate leaf = H"abc"';
+    const requirement = 'identifier "com.picturesuo.penny.dev" and certificate leaf = H"abc"';
     const env: NodeJS.ProcessEnv = {
       ...process.env,
       INFINITARY_LOCAL_CODESIGN_DIR: dir,
@@ -387,8 +386,7 @@ describe.skipIf(!onMacOS)("signing opens the keychain only to sign", () => {
   it("verify does not call security when the requirement file exists", () => {
     const dir = temporaryDir();
     const securityLog = join(dir, "security.log");
-    const requirement =
-      'identifier "com.getinfinitary.infinitary.dev" and certificate leaf = H"abc"';
+    const requirement = 'identifier "com.picturesuo.penny.dev" and certificate leaf = H"abc"';
     writeFileSync(join(dir, "designated-requirement.txt"), `${requirement}\n`);
     writeFileSync(join(dir, "verify-count"), "0");
     const env: NodeJS.ProcessEnv = {
@@ -415,8 +413,7 @@ describe.skipIf(!onMacOS)("signing opens the keychain only to sign", () => {
   it("verify --packaged checks the packaged app and leaves the dev Electron out", () => {
     const dir = temporaryDir();
     const codesignLog = join(dir, "codesign.log");
-    const requirement =
-      'identifier "com.getinfinitary.infinitary.dev" and certificate leaf = H"abc"';
+    const requirement = 'identifier "com.picturesuo.penny.dev" and certificate leaf = H"abc"';
     writeFileSync(join(dir, "designated-requirement.txt"), `${requirement}\n`);
     const verifyCount = join(dir, "verify-count");
     writeFileSync(verifyCount, "0");
@@ -522,7 +519,7 @@ describe.skipIf(!onMacOS)("a keychain that refuses the stored secret", () => {
     writeFileSync(join(dir, "secret"), `${STORED_SECRET}\n`, { mode: 0o600 });
     const keychain = join(dir, "infinitary-local.keychain-db");
     writeFileSync(keychain, "another-password\nidentity\n");
-    const requirement = `identifier "com.getinfinitary.infinitary.dev" and certificate leaf = H"${certificateSha1(certificate)}"`;
+    const requirement = `identifier "com.picturesuo.penny.dev" and certificate leaf = H"${certificateSha1(certificate)}"`;
     writeFileSync(join(dir, "designated-requirement.txt"), `${requirement}\n`);
     writeFileSync(join(dir, "search-list-dropped"), "dropped\n");
     const searchList = join(dir, "search-list");
@@ -983,7 +980,7 @@ describe("the signer from before the Infinitary rename", () => {
       );
       expect(certificate.subject).toContain("CN=Infinitary Local Dev");
       expect(readFileSync(join(newDir, "designated-requirement.txt"), "utf8")).toMatch(
-        /^identifier "com\.getinfinitary\.infinitary\.dev" and certificate leaf = H"[0-9a-f]{40}"\n$/,
+        /^identifier "com\.picturesuo\.penny\.dev" and certificate leaf = H"[0-9a-f]{40}"\n$/,
       );
 
       const calls = [...readCalls(securityLog), ...readCalls(codesignLog)];

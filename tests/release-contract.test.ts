@@ -18,6 +18,7 @@ import { dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { buildFseventsdRestartHelper } from "../scripts/build-load-supervisor.ts";
 import { ARCHES, manifestEntry } from "../scripts/ensure-bundled-git.ts";
+import { LOCAL_SIGNING_IDENTIFIER } from "../scripts/local-codesign.mjs";
 import { SIGNING_TEAMS } from "../scripts/release-signing-team.ts";
 import { speechModelPath } from "../src/core/call/speechDetector";
 import { hostEnv } from "../src/core/hostEnv";
@@ -588,6 +589,12 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     expect((mac.extendInfo as Record<string, unknown>).CFBundleDisplayName).toBe(
       "Penny for your thoughts Dev",
     );
+  });
+
+  // The rename moved the dev appId and left the signing scripts on Infinitary's, so `pnpm package:mac`
+  // failed its own signature check in Penny's first main runs (51116174824).
+  it("signs local builds under the dev app's own id", () => {
+    expect(LOCAL_SIGNING_IDENTIFIER).toBe(dev.appId);
   });
 
   /**
