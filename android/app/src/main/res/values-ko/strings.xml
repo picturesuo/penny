@@ -3701,6 +3701,7 @@
     <string name="pennyPanelAfterSteps">1~4단계를 마친 뒤</string>
     <string name="pennyPanelAskFirstMate">선택지 다섯 개 요청</string>
     <string name="pennyPanelAskOptions">내 아이디어 트리의 “%1$s”에 대한 선택지 다섯 개를 주세요.</string>
+    <string name="pennyPanelBefore">변경 전: “%1$s”</string>
     <string name="pennyPanelChoiceCard">선택 %1$s</string>
     <string name="pennyPanelCrumbs">경로</string>
     <string name="pennyPanelCut">덜어내기</string>
@@ -3746,6 +3747,9 @@
     <string name="pennyPanelUndoLast">실행 취소</string>
     <string name="pennyPanelUndoMedium">중간</string>
     <string name="pennyPanelUndoTag">되돌리기: %1$s</string>
+    <plurals name="pennyPanelUnshown">
+        <item quantity="other">표시할 수 없는 행 %1$s개</item>
+    </plurals>
     <plurals name="pennyPanelWaitForYou">
         <item quantity="other">나를 기다리는 것 %1$s개</item>
     </plurals>

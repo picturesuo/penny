@@ -3308,6 +3308,7 @@
 "pennyPanelAfterSteps" = "Po krocích 1 až 4";
 "pennyPanelAskFirstMate" = "Požádat o pět možností";
 "pennyPanelAskOptions" = "Dej mi pět možností pro řádek „%1$@“ v mém stromu nápadů.";
+"pennyPanelBefore" = "předtím: „%1$@“";
 "pennyPanelChoiceCard" = "Volba %1$@";
 "pennyPanelCrumbs" = "Cesta";
 "pennyPanelCut" = "Škrtnout";

@@ -2099,6 +2099,22 @@
       <string>%1$ld zu sichten</string>
     </dict>
   </dict>
+  <key>pennyPanelUnshown</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld Zeile kann nicht angezeigt werden</string>
+      <key>other</key>
+      <string>%1$ld Zeilen können nicht angezeigt werden</string>
+    </dict>
+  </dict>
   <key>pennyPanelWaitForYou</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

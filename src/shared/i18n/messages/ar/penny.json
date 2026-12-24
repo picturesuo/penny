@@ -4,6 +4,7 @@
   "pennyPanelAfterSteps": "بعد الخطوات من 1 إلى 4",
   "pennyPanelAskFirstMate": "طلب خمسة خيارات",
   "pennyPanelAskOptions": "أعطني خمسة خيارات لـ «{title}» في شجرة أفكاري.",
+  "pennyPanelBefore": "قبل ذلك: «{words}»",
   "pennyPanelChoiceCard": "الاختيار {rank}",
   "pennyPanelCrumbs": "المسار",
   "pennyPanelCut": "حذف",
@@ -55,6 +56,15 @@
   "pennyPanelUndoLast": "تراجع",
   "pennyPanelUndoMedium": "متوسط",
   "pennyPanelUndoTag": "التراجع: {how}",
+  "pennyPanelUnshown": {
+    "plural": "count",
+    "zero": "صفوف لا يمكن عرضها: {count}",
+    "one": "صفوف لا يمكن عرضها: {count}",
+    "two": "صفوف لا يمكن عرضها: {count}",
+    "few": "صفوف لا يمكن عرضها: {count}",
+    "many": "صفوف لا يمكن عرضها: {count}",
+    "other": "صفوف لا يمكن عرضها: {count}"
+  },
   "pennyPanelWaitForYou": {
     "plural": "count",
     "zero": "بانتظارك: {count}",

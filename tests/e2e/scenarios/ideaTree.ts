@@ -181,6 +181,40 @@ export const typedIdeaReason: Scenario =
     };
   };
 
+/** The mock first mate told to tidy the tree: it rewords the idea the captain typed and gives the week's need a newer reason. */
+export const TIDY_PROMPT_MARKER = "tidy the wording of the planner";
+
+export const TIDIED = {
+  title: "Barcode check-in",
+  owner: "Rosa",
+  source: "call of Dec 12: two screens is one too many",
+} as const;
+
+export const tidyWords: Scenario =
+  () =>
+  ({ isFirstmate, wantsStream, latestUserTail, body }) => {
+    if (!isFirstmate || !wantsStream) return undefined;
+    if (!latestUserTail.includes(TIDY_PROMPT_MARKER)) return undefined;
+    const { results } = sinceLastUser(body);
+    if (results.length === 0) return { calls: [{ name: "idea_tree", args: { action: "read" } }] };
+    if (results.length > 1) return { text: MOCK_FM_DONE_TEXT };
+    const ids = idsByTitle(results[0] ?? "");
+    const row = (title: string) => ids.get(title) ?? MISSING_ROW;
+    const { title, owner, source } = TIDIED;
+    return {
+      calls: [
+        {
+          name: "idea_tree",
+          args: { action: "set", fields: { row: row(TYPED_IDEA.title), title } },
+        },
+        {
+          name: "idea_tree",
+          args: { action: "set", fields: { row: row(PLANNER.week), owner, source } },
+        },
+      ],
+    };
+  };
+
 /** The mock first mate told about another project's idea: it starts that project's own tree by its name. */
 export const BAKERY_PROMPT_MARKER = "the bakery app takes orders the night before";
 

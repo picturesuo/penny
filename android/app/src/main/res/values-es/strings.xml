@@ -3961,6 +3961,7 @@
     <string name="pennyPanelAfterSteps">Después de los pasos 1 a 4</string>
     <string name="pennyPanelAskFirstMate">Pedir cinco opciones</string>
     <string name="pennyPanelAskOptions">Dame cinco opciones para «%1$s» en mi árbol de ideas.</string>
+    <string name="pennyPanelBefore">antes: «%1$s»</string>
     <string name="pennyPanelChoiceCard">Elección %1$s</string>
     <string name="pennyPanelCrumbs">Ruta</string>
     <string name="pennyPanelCut">Recortar</string>
@@ -4008,6 +4009,11 @@
     <string name="pennyPanelUndoLast">deshacer</string>
     <string name="pennyPanelUndoMedium">medio</string>
     <string name="pennyPanelUndoTag">deshacer: %1$s</string>
+    <plurals name="pennyPanelUnshown">
+        <item quantity="one">%1$s fila no se puede mostrar</item>
+        <item quantity="many">%1$s filas no se pueden mostrar</item>
+        <item quantity="other">%1$s filas no se pueden mostrar</item>
+    </plurals>
     <plurals name="pennyPanelWaitForYou">
         <item quantity="one">%1$s te espera</item>
         <item quantity="many">%1$s te esperan</item>

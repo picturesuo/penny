@@ -23,6 +23,7 @@ import {
   treeOf,
   type Undo,
   under,
+  unshown,
   VIEW_KEY,
   viewOf,
   WHY_MAX,
@@ -88,11 +89,11 @@ export type TreeAnswer = { ok: boolean; text: string };
 /** The five steps as the first mate reads them, in `stepsOf`'s order. */
 const STEP_NAMES = ["question", "delete", "simplify", "speed up", "automate"] as const;
 
-type Loaded = { tree: Tree; rows: Row[]; choices: Choice[] };
+type Loaded = { tree: Tree; rows: Row[]; choices: Choice[]; unshown: number };
 
 export function load(slice: StoreSlice): Loaded {
-  const rows = slice
-    .list(ROW_PREFIX)
+  const saved = slice.list(ROW_PREFIX);
+  const rows = saved
     .map((entry) => rowOf(entry.key.slice(ROW_PREFIX.length), entry.value))
     .filter((row): row is Row => row !== null);
   const top = slice.get(TOP_KEY);
@@ -100,7 +101,9 @@ export function load(slice: StoreSlice): Loaded {
     .list(CHOICE_PREFIX)
     .map((entry) => choiceOf(entry.key.slice(CHOICE_PREFIX.length), entry.value))
     .filter((choice): choice is Choice => choice !== null);
-  return { tree: treeOf(rows, typeof top === "string" ? top : null), rows, choices };
+  const tree = treeOf(rows, typeof top === "string" ? top : null);
+  const unread = saved.length - rows.length;
+  return { tree, rows, choices, unshown: unshown({ rows, unread }, tree) };
 }
 
 const refuse = (text: string): TreeAnswer => ({ ok: false, text });
@@ -145,11 +148,16 @@ export type KeyedProject = Project & { key: string };
 const worldFor = (tree: Tree, project: string) =>
   tree.worlds.find((world) => world.project === project);
 
+/** What is said of the rows no tree draws, so none is taken for lost and written again. */
+const unshownNote = (count: number) =>
+  `${count} saved ${count === 1 ? "row is" : "rows are"} in no tree, since a row cannot be read or the one above it is gone. They are kept: tell the captain, and add none of them again.`;
+
 /**
  * A tree as the first mate reads it: the outline with each row's id after
  * `#`, then what is waiting and each choice recorded on the rows it reads. It
  * is the tree of the row or the project named, or the one the captain has
- * open, which also lists each other tree in a line. Read from the top, a cut
+ * open, which also lists each other tree in a line, as a project's lists any
+ * other of its own. Read from the top, a cut
  * row's own rows are counted, not listed, so the cut parts of a large tree
  * cost one line each; reading that row lists them.
  */
@@ -158,23 +166,39 @@ export function readTree(
   from?: string,
   { project, projects = [] }: { project?: Project; projects?: readonly Project[] } = {},
 ): TreeAnswer {
-  const { tree, choices } = load(slice);
+  const { tree, choices, unshown: lost } = load(slice);
   if (!tree.top) {
+    if (lost > 0) return done(`No idea tree can be read. ${unshownNote(lost)}`);
     return done(
       "The idea tree is empty. Add its World row first: action add with a one-line outline, the change the idea makes in the world.",
     );
   }
   const start = from ? tree.byId.get(from) : project ? worldFor(tree, project.id) : tree.top;
-  if (!start && project) {
-    return done(
-      `${project.name} has no idea tree yet. Start it: action add with project and an outline whose first line is its World row.`,
-    );
-  }
-  if (!start) return unknownRow(from ?? "");
   const owner = (world: Row) => {
     const name = projects.find((entry) => entry.id === world.project)?.name;
     return name ? [`project ${name}`] : [];
   };
+  const named = (world: Row) =>
+    `${outlineLine(world)}  ${[`#${world.id}`, ...owner(world)].join(", ")}`;
+  if (!start && project) {
+    // A project removed and added again has a new id, and its tree still has the old one.
+    const live = new Set(projects.flatMap((entry) => (entry.archived ? [] : [entry.id])));
+    const left = tree.worlds.filter((world) => world.project && !live.has(world.project));
+    return done(
+      [
+        `${project.name} has no idea tree yet.`,
+        ...left.map((world) => `Tree of a project that is gone: ${named(world)}`),
+        ...(left.length > 0
+          ? [
+              `If one of these is ${project.name}'s from before, give it back: action set with its row and project.`,
+            ]
+          : []),
+        ...(lost > 0 ? [unshownNote(lost)] : []),
+        `${left.length + lost > 0 ? "If its tree is not among them, start it" : "Start it"}: action add with project and an outline whose first line is its World row.`,
+      ].join(left.length + lost > 0 ? "\n" : " "),
+    );
+  }
+  if (!start) return unknownRow(from ?? "");
   const view = viewOf(slice.get(VIEW_KEY));
   const lines: string[] = [];
   const walk = (row: Row, depth: number) => {
@@ -197,6 +221,7 @@ export function readTree(
       ...(kids.length > 0 && meter.cut > 0
         ? [`added back ${meter.back} of ${meter.cut} cut: ${meter.percent}%`]
         : []),
+      ...(row.words ?? []).map((words) => `before it was reworded: "${words}"`),
       ...(row.id === view.sel ? ["selected"] : []),
       ...(folded
         ? [`${hidden} ${hidden === 1 ? "row" : "rows"} under it, listed by read with this row`]
@@ -215,12 +240,13 @@ export function readTree(
   const reversed = choices.filter((choice) => choice.state === "reversed" && !choice.undone);
   const asked = [...tree.byId.values()].filter((row) => row.asked !== undefined);
   const selected = view.sel ? tree.byId.get(view.sel) : undefined;
-  const others = from || project ? [] : tree.worlds.filter((world) => world.id !== start.id);
+  // Two windows can each start a tree for one project, so its other one is named too.
+  const others = tree.worlds.filter(
+    (world) => !from && world.id !== start.id && (!project || world.project === project.id),
+  );
   const notes = [
-    ...others.map(
-      (world) =>
-        `Another tree: ${outlineLine(world)}  ${[`#${world.id}`, ...owner(world)].join(", ")}`,
-    ),
+    ...(lost > 0 ? [unshownNote(lost)] : []),
+    ...others.map((world) => `Another tree: ${named(world)}`),
     ...(selected && !selected.options?.length && selected.cut !== "cut"
       ? [`The selected row #${selected.id} has no options yet.`]
       : []),
@@ -337,7 +363,8 @@ export type RowPatch = {
  * Edits one row. A change to what the row says turns it back to not
  * reviewed, and a new title turns each reviewed row under it yellow, since
  * the captain reviewed those under the old words. The row's own `mark` goes
- * with its old title: it says the words are the captain's.
+ * with its old title: it says the words are the captain's. The words
+ * themselves stay on the row, as a reason that is replaced does.
  */
 export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnswer {
   const { tree } = load(slice);
@@ -362,7 +389,7 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
       `An option is one line of at most ${TYPED_TITLE_MAX} characters, and "${longOption.slice(0, 30)}..." is ${longOption.length}.`,
     );
   }
-  if (patch.cut && row.id === tree.top?.id) {
+  if (patch.cut === "cut" && row.parent === null) {
     return refuse("The World row cannot be cut: it is the tree. Cut the rows under it.");
   }
   if (patch.cut === "back" && row.cut !== "cut") {
@@ -410,6 +437,14 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
   const source = patch.source !== undefined ? patch.source.trim() : row.source;
   const cut = patch.cut ?? row.cut;
   const nextOptions = options ?? row.options;
+  const reasonKept = !row.source || source?.includes(row.source);
+  const words = [
+    ...new Set([
+      ...(row.words ?? []),
+      ...(retitled && mark === "said" ? [row.title] : []),
+      ...(reasonKept ? [] : [[row.owner, row.source].filter(Boolean).join(" · ")]),
+    ]),
+  ];
   const project = patch.project === undefined ? row.project : patch.project?.id;
   const task = patch.task ?? row.task;
   const asked = patch.task === undefined ? row.asked : undefined;
@@ -426,6 +461,7 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
     ...(project ? { project } : {}),
     ...(task ? { task } : {}),
     ...(asked === undefined ? {} : { asked }),
+    ...(words.length > 0 ? { words } : {}),
   };
   slice.set(`${ROW_PREFIX}${id}`, rowValue(next));
   let stale = 0;

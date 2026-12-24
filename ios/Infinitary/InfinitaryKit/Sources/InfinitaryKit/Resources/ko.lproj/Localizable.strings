@@ -3308,6 +3308,7 @@
 "pennyPanelAfterSteps" = "1~4단계를 마친 뒤";
 "pennyPanelAskFirstMate" = "선택지 다섯 개 요청";
 "pennyPanelAskOptions" = "내 아이디어 트리의 “%1$@”에 대한 선택지 다섯 개를 주세요.";
+"pennyPanelBefore" = "변경 전: “%1$@”";
 "pennyPanelChoiceCard" = "선택 %1$@";
 "pennyPanelCrumbs" = "경로";
 "pennyPanelCut" = "덜어내기";

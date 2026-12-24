@@ -3831,6 +3831,7 @@
     <string name="pennyPanelAfterSteps">Nach den Schritten 1 bis 4</string>
     <string name="pennyPanelAskFirstMate">Fünf Optionen anfordern</string>
     <string name="pennyPanelAskOptions">Gib mir fünf Optionen für „%1$s“ in meinem Ideenbaum.</string>
+    <string name="pennyPanelBefore">vorher: „%1$s“</string>
     <string name="pennyPanelChoiceCard">Wahl %1$s</string>
     <string name="pennyPanelCrumbs">Pfad</string>
     <string name="pennyPanelCut">Streichen</string>
@@ -3877,6 +3878,10 @@
     <string name="pennyPanelUndoLast">rückgängig</string>
     <string name="pennyPanelUndoMedium">mittel</string>
     <string name="pennyPanelUndoTag">rückgängig: %1$s</string>
+    <plurals name="pennyPanelUnshown">
+        <item quantity="one">%1$s Zeile kann nicht angezeigt werden</item>
+        <item quantity="other">%1$s Zeilen können nicht angezeigt werden</item>
+    </plurals>
     <plurals name="pennyPanelWaitForYou">
         <item quantity="one">%1$s wartet auf dich</item>
         <item quantity="other">%1$s warten auf dich</item>

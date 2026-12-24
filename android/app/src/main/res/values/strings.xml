@@ -3831,6 +3831,7 @@
     <string name="pennyPanelAfterSteps">After steps 1 to 4</string>
     <string name="pennyPanelAskFirstMate">Ask for five options</string>
     <string name="pennyPanelAskOptions">Give me five options for “%1$s” in my idea tree.</string>
+    <string name="pennyPanelBefore">before: “%1$s”</string>
     <string name="pennyPanelChoiceCard">Choice %1$s</string>
     <string name="pennyPanelCrumbs">Path</string>
     <string name="pennyPanelCut">Cut</string>
@@ -3877,6 +3878,10 @@
     <string name="pennyPanelUndoLast">undo</string>
     <string name="pennyPanelUndoMedium">medium</string>
     <string name="pennyPanelUndoTag">undo: %1$s</string>
+    <plurals name="pennyPanelUnshown">
+        <item quantity="one">%1$s row can\'t be shown</item>
+        <item quantity="other">%1$s rows can\'t be shown</item>
+    </plurals>
     <plurals name="pennyPanelWaitForYou">
         <item quantity="one">%1$s waits for you</item>
         <item quantity="other">%1$s wait for you</item>

@@ -50,6 +50,7 @@ import {
   pressIn,
   railRow,
   reasonLine,
+  replacedWords,
   reverseButton,
   reviewBar,
   reviewButton,
@@ -78,6 +79,7 @@ import {
   treeSlot,
   triageCount,
   undoLast,
+  unshownCount,
   waitingCount,
 } from "./ideaTree";
 import { askFirstmate } from "./lastTurn";
@@ -102,8 +104,11 @@ import {
   PLANNER,
   PLANNER_OUTLINE,
   pieceTask,
+  TIDIED,
+  TIDY_PROMPT_MARKER,
   TYPED_IDEA,
   TYPED_IDEA_PROMPT_MARKER,
+  tidyWords,
   typedIdeaReason,
   WEEK_REASON,
 } from "./scenarios/ideaTree";
@@ -190,7 +195,8 @@ function mergeCard(): Card {
  * the three choices the crew made alone. `waitingMerge` adds a finished task
  * whose merge card waits for the captain, and `projects` adds a project of
  * each name, none with a tree of its own. `finished` puts a Piece under the
- * Print view row whose task was done a month ago, past the task board's week.
+ * Print view row whose task was done a month ago, past the task board's week,
+ * and `dropped` one whose task was dropped.
  * `longOptions` gives the tablet need options of the longest kind, and `full`
  * leaves the store no room for one more row.
  */
@@ -201,6 +207,7 @@ function seedPlanner(
     waitingMerge = false,
     projects = [],
     finished = false,
+    dropped = false,
     longOptions = false,
     full = false,
   }: {
@@ -208,6 +215,7 @@ function seedPlanner(
     waitingMerge?: boolean;
     projects?: readonly string[];
     finished?: boolean;
+    dropped?: boolean;
     longOptions?: boolean;
     full?: boolean;
   } = {},
@@ -252,6 +260,17 @@ function seedPlanner(
       must(addRows(slice, idOf(PLANNER.print), `Piece: ${FINISHED_PIECE}`, newId));
       must(setRow(slice, idOf(FINISHED_PIECE), { task: key }));
     }
+    if (dropped) {
+      const tasks = new TaskService({ db });
+      const { id, key } = seedTask(tasks, {
+        id: "task-dropped-piece",
+        title: DROPPED_PIECE,
+        status: "open",
+      });
+      tasks.close(id, { status: "dropped", reason: "cancelled", actor: "host" });
+      must(addRows(slice, idOf(PLANNER.print), `Piece: ${DROPPED_PIECE}`, newId));
+      must(setRow(slice, idOf(DROPPED_PIECE), { task: key }));
+    }
     if (waitingMerge) {
       const tasks = new TaskService({ db });
       const worktreeDir = join(userDataDir, "worktrees", MERGE_TASK);
@@ -295,6 +314,22 @@ function fillStore(slice: StoreSlice): void {
 }
 
 const FINISHED_PIECE = "Fit a week on one page";
+const DROPPED_PIECE = "Print only the days that changed";
+
+/** Gives a saved row a level this version does not know, as a newer version could, while the app is stopped. */
+function giveNewerLevel(userDataDir: string, title: string): void {
+  const db = openDatabase(userDataDir);
+  try {
+    const slice = new PersonalStore(db).forExtension(IDEA_TREE_PANEL);
+    const entry = slice
+      .list(ROW_PREFIX)
+      .find(({ key: at, value }) => rowOf(at.slice(ROW_PREFIX.length), value)?.title === title);
+    if (!entry) throw new Error(`The fixture has no row titled ${title}`);
+    slice.set(entry.key, { ...(entry.value as object), level: "theme" });
+  } finally {
+    db.close();
+  }
+}
 
 const key = (page: Page, name: string) => pressKey(rows(page), name);
 
@@ -1331,6 +1366,33 @@ test("T or one touch hands a Piece to the first mate as a task that starts nothi
   }
 });
 
+// docs/idea-tree.md, "From a Piece to a task": a dropped task left its Piece with no way to ask again.
+test("a Piece whose task was dropped can ask for another, and the first mate files it", async () => {
+  const userDataDir = scratchDir("infinitary-idea-tree-dropped-");
+  seedPlanner(userDataDir, { dropped: true });
+  const launched = await launchApp({ userDataDir, withMockProvider: true, scenarios: [pieceTask] });
+  const task = () =>
+    savedTree(userDataDir).rows.find((saved) => saved.title === DROPPED_PIECE)?.task;
+  try {
+    const { page } = launched;
+    await openTree(launched);
+    const piece = row(page, DROPPED_PIECE);
+    const first = task();
+    await pressIn(piece);
+    await expect(rowSource(piece)).toHaveText(`${first} · ${m.pennyPanelTaskDropped()}`);
+    await picture(page, "piece-dropped");
+    await expect(taskButton(page)).toContainText(m.pennyPanelMakeTask());
+
+    await key(page, "t");
+    await expect(rowSource(piece)).toHaveText(new RegExp(` · ${m.pennyPanelTaskWaits()}$`));
+    expect(task()).not.toBe(first);
+    await expect(rowSource(piece)).toHaveText(`${task()} · ${m.pennyPanelTaskWaits()}`);
+    await picture(page, "piece-asked-again");
+  } finally {
+    await launched.close();
+  }
+});
+
 /** Five options near the most an option may be, 80 characters, which a phone draws on two lines or more. */
 const LONG_OPTIONS = [
   "Show the whole week in one column a day, with each shift as tall as it is long",
@@ -1598,6 +1660,80 @@ test("a typed idea the first mate has since given a reason stays when U is press
     await expect(row(page, title)).toHaveCount(1);
     await expect(undoLast(page)).toHaveCount(0);
     expect(savedTree(userDataDir).rows.find((saved) => saved.title === title)?.source).toBe(source);
+  } finally {
+    await launched.close();
+  }
+});
+
+// docs/idea-tree.md, "The tree": the first mate's rewording lost the person's own words.
+test("a row the first mate reworded still shows the words the captain typed and the reason it replaced", async () => {
+  const userDataDir = scratchDir("infinitary-idea-tree-words-");
+  seedPlanner(userDataDir);
+  const launched = await launchApp({ userDataDir, withMockProvider: true, scenarios: [tidyWords] });
+  try {
+    const { page } = launched;
+    await openTree(launched);
+    await pressIn(row(page, PLANNER.week));
+    await expect(replacedWords(page)).toHaveCount(0);
+    await focusOn(ideaField(page));
+    await typeInto(ideaField(page), TYPED_IDEA.title);
+    await pressKey(ideaField(page), "Enter");
+    await expect(row(page, TYPED_IDEA.title)).toHaveCount(1);
+
+    await askFirstmate(page, `Penny, ${TIDY_PROMPT_MARKER}`);
+    await pressIn(row(page, TIDIED.title));
+    await picture(page, "reworded-idea");
+    await expect(replacedWords(page)).toHaveText([m.pennyPanelBefore({ words: TYPED_IDEA.title })]);
+    if (evidenceDir()) {
+      await heroShot(launched.app, page, {
+        region: shownEntry(page),
+        name: "idea-tree-keeps-words",
+      });
+    }
+
+    await pressIn(row(page, PLANNER.week));
+    await expect(reasonLine(page)).toContainText(TIDIED.source);
+    await picture(page, "reworded-reason");
+    await expect(replacedWords(page)).toHaveText([
+      m.pennyPanelBefore({ words: `${WEEK_REASON.owner} · ${WEEK_REASON.source}` }),
+    ]);
+  } finally {
+    await launched.close();
+  }
+});
+
+// docs/idea-tree.md, "The card": rows no tree could draw vanished without a word.
+test("saved rows the card cannot draw are counted on it, and a tree whose World row cannot be read is not shown as an empty one", async () => {
+  const userDataDir = scratchDir("infinitary-idea-tree-unshown-");
+  seedPlanner(userDataDir);
+  giveNewerLevel(userDataDir, PLANNER.tablet);
+  let launched = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    await test.step("one unreadable row is counted, and the rest of the tree draws", async () => {
+      const { page } = launched;
+      await openTree(launched);
+      await expect(everyRow(page)).toHaveCount(PLANNER_ROWS.length - 1);
+      await picture(page, "unshown-row");
+      await expect(unshownCount(page)).toHaveAttribute("data-penny-unshown", "1");
+      await expect(unshownCount(page)).toHaveText(m.pennyPanelUnshown({ count: 1 }));
+    });
+
+    await launched.close();
+    giveNewerLevel(userDataDir, PLANNER.world);
+    launched = await launchApp({ userDataDir, withMockProvider: true });
+
+    await test.step("without its World row the rail row stays, and the card says every row is still saved", async () => {
+      const { page } = launched;
+      await openTree(launched);
+      await expect(everyRow(page)).toHaveCount(0);
+      await picture(page, "unshown-tree");
+      await expect(unshownCount(page)).toHaveAttribute(
+        "data-penny-unshown",
+        String(PLANNER_ROWS.length + 1),
+      );
+      await expect(treePanel(page)).toHaveJSProperty("hidden", false);
+      await expect(railRow(page)).toContainText(m.pennyPanelTitle());
+    });
   } finally {
     await launched.close();
   }

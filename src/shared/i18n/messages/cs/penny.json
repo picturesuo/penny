@@ -4,6 +4,7 @@
   "pennyPanelAfterSteps": "Po krocích 1 až 4",
   "pennyPanelAskFirstMate": "Požádat o pět možností",
   "pennyPanelAskOptions": "Dej mi pět možností pro řádek „{title}“ v mém stromu nápadů.",
+  "pennyPanelBefore": "předtím: „{words}“",
   "pennyPanelChoiceCard": "Volba {rank}",
   "pennyPanelCrumbs": "Cesta",
   "pennyPanelCut": "Škrtnout",
@@ -53,6 +54,13 @@
   "pennyPanelUndoLast": "vrátit zpět",
   "pennyPanelUndoMedium": "střední",
   "pennyPanelUndoTag": "vrácení: {how}",
+  "pennyPanelUnshown": {
+    "plural": "count",
+    "one": "{count} řádek nelze zobrazit",
+    "few": "{count} řádky nelze zobrazit",
+    "many": "{count} řádku nelze zobrazit",
+    "other": "{count} řádků nelze zobrazit"
+  },
   "pennyPanelWaitForYou": {
     "plural": "count",
     "one": "{count} na vás čeká",

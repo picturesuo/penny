@@ -3437,6 +3437,7 @@ pennyPanelAddedBack	back,cut
 pennyPanelAfterSteps		
 pennyPanelAskFirstMate		
 pennyPanelAskOptions	title	
+pennyPanelBefore	words	
 pennyPanelChoiceCard	rank	
 pennyPanelCrumbs		
 pennyPanelCut		
@@ -3480,6 +3481,7 @@ pennyPanelUndoHard
 pennyPanelUndoLast		
 pennyPanelUndoMedium		
 pennyPanelUndoTag	how	
+pennyPanelUnshown	count	count
 pennyPanelWaitForYou	count	count
 pennyPanelWhyMissing		
 pennyPanelYouPicked		

@@ -42,6 +42,7 @@ The 3 px bar at a row's start, the row at the top of the view included, says who
 No write of the first mate's marks a row reviewed.
 A change the first mate makes to what a reviewed row says turns it blue again.
 A row whose title the first mate changes no longer says "you said" or "you picked", since the words are no longer the captain's.
+The words themselves stay: a typed title the first mate rewords, and a reason it replaces, are kept on the row (`words`), oldest first, and shown under its reason as `before: “...”`.
 A cut row stays in the tree, struck through and closed over its own rows, whether it stood open or closed before; at the top of the view it is struck through too.
 Adding it back opens it.
 
@@ -65,6 +66,8 @@ Opening a tree shows its World row as the top of the view.
 Opening a line with no tree yet puts the keyboard in the idea field, and the idea typed there becomes that tree's World row.
 The tree shown last is the one a card opens on, on every computer and phone.
 A tree the first mate starts is the one the next card opens on; a card already open stays on its own.
+A project removed and added again has a new id, so its tree stands with those that have no project until the first mate gives it back with `set`; `read` lists such trees when it names a project that has none.
+Two windows can each start a tree for one project at the same moment; both stay in the list, and the project's `read` names the other.
 
 The choices of every tree wait in one queue: the count, N and the badge numbers cover them all, and N goes to the tree the next choice hangs in.
 
@@ -76,6 +79,7 @@ Open it with Open idea tree (⌘T, or by name in command search) or from the pan
 From the top it shows:
 
 1. One line: the tree drawn ("The trees"), choices to triage, and how many other things wait for the captain's answer, read from the task board.
+   It also counts the saved rows no tree can draw, since a row cannot be read or the one above it is gone; they stay saved.
 2. The path to the focused row, once the focus is below the World row.
 3. The focused row.
 4. The five steps of the focused branch: Question, Delete, Simplify, Speed up and Automate.
@@ -84,6 +88,7 @@ From the top it shows:
    Under 10% it turns ember and says to cut more; it never blocks anything.
 6. The rows under the focused row, one line each ("On a phone" says how a narrow card draws them).
 7. The selected row's whole owner and source, wrapped, where its own line cuts them to fit or leaves them out; a cut row shows them too, and a need with no source says "why: missing".
+   Under them, the words the first mate has since replaced.
 8. The selected row's options, up to five, after its touch buttons on a touch screen ("Touch"); a cut row shows none.
 9. One field to type an idea.
 
@@ -103,7 +108,7 @@ A card its key or command search put up takes the keyboard on its rows, or on th
 | 1 to 5 | Pick an option: it becomes a white row under the selected row, once however often it is picked |
 | D | Cut the selected row, or add a cut row back, at the top of the view too; a World row is never cut |
 | W | Mark the selected row reviewed |
-| T | On a Piece, ask for a task, or open the task it became |
+| T | On a Piece, ask for a task, or open the task it became; one that was dropped is asked for again |
 | P | List the trees, or go back to the one drawn; in the list ↑ ↓, or K J, move and ⏎ opens |
 | N | Open the next choice card |
 | K, R | Keep or reverse the open choice, while its own row is selected; on any other row K moves up and R is the app's key |
@@ -118,6 +123,8 @@ A press that takes its own button away, as Keep, Reverse and World in the path c
 An idea typed in the field becomes a blue row under the selected row, or under the World row of the tree selected in the list.
 With a cut row selected, or a row inside a cut branch, it goes under the nearest row above that is not cut and in no cut branch, since the first mate's `read` lists nothing under a cut row.
 An idea the store refuses goes back in the field.
+A press is drawn at once and saved on the tree as the store holds it by then (`savePress` in `panel/model.ts`), so it writes only the fields it changed.
+When another device or the first mate changed one of those fields first, or answered the choice first, theirs stands and the card says "not saved".
 A row with no options shows one button that drafts a message asking the first mate for five; the captain sends it.
 
 ### Taking back a press
@@ -166,7 +173,7 @@ The row then says the key and the task's state where another row says where it c
 | waits | The task has not started, or its crewmate has stopped |
 | runs | A crewmate is starting or working on it |
 | done | It closed as done |
-| dropped | It was dropped |
+| dropped | It was dropped; T or the button then asks for a new task |
 
 The state is read live from the task board; a task the board no longer lists is looked up once among closed work (`panel/tasks.ts`), and one that is in neither shows its key alone.
 A cut Piece with no task has no button.
@@ -193,9 +200,9 @@ The first mate reaches the tree through one tool, `idea_tree`, with five actions
 
 | Action | Does |
 | --- | --- |
-| `read` | Answers a tree's outline, each row with its id: the one a card opens on, or `project`'s. Without a project or a row it adds a line for each other tree. Then what waits: the selected row without options, each choice recorded on the rows read, with the task that made it and the captain's answer, the count of choices to triage in every tree, each reversed choice still to undo in any tree, and each Piece the captain asked a task from. A row's marks name its ticked steps, the task it became and, with rows under it, its branch's add-back count and percent. A cut row's own rows are counted, not listed, until `read` names that row |
+| `read` | Answers a tree's outline, each row with its id: the one a card opens on, or `project`'s. Without a project or a row it adds a line for each other tree. Then what waits: the selected row without options, each choice recorded on the rows read, with the task that made it and the captain's answer, the count of choices to triage in every tree, each reversed choice still to undo in any tree, each Piece the captain asked a task from, and how many saved rows are in no tree. A row's marks name its ticked steps, the task it became and, with rows under it, its branch's add-back count and percent, and the words it had before it was reworded. A cut row's own rows are counted, not listed, until `read` names that row |
 | `add` | Adds an outline's rows under a row; with no row it starts a tree, `project`'s when it names one, from an outline whose first line is `World:` |
-| `set` | Edits one row: its title, owner, source, options, or cut and add back; on a World row also the `project` its tree belongs to, and on a Piece the `task` it became, by a key the task record has; an empty one takes it off |
+| `set` | Edits one row: its title, owner, source, options, or cut and add back, but never a cut World row; on a World row also the `project` its tree belongs to, and on a Piece the `task` it became, by a key the task record has; an empty one takes it off |
 | `choice` | Records a choice the crew already made alone, and the task that made it; one the row already has, in the same words, is refused with the answer it got |
 | `undone` | Marks a reversed choice undone |
 
@@ -237,7 +244,7 @@ What a model does with that guidance is its own judgment; the code holds only th
 ## On the rail
 
 The panel (`panel.tsx`) is one row on the right rail: the World row's title of the tree a card opens on, and the count of choices to triage in every tree.
-It takes no room until there is a tree.
+It takes no room until there is a tree; when rows are saved and no tree can be drawn, it stays, named Idea tree, and opens the card that counts them.
 A phone draws the row on its Panels tab and the card on Home, from this same code (`docs/ios.md`, "Panels").
 There it is worked by touch alone ("Touch").
 

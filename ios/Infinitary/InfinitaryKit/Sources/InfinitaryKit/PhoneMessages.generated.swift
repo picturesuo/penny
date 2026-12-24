@@ -3443,6 +3443,7 @@ public enum PhoneMessages {
     public static func `pennyPanelAfterSteps`() -> String { PhoneWords.format("pennyPanelAfterSteps", []) }
     public static func `pennyPanelAskFirstMate`() -> String { PhoneWords.format("pennyPanelAskFirstMate", []) }
     public static func `pennyPanelAskOptions`(`title`: String) -> String { PhoneWords.format("pennyPanelAskOptions", [`title`]) }
+    public static func `pennyPanelBefore`(`words`: String) -> String { PhoneWords.format("pennyPanelBefore", [`words`]) }
     public static func `pennyPanelChoiceCard`(`rank`: String) -> String { PhoneWords.format("pennyPanelChoiceCard", [`rank`]) }
     public static func `pennyPanelCrumbs`() -> String { PhoneWords.format("pennyPanelCrumbs", []) }
     public static func `pennyPanelCut`() -> String { PhoneWords.format("pennyPanelCut", []) }
@@ -3486,6 +3487,7 @@ public enum PhoneMessages {
     public static func `pennyPanelUndoLast`() -> String { PhoneWords.format("pennyPanelUndoLast", []) }
     public static func `pennyPanelUndoMedium`() -> String { PhoneWords.format("pennyPanelUndoMedium", []) }
     public static func `pennyPanelUndoTag`(`how`: String) -> String { PhoneWords.format("pennyPanelUndoTag", [`how`]) }
+    public static func `pennyPanelUnshown`(`count`: Int) -> String { PhoneWords.format("pennyPanelUnshown", [`count`]) }
     public static func `pennyPanelWaitForYou`(`count`: Int) -> String { PhoneWords.format("pennyPanelWaitForYou", [`count`]) }
     public static func `pennyPanelWhyMissing`() -> String { PhoneWords.format("pennyPanelWhyMissing", []) }
     public static func `pennyPanelYouPicked`() -> String { PhoneWords.format("pennyPanelYouPicked", []) }
@@ -12378,6 +12380,7 @@ extension PhoneWords {
         "pennyPanelAfterSteps": [],
         "pennyPanelAskFirstMate": [],
         "pennyPanelAskOptions": ["title"],
+        "pennyPanelBefore": ["words"],
         "pennyPanelChoiceCard": ["rank"],
         "pennyPanelCrumbs": [],
         "pennyPanelCut": [],
@@ -12421,6 +12424,7 @@ extension PhoneWords {
         "pennyPanelUndoLast": [],
         "pennyPanelUndoMedium": [],
         "pennyPanelUndoTag": ["how"],
+        "pennyPanelUnshown": ["count"],
         "pennyPanelWaitForYou": ["count"],
         "pennyPanelWhyMissing": [],
         "pennyPanelYouPicked": [],
@@ -18004,6 +18008,7 @@ extension PhoneWords {
         "panelFailingJob": "count",
         "panelFailingPlace": "count",
         "pennyPanelToTriage": "count",
+        "pennyPanelUnshown": "count",
         "pennyPanelWaitForYou": "count",
         "phoneAddressSweeping": "count",
         "phoneAskedLabelThrough": "count",

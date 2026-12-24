@@ -4,6 +4,7 @@
   "pennyPanelAfterSteps": "1~4단계를 마친 뒤",
   "pennyPanelAskFirstMate": "선택지 다섯 개 요청",
   "pennyPanelAskOptions": "내 아이디어 트리의 “{title}”에 대한 선택지 다섯 개를 주세요.",
+  "pennyPanelBefore": "변경 전: “{words}”",
   "pennyPanelChoiceCard": "선택 {rank}",
   "pennyPanelCrumbs": "경로",
   "pennyPanelCut": "덜어내기",
@@ -50,6 +51,10 @@
   "pennyPanelUndoLast": "실행 취소",
   "pennyPanelUndoMedium": "중간",
   "pennyPanelUndoTag": "되돌리기: {how}",
+  "pennyPanelUnshown": {
+    "plural": "count",
+    "other": "표시할 수 없는 행 {count}개"
+  },
   "pennyPanelWaitForYou": {
     "plural": "count",
     "other": "나를 기다리는 것 {count}개"

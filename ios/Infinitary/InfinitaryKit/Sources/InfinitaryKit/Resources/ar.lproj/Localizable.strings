@@ -3308,6 +3308,7 @@
 "pennyPanelAfterSteps" = "بعد الخطوات من 1 إلى 4";
 "pennyPanelAskFirstMate" = "طلب خمسة خيارات";
 "pennyPanelAskOptions" = "أعطني خمسة خيارات لـ «%1$@» في شجرة أفكاري.";
+"pennyPanelBefore" = "قبل ذلك: «%1$@»";
 "pennyPanelChoiceCard" = "الاختيار %1$@";
 "pennyPanelCrumbs" = "المسار";
 "pennyPanelCut" = "حذف";

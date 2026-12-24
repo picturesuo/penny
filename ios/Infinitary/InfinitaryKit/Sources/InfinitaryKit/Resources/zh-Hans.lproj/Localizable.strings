@@ -3308,6 +3308,7 @@
 "pennyPanelAfterSteps" = "完成第 1 到 4 步后";
 "pennyPanelAskFirstMate" = "要五个选项";
 "pennyPanelAskOptions" = "就我想法树里的“%1$@”给我五个选项。";
+"pennyPanelBefore" = "之前：“%1$@”";
 "pennyPanelChoiceCard" = "选择 %1$@";
 "pennyPanelCrumbs" = "路径";
 "pennyPanelCut" = "删减";

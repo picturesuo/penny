@@ -30,6 +30,8 @@ export const NAME_MAX = 40;
 /** Where a row came from and the reason given there, in the person's own words. */
 export const SOURCE_MAX = 120;
 export const WHY_MAX = 240;
+/** A replaced source with the owner who gave it, as `owner · source`. */
+const WORDS_MAX = NAME_MAX + 3 + SOURCE_MAX;
 
 /** Names the World row of the tree a card opens on. */
 export const TOP_KEY = "top";
@@ -62,7 +64,13 @@ export type Row = {
   task?: string;
   /** On a Piece with no task yet: milliseconds since the epoch, when the captain asked for one. */
   asked?: number;
+  /** What the first mate's rewording replaced, oldest first: a title the captain typed, or a reason. */
+  words?: string[];
+  later?: Later;
 };
+
+/** Saved fields this version does not know, a newer one's: each write puts them back as they were. */
+type Later = SavedRecord;
 
 export type Choice = {
   id: string;
@@ -79,6 +87,7 @@ export type Choice = {
   answeredAt?: number;
   /** The crew has undone a reversed choice. */
   undone?: boolean;
+  later?: Later;
 };
 
 export type View = {
@@ -110,6 +119,49 @@ function oneOf<const T extends readonly string[]>(list: T, value: unknown): T[nu
   return typeof value === "string" && list.includes(value) ? value : undefined;
 }
 
+const ROW_FIELDS: Record<Exclude<keyof Row, "id" | "later">, true> = {
+  parent: true,
+  order: true,
+  level: true,
+  title: true,
+  owner: true,
+  source: true,
+  review: true,
+  before: true,
+  cut: true,
+  options: true,
+  steps: true,
+  mark: true,
+  project: true,
+  task: true,
+  asked: true,
+  words: true,
+};
+
+const CHOICE_FIELDS: Record<Exclude<keyof Choice, "id" | "later">, true> = {
+  row: true,
+  what: true,
+  why: true,
+  undo: true,
+  reach: true,
+  task: true,
+  at: true,
+  state: true,
+  answeredAt: true,
+  undone: true,
+};
+
+function laterOf(value: Json, known: object): { later?: Later } {
+  const later = Object.entries(value).filter(([field]) => !Object.hasOwn(known, field));
+  return later.length > 0 ? { later: Object.fromEntries(later) as Later } : {};
+}
+
+/** The distinct lines of a saved list. */
+function linesOf(value: unknown, max: number): string[] {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.flatMap((line) => text(line, max) ?? []))];
+}
+
 /** A saved row read back, or null when the value is not one: a damaged row is left out, never drawn wrong. */
 export function rowOf(id: string, value: unknown): Row | null {
   if (!isJson(value)) return null;
@@ -128,15 +180,8 @@ export function rowOf(id: string, value: unknown): Row | null {
     level === "piece" && !task && typeof value.asked === "number" && Number.isFinite(value.asked)
       ? value.asked
       : undefined;
-  const options = Array.isArray(value.options)
-    ? [
-        ...new Set(
-          value.options
-            .map((option) => text(option, TYPED_TITLE_MAX))
-            .filter((option): option is string => option !== undefined),
-        ),
-      ].slice(0, OPTIONS_MAX)
-    : [];
+  const options = linesOf(value.options, TYPED_TITLE_MAX).slice(0, OPTIONS_MAX);
+  const words = linesOf(value.words, WORDS_MAX);
   const steps = Array.isArray(value.steps) ? stepsFrom(value.steps) : undefined;
   return {
     id,
@@ -155,6 +200,8 @@ export function rowOf(id: string, value: unknown): Row | null {
     ...(project ? { project } : {}),
     ...(task ? { task } : {}),
     ...(asked === undefined ? {} : { asked }),
+    ...(words.length > 0 ? { words } : {}),
+    ...laterOf(value, ROW_FIELDS),
   };
 }
 
@@ -167,8 +214,8 @@ export function uncutFrom(tree: Tree, id: string): Row | null {
 
 /** What a row is saved as: everything but its id, which is its key. */
 export function rowValue(row: Row): SavedRecord {
-  const { id: _id, ...value } = row;
-  return value;
+  const { id: _id, later, ...value } = row;
+  return { ...later, ...value };
 }
 
 export function choiceOf(id: string, value: unknown): Choice | null {
@@ -191,12 +238,13 @@ export function choiceOf(id: string, value: unknown): Choice | null {
     ...(state ? { state } : {}),
     ...(state && typeof value.answeredAt === "number" ? { answeredAt: value.answeredAt } : {}),
     ...(state === "reversed" && value.undone === true ? { undone: true } : {}),
+    ...laterOf(value, CHOICE_FIELDS),
   };
 }
 
 export function choiceValue(choice: Choice): SavedRecord {
-  const { id: _id, ...value } = choice;
-  return value;
+  const { id: _id, later, ...value } = choice;
+  return { ...later, ...value };
 }
 
 export function viewOf(value: unknown): View {
@@ -345,9 +393,13 @@ export function whyMissing(row: Row): boolean {
   return row.level === "need" && !row.source;
 }
 
-/** Only a Piece is small enough to be one task; one that is cut, asked for or filed already is not asked for again. */
-export function canBecomeTask(row: Row): boolean {
-  return row.level === "piece" && row.cut !== "cut" && !row.task && row.asked === undefined;
+/**
+ * Only a Piece is small enough to be one task; one that is cut, asked for or
+ * filed already is not asked for again, unless its task, in `state`, was dropped.
+ */
+export function canBecomeTask(row: Row, state?: TaskState): boolean {
+  const free = !row.task || state === "dropped";
+  return row.level === "piece" && row.cut !== "cut" && free && row.asked === undefined;
 }
 
 /** The nearest Need above a row: whose requirement it serves, and why. */
@@ -482,7 +534,7 @@ export type Press = {
 /** How many presses U can take back, one after another. */
 export const PRESSES_MAX = 20;
 
-const same = (a: Saved | undefined, b: Saved | undefined) =>
+const same = (a: unknown, b: unknown) =>
   JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
 /** What a press changed on a row, or null when it changed nothing there. */
@@ -567,6 +619,171 @@ function oldAnswer(tree: Tree, choices: readonly Choice[]): TakenBack | null {
     row: answer.state === "reversed" && alone ? restoredRow(row) : null,
     gone: null,
     choice: waitingAgain(answer),
+  };
+}
+
+/** The trees as the store holds them. */
+export type SavedTree = {
+  rows: Row[];
+  /** How many saved rows this version cannot read. */
+  unread: number;
+  top: string | null;
+  choices: Choice[];
+  presses: Press[];
+  view: View;
+};
+
+/** The part of a panel's store the tree uses. */
+type Store = {
+  get: (key: string) => Promise<unknown>;
+  set: (key: string, value: Saved) => Promise<void>;
+  delete: (key: string) => Promise<void>;
+  list: (prefix: string) => Promise<{ key: string; value: unknown }[]>;
+};
+
+export async function readSaved(store: Omit<Store, "set" | "delete">): Promise<SavedTree> {
+  const [saved, choices, top, presses, view] = await Promise.all([
+    store.list(ROW_PREFIX),
+    store.list(CHOICE_PREFIX),
+    store.get(TOP_KEY),
+    store.get(PRESSES_KEY),
+    store.get(VIEW_KEY),
+  ]);
+  const rows = saved.flatMap(({ key, value }) => rowOf(key.slice(ROW_PREFIX.length), value) ?? []);
+  return {
+    rows,
+    unread: saved.length - rows.length,
+    choices: choices.flatMap(
+      ({ key, value }) => choiceOf(key.slice(CHOICE_PREFIX.length), value) ?? [],
+    ),
+    top: typeof top === "string" ? top : null,
+    presses: pressesOf(presses),
+    view: viewOf(view),
+  };
+}
+
+/** How many saved rows no tree draws: each unreadable one, and each whose way up to a World row is broken. */
+export function unshown(saved: Pick<SavedTree, "rows" | "unread">, tree: Tree): number {
+  return saved.unread + saved.rows.length - tree.byId.size;
+}
+
+/** One key to write; no value deletes it. */
+type Write = { key: string; value?: Saved };
+
+/**
+ * A press of the captain's as a change to the trees, or null where it no
+ * longer applies. The card draws it on what it shows and saves it on what the
+ * store holds by then (`savePress`), so it never writes back an old row.
+ */
+export type Act = (now: SavedTree) => { next: SavedTree; writes: Write[] } | null;
+
+function written(
+  now: SavedTree,
+  { row, gone, choice }: TakenBack,
+  presses: Press[],
+  top = now.top,
+): ReturnType<Act> {
+  const others = now.rows.filter((old) => old.id !== gone?.id);
+  const isNew = row !== null && !others.some((old) => old.id === row.id);
+  return {
+    next: {
+      ...now,
+      top,
+      presses,
+      rows: isNew ? [...others, row] : others.map((old) => (old.id === row?.id ? row : old)),
+      choices: now.choices.map((old) => (old.id === choice?.id ? choice : old)),
+    },
+    writes: [
+      ...(row ? [{ key: `${ROW_PREFIX}${row.id}`, value: rowValue(row) }] : []),
+      ...(gone ? [{ key: `${ROW_PREFIX}${gone.id}` }] : []),
+      ...(choice ? [{ key: `${CHOICE_PREFIX}${choice.id}`, value: choiceValue(choice) }] : []),
+      ...(top === now.top ? [] : [{ key: TOP_KEY, value: top }]),
+      { key: PRESSES_KEY, value: presses },
+    ],
+  };
+}
+
+const remember = (now: SavedTree, press: Press) => [...now.presses, press].slice(-PRESSES_MAX);
+
+/**
+ * A press that edits a row: only the fields it changed, and none of them once
+ * somebody else changed one since the card drew it.
+ */
+export function editAct(press: Press): Act {
+  return (now) => {
+    const row = now.rows.find((entry) => entry.id === press.row);
+    if (!row) return null;
+    const value = rowValue(row);
+    const reads = (fields: Fields) =>
+      Object.entries(fields).every(([field, held]) => same(value[field], held));
+    if (reads(press.now)) return { next: now, writes: [] };
+    const edited = reads(press.was) ? rowOf(row.id, { ...value, ...press.now }) : null;
+    return edited && written(now, { row: edited, gone: null, choice: null }, remember(now, press));
+  };
+}
+
+/** A press that adds a row; a World row's tree is the one a card then opens on. */
+export function addAct(row: Row): Act {
+  return (now) => {
+    const before = row.parent === null ? treeOf(now.rows, now.top).top : null;
+    const press = addedPress(row);
+    // The card sends the row itself ahead (`useSaved`), so the store may hold it already.
+    const there = now.rows.some((entry) => entry.id === row.id);
+    return written(
+      now,
+      { row: there ? null : row, gone: null, choice: null },
+      remember(now, before && before.id !== row.id ? { ...press, top: before.id } : press),
+      row.parent === null ? row.id : now.top,
+    );
+  };
+}
+
+/** Keep or Reverse on a choice, and never on one answered since, on another device. */
+export function answerAct(id: string, state: "kept" | "reversed", answeredAt: number): Act {
+  return (now) => {
+    const choice = now.choices.find((entry) => entry.id === id);
+    const row = now.rows.find((entry) => entry.id === choice?.row);
+    if (!choice || choice.state || !row) return null;
+    const yellow = reversedRow(row);
+    const changed = state === "reversed" ? changedFields(row, yellow) : null;
+    return written(
+      now,
+      { row: changed && yellow, gone: null, choice: { ...choice, state, answeredAt } },
+      remember(now, { row: row.id, choice: id, ...(changed ?? { was: {}, now: {} }) }),
+    );
+  };
+}
+
+/** U on `press`, the newest the card shows, and never on one made since on another device. */
+export function undoAct(press: Press | undefined): Act {
+  return (now) => {
+    const last = now.presses.at(-1);
+    if (!same(pressesOf([last]), pressesOf([press]))) return null;
+    const back = takeBack(treeOf(now.rows, now.top), now.choices, now.presses);
+    // A World row taken away gives the card back to the tree it opened on before.
+    return back && written(now, back, now.presses.slice(0, -1), last?.top);
+  };
+}
+
+/**
+ * Saves a press on the trees as they are now. `kept` says the press itself was
+ * kept, `whole` that its place among the presses U takes back was too.
+ */
+export async function savePress(
+  store: Store,
+  act: Act,
+): Promise<{ kept: boolean; whole: boolean }> {
+  const done = await readSaved(store).then(act, () => null);
+  if (!done) return { kept: false, whole: false };
+  const settled = await Promise.allSettled(
+    done.writes.map(({ key, value }) =>
+      value === undefined ? store.delete(key) : store.set(key, value),
+    ),
+  );
+  const refused = done.writes.filter((_, index) => settled[index]?.status === "rejected");
+  return {
+    kept: refused.every((write) => write.key === PRESSES_KEY),
+    whole: refused.length === 0,
   };
 }
 

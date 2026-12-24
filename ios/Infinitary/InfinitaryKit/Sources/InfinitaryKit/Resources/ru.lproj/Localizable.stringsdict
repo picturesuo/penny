@@ -2623,6 +2623,26 @@
       <string>%1$ld на разбор</string>
     </dict>
   </dict>
+  <key>pennyPanelUnshown</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld строку нельзя показать</string>
+      <key>few</key>
+      <string>%1$ld строки нельзя показать</string>
+      <key>many</key>
+      <string>%1$ld строк нельзя показать</string>
+      <key>other</key>
+      <string>%1$ld строки нельзя показать</string>
+    </dict>
+  </dict>
   <key>pennyPanelWaitForYou</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

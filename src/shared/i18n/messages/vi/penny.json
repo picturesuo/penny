@@ -4,6 +4,7 @@
   "pennyPanelAfterSteps": "Sau các bước 1 đến 4",
   "pennyPanelAskFirstMate": "Xin năm phương án",
   "pennyPanelAskOptions": "Cho tôi năm phương án cho “{title}” trong cây ý tưởng của tôi.",
+  "pennyPanelBefore": "trước đó: “{words}”",
   "pennyPanelChoiceCard": "Lựa chọn {rank}",
   "pennyPanelCrumbs": "Đường dẫn",
   "pennyPanelCut": "Cắt",
@@ -50,6 +51,10 @@
   "pennyPanelUndoLast": "hoàn tác",
   "pennyPanelUndoMedium": "trung bình",
   "pennyPanelUndoTag": "hoàn tác: {how}",
+  "pennyPanelUnshown": {
+    "plural": "count",
+    "other": "không hiển thị được {count} hàng"
+  },
   "pennyPanelWaitForYou": {
     "plural": "count",
     "other": "{count} đang chờ bạn"

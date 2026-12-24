@@ -3701,6 +3701,7 @@
     <string name="pennyPanelAfterSteps">Sau các bước 1 đến 4</string>
     <string name="pennyPanelAskFirstMate">Xin năm phương án</string>
     <string name="pennyPanelAskOptions">Cho tôi năm phương án cho “%1$s” trong cây ý tưởng của tôi.</string>
+    <string name="pennyPanelBefore">trước đó: “%1$s”</string>
     <string name="pennyPanelChoiceCard">Lựa chọn %1$s</string>
     <string name="pennyPanelCrumbs">Đường dẫn</string>
     <string name="pennyPanelCut">Cắt</string>
@@ -3746,6 +3747,9 @@
     <string name="pennyPanelUndoLast">hoàn tác</string>
     <string name="pennyPanelUndoMedium">trung bình</string>
     <string name="pennyPanelUndoTag">hoàn tác: %1$s</string>
+    <plurals name="pennyPanelUnshown">
+        <item quantity="other">không hiển thị được %1$s hàng</item>
+    </plurals>
     <plurals name="pennyPanelWaitForYou">
         <item quantity="other">%1$s đang chờ bạn</item>
     </plurals>

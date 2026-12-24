@@ -3701,6 +3701,7 @@
     <string name="pennyPanelAfterSteps">ステップ1から4の完了後</string>
     <string name="pennyPanelAskFirstMate">選択肢を5つ頼む</string>
     <string name="pennyPanelAskOptions">アイデアツリーの「%1$s」について、選択肢を5つ出してください。</string>
+    <string name="pennyPanelBefore">変更前：「%1$s」</string>
     <string name="pennyPanelChoiceCard">選択 %1$s</string>
     <string name="pennyPanelCrumbs">パス</string>
     <string name="pennyPanelCut">削る</string>
@@ -3746,6 +3747,9 @@
     <string name="pennyPanelUndoLast">取り消す</string>
     <string name="pennyPanelUndoMedium">中程度</string>
     <string name="pennyPanelUndoTag">取り消し：%1$s</string>
+    <plurals name="pennyPanelUnshown">
+        <item quantity="other">%1$s行を表示できません</item>
+    </plurals>
     <plurals name="pennyPanelWaitForYou">
         <item quantity="other">%1$s件があなた待ち</item>
     </plurals>

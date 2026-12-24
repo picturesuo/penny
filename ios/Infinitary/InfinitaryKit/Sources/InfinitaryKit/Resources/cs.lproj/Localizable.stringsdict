@@ -2623,6 +2623,26 @@
       <string>%1$ld k roztřídění</string>
     </dict>
   </dict>
+  <key>pennyPanelUnshown</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld řádek nelze zobrazit</string>
+      <key>few</key>
+      <string>%1$ld řádky nelze zobrazit</string>
+      <key>many</key>
+      <string>%1$ld řádku nelze zobrazit</string>
+      <key>other</key>
+      <string>%1$ld řádků nelze zobrazit</string>
+    </dict>
+  </dict>
   <key>pennyPanelWaitForYou</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

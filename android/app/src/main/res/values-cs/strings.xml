@@ -4091,6 +4091,7 @@
     <string name="pennyPanelAfterSteps">Po krocích 1 až 4</string>
     <string name="pennyPanelAskFirstMate">Požádat o pět možností</string>
     <string name="pennyPanelAskOptions">Dej mi pět možností pro řádek „%1$s“ v mém stromu nápadů.</string>
+    <string name="pennyPanelBefore">předtím: „%1$s“</string>
     <string name="pennyPanelChoiceCard">Volba %1$s</string>
     <string name="pennyPanelCrumbs">Cesta</string>
     <string name="pennyPanelCut">Škrtnout</string>
@@ -4139,6 +4140,12 @@
     <string name="pennyPanelUndoLast">vrátit zpět</string>
     <string name="pennyPanelUndoMedium">střední</string>
     <string name="pennyPanelUndoTag">vrácení: %1$s</string>
+    <plurals name="pennyPanelUnshown">
+        <item quantity="one">%1$s řádek nelze zobrazit</item>
+        <item quantity="few">%1$s řádky nelze zobrazit</item>
+        <item quantity="many">%1$s řádku nelze zobrazit</item>
+        <item quantity="other">%1$s řádků nelze zobrazit</item>
+    </plurals>
     <plurals name="pennyPanelWaitForYou">
         <item quantity="one">%1$s na vás čeká</item>
         <item quantity="few">%1$s na vás čekají</item>

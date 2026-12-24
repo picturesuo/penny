@@ -4,6 +4,7 @@
   "pennyPanelAfterSteps": "Después de los pasos 1 a 4",
   "pennyPanelAskFirstMate": "Pedir cinco opciones",
   "pennyPanelAskOptions": "Dame cinco opciones para «{title}» en mi árbol de ideas.",
+  "pennyPanelBefore": "antes: «{words}»",
   "pennyPanelChoiceCard": "Elección {rank}",
   "pennyPanelCrumbs": "Ruta",
   "pennyPanelCut": "Recortar",
@@ -52,6 +53,12 @@
   "pennyPanelUndoLast": "deshacer",
   "pennyPanelUndoMedium": "medio",
   "pennyPanelUndoTag": "deshacer: {how}",
+  "pennyPanelUnshown": {
+    "plural": "count",
+    "one": "{count} fila no se puede mostrar",
+    "many": "{count} filas no se pueden mostrar",
+    "other": "{count} filas no se pueden mostrar"
+  },
   "pennyPanelWaitForYou": {
     "plural": "count",
     "one": "{count} te espera",
