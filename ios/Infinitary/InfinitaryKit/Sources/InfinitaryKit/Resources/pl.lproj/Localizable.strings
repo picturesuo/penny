@@ -3319,10 +3319,12 @@
 "pennyPanelLevelSecret" = "Sekret";
 "pennyPanelLevelWho" = "Kto";
 "pennyPanelLevelWorld" = "Świat";
+"pennyPanelMakeTask" = "Utwórz zadanie";
 "pennyPanelNewIdea" = "nowy pomysł";
 "pennyPanelNext" = "dalej";
 "pennyPanelNoProject" = "bez projektu";
 "pennyPanelNotSaved" = "nie zapisano";
+"pennyPanelOpenTask" = "Otwórz zadanie %1$@";
 "pennyPanelPercent" = "%1$@%%";
 "pennyPanelReachContributors" = "współtwórcy";
 "pennyPanelReachEveryone" = "wszyscy";
@@ -3336,6 +3338,11 @@
 "pennyPanelStepSimplify" = "Uprość";
 "pennyPanelStepSpeedUp" = "Przyspiesz";
 "pennyPanelSwitchTree" = "Zmień drzewo, teraz %1$@";
+"pennyPanelTaskAsked" = "poproszono o zadanie";
+"pennyPanelTaskDone" = "gotowe";
+"pennyPanelTaskDropped" = "porzucone";
+"pennyPanelTaskRuns" = "w toku";
+"pennyPanelTaskWaits" = "czeka";
 "pennyPanelTell" = "Podziel się pomysłem z Penny";
 "pennyPanelTitle" = "Drzewo pomysłów";
 "pennyPanelUndoEasy" = "łatwe";

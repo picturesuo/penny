@@ -7,6 +7,7 @@ import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
 import { ideaTreeDelegate } from "../../penny/tree/ideaTreeTool";
+import { watchPieceAsks } from "../../penny/tree/pieceTask";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
 import { initAttachmentsDir } from "./attachments";
@@ -1288,6 +1289,7 @@ export async function createServices(
     repos,
   });
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
+  const ideaTree = ideaTreeDelegate(personalStore, runbooks, tasks);
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
     step,
@@ -1328,7 +1330,7 @@ export async function createServices(
     tasks,
     batches,
     knowledge,
-    ideaTree: ideaTreeDelegate(personalStore, runbooks, tasks.projects),
+    ideaTree,
     scheduler,
     keptJobs: placed.keptJobs,
     selfSourceDir,
@@ -1347,6 +1349,11 @@ export async function createServices(
   firstmateForSeat = firstmate;
   notifyFirstmate = (wake, origin) => firstmate.notifyOp(wake, origin);
   homePersonal.attachFirstmate((wake) => firstmate.notifyOp(wake, "agent"));
+  watchPieceAsks({
+    ...ideaTree,
+    store: personalStore,
+    tell: (wake) => firstmate.notifyOp(wake, "agent"),
+  });
   // A call with the first mate (docs/live-voice.md): its voice, its key and its bridge to the turn.
   const { liveVoice, calls } = openHomeCalls({
     build: host.app,

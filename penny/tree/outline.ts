@@ -41,6 +41,16 @@ const LEVEL_NAMES: Record<Level, string> = {
 const LINE =
   /^( *)(?:(x |\+ )?(World|Secret|Who|Need|Part|Piece): )?(.*?)(?: {2,}\[([^\]]*)\])?\s*$/;
 
+/** A bullet no outline row starts with: any dash, a star or a dot, then a space. */
+const BULLET = /^[\p{Pd}*•](?:\s|$)/u;
+
+/**
+ * A bracket `LINE` left in the title though it reads as an owner and a source:
+ * it ends the title or never closes, stands two spaces off, or holds the ` ·`
+ * between the two. A bracket among a title's own words is none of these.
+ */
+const STRAY_BRACKET = /\s\[(?:[^\]]*|.*\])$|\s{2}\[|\[[^\]]* ·/;
+
 export function levelName(level: Level): string {
   return LEVEL_NAMES[level];
 }
@@ -85,6 +95,17 @@ export function parseOutline(source: string, parentLevel: Level | null): Outline
     }
     const title = rawTitle.trim();
     if (!title) return { error: `${at} has no title.` };
+    // Before the length, which a source left in the title is what breaks.
+    if (BULLET.test(title)) {
+      return {
+        error: `${at} would keep a bullet in its title: indent it two spaces a level and start it with its level or its title.`,
+      };
+    }
+    if (STRAY_BRACKET.test(title)) {
+      return {
+        error: `${at} would keep a bracket in its title: end the line with two spaces and [owner · source], with no "[" or "]" inside it.`,
+      };
+    }
     if (title.length > TITLE_MAX) {
       return {
         error: `${at} has a title of ${title.length} characters: keep it to ${TITLE_MAX}, and break the rest into rows under it.`,

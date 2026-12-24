@@ -8,9 +8,11 @@ import {
   setRow,
 } from "../../penny/tree/ideaTree";
 import { createIdeaTreeTool, ideaTreeDelegate } from "../../penny/tree/ideaTreeTool";
+import { type PieceTaskWake, watchPieceAsks } from "../../penny/tree/pieceTask";
 import {
   CHOICE_PREFIX,
   choiceOf,
+  choiceValue,
   ROW_PREFIX,
   type Row,
   rowOf,
@@ -121,6 +123,25 @@ describe("the first mate's writes to the idea tree", () => {
     });
   });
 
+  // PENN-37's fault 3: a row the first mate reworded still said "you said" or "you picked" over its words.
+  it.each([
+    ["said", "the captain typed it"],
+    ["picked", "the captain picked it"],
+  ] as const)(
+    "stops calling a row the captain %s theirs once the first mate rewords it",
+    (mark, says) => {
+      const { slice } = tree();
+      const part = byTitle(slice, "Idea tree");
+      slice.set(`${ROW_PREFIX}${part.id}`, rowValue({ ...part, mark }));
+      // The captain's own words still stand after an edit that leaves the title as it is.
+      setRow(slice, part.id, { title: "Idea tree", source: "message of Dec 22" });
+      expect(readTree(slice, part.id).text).toContain(says);
+      setRow(slice, part.id, { title: "Outline of the idea in one card" });
+      expect(readTree(slice, part.id).text).not.toContain(says);
+      expect(byTitle(slice, "Outline of the idea in one card")).not.toHaveProperty("mark");
+    },
+  );
+
   // Design brief: yellow is "something above this row changed since it was reviewed".
   it("turns the reviewed rows under a retitled row yellow", () => {
     const { slice } = tree();
@@ -211,15 +232,29 @@ describe("the first mate's writes to the idea tree", () => {
   it("reads the tree back as an outline that marks a need with no reason", () => {
     const { slice } = tree();
     expect(readTree(slice).text.split("\n")).toEqual([
-      "World: Anyone can build what they can explain  #r1",
-      "  Secret: Most ideas die between steps  #r2",
-      "    Who: Solo builders with a half-built product  #r3",
-      "      Need: Every detail filled in from the ground up  [you · message of Dec 22]  #r4",
+      "World: Anyone can build what they can explain  #r1, added back 0 of 1 cut: 0%",
+      "  Secret: Most ideas die between steps  #r2, added back 0 of 1 cut: 0%",
+      "    Who: Solo builders with a half-built product  #r3, added back 0 of 1 cut: 0%",
+      "      Need: Every detail filled in from the ground up  [you · message of Dec 22]  #r4, added back 0 of 1 cut: 0%",
       "        Part: Idea tree  #r5",
       "          Piece: One line a row  #r6",
       "        x Part: Graph view  #r7",
       "      Need: Nothing merges without a yes  #r8, why: missing",
     ]);
+  });
+
+  // The guide proposes automating a branch only once its first four steps are done, which read never said.
+  it("names the steps ticked on a branch and how much of what was cut in it came back", () => {
+    const { slice, newId } = tree();
+    const need = byTitle(slice, "Every detail filled in from the ground up");
+    addRows(slice, need.id, "x Part: Step badges on every row\n+ Part: Add-back meter", newId);
+    const steps = [true, true, true, true, false];
+    slice.set(`${ROW_PREFIX}${need.id}`, rowValue({ ...need, steps }));
+    const lines = readTree(slice, need.id).text.split("\n");
+    expect(lines[0]).toBe(
+      "Need: Every detail filled in from the ground up  [you · message of Dec 22]  #r4, steps done: question + delete + simplify + speed up, added back 1 of 3 cut: 33%",
+    );
+    expect(lines[1]).toBe("  Part: Idea tree  #r5");
   });
 });
 
@@ -296,6 +331,100 @@ describe("a tree for each project", () => {
   });
 });
 
+// The approved plan's part: one key or one touch hands a Piece to the first mate as a task, and the
+// row keeps the task's key.
+describe("a Piece that becomes a task", () => {
+  const PENNY = { id: "p-penny", key: "PENNY", name: "Penny", archived: false };
+
+  /** The captain's own T key, as the card writes it. */
+  const ask = (slice: StoreSlice, row: Row, asked: number) =>
+    slice.set(`${ROW_PREFIX}${row.id}`, rowValue({ ...row, asked }));
+
+  function watched(on = true) {
+    const made = tree();
+    setRow(made.slice, "r1", { project: PENNY });
+    const told: PieceTaskWake[] = [];
+    watchPieceAsks({
+      store: made.store,
+      isOn: () => on,
+      projects: () => [PENNY],
+      tell: (wake) => told.push(wake),
+    });
+    return { ...made, told };
+  }
+
+  it("tells the first mate which Piece, whose project and the Need it serves with its reason", () => {
+    const { slice, told } = watched();
+    ask(slice, byTitle(slice, "One line a row"), 5_000);
+    expect(told).toEqual([
+      {
+        facts: {
+          kind: "idea-tree-piece",
+          row: "r6",
+          title: "One line a row",
+          project: { key: "PENNY", name: "Penny" },
+          need: {
+            title: "Every detail filled in from the ground up",
+            owner: "you",
+            source: "message of Dec 22",
+          },
+        },
+        once: "idea-tree-piece:r6:5000",
+      },
+    ]);
+  });
+
+  it("names a later write of an asked row as the same ask, and a second ask as its own", () => {
+    const { slice, told } = watched();
+    ask(slice, byTitle(slice, "One line a row"), 5_000);
+    review(slice, byTitle(slice, "One line a row"));
+    ask(slice, byTitle(slice, "One line a row"), 9_000);
+    expect(told.map((wake) => wake.once)).toEqual([
+      "idea-tree-piece:r6:5000",
+      "idea-tree-piece:r6:5000",
+      "idea-tree-piece:r6:9000",
+    ]);
+  });
+
+  it("tells nothing of any other write, or while the runbook is off", () => {
+    const { slice, told } = watched();
+    review(slice, byTitle(slice, "One line a row"));
+    setRow(slice, "r6", { task: "PENNY-7" });
+    expect(told).toEqual([]);
+    const off = watched(false);
+    ask(off.slice, byTitle(off.slice, "One line a row"), 5_000);
+    expect(off.told).toEqual([]);
+  });
+
+  it("keeps the ask in what the first mate reads until the row has its task's key", () => {
+    const { slice } = tree();
+    const piece = byTitle(slice, "One line a row");
+    review(slice, piece);
+    ask(slice, byTitle(slice, "One line a row"), 5_000);
+    expect(readTree(slice, "r5").text.split("\n")).toEqual([
+      "Part: Idea tree  #r5",
+      "  Piece: One line a row  #r6, reviewed, task asked for",
+      "",
+      'The captain asked for a task from Piece #r6, "One line a row". File it, then set its key on the row.',
+    ]);
+    expect(setRow(slice, "r6", { task: "PENNY-7" }).text).toBe("Row #r6 saved.");
+    expect(readTree(slice, "r5").text.split("\n")).toEqual([
+      "Part: Idea tree  #r5",
+      "  Piece: One line a row  #r6, reviewed, task PENNY-7",
+    ]);
+    setRow(slice, "r6", { task: "" });
+    expect(byTitle(slice, "One line a row")).not.toHaveProperty("task");
+  });
+
+  it("puts a task on a Piece alone", () => {
+    const { slice } = tree();
+    expect(setRow(slice, "r5", { task: "PENNY-7" })).toEqual({
+      ok: false,
+      text: "Only a Piece becomes a task, and this row is a Part: break it down to Pieces and set the task on one.",
+    });
+  });
+});
+
 describe("choices the crew made alone", () => {
   const input = {
     what: "Rows are kept one key a row in the panel store",
@@ -323,7 +452,8 @@ describe("choices the crew made alone", () => {
   it("records an ordinary choice on its row and says where it ranks", () => {
     const { slice } = tree();
     const row = byTitle(slice, "Idea tree").id;
-    recordChoice(slice, { ...input, row, kind: "ordinary", undo: "easy" }, () => "c1", 5_000);
+    const easy = { ...input, what: "The rail row shows the World title", undo: "easy" } as const;
+    recordChoice(slice, { ...easy, row, kind: "ordinary" }, () => "c1", 5_000);
     expect(recordChoice(slice, { ...input, row, kind: "ordinary" }, () => "c2", 6_000)).toEqual({
       ok: true,
       text: `Recorded choice c2 on row #${row}, number 1 of 2 waiting for the captain's triage.`,
@@ -334,6 +464,69 @@ describe("choices the crew made alone", () => {
       ...input,
       at: 6_000,
     });
+  });
+
+  // PENN-37's fault 4: read gave only a count, so the first mate could put one choice to the captain twice.
+  it("lists each choice on the rows it reads, with its task and the captain's answer", () => {
+    const { slice } = tree();
+    const row = byTitle(slice, "Idea tree").id;
+    const cut = byTitle(slice, "Graph view").id;
+    const record = (id: string, on: string, what: string, at: number, task?: string) =>
+      recordChoice(
+        slice,
+        { ...input, row: on, what, kind: "ordinary", ...(task ? { task } : {}) },
+        () => id,
+        at,
+      );
+    // The captain's own K and R keys, as the card writes them.
+    const answer = (id: string, state: "kept" | "reversed") => {
+      const saved = choiceOf(id, slice.get(`${CHOICE_PREFIX}${id}`));
+      if (!saved) throw new Error(`no choice ${id}`);
+      slice.set(`${CHOICE_PREFIX}${id}`, choiceValue({ ...saved, state, answeredAt: 9_000 }));
+    };
+    record("c4", row, "One key a row", 1_000, "PEN-12");
+    record("c3", row, "Titles hold 120 characters", 2_000, "PEN-13");
+    record("c2", row, "Rows wrap on a phone", 3_000);
+    record("c1", cut, "Graph drawn with a library", 4_000, "PEN-14");
+    answer("c4", "kept");
+    answer("c3", "reversed");
+    markUndone(slice, "c3");
+    const kept = `Choice c4 on row #${row}, made in task PEN-12: "One key a row". The captain kept it.`;
+    const undone = `Choice c3 on row #${row}, made in task PEN-13: "Titles hold 120 characters". The captain reversed it, and it is undone.`;
+    const waits = `Choice c2 on row #${row}: "Rows wrap on a phone". It waits for the captain's triage.`;
+    const count = "2 choices wait for the captain's triage.";
+    const notes = (from?: string) => readTree(slice, from).text.split("\n\n")[1]?.split("\n");
+    expect(notes()).toEqual([
+      count,
+      kept,
+      undone,
+      waits,
+      `Choice c1 on row #${cut}, made in task PEN-14: "Graph drawn with a library". It waits for the captain's triage.`,
+    ]);
+    expect(notes(row)).toEqual([count, kept, undone, waits]);
+  });
+
+  it("refuses a choice its row already has, saying what became of it, and takes it on another row", () => {
+    const { slice, newId } = tree();
+    const row = byTitle(slice, "Idea tree").id;
+    const choice = { ...input, row, kind: "ordinary", task: "PEN-12" } as const;
+    recordChoice(slice, choice, () => "c1", 5_000);
+    expect(
+      recordChoice(slice, { ...choice, what: ` ${input.what} `, task: "PEN-20" }, newId, 6_000),
+    ).toEqual({
+      ok: false,
+      text: `Row #${row} has that choice already: choice c1, made in task PEN-12. It waits for the captain's triage.`,
+    });
+    const saved = choiceOf("c1", slice.get(`${CHOICE_PREFIX}c1`));
+    if (!saved) throw new Error("the choice was not saved");
+    slice.set(`${CHOICE_PREFIX}c1`, choiceValue({ ...saved, state: "kept", answeredAt: 7_000 }));
+    expect(recordChoice(slice, choice, newId, 8_000)).toEqual({
+      ok: false,
+      text: `Row #${row} has that choice already: choice c1, made in task PEN-12. The captain kept it.`,
+    });
+    expect(slice.list(CHOICE_PREFIX)).toHaveLength(1);
+    const other = byTitle(slice, "One line a row").id;
+    expect(recordChoice(slice, { ...choice, row: other }, newId, 9_000).ok).toBe(true);
   });
 
   it("marks only a choice the captain reversed as undone", () => {
@@ -381,7 +574,15 @@ describe("the idea_tree tool", () => {
     const store = new PersonalStore(openInMemoryDatabase(), () => 1_000);
     const wrote: string[] = [];
     const bound = createIdeaTreeTool({
-      ...ideaTreeDelegate(store, { isOn: () => on }, { list: () => PROJECTS }),
+      ...ideaTreeDelegate(
+        store,
+        { isOn: () => on },
+        {
+          projects: { list: () => PROJECTS },
+          // As the task record finds a key: whatever case it is typed in.
+          byKey: (key) => (key.toUpperCase() === "LOON-7" ? { key: "LOON-7" } : undefined),
+        },
+      ),
       wrote: () => wrote.push("wrote"),
     });
     // Each call passes the served schema's own check first, as every seat's does, so what
@@ -465,7 +666,7 @@ describe("the idea_tree tool", () => {
       'fields.undo is "maybe"; use one of: "easy", "medium", "hard". fields.reach is required; use one of: "you", "contributors", "everyone". fields.kind is required; use one of: "ordinary", "merge", "payment", "sign-in", "public-post".',
     );
     expect(await run({ action: "set", fields: { row: top } })).toBe(
-      "set needs something to change in fields: title, owner, source, options, cut or project.",
+      "set needs something to change in fields: title, owner, source, options, cut, project or task.",
     );
     expect(await run({ action: "undone" })).toBe("fields.choice is required (text).");
     expect(await run({ fields: { row: top } })).toBe(
@@ -491,6 +692,31 @@ describe("the idea_tree tool", () => {
     expect(await run({ action: "read", fields: { project: "Loon", row: top } })).toBe(
       "fields takes row or project, not both: a row already names its tree.",
     );
+  });
+
+  // docs/idea-tree.md, "From a Piece to a task": a row's key is one the task record has.
+  it("sets a task by the key the task record has, and refuses one it does not", async () => {
+    const { store, run } = tool(true);
+    const outline = [
+      "World: Browsing feels as calm as reading",
+      "  Secret: Tabs pile up unread",
+      "    Who: People with forty tabs open",
+      "      Need: Find the one tab again  [Ana · Dec 20 call: I just open it twice]",
+      "        Part: Tab search",
+      "          Piece: Match on the page's words",
+    ].join("\n");
+    await run({ action: "add", fields: { outline } });
+    const piece = store
+      .list(IDEA_TREE_PANEL, ROW_PREFIX)
+      .map((entry) => rowOf(entry.key.slice(ROW_PREFIX.length), entry.value))
+      .find((row) => row?.level === "piece")?.id;
+    const saved = () => rowOf("piece", store.get(IDEA_TREE_PANEL, `${ROW_PREFIX}${piece}`));
+    expect(await run({ action: "set", fields: { row: piece, task: "LOON-8" } })).toBe(
+      "No task has the key LOON-8. File the task first.",
+    );
+    expect(saved()).not.toHaveProperty("task");
+    await run({ action: "set", fields: { row: piece, task: "loon-7" } });
+    expect(saved()?.task).toBe("LOON-7");
   });
 
   it("edits a row and records an ordinary choice from what fields holds", async () => {

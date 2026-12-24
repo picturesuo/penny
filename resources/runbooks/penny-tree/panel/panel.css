@@ -549,6 +549,11 @@
   color: var(--fg-2);
 }
 
+.fm-penny-tree button.fm-penny-tree-option[data-penny-task][aria-disabled] {
+  color: var(--fg-3);
+  cursor: default;
+}
+
 /* A reviewed row's own button, lit as a done step is. */
 .fm-penny-tree button.fm-penny-tree-act[data-on] {
   border-color: transparent;

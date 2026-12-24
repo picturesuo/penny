@@ -181,6 +181,11 @@ export function reviewButton(page: Page): Locator {
   return optionStrip(page).locator("[data-penny-review]");
 }
 
+/** The selected Piece's press that asks for a task, or opens the one it became. */
+export function taskButton(page: Page): Locator {
+  return optionStrip(page).locator("[data-penny-task]");
+}
+
 /** The field every typed idea goes in. */
 export function ideaField(page: Page): Locator {
   return tree(page).locator("#fm-penny-tree-say");

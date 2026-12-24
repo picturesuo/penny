@@ -3712,10 +3712,12 @@
     <string name="pennyPanelLevelSecret">秘密</string>
     <string name="pennyPanelLevelWho">為誰</string>
     <string name="pennyPanelLevelWorld">世界</string>
+    <string name="pennyPanelMakeTask">建立任務</string>
     <string name="pennyPanelNewIdea">新想法</string>
     <string name="pennyPanelNext">下一個</string>
     <string name="pennyPanelNoProject">沒有專案</string>
     <string name="pennyPanelNotSaved">未儲存</string>
+    <string name="pennyPanelOpenTask">開啟 %1$s</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">貢獻者</string>
     <string name="pennyPanelReachEveryone">所有人</string>
@@ -3729,6 +3731,11 @@
     <string name="pennyPanelStepSimplify">簡化</string>
     <string name="pennyPanelStepSpeedUp">加速</string>
     <string name="pennyPanelSwitchTree">切換想法樹，目前為 %1$s</string>
+    <string name="pennyPanelTaskAsked">已要求任務</string>
+    <string name="pennyPanelTaskDone">已完成</string>
+    <string name="pennyPanelTaskDropped">已放棄</string>
+    <string name="pennyPanelTaskRuns">進行中</string>
+    <string name="pennyPanelTaskWaits">等待中</string>
     <string name="pennyPanelTell">告訴 Penny 一個想法</string>
     <string name="pennyPanelTitle">想法樹</string>
     <plurals name="pennyPanelToTriage">

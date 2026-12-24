@@ -3454,10 +3454,12 @@ public enum PhoneMessages {
     public static func `pennyPanelLevelSecret`() -> String { PhoneWords.format("pennyPanelLevelSecret", []) }
     public static func `pennyPanelLevelWho`() -> String { PhoneWords.format("pennyPanelLevelWho", []) }
     public static func `pennyPanelLevelWorld`() -> String { PhoneWords.format("pennyPanelLevelWorld", []) }
+    public static func `pennyPanelMakeTask`() -> String { PhoneWords.format("pennyPanelMakeTask", []) }
     public static func `pennyPanelNewIdea`() -> String { PhoneWords.format("pennyPanelNewIdea", []) }
     public static func `pennyPanelNext`() -> String { PhoneWords.format("pennyPanelNext", []) }
     public static func `pennyPanelNoProject`() -> String { PhoneWords.format("pennyPanelNoProject", []) }
     public static func `pennyPanelNotSaved`() -> String { PhoneWords.format("pennyPanelNotSaved", []) }
+    public static func `pennyPanelOpenTask`(`key`: String) -> String { PhoneWords.format("pennyPanelOpenTask", [`key`]) }
     public static func `pennyPanelPercent`(`percent`: String) -> String { PhoneWords.format("pennyPanelPercent", [`percent`]) }
     public static func `pennyPanelReachContributors`() -> String { PhoneWords.format("pennyPanelReachContributors", []) }
     public static func `pennyPanelReachEveryone`() -> String { PhoneWords.format("pennyPanelReachEveryone", []) }
@@ -3471,6 +3473,11 @@ public enum PhoneMessages {
     public static func `pennyPanelStepSimplify`() -> String { PhoneWords.format("pennyPanelStepSimplify", []) }
     public static func `pennyPanelStepSpeedUp`() -> String { PhoneWords.format("pennyPanelStepSpeedUp", []) }
     public static func `pennyPanelSwitchTree`(`name`: String) -> String { PhoneWords.format("pennyPanelSwitchTree", [`name`]) }
+    public static func `pennyPanelTaskAsked`() -> String { PhoneWords.format("pennyPanelTaskAsked", []) }
+    public static func `pennyPanelTaskDone`() -> String { PhoneWords.format("pennyPanelTaskDone", []) }
+    public static func `pennyPanelTaskDropped`() -> String { PhoneWords.format("pennyPanelTaskDropped", []) }
+    public static func `pennyPanelTaskRuns`() -> String { PhoneWords.format("pennyPanelTaskRuns", []) }
+    public static func `pennyPanelTaskWaits`() -> String { PhoneWords.format("pennyPanelTaskWaits", []) }
     public static func `pennyPanelTell`() -> String { PhoneWords.format("pennyPanelTell", []) }
     public static func `pennyPanelTitle`() -> String { PhoneWords.format("pennyPanelTitle", []) }
     public static func `pennyPanelToTriage`(`count`: Int) -> String { PhoneWords.format("pennyPanelToTriage", [`count`]) }
@@ -12382,10 +12389,12 @@ extension PhoneWords {
         "pennyPanelLevelSecret": [],
         "pennyPanelLevelWho": [],
         "pennyPanelLevelWorld": [],
+        "pennyPanelMakeTask": [],
         "pennyPanelNewIdea": [],
         "pennyPanelNext": [],
         "pennyPanelNoProject": [],
         "pennyPanelNotSaved": [],
+        "pennyPanelOpenTask": ["key"],
         "pennyPanelPercent": ["percent"],
         "pennyPanelReachContributors": [],
         "pennyPanelReachEveryone": [],
@@ -12399,6 +12408,11 @@ extension PhoneWords {
         "pennyPanelStepSimplify": [],
         "pennyPanelStepSpeedUp": [],
         "pennyPanelSwitchTree": ["name"],
+        "pennyPanelTaskAsked": [],
+        "pennyPanelTaskDone": [],
+        "pennyPanelTaskDropped": [],
+        "pennyPanelTaskRuns": [],
+        "pennyPanelTaskWaits": [],
         "pennyPanelTell": [],
         "pennyPanelTitle": [],
         "pennyPanelToTriage": ["count"],

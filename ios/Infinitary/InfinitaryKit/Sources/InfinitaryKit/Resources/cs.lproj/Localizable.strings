@@ -3319,10 +3319,12 @@
 "pennyPanelLevelSecret" = "Tajemství";
 "pennyPanelLevelWho" = "Kdo";
 "pennyPanelLevelWorld" = "Svět";
+"pennyPanelMakeTask" = "Vytvořit úkol";
 "pennyPanelNewIdea" = "nový nápad";
 "pennyPanelNext" = "další";
 "pennyPanelNoProject" = "bez projektu";
 "pennyPanelNotSaved" = "neuloženo";
+"pennyPanelOpenTask" = "Otevřít úkol %1$@";
 "pennyPanelPercent" = "%1$@ %%";
 "pennyPanelReachContributors" = "přispěvatelé";
 "pennyPanelReachEveryone" = "všichni";
@@ -3336,6 +3338,11 @@
 "pennyPanelStepSimplify" = "Zjednodušit";
 "pennyPanelStepSpeedUp" = "Zrychlit";
 "pennyPanelSwitchTree" = "Přepnout strom, teď %1$@";
+"pennyPanelTaskAsked" = "úkol vyžádán";
+"pennyPanelTaskDone" = "hotovo";
+"pennyPanelTaskDropped" = "zrušeno";
+"pennyPanelTaskRuns" = "probíhá";
+"pennyPanelTaskWaits" = "čeká";
 "pennyPanelTell" = "Říct Penny nápad";
 "pennyPanelTitle" = "Strom nápadů";
 "pennyPanelUndoEasy" = "snadné";

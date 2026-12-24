@@ -3448,10 +3448,12 @@ pennyPanelLevelPiece
 pennyPanelLevelSecret		
 pennyPanelLevelWho		
 pennyPanelLevelWorld		
+pennyPanelMakeTask		
 pennyPanelNewIdea		
 pennyPanelNext		
 pennyPanelNoProject		
 pennyPanelNotSaved		
+pennyPanelOpenTask	key	
 pennyPanelPercent	percent	
 pennyPanelReachContributors		
 pennyPanelReachEveryone		
@@ -3465,6 +3467,11 @@ pennyPanelStepQuestion
 pennyPanelStepSimplify		
 pennyPanelStepSpeedUp		
 pennyPanelSwitchTree	name	
+pennyPanelTaskAsked		
+pennyPanelTaskDone		
+pennyPanelTaskDropped		
+pennyPanelTaskRuns		
+pennyPanelTaskWaits		
 pennyPanelTell		
 pennyPanelTitle		
 pennyPanelToTriage	count	count

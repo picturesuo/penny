@@ -31,6 +31,7 @@ import type { PlanCritiqueFinding } from "@shared/planCritique";
 import { formatDurationShort } from "@shared/quotaSignals";
 import type { FseventsdReading } from "@shared/resources";
 import type { EffectiveTaskPolicies } from "@shared/taskPolicies";
+import { type PieceTaskFacts, pieceTaskWords } from "../../../penny/tree/pieceTask";
 import { appTool, seatTool } from "../axi/appToolWords";
 import type { CorrectionInput, CorrectionReview } from "../decisions/correctionTypes";
 import type { ForgeReadiness } from "../forge";
@@ -61,6 +62,7 @@ import type { KindWords, WakeFacts, WakeKeyedTask } from "./wakes";
 /** The facts of the first mate's own notices. */
 export type NoticeFacts =
   | CorrectionInput
+  | PieceTaskFacts
   | LineWaitFacts
   | CorrectionReview
   | {
@@ -1025,6 +1027,7 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "freeze-recorded": (facts) => renderFreezeRecorded(facts),
   "panel-update-asked": (facts) => renderPanelUpdateAsked(facts),
   "move-space-asked": (facts) => renderMoveSpaceAsked(facts),
+  "idea-tree-piece": (facts) => pieceTaskWords(facts),
   "computer-move-unfinished": (facts) => renderMoveUnfinished(facts),
   "panel-reads-failing": (facts) => renderPanelReadsFailing(facts),
   "panel-reads-asked": (facts) => renderPanelReadsAsked(facts),

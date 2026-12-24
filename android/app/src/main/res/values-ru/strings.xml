@@ -4102,10 +4102,12 @@
     <string name="pennyPanelLevelSecret">Секрет</string>
     <string name="pennyPanelLevelWho">Кто</string>
     <string name="pennyPanelLevelWorld">Мир</string>
+    <string name="pennyPanelMakeTask">Создать задачу</string>
     <string name="pennyPanelNewIdea">новая идея</string>
     <string name="pennyPanelNext">далее</string>
     <string name="pennyPanelNoProject">без проекта</string>
     <string name="pennyPanelNotSaved">не сохранено</string>
+    <string name="pennyPanelOpenTask">Открыть %1$s</string>
     <string name="pennyPanelPercent">%1$s %%</string>
     <string name="pennyPanelReachContributors">участники</string>
     <string name="pennyPanelReachEveryone">все</string>
@@ -4119,6 +4121,11 @@
     <string name="pennyPanelStepSimplify">Упростить</string>
     <string name="pennyPanelStepSpeedUp">Ускорить</string>
     <string name="pennyPanelSwitchTree">Сменить дерево, сейчас %1$s</string>
+    <string name="pennyPanelTaskAsked">задача запрошена</string>
+    <string name="pennyPanelTaskDone">готово</string>
+    <string name="pennyPanelTaskDropped">снята</string>
+    <string name="pennyPanelTaskRuns">в работе</string>
+    <string name="pennyPanelTaskWaits">ждёт</string>
     <string name="pennyPanelTell">Поделитесь идеей с Penny</string>
     <string name="pennyPanelTitle">Дерево идей</string>
     <plurals name="pennyPanelToTriage">

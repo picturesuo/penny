@@ -3319,10 +3319,12 @@
 "pennyPanelLevelSecret" = "Bí mật";
 "pennyPanelLevelWho" = "Ai";
 "pennyPanelLevelWorld" = "Thế giới";
+"pennyPanelMakeTask" = "Tạo tác vụ";
 "pennyPanelNewIdea" = "ý tưởng mới";
 "pennyPanelNext" = "tiếp theo";
 "pennyPanelNoProject" = "chưa có dự án";
 "pennyPanelNotSaved" = "chưa lưu";
+"pennyPanelOpenTask" = "Mở %1$@";
 "pennyPanelPercent" = "%1$@%%";
 "pennyPanelReachContributors" = "người đóng góp";
 "pennyPanelReachEveryone" = "mọi người";
@@ -3336,6 +3338,11 @@
 "pennyPanelStepSimplify" = "Đơn giản hóa";
 "pennyPanelStepSpeedUp" = "Tăng tốc";
 "pennyPanelSwitchTree" = "Đổi cây, hiện là %1$@";
+"pennyPanelTaskAsked" = "đã yêu cầu tác vụ";
+"pennyPanelTaskDone" = "xong";
+"pennyPanelTaskDropped" = "đã bỏ qua";
+"pennyPanelTaskRuns" = "đang chạy";
+"pennyPanelTaskWaits" = "đang chờ";
 "pennyPanelTell" = "Cho Penny biết một ý tưởng";
 "pennyPanelTitle" = "Cây ý tưởng";
 "pennyPanelUndoEasy" = "dễ";

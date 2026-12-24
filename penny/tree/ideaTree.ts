@@ -5,6 +5,7 @@ import {
   choiceValue,
   lastOrder,
   lastWorld,
+  meterOf,
   NAME_MAX,
   OPTIONS_MAX,
   type Project,
@@ -14,6 +15,7 @@ import {
   ranked,
   rowOf,
   rowValue,
+  stepsOf,
   TITLE_MAX,
   TOP_KEY,
   type Tree,
@@ -63,9 +65,12 @@ const HELD: Record<Exclude<ChoiceKind, "ordinary">, string> = {
 
 export type TreeAnswer = { ok: boolean; text: string };
 
+/** The five steps as the first mate reads them, in `stepsOf`'s order. */
+const STEP_NAMES = ["question", "delete", "simplify", "speed up", "automate"] as const;
+
 type Loaded = { tree: Tree; rows: Row[]; choices: Choice[] };
 
-function load(slice: StoreSlice): Loaded {
+export function load(slice: StoreSlice): Loaded {
   const rows = slice
     .list(ROW_PREFIX)
     .map((entry) => rowOf(entry.key.slice(ROW_PREFIX.length), entry.value))
@@ -80,6 +85,17 @@ function load(slice: StoreSlice): Loaded {
 
 const refuse = (text: string): TreeAnswer => ({ ok: false, text });
 const done = (text: string): TreeAnswer => ({ ok: true, text });
+
+const madeIn = (choice: Choice) => (choice.task ? `, made in task ${choice.task}` : "");
+
+/** What became of a choice, as the first mate reads it. */
+function answerTo(choice: Choice): string {
+  if (choice.state === "kept") return "The captain kept it.";
+  if (choice.state !== "reversed") return "It waits for the captain's triage.";
+  return choice.undone
+    ? "The captain reversed it, and it is undone."
+    : "The captain reversed it: undo it, then mark it undone.";
+}
 
 function unknownRow(id: string): TreeAnswer {
   return refuse(`No row has the id ${id}. Read the tree for its rows' ids.`);
@@ -111,11 +127,11 @@ const worldFor = (tree: Tree, project: string) =>
 
 /**
  * A tree as the first mate reads it: the outline with each row's id after
- * `#`, then what is waiting. It is the tree of the row or the project named,
- * or the one the captain has open, which also lists each other tree in a
- * line. Read from the top, a cut row's own rows are counted, not listed, so
- * the cut parts of a large tree cost one line each; reading that row lists
- * them.
+ * `#`, then what is waiting and each choice recorded on the rows it reads. It
+ * is the tree of the row or the project named, or the one the captain has
+ * open, which also lists each other tree in a line. Read from the top, a cut
+ * row's own rows are counted, not listed, so the cut parts of a large tree
+ * cost one line each; reading that row lists them.
  */
 export function readTree(
   slice: StoreSlice,
@@ -145,6 +161,8 @@ export function readTree(
     const kids = tree.kids(row.id);
     const folded = row.cut === "cut" && row.id !== start.id && kids.length > 0;
     const hidden = folded ? under(tree, row.id).length : 0;
+    const steps = stepsOf(row).flatMap((ticked, index) => (ticked ? [STEP_NAMES[index]] : []));
+    const meter = meterOf(tree, row.id);
     const marks = [
       `#${row.id}`,
       ...owner(row),
@@ -153,6 +171,12 @@ export function readTree(
       ...(whyMissing(row) ? ["why: missing"] : []),
       ...(row.mark === "said" ? ["the captain typed it"] : []),
       ...(row.mark === "picked" ? ["the captain picked it"] : []),
+      ...(row.task ? [`task ${row.task}`] : []),
+      ...(row.asked === undefined ? [] : ["task asked for"]),
+      ...(steps.length > 0 ? [`steps done: ${steps.join(" + ")}`] : []),
+      ...(kids.length > 0 && meter.cut > 0
+        ? [`added back ${meter.back} of ${meter.cut} cut: ${meter.percent}%`]
+        : []),
       ...(row.id === view.sel ? ["selected"] : []),
       ...(folded
         ? [`${hidden} ${hidden === 1 ? "row" : "rows"} under it, listed by read with this row`]
@@ -163,7 +187,13 @@ export function readTree(
   };
   walk(start, 0);
   const waiting = ranked(choices);
+  const read = new Set([start, ...under(tree, start.id)].map((row) => row.id));
+  // A reversal still to undo has its own line below, in whichever tree it is.
+  const recorded = choices
+    .filter((choice) => read.has(choice.row) && (choice.state !== "reversed" || choice.undone))
+    .sort((a, b) => a.at - b.at);
   const reversed = choices.filter((choice) => choice.state === "reversed" && !choice.undone);
+  const asked = [...tree.byId.values()].filter((row) => row.asked !== undefined);
   const selected = view.sel ? tree.byId.get(view.sel) : undefined;
   const others = from || project ? [] : tree.worlds.filter((world) => world.id !== start.id);
   const notes = [
@@ -175,9 +205,17 @@ export function readTree(
       ? [`The selected row #${selected.id} has no options yet.`]
       : []),
     ...(waiting.length > 0 ? [`${waiting.length} choices wait for the captain's triage.`] : []),
+    ...recorded.map(
+      (choice) =>
+        `Choice ${choice.id} on row #${choice.row}${madeIn(choice)}: "${choice.what}". ${answerTo(choice)}`,
+    ),
     ...reversed.map(
       (choice) =>
-        `The captain reversed choice ${choice.id} on row #${choice.row}${choice.task ? `, made in task ${choice.task}` : ""}: "${choice.what}". Undo it, then mark it undone.`,
+        `The captain reversed choice ${choice.id} on row #${choice.row}${madeIn(choice)}: "${choice.what}". Undo it, then mark it undone.`,
+    ),
+    ...asked.map(
+      (row) =>
+        `The captain asked for a task from Piece #${row.id}, "${row.title}". File it, then set its key on the row.`,
     ),
   ];
   return done([...lines, ...(notes.length > 0 ? ["", ...notes] : [])].join("\n"));
@@ -271,12 +309,15 @@ export type RowPatch = {
   cut?: "cut" | "back";
   /** The project a World row's tree is given to; null takes it from the one it has. */
   project?: Project | null;
+  /** The key of the task a Piece became; empty takes it off, and the ask that led to it. */
+  task?: string;
 };
 
 /**
  * Edits one row. A change to what the row says turns it back to not
  * reviewed, and a new title turns each reviewed row under it yellow, since
- * the captain reviewed those under the old words.
+ * the captain reviewed those under the old words. The row's own `mark` goes
+ * with its old title: it says the words are the captain's.
  */
 export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnswer {
   const { tree } = load(slice);
@@ -321,6 +362,12 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
     );
   }
 
+  if (patch.task !== undefined && row.level !== "piece") {
+    return refuse(
+      `Only a Piece becomes a task, and this row is a ${levelName(row.level)}: break it down to Pieces and set the task on one.`,
+    );
+  }
+
   const retitled = title !== undefined && title !== row.title;
   const said =
     retitled ||
@@ -334,6 +381,9 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
     cut: _cut,
     before: _before,
     project: _project,
+    task: _task,
+    asked: _asked,
+    mark,
     ...kept
   } = row;
   const owner = patch.owner !== undefined ? patch.owner.trim() : row.owner;
@@ -341,6 +391,8 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
   const cut = patch.cut ?? row.cut;
   const nextOptions = options ?? row.options;
   const project = patch.project === undefined ? row.project : patch.project?.id;
+  const task = patch.task ?? row.task;
+  const asked = patch.task === undefined ? row.asked : undefined;
   const next: Row = {
     ...kept,
     title: title ?? row.title,
@@ -348,9 +400,12 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
     ...(owner ? { owner } : {}),
     ...(source ? { source } : {}),
     ...(cut ? { cut } : {}),
+    ...(mark && !retitled ? { mark } : {}),
     ...(nextOptions?.length ? { options: nextOptions } : {}),
     ...(!said && row.before ? { before: row.before } : {}),
     ...(project ? { project } : {}),
+    ...(task ? { task } : {}),
+    ...(asked === undefined ? {} : { asked }),
   };
   slice.set(`${ROW_PREFIX}${id}`, rowValue(next));
   let stale = 0;
@@ -379,7 +434,9 @@ export type ChoiceInput = {
 /**
  * Records a choice the crew already made alone, for the captain to keep or
  * reverse afterward. A merge, a payment, a sign-in or a public post is
- * refused: none of them is ever a choice card.
+ * refused: none of them is ever a choice card. So is a choice its row already
+ * has in the same words, whichever task reports it and whatever the answer
+ * was, so the captain is never asked one twice.
  */
 export function recordChoice(
   slice: StoreSlice,
@@ -400,6 +457,12 @@ export function recordChoice(
   if (what.length > TITLE_MAX || why.length > WHY_MAX) {
     return refuse(
       `Keep what was chosen to ${TITLE_MAX} characters and why to ${WHY_MAX}: the card shows one line of each.`,
+    );
+  }
+  const same = choices.find((choice) => choice.row === input.row && choice.what === what);
+  if (same) {
+    return refuse(
+      `Row #${input.row} has that choice already: choice ${same.id}${madeIn(same)}. ${answerTo(same)}`,
     );
   }
   const taken = new Set(choices.map((choice) => choice.id));

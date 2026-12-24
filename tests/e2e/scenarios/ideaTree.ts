@@ -1,6 +1,6 @@
 import { WELCOME_WAKE_WORDS } from "../../../src/core/orchestrator/noticeWakes";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
-import { MOCK_FM_DONE_TEXT, type Scenario } from "../mockProvider";
+import { MOCK_FM_DONE_TEXT, type Scenario, type ScenarioAnswer } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
@@ -182,3 +182,43 @@ export const bakeryTree: Scenario =
       ],
     };
   };
+
+/**
+ * The mock first mate told that a Piece was asked to become a task: it files
+ * one task with the Need the notice gives, as the notice says, then sets the
+ * key it got on the row. A crewmate that starts on such a task goes on working.
+ */
+export const pieceTask: Scenario =
+  () =>
+  ({ isFirstmate, wantsStream, latestUserTail, body }): ScenarioAnswer | undefined => {
+    if (!wantsStream) return undefined;
+    if (!isFirstmate) return body.includes(PIECE_TASK_GOAL) ? { held: true } : undefined;
+    const asked =
+      /Make a task on the Piece \\?"([^"\\]+)\\?", row ([0-9a-z]+) in .*? serves the Need \\?"([^"\\]+)\\?"/s.exec(
+        latestUserTail,
+      );
+    if (!asked) return undefined;
+    const [, title = "", row = "", need = ""] = asked;
+    const { results } = sinceLastUser(body);
+    if (results.length === 0) {
+      return {
+        calls: [
+          {
+            name: "create_task",
+            args: {
+              title,
+              goal: `${PIECE_TASK_GOAL}: ${title}.`,
+              constraints: [{ kind: "free", text: `It serves the need: ${need}.` }],
+              start_policy: "on-request",
+            },
+          },
+        ],
+      };
+    }
+    if (results.length > 1) return { text: MOCK_FM_DONE_TEXT };
+    const task = /\b[A-Z][A-Z0-9]*-\d+\b/.exec(results[0] ?? "")?.[0];
+    return { calls: [{ name: "idea_tree", args: { action: "set", fields: { row, task } } }] };
+  };
+
+/** How the goal of each task filed from a Piece starts. */
+export const PIECE_TASK_GOAL = "The shop's week planner does this";
