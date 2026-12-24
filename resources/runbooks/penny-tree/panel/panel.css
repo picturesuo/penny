@@ -306,7 +306,7 @@
 
 .fm-penny-tree-twisty i[data-open] {
   direction: ltr;
-  transform: rotate(90deg);
+  transform: rotate(90deg); /* physical: the mark reads left to right here, so one turn points it down in every language */
 }
 
 /* The open mark's press area: the row's whole height, from its edge to the level word. */
