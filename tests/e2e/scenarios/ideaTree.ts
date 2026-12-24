@@ -1,6 +1,6 @@
 import { WELCOME_WAKE_WORDS } from "../../../src/core/orchestrator/noticeWakes";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
-import { MOCK_FM_DONE_TEXT, type Scenario } from "../mockProvider";
+import { MOCK_FM_DONE_TEXT, type Scenario, type ScenarioAnswer } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
@@ -190,7 +190,7 @@ export const bakeryTree: Scenario =
  */
 export const pieceTask: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, body }) => {
+  ({ isFirstmate, wantsStream, latestUserTail, body }): ScenarioAnswer | undefined => {
     if (!wantsStream) return undefined;
     if (!isFirstmate) return body.includes(PIECE_TASK_GOAL) ? { held: true } : undefined;
     const asked =
@@ -208,7 +208,7 @@ export const pieceTask: Scenario =
             args: {
               title,
               goal: `${PIECE_TASK_GOAL}: ${title}.`,
-              constraints: [`It serves the need: ${need}.`],
+              constraints: [{ kind: "free", text: `It serves the need: ${need}.` }],
               start_policy: "on-request",
             },
           },
