@@ -1308,8 +1308,9 @@ const LONG_OPTIONS = [
 
 /**
  * docs/idea-tree.md, "Keys", from the hunt for faults a person would hit: K
- * kept choices nobody meant to keep, and a click could stop the keys. Vim's keys, which a new Penny
- * starts with, are the ones that move with J and K.
+ * kept choices nobody meant to keep, and a click could stop the keys. Under
+ * Vim's keys, which a new Penny starts with, the app has uses of its own for
+ * J and K, so the journey runs under them.
  */
 test("K moves up until the open choice's row is selected, and the keys go on after a click on Keep, Reverse and World", async () => {
   const userDataDir = scratchDir("infinitary-idea-tree-keys-");
@@ -1324,8 +1325,8 @@ test("K moves up until the open choice's row is selected, and the keys go on aft
     await test.step("with a choice open two rows up, K moves up a row and answers nothing, and R answers nothing", async () => {
       await key(page, "n");
       await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.print);
-      await key(page, "j");
-      await key(page, "j");
+      await key(page, "ArrowDown");
+      await key(page, "ArrowDown");
       await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.cut[1]);
       await expect(choiceCard(page)).toContainText(CHOICES.print.what);
       await picture(page, "choice-open-selection-elsewhere");
@@ -1335,6 +1336,10 @@ test("K moves up until the open choice's row is selected, and the keys go on aft
       await key(page, "r");
       await triage(3);
       await expect(choiceCard(page)).toContainText(CHOICES.print.what);
+      await key(page, "j");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.cut[1]);
+      await key(page, "k");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.cut[0]);
     });
 
     await test.step("on the choice's own row K keeps it", async () => {
@@ -1494,6 +1499,7 @@ test("a cut keeps a closed row closed and works at the top of the view, an idea 
       await setCardSize(page, 348, 610);
       await pressIn(row(page, PLANNER.tablet));
       await expect(options(page)).toHaveCount(LONG_OPTIONS.length);
+      await options(page).last().scrollIntoViewIfNeeded();
       await picture(page, "long-options-phone");
       await expect(options(page).locator("span")).toHaveText(LONG_OPTIONS);
       expect(await cutOptions(page)).toEqual([]);

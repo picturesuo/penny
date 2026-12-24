@@ -5,11 +5,11 @@
       "kind": "fix",
       "area": "firstmate",
       "title": "Undo any press in the idea tree, and lose no idea you type",
-      "body": "U, or undo in the top line, now takes back your last press whatever it was, such as a cut, a review mark or a typed idea, not only Keep and Reverse. An idea typed after a cut goes under the nearest row that is not cut, and one that cannot be saved goes back in its field. K and R answer a choice only while its own row is selected, so under Vim's keys K moves up everywhere else. The keys go on working after a click on Keep, Reverse or World, a closed row stays closed when you cut it, a cut row at the top is struck through and D adds it back there, and long options show whole on a phone.",
+      "body": "U, or undo in the top line, now takes back your last press whatever it was, such as a cut, a review mark or a typed idea, not only Keep and Reverse. An idea typed after a cut goes under the nearest row that is not cut, and one that cannot be saved goes back in its field. K and R answer a choice only while its own row is selected; on any other row K moves up, and J moves down. The keys go on working after a click on Keep, Reverse or World, a closed row stays closed when you cut it, a cut row at the top is struck through and D adds it back there, and long options show whole on a phone.",
       "picture": {
         "dark": "idea-tree-lost-presses-dark.webp",
         "light": "idea-tree-lost-presses-light.webp",
-        "alt": "PLACEHOLDER"
+        "alt": "The idea tree of a week planner right after a cut: the need See the whole week on one screen, at the top of the view, is selected and struck through, and U undo stands in the line above it"
       },
       "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
       "provenance": {

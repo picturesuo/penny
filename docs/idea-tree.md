@@ -96,7 +96,7 @@ A card its key or command search put up takes the keyboard on its rows, or on th
 
 | Key | Does |
 | --- | --- |
-| ↑ ↓ | Move the selection; ↑ on the first row selects the row at the top of the view |
+| ↑ ↓, K J | Move the selection; ↑ on the first row selects the row at the top of the view |
 | → ← | Open or close the selected row; ← on a closed row or the row at the top goes up a level |
 | ⏎ | Focus the selected row: it becomes the top of the view |
 | ⌫ | Go back up a level |
@@ -104,12 +104,12 @@ A card its key or command search put up takes the keyboard on its rows, or on th
 | D | Cut the selected row, or add a cut row back, at the top of the view too; a World row is never cut |
 | W | Mark the selected row reviewed |
 | T | On a Piece, ask for a task, or open the task it became |
-| P | List the trees, or go back to the one drawn; in the list ↑ ↓ move and ⏎ opens |
+| P | List the trees, or go back to the one drawn; in the list ↑ ↓, or K J, move and ⏎ opens |
 | N | Open the next choice card |
-| K, R | Keep or reverse the open choice, while its own row is selected; anywhere else they are the app's keys, so under Vim's K moves up |
+| K, R | Keep or reverse the open choice, while its own row is selected; on any other row K moves up and R is the app's key |
 | U | Take back the last press that changed the tree ("Taking back a press") |
 
-A held key acts once, as it presses a control once everywhere in the app (`docs/keyboard.md`); only a held arrow keeps moving.
+A held key acts once, as it presses a control once everywhere in the app (`docs/keyboard.md`); only an arrow, J or K keeps moving while held, and a held K stops at the open choice's row.
 A click on a row selects it, the row at the top of the view included, so the World row is reviewed as any other.
 A click on a row's open mark closes or opens that row and selects it.
 A second click on the selected row focuses it, as Enter does.

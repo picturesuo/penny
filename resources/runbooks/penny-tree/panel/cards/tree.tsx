@@ -271,7 +271,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     (openChoice.row === focusRow?.id || lines.some((line) => line.row.id === openChoice.row))
       ? openChoice
       : null;
-  // K and R answer it while its own row is selected; anywhere else they are the app's keys, and K moves up.
+  // K and R answer it while its own row is selected; on any other row K moves up and R is the app's key.
   const answering = shownChoice?.row === selId ? shownChoice : null;
   const undoable = useMemo(
     () => (saved ? takeBack(tree, saved.choices, saved.presses) : null),
@@ -607,8 +607,9 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   // The card's keys work wherever its focus is, as the tree's own, except
   // in the idea field, which keeps every key, and on a button, which keeps
   // Enter and Space for its own press. A held key acts once
-  // (docs/keyboard.md): only the arrows, which walk the rows, repeat, and a
-  // repeat that does nothing is still kept from the app.
+  // (docs/keyboard.md): only the keys that walk the rows repeat, so a held K
+  // stops at a choice's own row, and a repeat that does nothing is still kept
+  // from the app.
   const onKey = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.nativeEvent.isComposing) return;
     const target = event.target as HTMLElement;
@@ -627,11 +628,16 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     const inList: [string, () => void][] = [
       ["ArrowDown", () => moveSlot(1)],
       ["ArrowUp", () => moveSlot(-1)],
+      ["j", () => moveSlot(1)],
+      ["k", () => moveSlot(-1)],
       ["Enter", () => choose(slot)],
     ];
     const inTree: [string, () => void][] = [
       ["ArrowDown", () => move(1)],
       ["ArrowUp", () => move(-1)],
+      // Left to the app, Vim's J and K would start its text cursor in the card and never walk the rows.
+      ["j", () => move(1)],
+      ["k", () => move(-1)],
       ["ArrowRight", () => selRow && show(setOpenRow(selRow, true))],
       [
         "ArrowLeft",
@@ -656,7 +662,9 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     const acts = new Map([...anywhere, ...(listing ? inList : inTree)]);
     const act = !listing && /^[1-5]$/.test(key) ? () => pick(Number(key) - 1) : acts.get(key);
     if (!act) return;
-    if (!event.repeat || key.startsWith("Arrow")) act();
+    const walks =
+      key.startsWith("Arrow") || key === "j" || (key === "k" && (listing || !answering));
+    if (!event.repeat || walks) act();
     event.preventDefault();
     // An act that went to the idea field, as a pick of an empty slot does, leaves the keyboard there.
     const focused = document.activeElement;
