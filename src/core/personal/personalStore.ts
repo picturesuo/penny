@@ -4,7 +4,7 @@ import {
   PERSONAL_STORE_MAX_BYTES,
   PERSONAL_STORE_VALUE_MAX_BYTES,
 } from "@shared/personal/manifest";
-import { IDEA_TREE_PANEL } from "../../../penny/tree/ideaTree";
+import { holdsIdeaTree } from "../../../penny/tree/ideaTree";
 import type { AppDatabase } from "../storage/db";
 
 /**
@@ -158,7 +158,8 @@ export class PersonalStore {
 
   /** The D-13 purge: every slice but the idea trees, which hold the person's own ideas, not task data. */
   clear(): void {
-    for (const slice of this.slices()) if (slice !== IDEA_TREE_PANEL) this.clearExtension(slice);
+    for (const slice of this.slices())
+      if (!holdsIdeaTree(slice, this.forExtension(slice))) this.clearExtension(slice);
   }
 
   subscribe(listener: PersonalStoreListener): () => void {

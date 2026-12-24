@@ -1,4 +1,5 @@
 import { rmSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { IDEA_TREE_PANEL, IDEA_TREE_RUNBOOK } from "../../penny/tree/ideaTree";
 import { createIdeaTreeTool, ideaTreeDelegate } from "../../penny/tree/ideaTreeTool";
@@ -62,7 +63,7 @@ it("keeps every idea tree through Purge task data, while tasks and other panels'
  * The same bug for a person who made the Idea tree runbook their own: the
  * copy's card saves apart from the built-in's, and the purge deleted that.
  */
-it("keeps the trees each copy of the Idea tree runbook saved, on or off, while another runbook's data goes", async () => {
+it("keeps the trees each copy of the Idea tree runbook saved, on or deleted, while another runbook's data goes", async () => {
   /** Turns a copy on as Settings does, and answers the save calls its card makes. */
   const open = async (builtin: string, copyId: string) => {
     await core.dispatch("inf:settings:runbooks:set", [copyId, true]);
@@ -85,6 +86,8 @@ it("keeps the trees each copy of the Idea tree runbook saved, on or off, while a
         ),
     };
   };
+  const copy = (builtin: string, copyId: string, name: string) =>
+    core.dispatch("inf:settings:runbooks:copy", [builtin, copyId, name]);
   const row = (level: string, title: string, parent: string | null = null) => ({
     level,
     title,
@@ -103,15 +106,13 @@ it("keeps the trees each copy of the Idea tree runbook saved, on or off, while a
     top: "c3d4e5f6",
     "row:c3d4e5f6": row("dream", "Every balcony grows a dinner"),
   };
-  for (const [builtin, copyId, name] of [
-    [IDEA_TREE_RUNBOOK, "my-tree", "My tree"],
-    [IDEA_TREE_RUNBOOK, "my-garden", "My garden"],
-    ["batches", "my-batches", "My batches"],
-  ] as const)
-    await core.dispatch("inf:settings:runbooks:copy", [builtin, copyId, name]);
+  await copy("batches", "my-batches", "My batches");
   await (await open("batches", "my-batches")).save({ seen: ["batch-12"] });
+  await copy(IDEA_TREE_RUNBOOK, "my-garden", "My garden");
   await (await open(IDEA_TREE_RUNBOOK, "my-garden")).save(garden);
   await core.dispatch("inf:settings:runbooks:set", ["my-garden", false]);
+  rmSync(join(core.services.runbooks.personalFolder(), "my-garden"), { recursive: true });
+  await copy(IDEA_TREE_RUNBOOK, "my-tree", "My tree");
   const myTree = await open(IDEA_TREE_RUNBOOK, "my-tree");
   await myTree.save(cooking);
 
@@ -119,6 +120,7 @@ it("keeps the trees each copy of the Idea tree runbook saved, on or off, while a
 
   expect(await myTree.saved()).toEqual(cooking);
   await core.dispatch("inf:settings:runbooks:set", ["my-tree", false]);
+  await copy(IDEA_TREE_RUNBOOK, "my-garden", "My garden");
   expect(await (await open(IDEA_TREE_RUNBOOK, "my-garden")).saved()).toEqual(garden);
   expect(await (await open("batches", "my-batches")).saved()).toEqual({});
 }, 60_000);

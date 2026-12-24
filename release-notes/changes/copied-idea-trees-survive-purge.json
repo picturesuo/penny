@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "copied-idea-trees-survive-purge",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Purge task data keeps the idea trees of your own copy",
+      "body": "If you made the Idea tree runbook your own, Purge task data in Settings still deleted the idea trees your copy had saved. They now stay, like the built-in's, even when the copy is off or deleted. Reset still deletes everything.",
+      "noPicture": "Nothing on screen changes; the copy's idea trees are simply still there after a purge.",
+      "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -244,7 +244,8 @@ There it is worked by touch alone ("Touch").
 ## Saved data
 
 The trees are kept together in the panel store under the panel's id, `penny-tree-panel` (`docs/saved-data-compatibility.md`, "The idea tree").
-Purge task data in Settings keeps every tree under that id, and Reset deletes them with everything else.
+A copy of the runbook made your own (`docs/runbooks.md`, "Making a built-in yours") keeps its trees apart, under the copy's id and folder.
+Purge task data in Settings keeps the trees of both, whether the copy is on, off or gone (`holdsIdeaTree`, `penny/tree/ideaTree.ts`), and Reset deletes them with everything else.
 A Piece whose task the purge deleted keeps that task's key, which then opens nothing.
 Each row and each choice is its own key, so a write redraws one row and two writers never overwrite each other's rows.
 The store holds 1 MiB for a panel, about five thousand rows; a write past it is refused, the card says "not saved" and the tool says how far it got.
