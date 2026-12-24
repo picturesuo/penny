@@ -3287,7 +3287,9 @@
 "pennyPanelLevelSecret" = "Secreto";
 "pennyPanelLevelWho" = "Quién";
 "pennyPanelLevelWorld" = "Mundo";
+"pennyPanelNewIdea" = "idea nueva";
 "pennyPanelNext" = "siguiente";
+"pennyPanelNoProject" = "sin proyecto";
 "pennyPanelNotSaved" = "no guardado";
 "pennyPanelPercent" = "%1$@ %%";
 "pennyPanelReachContributors" = "colaboradores";
@@ -3301,6 +3303,7 @@
 "pennyPanelStepQuestion" = "Cuestionar";
 "pennyPanelStepSimplify" = "Simplificar";
 "pennyPanelStepSpeedUp" = "Acelerar";
+"pennyPanelSwitchTree" = "Cambiar de árbol, ahora %1$@";
 "pennyPanelTell" = "Cuéntale una idea a Penny";
 "pennyPanelTitle" = "Árbol de ideas";
 "pennyPanelUndoEasy" = "fácil";

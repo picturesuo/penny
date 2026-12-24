@@ -3677,7 +3677,9 @@
     <string name="pennyPanelLevelSecret">비밀</string>
     <string name="pennyPanelLevelWho">누구</string>
     <string name="pennyPanelLevelWorld">세상</string>
+    <string name="pennyPanelNewIdea">새 아이디어</string>
     <string name="pennyPanelNext">다음</string>
+    <string name="pennyPanelNoProject">프로젝트 없음</string>
     <string name="pennyPanelNotSaved">저장 안 됨</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">기여자</string>
@@ -3691,6 +3693,7 @@
     <string name="pennyPanelStepQuestion">의심</string>
     <string name="pennyPanelStepSimplify">단순화</string>
     <string name="pennyPanelStepSpeedUp">가속</string>
+    <string name="pennyPanelSwitchTree">트리 바꾸기, 지금은 %1$s</string>
     <string name="pennyPanelTell">Penny에게 아이디어를 알려 주세요</string>
     <string name="pennyPanelTitle">아이디어 트리</string>
     <plurals name="pennyPanelToTriage">

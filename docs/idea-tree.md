@@ -25,7 +25,7 @@ Infinitary's own files name the idea tree only where a list has to: the built-in
 A row is one line: a level, a title, and where it came from; a narrow card draws it by "On a phone".
 The levels run top down: World, Secret, Who, Need, Part and Piece.
 A row's own rows take the next level down, and a Piece breaks into Pieces.
-A tree has one World row.
+A tree has one World row at its top, and that row says whose tree it is ("The trees").
 A Need names its owner and its source; one with no source reads "why: missing" until the first mate finds the reason.
 The source says where the need was said and then why, in that person's own words: `Dec 9 call: any longer and nobody will do it`.
 A title holds 120 characters, an option 80, an owner 40 and a source 120 (`panel/model.ts`).
@@ -42,6 +42,29 @@ No write of the first mate's marks a row reviewed.
 A change the first mate makes to what a reviewed row says turns it blue again.
 A cut row stays in the tree, struck through and closed over its own rows.
 
+## The trees
+
+Each project has at most one tree, and an idea with no project yet has one of its own; any number of trees can have no project.
+Every row with no parent is the World row of a tree, and `project` on it is the id of the project the tree belongs to (`Row` in `panel/model.ts`).
+A project is one the task board lists with a repository, so Scratch has no tree.
+
+The card draws one tree at a time.
+The top line starts with P and the drawn tree's project, or "no project"; it is there once a project or a second tree is.
+P, or a press on it, puts the list of trees in the rows' place, one line a tree: its project, its World row's title, its bar and how many of its choices wait (`slotsOf`).
+The list stands in this order:
+
+1. The trees that have a project, as the task board orders projects.
+2. The trees with no project; one whose project is gone from the board stands here too.
+3. Each project with no tree yet, but no archived one.
+4. A line for a new idea with no project.
+
+Opening a tree shows its World row as the top of the view.
+Opening a line with no tree yet puts the keyboard in the idea field, and the idea typed there becomes that tree's World row.
+The tree shown last is the one a card opens on, on every computer and phone.
+A tree the first mate starts is the one the next card opens on; a card already open stays on its own.
+
+The choices of every tree wait in one queue: the count, N and the badge numbers cover them all, and N goes to the tree the next choice hangs in.
+
 ## The card
 
 The card (`cards/tree.tsx`) is the whole front end: no second view, no side panel and no settings of its own.
@@ -49,7 +72,7 @@ Open it with Open idea tree (⌘T, or by name in command search) or from the pan
 
 From the top it shows:
 
-1. One line of counts: choices to triage, and how many other things wait for the captain's answer, read from the task board.
+1. One line: the tree drawn ("The trees"), choices to triage, and how many other things wait for the captain's answer, read from the task board.
 2. The path to the focused row, once the focus is below the World row.
 3. The focused row.
 4. The five steps of the focused branch: Question, Delete, Simplify, Speed up and Automate.
@@ -61,7 +84,7 @@ From the top it shows:
 8. The selected row's options, up to five, after its touch buttons on a touch screen ("Touch"); a cut row shows none.
 9. One field to type an idea.
 
-An empty tree shows the field alone, and the first idea typed becomes the World row.
+With no tree yet the card shows the field, under P once there is a project, and the first idea typed becomes a World row.
 
 ### Keys
 
@@ -77,6 +100,7 @@ A card its key or command search put up takes the keyboard on its rows, or on th
 | 1 to 5 | Pick an option: it becomes a white row under the selected row |
 | D | Cut the selected row, or add a cut row back |
 | W | Mark the selected row reviewed |
+| P | List the trees, or go back to the one drawn; in the list ↑ ↓ move and ⏎ opens |
 | N | Open the next choice card |
 | K, R | Keep or reverse the open choice, while its card is drawn |
 | U | Take back the newest Keep or Reverse |
@@ -86,22 +110,23 @@ A click on a row selects it, the row at the top of the view included, so the Wor
 A click on a row's open mark closes or opens that row and selects it.
 A second click on the selected row focuses it, as Enter does.
 A press on a step of the path goes up to that row and keeps the row on the way back down selected, as ⌫ does one level at a time.
-An idea typed in the field becomes a blue row under the selected row.
+An idea typed in the field becomes a blue row under the selected row, or under the World row of the tree selected in the list.
 A row with no options shows one button that drafts a message asking the first mate for five; the captain sends it.
 
 ### Touch
 
 Everything a key does, a finger can do.
 A tap selects a row, a second tap makes it the top, and a tap on its open mark closes or opens it.
+A tap on the project's name lists the trees, and one tap there opens a tree.
 On a touch screen two buttons sit under the rows, before the selected row's options: Cut, which reads Add back on a cut row, and Reviewed, which stays lit once the row is reviewed.
 They do what D and W do, so Cut is not there for the row at the top of the view.
 A computer with any touch screen has them, beside its keys and pointer (`any-pointer: coarse`); a window with none draws the card without them.
-There each row, the one at the top of the view included, its open mark and each press under the rows is at least 44 px high.
+There each row, the one at the top of the view included, its open mark, the project's name and each press under the rows is at least 44 px high.
 However short the card, as on a small phone, two and a half such rows stay in view, a pressed row brings the first button under the rows with it, and the page scrolls for the rest.
 
 ### On a phone
 
-On a card 480 px wide or less, as every phone's is upright, a row's title has the row's whole width and wraps to a second line, which fits the same 44 px.
+On a card 480 px wide or less, as every phone's is upright, a row's title has the row's whole width and wraps to a second line, which fits the same 44 px; in the list of trees it shares the width with the project's name.
 A row leaves its owner and source to the selected row's line under the rows.
 A short note (why: missing, you picked, you said) stands under its title.
 The selected row's fill and the meter's track are clear tints, so they show on any card: an Android phone's card has the color `--bg-3`, an iPhone's and a computer's `--bg-2`.
@@ -126,12 +151,13 @@ The first mate reaches the tree through one tool, `idea_tree`, with five actions
 
 | Action | Does |
 | --- | --- |
-| `read` | Answers the outline, each row with its id, then what waits: the selected row without options, the count of choices to triage, and each reversed choice with the task that made it. A cut row's own rows are counted, not listed, until `read` names that row |
-| `add` | Adds an outline's rows under a row, or the World row of an empty tree |
-| `set` | Edits one row: its title, owner, source, options, or cut and add back |
+| `read` | Answers a tree's outline, each row with its id: the one a card opens on, or `project`'s. Without a project or a row it adds a line for each other tree. Then what waits: the selected row without options, the count of choices to triage, and each reversed choice with the task that made it. A cut row's own rows are counted, not listed, until `read` names that row |
+| `add` | Adds an outline's rows under a row; with no row it starts a tree, `project`'s when it names one, from an outline whose first line is `World:` |
+| `set` | Edits one row: its title, owner, source, options, or cut and add back; on a World row also the `project` its tree belongs to |
 | `choice` | Records a choice the crew already made alone, and the task that made it |
 | `undone` | Marks a reversed choice undone |
 
+`project` is a project's name as the captain says it, or its key; a name no project has is refused with the names there are, and so is a second tree for one project.
 `choice` takes the kind of thing chosen and refuses a merge, a payment, a sign-in and a public post, in words that say what does pass (`recordChoice`).
 A call is an `action` and one open `fields` object holding everything that action takes, the row's id included: the guide spells both and the tool alone checks them, so the first mate's fixed prompt, sent with every request, carries none of it (`docs/orchestrator-contract.md`, "The fixed-context budget").
 A refusal names the line, the row or the field and what fits, with the limit a long one broke, so the first mate can correct the call.
@@ -152,7 +178,7 @@ World: Anyone can build what they can explain
 ```
 
 Two spaces indent a level.
-A row may leave its level out and takes the next one down; a level that is named has to be that one.
+A row under another may leave its level out and takes the next one down; a level that is named has to be that one.
 Two spaces and a bracket give the owner and the source, `[owner · source]`, or the source alone.
 `x ` before a named level marks a cut row and `+ ` one that was cut and added back; a row with no level keeps them as part of its title.
 
@@ -166,13 +192,13 @@ What a model does with that guidance is its own judgment; the code holds only th
 
 ## On the rail
 
-The panel (`panel.tsx`) is one row on the right rail: the World row's title and the count of choices to triage.
-It takes no room until the tree has a row.
+The panel (`panel.tsx`) is one row on the right rail: the World row's title of the tree a card opens on, and the count of choices to triage in every tree.
+It takes no room until there is a tree.
 A phone draws the row on its Panels tab and the card on Home, from this same code (`docs/ios.md`, "Panels").
 There it is worked by touch alone ("Touch").
 
 ## Saved data
 
-The tree is kept in the panel store under the panel's id, `penny-tree-panel` (`docs/saved-data-compatibility.md`, "The idea tree").
+The trees are kept together in the panel store under the panel's id, `penny-tree-panel` (`docs/saved-data-compatibility.md`, "The idea tree").
 Each row and each choice is its own key, so a write redraws one row and two writers never overwrite each other's rows.
 The store holds 1 MiB for a panel, about five thousand rows; a write past it is refused, the card says "not saved" and the tool says how far it got.

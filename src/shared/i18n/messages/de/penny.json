@@ -15,7 +15,9 @@
   "pennyPanelLevelSecret": "Geheimnis",
   "pennyPanelLevelWho": "Wer",
   "pennyPanelLevelWorld": "Welt",
+  "pennyPanelNewIdea": "neue Idee",
   "pennyPanelNext": "weiter",
+  "pennyPanelNoProject": "kein Projekt",
   "pennyPanelNotSaved": "nicht gespeichert",
   "pennyPanelPercent": "{percent} %",
   "pennyPanelReachContributors": "Mitwirkende",
@@ -29,6 +31,7 @@
   "pennyPanelStepQuestion": "Hinterfragen",
   "pennyPanelStepSimplify": "Vereinfachen",
   "pennyPanelStepSpeedUp": "Beschleunigen",
+  "pennyPanelSwitchTree": "Baum wechseln, jetzt {name}",
   "pennyPanelTell": "Nenn Penny eine Idee",
   "pennyPanelTitle": "Ideenbaum",
   "pennyPanelToTriage": {

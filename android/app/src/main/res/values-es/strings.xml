@@ -3935,7 +3935,9 @@
     <string name="pennyPanelLevelSecret">Secreto</string>
     <string name="pennyPanelLevelWho">Quién</string>
     <string name="pennyPanelLevelWorld">Mundo</string>
+    <string name="pennyPanelNewIdea">idea nueva</string>
     <string name="pennyPanelNext">siguiente</string>
+    <string name="pennyPanelNoProject">sin proyecto</string>
     <string name="pennyPanelNotSaved">no guardado</string>
     <string name="pennyPanelPercent">%1$s %%</string>
     <string name="pennyPanelReachContributors">colaboradores</string>
@@ -3949,6 +3951,7 @@
     <string name="pennyPanelStepQuestion">Cuestionar</string>
     <string name="pennyPanelStepSimplify">Simplificar</string>
     <string name="pennyPanelStepSpeedUp">Acelerar</string>
+    <string name="pennyPanelSwitchTree">Cambiar de árbol, ahora %1$s</string>
     <string name="pennyPanelTell">Cuéntale una idea a Penny</string>
     <string name="pennyPanelTitle">Árbol de ideas</string>
     <plurals name="pennyPanelToTriage">
