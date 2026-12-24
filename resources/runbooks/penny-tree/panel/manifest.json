@@ -5,7 +5,7 @@
   "order": 5,
   "size": "content",
   "presence": { "code": true },
-  "reads": ["tasks.board"],
+  "reads": ["tasks.board", "tasks.search"],
   "cards": {
     "tree": { "view": "tree", "title": "Idea tree", "width": "wide", "height": "fill" }
   },

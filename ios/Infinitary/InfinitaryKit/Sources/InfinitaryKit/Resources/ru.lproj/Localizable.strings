@@ -3287,10 +3287,12 @@
 "pennyPanelLevelSecret" = "Секрет";
 "pennyPanelLevelWho" = "Кто";
 "pennyPanelLevelWorld" = "Мир";
+"pennyPanelMakeTask" = "Создать задачу";
 "pennyPanelNewIdea" = "новая идея";
 "pennyPanelNext" = "далее";
 "pennyPanelNoProject" = "без проекта";
 "pennyPanelNotSaved" = "не сохранено";
+"pennyPanelOpenTask" = "Открыть %1$@";
 "pennyPanelPercent" = "%1$@ %%";
 "pennyPanelReachContributors" = "участники";
 "pennyPanelReachEveryone" = "все";
@@ -3304,6 +3306,11 @@
 "pennyPanelStepSimplify" = "Упростить";
 "pennyPanelStepSpeedUp" = "Ускорить";
 "pennyPanelSwitchTree" = "Сменить дерево, сейчас %1$@";
+"pennyPanelTaskAsked" = "задача запрошена";
+"pennyPanelTaskDone" = "готово";
+"pennyPanelTaskDropped" = "снята";
+"pennyPanelTaskRuns" = "в работе";
+"pennyPanelTaskWaits" = "ждёт";
 "pennyPanelTell" = "Поделитесь идеей с Penny";
 "pennyPanelTitle" = "Дерево идей";
 "pennyPanelUndoEasy" = "легко";

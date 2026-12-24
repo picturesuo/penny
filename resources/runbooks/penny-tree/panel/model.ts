@@ -56,6 +56,10 @@ export type Row = {
   mark?: "picked" | "said";
   /** On a World row, the id of the project the tree belongs to; none for an idea with no project. */
   project?: string;
+  /** On a Piece, the key of the task it became, such as `PENN-12`. */
+  task?: string;
+  /** On a Piece with no task yet: milliseconds since the epoch, when the captain asked for one. */
+  asked?: number;
 };
 
 export type Choice = {
@@ -117,6 +121,11 @@ export function rowOf(id: string, value: unknown): Row | null {
   const cut = oneOf(["cut", "back"] as const, value.cut);
   const mark = oneOf(["picked", "said"] as const, value.mark);
   const project = level === "world" && typeof value.project === "string" ? value.project : "";
+  const task = level === "piece" ? text(value.task, NAME_MAX) : undefined;
+  const asked =
+    level === "piece" && !task && typeof value.asked === "number" && Number.isFinite(value.asked)
+      ? value.asked
+      : undefined;
   const options = Array.isArray(value.options)
     ? [
         ...new Set(
@@ -142,6 +151,8 @@ export function rowOf(id: string, value: unknown): Row | null {
     ...(steps?.some(Boolean) ? { steps } : {}),
     ...(mark ? { mark } : {}),
     ...(project ? { project } : {}),
+    ...(task ? { task } : {}),
+    ...(asked === undefined ? {} : { asked }),
   };
 }
 
@@ -323,6 +334,25 @@ export function childLevel(level: Level): Level {
 /** A need with no reason on record: the first mate has to find it. */
 export function whyMissing(row: Row): boolean {
   return row.level === "need" && !row.source;
+}
+
+/** Only a Piece is small enough to be one task; one that is cut, asked for or filed already is not asked for again. */
+export function canBecomeTask(row: Row): boolean {
+  return row.level === "piece" && row.cut !== "cut" && !row.task && row.asked === undefined;
+}
+
+/** The nearest Need above a row: whose requirement it serves, and why. */
+export function needOf(tree: Tree, id: string): Row | null {
+  return pathTo(tree, id).findLast((row) => row.level === "need") ?? null;
+}
+
+export type TaskState = "waits" | "runs" | "done" | "dropped";
+
+/** A task's state as a row says it: started work whose crewmate has stopped waits, as work not started does. */
+export function taskStateOf(task: { status: string; activity: string | null }): TaskState {
+  if (task.status === "done" || task.status === "dropped") return task.status;
+  const running = task.activity === "starting" || task.activity === "running";
+  return task.status === "active" && running ? "runs" : "waits";
 }
 
 function stepsFrom(values: readonly unknown[]): boolean[] {

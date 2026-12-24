@@ -8,6 +8,7 @@ import {
   setRow,
 } from "../../penny/tree/ideaTree";
 import { createIdeaTreeTool, ideaTreeDelegate } from "../../penny/tree/ideaTreeTool";
+import { type PieceTaskWake, watchPieceAsks } from "../../penny/tree/pieceTask";
 import {
   CHOICE_PREFIX,
   choiceOf,
@@ -211,15 +212,29 @@ describe("the first mate's writes to the idea tree", () => {
   it("reads the tree back as an outline that marks a need with no reason", () => {
     const { slice } = tree();
     expect(readTree(slice).text.split("\n")).toEqual([
-      "World: Anyone can build what they can explain  #r1",
-      "  Secret: Most ideas die between steps  #r2",
-      "    Who: Solo builders with a half-built product  #r3",
-      "      Need: Every detail filled in from the ground up  [you · message of Dec 22]  #r4",
+      "World: Anyone can build what they can explain  #r1, added back 0 of 1 cut: 0%",
+      "  Secret: Most ideas die between steps  #r2, added back 0 of 1 cut: 0%",
+      "    Who: Solo builders with a half-built product  #r3, added back 0 of 1 cut: 0%",
+      "      Need: Every detail filled in from the ground up  [you · message of Dec 22]  #r4, added back 0 of 1 cut: 0%",
       "        Part: Idea tree  #r5",
       "          Piece: One line a row  #r6",
       "        x Part: Graph view  #r7",
       "      Need: Nothing merges without a yes  #r8, why: missing",
     ]);
+  });
+
+  // The guide proposes automating a branch only once its first four steps are done, which read never said.
+  it("names the steps ticked on a branch and how much of what was cut in it came back", () => {
+    const { slice, newId } = tree();
+    const need = byTitle(slice, "Every detail filled in from the ground up");
+    addRows(slice, need.id, "x Part: Step badges on every row\n+ Part: Add-back meter", newId);
+    const steps = [true, true, true, true, false];
+    slice.set(`${ROW_PREFIX}${need.id}`, rowValue({ ...need, steps }));
+    const lines = readTree(slice, need.id).text.split("\n");
+    expect(lines[0]).toBe(
+      "Need: Every detail filled in from the ground up  [you · message of Dec 22]  #r4, steps done: question + delete + simplify + speed up, added back 1 of 3 cut: 33%",
+    );
+    expect(lines[1]).toBe("  Part: Idea tree  #r5");
   });
 });
 
@@ -293,6 +308,100 @@ describe("a tree for each project", () => {
       text: "Line 1 is the top row, which is the World row: one line saying the change the idea makes in the world. To add to a tree there is, name the row to add under.",
     });
     expect(rowsOf(slice)).toHaveLength(8);
+  });
+});
+
+// The approved plan's part: one key or one touch hands a Piece to the first mate as a task, and the
+// row keeps the task's key.
+describe("a Piece that becomes a task", () => {
+  const PENNY = { id: "p-penny", key: "PENNY", name: "Penny", archived: false };
+
+  /** The captain's own T key, as the card writes it. */
+  const ask = (slice: StoreSlice, row: Row, asked: number) =>
+    slice.set(`${ROW_PREFIX}${row.id}`, rowValue({ ...row, asked }));
+
+  function watched(on = true) {
+    const made = tree();
+    setRow(made.slice, "r1", { project: PENNY });
+    const told: PieceTaskWake[] = [];
+    watchPieceAsks({
+      store: made.store,
+      isOn: () => on,
+      projects: () => [PENNY],
+      tell: (wake) => told.push(wake),
+    });
+    return { ...made, told };
+  }
+
+  it("tells the first mate which Piece, whose project and the Need it serves with its reason", () => {
+    const { slice, told } = watched();
+    ask(slice, byTitle(slice, "One line a row"), 5_000);
+    expect(told).toEqual([
+      {
+        facts: {
+          kind: "idea-tree-piece",
+          row: "r6",
+          title: "One line a row",
+          project: { key: "PENNY", name: "Penny" },
+          need: {
+            title: "Every detail filled in from the ground up",
+            owner: "you",
+            source: "message of Dec 22",
+          },
+        },
+        once: "idea-tree-piece:r6:5000",
+      },
+    ]);
+  });
+
+  it("names a later write of an asked row as the same ask, and a second ask as its own", () => {
+    const { slice, told } = watched();
+    ask(slice, byTitle(slice, "One line a row"), 5_000);
+    review(slice, byTitle(slice, "One line a row"));
+    ask(slice, byTitle(slice, "One line a row"), 9_000);
+    expect(told.map((wake) => wake.once)).toEqual([
+      "idea-tree-piece:r6:5000",
+      "idea-tree-piece:r6:5000",
+      "idea-tree-piece:r6:9000",
+    ]);
+  });
+
+  it("tells nothing of any other write, or while the runbook is off", () => {
+    const { slice, told } = watched();
+    review(slice, byTitle(slice, "One line a row"));
+    setRow(slice, "r6", { task: "PENNY-7" });
+    expect(told).toEqual([]);
+    const off = watched(false);
+    ask(off.slice, byTitle(off.slice, "One line a row"), 5_000);
+    expect(off.told).toEqual([]);
+  });
+
+  it("keeps the ask in what the first mate reads until the row has its task's key", () => {
+    const { slice } = tree();
+    const piece = byTitle(slice, "One line a row");
+    review(slice, piece);
+    ask(slice, byTitle(slice, "One line a row"), 5_000);
+    expect(readTree(slice, "r5").text.split("\n")).toEqual([
+      "Part: Idea tree  #r5",
+      "  Piece: One line a row  #r6, reviewed, task asked for",
+      "",
+      'The captain asked for a task from Piece #r6, "One line a row". File it, then set its key on the row.',
+    ]);
+    expect(setRow(slice, "r6", { task: "PENNY-7" }).text).toBe("Row #r6 saved.");
+    expect(readTree(slice, "r5").text.split("\n")).toEqual([
+      "Part: Idea tree  #r5",
+      "  Piece: One line a row  #r6, reviewed, task PENNY-7",
+    ]);
+    setRow(slice, "r6", { task: "" });
+    expect(byTitle(slice, "One line a row")).not.toHaveProperty("task");
+  });
+
+  it("puts a task on a Piece alone", () => {
+    const { slice } = tree();
+    expect(setRow(slice, "r5", { task: "PENNY-7" })).toEqual({
+      ok: false,
+      text: "Only a Piece becomes a task, and this row is a Part: break it down to Pieces and set the task on one.",
+    });
   });
 });
 
@@ -381,7 +490,15 @@ describe("the idea_tree tool", () => {
     const store = new PersonalStore(openInMemoryDatabase(), () => 1_000);
     const wrote: string[] = [];
     const bound = createIdeaTreeTool({
-      ...ideaTreeDelegate(store, { isOn: () => on }, { list: () => PROJECTS }),
+      ...ideaTreeDelegate(
+        store,
+        { isOn: () => on },
+        {
+          projects: { list: () => PROJECTS },
+          // As the task record finds a key: whatever case it is typed in.
+          byKey: (key) => (key.toUpperCase() === "LOON-7" ? { key: "LOON-7" } : undefined),
+        },
+      ),
       wrote: () => wrote.push("wrote"),
     });
     // Each call passes the served schema's own check first, as every seat's does, so what
@@ -465,7 +582,7 @@ describe("the idea_tree tool", () => {
       'fields.undo is "maybe"; use one of: "easy", "medium", "hard". fields.reach is required; use one of: "you", "contributors", "everyone". fields.kind is required; use one of: "ordinary", "merge", "payment", "sign-in", "public-post".',
     );
     expect(await run({ action: "set", fields: { row: top } })).toBe(
-      "set needs something to change in fields: title, owner, source, options, cut or project.",
+      "set needs something to change in fields: title, owner, source, options, cut, project or task.",
     );
     expect(await run({ action: "undone" })).toBe("fields.choice is required (text).");
     expect(await run({ fields: { row: top } })).toBe(
@@ -491,6 +608,31 @@ describe("the idea_tree tool", () => {
     expect(await run({ action: "read", fields: { project: "Loon", row: top } })).toBe(
       "fields takes row or project, not both: a row already names its tree.",
     );
+  });
+
+  // docs/idea-tree.md, "From a Piece to a task": a row's key is one the task record has.
+  it("sets a task by the key the task record has, and refuses one it does not", async () => {
+    const { store, run } = tool(true);
+    const outline = [
+      "World: Browsing feels as calm as reading",
+      "  Secret: Tabs pile up unread",
+      "    Who: People with forty tabs open",
+      "      Need: Find the one tab again  [Ana · Dec 20 call: I just open it twice]",
+      "        Part: Tab search",
+      "          Piece: Match on the page's words",
+    ].join("\n");
+    await run({ action: "add", fields: { outline } });
+    const piece = store
+      .list(IDEA_TREE_PANEL, ROW_PREFIX)
+      .map((entry) => rowOf(entry.key.slice(ROW_PREFIX.length), entry.value))
+      .find((row) => row?.level === "piece")?.id;
+    const saved = () => rowOf("piece", store.get(IDEA_TREE_PANEL, `${ROW_PREFIX}${piece}`));
+    expect(await run({ action: "set", fields: { row: piece, task: "LOON-8" } })).toBe(
+      "No task has the key LOON-8. File the task first.",
+    );
+    expect(saved()).not.toHaveProperty("task");
+    await run({ action: "set", fields: { row: piece, task: "loon-7" } });
+    expect(saved()?.task).toBe("LOON-7");
   });
 
   it("edits a row and records an ordinary choice from what fields holds", async () => {

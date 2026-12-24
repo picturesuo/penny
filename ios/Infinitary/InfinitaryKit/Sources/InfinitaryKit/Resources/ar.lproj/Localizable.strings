@@ -3287,10 +3287,12 @@
 "pennyPanelLevelSecret" = "السر";
 "pennyPanelLevelWho" = "لمن";
 "pennyPanelLevelWorld" = "العالم";
+"pennyPanelMakeTask" = "إنشاء مهمة";
 "pennyPanelNewIdea" = "فكرة جديدة";
 "pennyPanelNext" = "التالي";
 "pennyPanelNoProject" = "بلا مشروع";
 "pennyPanelNotSaved" = "لم يُحفظ";
+"pennyPanelOpenTask" = "فتح %1$@";
 "pennyPanelPercent" = "%1$@%%";
 "pennyPanelReachContributors" = "المساهمون";
 "pennyPanelReachEveryone" = "الجميع";
@@ -3304,6 +3306,11 @@
 "pennyPanelStepSimplify" = "تبسيط";
 "pennyPanelStepSpeedUp" = "تسريع";
 "pennyPanelSwitchTree" = "تبديل الشجرة، الحالية %1$@";
+"pennyPanelTaskAsked" = "طُلبت مهمة";
+"pennyPanelTaskDone" = "اكتملت";
+"pennyPanelTaskDropped" = "أُسقطت";
+"pennyPanelTaskRuns" = "قيد التنفيذ";
+"pennyPanelTaskWaits" = "تنتظر";
 "pennyPanelTell" = "أخبر Penny بفكرة";
 "pennyPanelTitle" = "شجرة الأفكار";
 "pennyPanelUndoEasy" = "سهل";

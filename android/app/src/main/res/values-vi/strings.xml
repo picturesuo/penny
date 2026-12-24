@@ -3677,10 +3677,12 @@
     <string name="pennyPanelLevelSecret">Bí mật</string>
     <string name="pennyPanelLevelWho">Ai</string>
     <string name="pennyPanelLevelWorld">Thế giới</string>
+    <string name="pennyPanelMakeTask">Tạo tác vụ</string>
     <string name="pennyPanelNewIdea">ý tưởng mới</string>
     <string name="pennyPanelNext">tiếp theo</string>
     <string name="pennyPanelNoProject">chưa có dự án</string>
     <string name="pennyPanelNotSaved">chưa lưu</string>
+    <string name="pennyPanelOpenTask">Mở %1$s</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">người đóng góp</string>
     <string name="pennyPanelReachEveryone">mọi người</string>
@@ -3694,6 +3696,11 @@
     <string name="pennyPanelStepSimplify">Đơn giản hóa</string>
     <string name="pennyPanelStepSpeedUp">Tăng tốc</string>
     <string name="pennyPanelSwitchTree">Đổi cây, hiện là %1$s</string>
+    <string name="pennyPanelTaskAsked">đã yêu cầu tác vụ</string>
+    <string name="pennyPanelTaskDone">xong</string>
+    <string name="pennyPanelTaskDropped">đã bỏ qua</string>
+    <string name="pennyPanelTaskRuns">đang chạy</string>
+    <string name="pennyPanelTaskWaits">đang chờ</string>
     <string name="pennyPanelTell">Cho Penny biết một ý tưởng</string>
     <string name="pennyPanelTitle">Cây ý tưởng</string>
     <plurals name="pennyPanelToTriage">

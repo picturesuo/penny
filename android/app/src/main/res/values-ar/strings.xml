@@ -4322,10 +4322,12 @@
     <string name="pennyPanelLevelSecret">السر</string>
     <string name="pennyPanelLevelWho">لمن</string>
     <string name="pennyPanelLevelWorld">العالم</string>
+    <string name="pennyPanelMakeTask">إنشاء مهمة</string>
     <string name="pennyPanelNewIdea">فكرة جديدة</string>
     <string name="pennyPanelNext">التالي</string>
     <string name="pennyPanelNoProject">بلا مشروع</string>
     <string name="pennyPanelNotSaved">لم يُحفظ</string>
+    <string name="pennyPanelOpenTask">فتح %1$s</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">المساهمون</string>
     <string name="pennyPanelReachEveryone">الجميع</string>
@@ -4339,6 +4341,11 @@
     <string name="pennyPanelStepSimplify">تبسيط</string>
     <string name="pennyPanelStepSpeedUp">تسريع</string>
     <string name="pennyPanelSwitchTree">تبديل الشجرة، الحالية %1$s</string>
+    <string name="pennyPanelTaskAsked">طُلبت مهمة</string>
+    <string name="pennyPanelTaskDone">اكتملت</string>
+    <string name="pennyPanelTaskDropped">أُسقطت</string>
+    <string name="pennyPanelTaskRuns">قيد التنفيذ</string>
+    <string name="pennyPanelTaskWaits">تنتظر</string>
     <string name="pennyPanelTell">أخبر Penny بفكرة</string>
     <string name="pennyPanelTitle">شجرة الأفكار</string>
     <plurals name="pennyPanelToTriage">

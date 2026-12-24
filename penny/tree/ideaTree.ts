@@ -5,6 +5,7 @@ import {
   choiceValue,
   lastOrder,
   lastWorld,
+  meterOf,
   NAME_MAX,
   OPTIONS_MAX,
   type Project,
@@ -14,6 +15,7 @@ import {
   ranked,
   rowOf,
   rowValue,
+  stepsOf,
   TITLE_MAX,
   TOP_KEY,
   type Tree,
@@ -63,9 +65,12 @@ const HELD: Record<Exclude<ChoiceKind, "ordinary">, string> = {
 
 export type TreeAnswer = { ok: boolean; text: string };
 
+/** The five steps as the first mate reads them, in `stepsOf`'s order. */
+const STEP_NAMES = ["question", "delete", "simplify", "speed up", "automate"] as const;
+
 type Loaded = { tree: Tree; rows: Row[]; choices: Choice[] };
 
-function load(slice: StoreSlice): Loaded {
+export function load(slice: StoreSlice): Loaded {
   const rows = slice
     .list(ROW_PREFIX)
     .map((entry) => rowOf(entry.key.slice(ROW_PREFIX.length), entry.value))
@@ -145,6 +150,8 @@ export function readTree(
     const kids = tree.kids(row.id);
     const folded = row.cut === "cut" && row.id !== start.id && kids.length > 0;
     const hidden = folded ? under(tree, row.id).length : 0;
+    const steps = stepsOf(row).flatMap((ticked, index) => (ticked ? [STEP_NAMES[index]] : []));
+    const meter = meterOf(tree, row.id);
     const marks = [
       `#${row.id}`,
       ...owner(row),
@@ -153,6 +160,12 @@ export function readTree(
       ...(whyMissing(row) ? ["why: missing"] : []),
       ...(row.mark === "said" ? ["the captain typed it"] : []),
       ...(row.mark === "picked" ? ["the captain picked it"] : []),
+      ...(row.task ? [`task ${row.task}`] : []),
+      ...(row.asked === undefined ? [] : ["task asked for"]),
+      ...(steps.length > 0 ? [`steps done: ${steps.join(" + ")}`] : []),
+      ...(kids.length > 0 && meter.cut > 0
+        ? [`added back ${meter.back} of ${meter.cut} cut: ${meter.percent}%`]
+        : []),
       ...(row.id === view.sel ? ["selected"] : []),
       ...(folded
         ? [`${hidden} ${hidden === 1 ? "row" : "rows"} under it, listed by read with this row`]
@@ -164,6 +177,7 @@ export function readTree(
   walk(start, 0);
   const waiting = ranked(choices);
   const reversed = choices.filter((choice) => choice.state === "reversed" && !choice.undone);
+  const asked = [...tree.byId.values()].filter((row) => row.asked !== undefined);
   const selected = view.sel ? tree.byId.get(view.sel) : undefined;
   const others = from || project ? [] : tree.worlds.filter((world) => world.id !== start.id);
   const notes = [
@@ -178,6 +192,10 @@ export function readTree(
     ...reversed.map(
       (choice) =>
         `The captain reversed choice ${choice.id} on row #${choice.row}${choice.task ? `, made in task ${choice.task}` : ""}: "${choice.what}". Undo it, then mark it undone.`,
+    ),
+    ...asked.map(
+      (row) =>
+        `The captain asked for a task from Piece #${row.id}, "${row.title}". File it, then set its key on the row.`,
     ),
   ];
   return done([...lines, ...(notes.length > 0 ? ["", ...notes] : [])].join("\n"));
@@ -271,6 +289,8 @@ export type RowPatch = {
   cut?: "cut" | "back";
   /** The project a World row's tree is given to; null takes it from the one it has. */
   project?: Project | null;
+  /** The key of the task a Piece became; empty takes it off, and the ask that led to it. */
+  task?: string;
 };
 
 /**
@@ -321,6 +341,12 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
     );
   }
 
+  if (patch.task !== undefined && row.level !== "piece") {
+    return refuse(
+      `Only a Piece becomes a task, and this row is a ${levelName(row.level)}: break it down to Pieces and set the task on one.`,
+    );
+  }
+
   const retitled = title !== undefined && title !== row.title;
   const said =
     retitled ||
@@ -334,6 +360,8 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
     cut: _cut,
     before: _before,
     project: _project,
+    task: _task,
+    asked: _asked,
     ...kept
   } = row;
   const owner = patch.owner !== undefined ? patch.owner.trim() : row.owner;
@@ -341,6 +369,8 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
   const cut = patch.cut ?? row.cut;
   const nextOptions = options ?? row.options;
   const project = patch.project === undefined ? row.project : patch.project?.id;
+  const task = patch.task ?? row.task;
+  const asked = patch.task === undefined ? row.asked : undefined;
   const next: Row = {
     ...kept,
     title: title ?? row.title,
@@ -351,6 +381,8 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
     ...(nextOptions?.length ? { options: nextOptions } : {}),
     ...(!said && row.before ? { before: row.before } : {}),
     ...(project ? { project } : {}),
+    ...(task ? { task } : {}),
+    ...(asked === undefined ? {} : { asked }),
   };
   slice.set(`${ROW_PREFIX}${id}`, rowValue(next));
   let stale = 0;

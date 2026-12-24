@@ -140,7 +140,7 @@ export class FirstmateLane {
     // A captain's words never wait out the window, nor does the one retry
     // for a message nothing took effect after, an answer a message of his
     // waits on, how his setup click or the add his click began came out,
-    // an Update panel or Look for space to free press, or a Start held for
+    // an Update panel, Look for space to free or Make a task press, or a Start held for
     // this turn. A queued task's directions can still batch.
     const waiting = rows.some(
       (row) =>
@@ -152,6 +152,7 @@ export class FirstmateLane {
         row.facts?.kind === "terminal-step" ||
         row.facts?.kind === "panel-update-asked" ||
         row.facts?.kind === "move-space-asked" ||
+        row.facts?.kind === "idea-tree-piece" ||
         (row.facts?.kind === "captain-start" && row.facts.move === "start") ||
         (row.facts?.kind === "firstmate-task-handed" && row.facts.by === "captain"),
     );
