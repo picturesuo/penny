@@ -4,9 +4,11 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { thisDeviceSystem } from "../../src/core/platform";
+import { PUBLIC_RELEASE_NAMES } from "../../src/core/update/releaseSource";
 import {
   buildDownloadUrl,
   buildUpdateTarget,
+  type TapNames,
   UPDATE_CHANNEL_MARKER,
   type UpdateTarget,
   upgradeCommandFor,
@@ -85,13 +87,16 @@ async function startTap(): Promise<Tap> {
   };
 }
 
-function target(version: string): UpdateTarget {
-  return buildUpdateTarget({
-    version,
-    assetName: `Infinitary-${version}-universal.zip`,
-    sha256: "5".repeat(64),
-    sourceCommit: "7".repeat(40),
-  });
+function target(version: string, names?: TapNames): UpdateTarget {
+  return buildUpdateTarget(
+    {
+      version,
+      assetName: `Infinitary-${version}-universal.zip`,
+      sha256: "5".repeat(64),
+      sourceCommit: "7".repeat(40),
+    },
+    names,
+  );
 }
 
 function published(entries: Partial<Record<UpdateChannel, UpdateTarget>>): Reply {
@@ -341,7 +346,7 @@ test("Check for updates reads the targets file again within four hours, and says
 
 /** The builds file's entry for a version with a deb for this computer's chip. */
 function debBuild(version: string) {
-  const release = target(version);
+  const release = target(version, PUBLIC_RELEASE_NAMES);
   const chip = thisDeviceSystem("linux").chip ?? process.arch;
   return {
     version,
@@ -351,7 +356,11 @@ function debBuild(version: string) {
       linux: {
         [chip]: {
           deb: {
-            url: buildDownloadUrl(version, `infinitary-${version}-linux-amd64.deb`),
+            url: buildDownloadUrl(
+              version,
+              `infinitary-${version}-linux-amd64.deb`,
+              PUBLIC_RELEASE_NAMES,
+            ),
             sha256: "b".repeat(64),
           },
         },

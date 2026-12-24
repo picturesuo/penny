@@ -928,7 +928,7 @@ describe("a change told to rebuild while it waits, wired to the task record", ()
         taskId: LEGEND.id,
         head: LEGEND.head,
         on: practice,
-        branch: "refs/infinitary/practice/1a2b3c4d",
+        branch: "refs/penny/practice/1a2b3c4d",
         members: [
           { taskId: PARSER.id, head: PARSER.head },
           { taskId: EXPORT.id, head: EXPORT.head },
@@ -965,7 +965,7 @@ describe("a change told to rebuild while it waits, wired to the task record", ()
         head: LEGEND.head,
         reason: "it clashes with an approved change ahead of it in line",
         waiting: "line",
-        branch: "refs/infinitary/practice/1a2b3c4d",
+        branch: "refs/penny/practice/1a2b3c4d",
         on: practice,
         members: [
           { task: at.tasks.get(PARSER.id)?.key, title: PARSER.title },

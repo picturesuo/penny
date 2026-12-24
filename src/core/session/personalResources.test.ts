@@ -5,7 +5,6 @@ import { installClaudePlugin, pluginSettings } from "../../../tests/helpers/clau
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SKILL_TEXT } from "../axi/captainCommands";
 import { PLUGIN_SET_ROOT, readEnabledClaudePlugins } from "../claude/claudePlugins";
-import { INFINITARY_COMMAND } from "../integrations/commandWords";
 import { PERSONAL_FILE_BYTES, personalPluginSource, personalResources } from "./personalResources";
 
 function put(path: string, content: string) {
@@ -50,11 +49,13 @@ it("reads only the chosen local file and skill folders, honoring order, links, c
 });
 
 // The captain's answer on the review of INF-1894: "Keep the skill in your skills
-// folder, but never hand it to crewmates".
-it("never hands a crewmate the skill infinitary-axi setup writes, in either skills folder", () => {
+// folder, but never hand it to crewmates". PENN-42's fault 10 gave Penny's command its own name, so the
+// skill Infinitary writes for its own command stays out of a crewmate's skills too.
+it("never hands a crewmate the skill Penny's or Infinitary's own command writes, in either skills folder", () => {
   const home = scratchDir("infinitary-personal-command-skill-");
   for (const root of [".agents", ".claude"]) {
-    put(join(home, root, "skills", INFINITARY_COMMAND, "SKILL.md"), SKILL_TEXT);
+    put(join(home, root, "skills", "penny-axi", "SKILL.md"), SKILL_TEXT);
+    put(join(home, root, "skills", "infinitary-axi", "SKILL.md"), "Infinitary's own command.");
   }
   put(join(home, ".claude", "skills", "unique", "SKILL.md"), "unique body");
   expect(personalResources(home).skills.map((skill) => skill.name)).toEqual(["unique"]);

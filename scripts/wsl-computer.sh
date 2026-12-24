@@ -46,8 +46,9 @@ WORKER=worker
 # Where the evidence waits for `seal`: inside the distribution, never on the
 # Windows side.
 EVIDENCE="${INF_WSL_EVIDENCE:-/var/tmp/infinitary-wsl}"
-# The package's program, as the home's command for another computer starts it
-# (UBUNTU_PACKAGE_BIN, src/core/devices/ubuntuPackage.ts).
+# The package's program. The package this check installs still has Infinitary's
+# name, while the home's command starts Penny's (UBUNTU_PACKAGE_BIN,
+# src/core/devices/ubuntuPackage.ts).
 PROGRAM=/opt/infinitary/infinitary
 # A check's stand-in home: its own Node, pnpm and source, which the worker's
 # PATH never reaches, so the package meets only what apt installed.

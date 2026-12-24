@@ -113,7 +113,7 @@ it.each(formats)(
     const { project, copy } = await serviceCopy(root, 1, format);
     const trip = await repositoryTrip(project);
     const settings = {
-      "branch.inf/fix-title.infinitaryTask": "t1",
+      "branch.inf/fix-title.pennyTask": "t1",
       "branch.inf/fix-title.remote": "infinitary-inf/fix-title",
       "branch.inf/fix-title.merge": "refs/heads/inf/fix-title",
       "remote.infinitary-inf/fix-title.url": "https://example.com/acme/project.git",

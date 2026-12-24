@@ -128,7 +128,7 @@ extension PhoneJourney {
         app.typeKey("\n", modifierFlags: [])
         XCTAssertTrue(app.staticTexts["app-version"].waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(app.staticTexts["app-version"].label.hasPrefix("Version "), app.staticTexts["app-version"].label)
-        XCTAssertTrue(app.links["privacy-policy"].exists && app.links["app-store"].exists, app.debugDescription)
+        XCTAssertFalse(app.links["privacy-policy"].exists || app.links["app-store"].exists, app.debugDescription)
         try await settingsBack()
         // Back from About shows the This phone side it came from; Up from About rings Appearance, the row above
         // Secrets approvals when the computer offers them.

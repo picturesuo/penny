@@ -230,15 +230,14 @@ describe("what it prints", () => {
         );
   });
 
+  // PENN-44: Penny's phone app is in no store yet, so the words name none, Infinitary's least of all.
   it("prints a phone's words, its code, its link and how long it works", () => {
     const invite = link(true);
     const now = invite.expiresAt - PAIRING_LINK_TTL_MS;
-    const said = linkOutput({ for: "phone", json: false }, invite, now, null, phoneAppStores(null));
+    const said = linkOutput({ for: "phone", json: false }, invite, now);
     expect(said.code).toBe(0);
     expect(said.out.split("\n")).toEqual([
       ...LINK_SAY.phone,
-      // INF-7401's approved plan, piece 6: the phone's words name the live App Store listing.
-      "Get Infinitary for iPhone and iPad on the App Store. https://apps.apple.com/app/infinitary/id6838484382",
       "",
       ...terminalCode(phoneCodeModules(invite.link)),
       "",
@@ -253,26 +252,26 @@ describe("what it prints", () => {
   it("prints Google Play's line under the App Store's once Infinitary is listed there", () => {
     const invite = link(true);
     const now = invite.expiresAt - PAIRING_LINK_TTL_MS;
+    // INF-7401's approved plan, piece 6: the phone's words name the live App Store listing.
+    const appStore = "https://apps.apple.com/app/id1";
     const play = "https://play.google.com/store/apps/details?id=com.getinfinitary.app";
     const said = linkOutput(
       { for: "phone", json: false },
       invite,
       now,
       null,
-      phoneAppStores(play),
+      phoneAppStores(play, appStore),
     ).out.split("\n");
     expect(said.slice(LINK_SAY.phone.length, LINK_SAY.phone.length + 3)).toEqual([
-      "Get Infinitary for iPhone and iPad on the App Store. https://apps.apple.com/app/infinitary/id6838484382",
+      `Get Infinitary for iPhone and iPad on the App Store. ${appStore}`,
       `Get Infinitary for Android phones on Google Play. ${play}`,
       "",
     ]);
     expect(
-      linkOutput({ for: "phone", json: false }, invite, now, null, phoneAppStores(null))
+      linkOutput({ for: "phone", json: false }, invite, now, null, phoneAppStores(null, appStore))
         .out.split("\n")
         .filter((line) => line.startsWith("Get Infinitary")),
-    ).toEqual([
-      "Get Infinitary for iPhone and iPad on the App Store. https://apps.apple.com/app/infinitary/id6838484382",
-    ]);
+    ).toEqual([`Get Infinitary for iPhone and iPad on the App Store. ${appStore}`]);
   });
 
   it("prints a computer's words and link, or one JSON object for a script", () => {

@@ -39,7 +39,8 @@ export function phoneAppStores(
 export const DOCS_SITE = "https://docs.getinfinitary.com";
 /**
  * A help page and one of its sections in the person's language, read in Penny's own project. English keeps the bare
- * folder and every other language lives under its tag in lowercase. The section is the English heading's id.
+ * folder and every other language lives under its tag in lowercase. The section is the English heading's id, which
+ * GitHub finds on the English page only, so another language's page opens at its top.
  */
 export function docsPage(page: string, section: string, language: string): string {
   const segment = language === SOURCE_LANGUAGE ? "" : `${language.toLowerCase()}/`;

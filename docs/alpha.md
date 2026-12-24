@@ -998,7 +998,7 @@ Reuse neither waives an installed check nor establishes a new signed pass until 
 ## The alpha notice
 
 `packaging/alpha-notice.txt` remains the one home of the alpha notice and appears on every release's notes.
-Its Diagnostics disclosure and opt-out remain unchanged (`docs/sharing.md`).
+It says what a build sends and to whom, and changes with `docs/sharing.md`.
 A reviewed wording change reaches new releases; historical releases are never silently rewritten.
 
 ## Versions

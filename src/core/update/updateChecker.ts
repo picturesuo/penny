@@ -31,12 +31,7 @@ import {
   readLinuxInstallation,
 } from "./linuxInstall";
 import { createMacUpdateChecker, type MacUpdateDriver } from "./macUpdates";
-import {
-  type BuildDownload,
-  buildOfferFor,
-  parseBuilds,
-  WINDOWS_INSTALLER,
-} from "./releaseBuilds";
+import { type BuildDownload, buildOfferFor, parseBuilds, WINDOWS_INSTALLER } from "./releaseBuilds";
 import { PUBLIC_RELEASE_NAMES, publicBuildsUrl, releaseSource } from "./releaseSource";
 import { createRootUpdater, type RootUpdater } from "./rootUpdater";
 import { createSourceUpdateChecker } from "./sourceUpdates";
@@ -595,7 +590,8 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   async function openReleasePage(): Promise<void> {
     const status = await getStatus();
     await openExternal(
-      status.releaseUrl ?? releasesPageFor(status.channel, readsBuilds ? PUBLIC_RELEASE_NAMES : tapNow()),
+      status.releaseUrl ??
+        releasesPageFor(status.channel, readsBuilds ? PUBLIC_RELEASE_NAMES : tapNow()),
     );
   }
 

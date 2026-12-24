@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { readerFormatPage } from "./AllowanceReaderSheet";
 
 /**
- * The allowance reader sheet links the docs site's section on the JSON a
- * reader prints, in the person's language.
- * Each language's page must keep the section, or the link lands at the top
- * of the page: a translated heading names its id as `{#id}`, and an English
+ * The allowance reader sheet links the section on the JSON a reader prints,
+ * in the person's language, on the page Penny's own project keeps, since
+ * Penny has no docs site (PENN-44).
+ * Each language's page must keep the section: a translated heading names its id as `{#id}`, and an English
  * heading's id is its words in lowercase joined by hyphens.
  */
 
@@ -15,17 +15,17 @@ const LANGUAGES = ["en", "ar", "de", "es", "fr", "ja", "ko", "pt-BR", "zh-Hans",
 describe("the reader sheet's docs link", () => {
   it("names the page in the person's language", () => {
     expect(readerFormatPage("en")).toBe(
-      "https://docs.getinfinitary.com/subscriptions-and-quota/#claude-code-access-through-a-hub",
+      "https://github.com/picturesuo/penny/blob/main/docs-site/src/content/docs/subscriptions-and-quota.md#claude-code-access-through-a-hub",
     );
     expect(readerFormatPage("zh-Hans")).toBe(
-      "https://docs.getinfinitary.com/zh-hans/subscriptions-and-quota/#claude-code-access-through-a-hub",
+      "https://github.com/picturesuo/penny/blob/main/docs-site/src/content/docs/zh-hans/subscriptions-and-quota.md#claude-code-access-through-a-hub",
     );
   });
 
   it.each(LANGUAGES)("lands on a section the %s page has, which shows the JSON", (language) => {
     const address = new URL(readerFormatPage(language));
     const file = new URL(
-      `../../../../docs-site/src/content/docs${address.pathname.replace(/\/$/, "")}.md`,
+      `../../../../${address.pathname.replace("/picturesuo/penny/blob/main/", "")}`,
       import.meta.url,
     );
     const page = readFileSync(file, "utf8");

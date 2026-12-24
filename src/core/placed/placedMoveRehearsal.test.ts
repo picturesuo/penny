@@ -103,7 +103,7 @@ describe("a move's rehearsal on the computer a task moves to", () => {
   it("refuses a branch of the task's name there that belongs to another task, and moves nothing", async () => {
     const { branch, clone, ask, untouched } = await startedHere();
     await git(clone, ["branch", branch, "main"]);
-    await git(clone, ["config", `branch.${branch}.infinitaryTask`, "t-another"]);
+    await git(clone, ["config", `branch.${branch}.pennyTask`, "t-another"]);
     const theirs = await git(clone, ["rev-parse", `refs/heads/${branch}`]);
 
     const asked = await ask();
@@ -202,7 +202,7 @@ describe("a move's rehearsal on the computer a task moves to", () => {
     const theirTip = await commit(there, "fix: the header");
     const repoDir = home.tasks.get("t-other")?.repoDir ?? "";
     await git(repoDir, ["branch", branch, "main"]);
-    await git(repoDir, ["config", `branch.${branch}.infinitaryTask`, "t-another"]);
+    await git(repoDir, ["config", `branch.${branch}.pennyTask`, "t-another"]);
     const ours = await git(repoDir, ["rev-parse", `refs/heads/${branch}`]);
 
     const asked = await home.supervisor.moves.requestComputerMove(
@@ -296,7 +296,7 @@ describe("a move's rehearsal on the computer a task moves to", () => {
     const brought = await commit(there, "wip: a header draft");
     // That commit came home on the task's branch here; then the crewmate reset past it there.
     await git(repoDir, ["fetch", "--quiet", there, `${brought}:refs/heads/${branch}`]);
-    await git(repoDir, ["config", `branch.${branch}.infinitaryTask`, "t-other"]);
+    await git(repoDir, ["config", `branch.${branch}.pennyTask`, "t-other"]);
     await git(there, ["reset", "--quiet", "--hard", "HEAD~1"]);
     writeFileSync(join(there, "header.html"), "<header>fixed</header>\n");
     const head = await commit(there, "fix: the header");

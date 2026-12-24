@@ -279,7 +279,7 @@ describe("a start interrupted before a working copy write", () => {
     expect(next.cwd).toBe(target);
     expect(next.branch).toBe(branch);
     expect(await git(target, ["symbolic-ref", "--short", "HEAD"])).toBe(branch);
-    expect(await git(repo, ["config", "--get", `branch.${branch}.infinitaryTask`])).toBe(id);
+    expect(await git(repo, ["config", "--get", `branch.${branch}.pennyTask`])).toBe(id);
     expect(await git(target, ["rev-parse", "HEAD"])).toBe(await git(repo, ["rev-parse", "main"]));
     expect(await git(target, ["for-each-ref", "refs/worktree/"])).toBe("");
     if (pooled) {

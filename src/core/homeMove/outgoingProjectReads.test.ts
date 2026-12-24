@@ -159,8 +159,8 @@ function pushesOf(repo: string): Record<string, string[]> {
     }
   };
   const kept: Record<string, string[]> = {
-    "infinitary.contributionPush": read("infinitary.contributionPush"),
-    "infinitary.contributionPushPrevious": read("infinitary.contributionPushPrevious"),
+    "penny.contributionPush": read("penny.contributionPush"),
+    "penny.contributionPushPrevious": read("penny.contributionPushPrevious"),
   };
   for (const name of run(repo, "remote").split("\n").filter(Boolean))
     kept[`remote.${name}.pushurl`] = read(`remote.${name}.pushurl`);

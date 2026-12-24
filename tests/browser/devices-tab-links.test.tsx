@@ -2,7 +2,7 @@ import { deviceJoinedLine } from "@shared/deviceJoined";
 import { COMPUTER } from "@shared/deviceNames";
 import type { DeviceInvite, DeviceInviteRequest } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { PANEL_WORDS, WAYS_WORDS } from "../../src/renderer/src/settings/devicesWords";
 import { fakeBridge } from "./bridge";
@@ -29,7 +29,17 @@ import { openSize, openWindow } from "./window";
  * it, and reads as expired once its thirty minutes pass. Guardrail for
  * restructuring the tab (INF-2625's plan, the devices piece): the panel's
  * store and the container's link actions are reached by no unit test.
+ * The phone's sections run as with a listed app, which Penny does not have
+ * yet; devices-tab-phone-link.test.tsx draws the panel without one.
  */
+
+vi.mock("@shared/sitePages", async (original) => {
+  const pages = await original<typeof import("@shared/sitePages")>();
+  return {
+    ...pages,
+    phoneAppStores: () => pages.phoneAppStores(null, "https://apps.apple.com/app/id1"),
+  };
+});
 
 /** A link the home makes, in the shape `PAIRING_LINK_PREFIX` opens. */
 const linkOf = (n: number) =>

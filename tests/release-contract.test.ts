@@ -508,7 +508,9 @@ describe("electron-builder configuration", () => {
     // the build's copy of the source cannot make one there (INF-1238).
     const launcher = readFileSync(join(root, "resources/axi-bin/infinitary-axi"));
     for (const name of [
-      // INF-1894's command, which the person runs from any shell of theirs.
+      // INF-1894's command, which the person runs from any shell of theirs, under Penny's own name.
+      "penny-axi",
+      // Kept so a crew shell that runs it reaches this app, which refuses it, and never Infinitary's.
       "infinitary-axi",
       "infinitary-browser-axi",
       "infinitary-integrations-axi",
@@ -537,7 +539,7 @@ describe("electron-builder configuration", () => {
       expect(readFileSync(path).equals(launcher), name).toBe(true);
     }
     // INF-9314 part 2: Windows PowerShell launchers beside every crew task command,
-    // never beside the captain's own infinitary-axi or infinitary-inbox-axi.
+    // never beside the captain's own penny-axi, or its older names.
     const winLaunch = join(root, "resources/axi-bin/infinitary-win-launch");
     expect(lstatSync(winLaunch).isFile(), "infinitary-win-launch").toBe(true);
     expect(statSync(winLaunch).mode & 0o111, "infinitary-win-launch").toBe(0o111);
@@ -561,6 +563,7 @@ describe("electron-builder configuration", () => {
       expect(lstatSync(cmdPath).isFile(), `${name}.cmd`).toBe(true);
       expect(readFileSync(cmdPath).equals(cmdLauncher), `${name}.cmd`).toBe(true);
     }
+    expect(existsSync(join(root, "resources/axi-bin/penny-axi.cmd"))).toBe(false);
     expect(existsSync(join(root, "resources/axi-bin/infinitary-axi.cmd"))).toBe(false);
     expect(existsSync(join(root, "resources/axi-bin/infinitary-inbox-axi.cmd"))).toBe(false);
   });
@@ -1383,38 +1386,22 @@ describe("the alpha (roadmap 1.2)", () => {
       // Folded for the terminal, but the same words in the same order.
       expect((first ?? "").replace(/\s+/g, " ").trim()).toBe(notice.replace(/\s+/g, " "));
       expect(channel.join(" ")).toMatch(/This is the (stable|alpha) channel/);
-      // Approved company-operator wording: people reading either cask see
-      // the company, not its founder, and the product's feedback channel.
-      const disclosure = (first ?? "").replace(/\s+/g, " ").trim();
-      expect(disclosure).toContain("so Infinitary Labs, Inc. can see");
-      expect(disclosure).toMatch(
-        /Feedback is welcome on Discord: https:\/\/discord\.gg\/Wsy2NpnZDu$/,
-      );
     }
-    expect(notice).toMatch(/^Infinitary is in alpha: a pre-release build/);
-    expect(notice).toContain(
-      "The public home for Infinitary’s source code and releases is https://github.com/infinitary-labs/infinitary-apps.",
-    );
-    expect(notice).toContain("https://getinfinitary.com/privacy");
+    // Penny's notice names who really gets what a build sends (docs/sharing.md):
+    // GitHub sees the update check's mark, and diagnostics and reports go nowhere.
+    expect(notice).toMatch(/^Penny for your thoughts is in alpha: a pre-release build/);
     expect(notice).toContain("no warranty");
-    // Diagnostics is disclosed - the events, the install ID and its reset -
-    // with its opt-out (docs/sharing.md).
     expect(notice).toContain(
-      "the app opening, a first mate turn finishing or failing, a card being shared as a link, and how far first-time setup has come",
-    );
-    // A paired phone's events go through its computer (INF-2631, the captain:
-    // "update the notice, Settings summary, alpha notice and draft terms").
-    expect(notice).toContain(
-      "from an iPhone, iPad or Android phone paired to it, the phone app opening, being set up, sending a message and answering a card",
+      "It has nowhere to send diagnostics or a phone's reports, so none leave your computer.",
     );
     expect(notice).toContain(
-      "a random install ID that is tied to nothing about you and resets whenever Diagnostics is turned off and back on",
+      "asks GitHub, which hosts Penny’s updates, and tells it on that check whether it already checked that day and that month, with no ID",
     );
-    expect(notice).toContain("never anything you typed");
-    expect(notice).toContain("the Diagnostics switch in Settings turns it off");
     expect(notice).toContain("MIT-licensed builds include their license in the app bundle.");
-    // The rendered disclosure above keeps the feedback invite at the end,
-    // with no trailing punctuation riding into the link.
+    // The source address ends the notice, with no trailing punctuation riding
+    // into the link, and no page of Infinitary's is linked.
+    expect(notice.match(/https:\S+/g)).toEqual(["https://github.com/picturesuo/penny"]);
+    expect(notice).toMatch(/https:\/\/github\.com\/picturesuo\/penny$/);
   });
 
   // `brew --repository` answers before Homebrew reads or writes anything of

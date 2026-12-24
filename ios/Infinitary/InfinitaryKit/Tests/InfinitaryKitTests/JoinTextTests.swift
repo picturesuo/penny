@@ -23,8 +23,8 @@ struct JoinTextTests {
         }
     }
 
-    @Test func theCodeGetTheAppShowsIsTheAppsDownloadNotADamagedLink() {
-        #expect(JoinText("https://apps.apple.com/app/infinitary/id6838484382") == .download)
+    @Test func theDownloadsPageIsTheAppsDownloadNotADamagedLink() {
+        #expect(JoinText("https://github.com/picturesuo/penny") == .download)
     }
 
     /// Formal verification, property test: every text JoinLink accepts reaches it, so the scanner and Paste its link

@@ -225,7 +225,7 @@ describe("a task that merges locally, rebuilt on a new branch (#1119)", () => {
       { branch: own, head: lab.oldHead, at: expect.any(Number) },
     ]);
     expect(git(dir, "rev-parse", own)).toBe(lab.oldHead);
-    expect(git(dir, "config", "--get", `branch.${NEW}.infinitaryTask`)).toBe(taskId);
+    expect(git(dir, "config", "--get", `branch.${NEW}.pennyTask`)).toBe(taskId);
     expect(await lab.spec.onCheckChange?.()).not.toContain(NEW);
 
     // Its story is prepared on the new branch, and its merge card shows.
@@ -261,7 +261,7 @@ describe("a task that merges locally, rebuilt on a new branch (#1119)", () => {
 
     expect(answer).toBe(REBUILD_WORDS.workGoesInto("main"));
     expect(at.tasks.get(taskId)?.branch).toBe(own);
-    expect(git(dir, "config", "--get", `branch.${own}.infinitaryTask`)).toBe(taskId);
+    expect(git(dir, "config", "--get", `branch.${own}.pennyTask`)).toBe(taskId);
     expect(lab.forgeAsks).toEqual([]);
   });
 

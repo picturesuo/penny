@@ -83,7 +83,7 @@ async function project(): Promise<string> {
 }
 
 const markOf = (repo: string, branch: string) =>
-  git(repo, ["config", "--get", `branch.${branch}.infinitaryTask`]).catch(() => "");
+  git(repo, ["config", "--get", `branch.${branch}.pennyTask`]).catch(() => "");
 
 /** What a reuse and a refusal must both leave as they were: the copy's branch, commit and files. */
 const copyState = (cwd: string) =>
@@ -125,7 +125,7 @@ describe("a start takes an unmarked branch as its task's only when a quit left i
           // The branch is this project's in every case, so only whose checkout the copy is differs.
           if (c.project === "another") await git(repo, ["branch", branch, "main"]);
           if (c.claimed === "mark")
-            await git(repo, ["config", `branch.${branch}.infinitaryTask`, OTHER_TASK]);
+            await git(repo, ["config", `branch.${branch}.pennyTask`, OTHER_TASK]);
           // Another task's record, as the start reads every saved branch of the project's other tasks.
           const savedByAnother = (name: string) => c.claimed === "saved name" && name === branch;
           writeFileSync(join(cwd, "notes.txt"), "kept\n");

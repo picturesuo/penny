@@ -16,7 +16,7 @@ import { starterFor } from "./starters";
  *
  * The first start has no account and reads the list from a stand-in feed
  * on this computer, which moves Grok's medium starter to high. The second
- * start has no feed at all - the list is asked of an unused port - and a
+ * start has no feed at all - its address no longer answers - and a
  * Grok key signed in since: the model starts at the served level from the
  * saved answer, offline. Grok's catalog is Pi's bundled one (PI_OFFLINE).
  */
@@ -97,7 +97,11 @@ test("a served starter list places a newly signed-in model at its served level, 
 
   // Part 2: a Grok key signed in, no feed, and the board shows the served level.
   seedGrokKey(userDataDir);
-  const second = await launchApp({ userDataDir });
+  // The kept answer counts only while the app asks the same address, now one nothing answers.
+  const second = await launchApp({
+    userDataDir,
+    env: { INFINITARY_STARTERS_URL: feed.url },
+  });
   try {
     const { page } = second;
     await page.getByRole("button", { name: "Settings" }).click();

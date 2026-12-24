@@ -3,9 +3,9 @@
 Roadmap 1.4.
 Diagnostics was turned on by default by the captain's decision of 2026-09-22 ("on from the first cask ... opt-out, disclosed in the notice") and, the same day, widened from one anonymous daily count to the event set below with a random install ID (captain: "i need accurate accounting for user funnel and retention").
 This page is the one home for what may leave this machine for us, and the code that keeps the promise.
-[Infinitary’s privacy policy](https://getinfinitary.com/privacy/) is the published policy for Diagnostics and phone notifications.
-Settings → General → Sharing on the computer and Settings → This phone → About on the phone link it (`PRIVACY_POLICY_PAGE` in `src/shared/sitePages.ts`); the policy is published in English only.
-It does not cover Contribution, which stays hidden and off until approved terms are published.
+Penny has no privacy policy of its own yet, and [Infinitary’s](https://getinfinitary.com/privacy/) does not cover Penny, so nothing in Penny links one (`PRIVACY_POLICY_PAGE` in `src/shared/sitePages.ts`).
+Once there is a page, Settings → General → Sharing on the computer and Settings → This phone → About on the phone link it.
+Contribution stays hidden and off until approved terms are published.
 Until then this page and the alpha notice (`packaging/alpha-notice.txt`) are what describe the build.
 
 ## The promise, in code
@@ -14,7 +14,7 @@ Two switches on Settings → General → Sharing are the only switches that send
 
 | Switch | Default | What leaves | Where it goes today |
 | --- | --- | --- | --- |
-| Diagnostics | **On** - the switch is the opt-out | The allowlisted events below, each with the app version and a random install ID, and nothing else | The endpoint Infinitary Labs, Inc. operates, whose ids a release build carries; a source or dev build has none and sends nowhere |
+| Diagnostics | **On** - the switch is the opt-out | The allowlisted events below, each with the app version and a random install ID, and nothing else | Nowhere: Penny’s builds name no endpoint, and no build falls back to Infinitary Labs’ (`resolveTelemetryConfig`) |
 | Contribution | Off | Redacted records of the first mate's own decisions: the R2 `decided` task events, in the shapes the corpus export packages, run through the same redaction | Nowhere yet. The switch is absent from every build until the terms are published (`DATA_TERMS.published`), and there is no sender - the seam is `contributionSender` on the service |
 
 Whatever the switches say, the update check an installed copy already makes carries a yes/no active mark ("The update check's active mark" below), and the section says so in a line under them.
@@ -67,7 +67,7 @@ Days and months are Pacific, the stats page's own day, so a copy counts at most 
   So does a journey's emulated installed build (`launchApp`'s `packaged` launch in `tests/e2e/launch.ts`, through `tests/helpers/activeMark.ts`), which reads the real builds file as a Linux copy on any computer.
 - `src/core/update/activeMark.test.ts`, `src/core/update/updateChecker.test.ts` and `src/main/host/macUpdateFeed.test.ts` hold the days, the months, the read it rides and the reads it never rides.
 
-Settings → General → Sharing says it in a line under the switches, and the alpha notice and the privacy policy say it too.
+Settings → General → Sharing says it in a line under the switches, and the alpha notice says it too.
 
 ### The events
 
@@ -190,7 +190,7 @@ The address a request comes from is the endpoint's configuration to drop, not th
    If that re-read fails too, the notice says so and offers another attempt here; it never presents the last confirmed state as newly verified.
    A successful retry dismisses the notice, and saved sharing pushes still update whether it is owed.
    Opening the payload viewer in Settings stamps it too.
-   The cask's caveats and every public release's notes carry the same disclosure before the first launch (`packaging/alpha-notice.txt`).
+   The cask's caveats and every public release's notes say what a build sends and to whom before the first launch (`packaging/alpha-notice.txt`).
 2. **Only what was shown, in order, until accepted.**
    `record` puts an event on the row's `pending` list; one send is on the wire at a time, and an event leaves the list only once the endpoint accepted it.
    A refusal (offline, the endpoint down) stops the run until the next event or the hourly retry (`DIAGNOSTICS_RETRY_MS`), across relaunches.

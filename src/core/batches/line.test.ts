@@ -1083,7 +1083,7 @@ describe("a change rebuilt while it waits", () => {
   // read as built on that version.
   const reason = LEFT_OUT_WORDS.aheadInLine(PARSER.title);
   const PRACTICE = "8".repeat(40);
-  const BRANCH = "refs/infinitary/practice/1a2b3c4d";
+  const BRANCH = "refs/penny/practice/1a2b3c4d";
   const members = [
     { taskId: PARSER.taskId, head: PARSER.head },
     { taskId: EXPORT.taskId, head: EXPORT.head },
@@ -1209,7 +1209,7 @@ describe("a change rebuilt while it waits", () => {
     const again = toldPractice(
       first,
       LEGEND,
-      { on: NEWER, branch: "refs/infinitary/practice/5e6f7a8b", members: members.slice(0, 1) },
+      { on: NEWER, branch: "refs/penny/practice/5e6f7a8b", members: members.slice(0, 1) },
       7_000,
     ).record;
     expect(builtOnBatch(again, LEGEND.taskId, PRACTICE)).toEqual({ head: PRACTICE, members });

@@ -1058,7 +1058,7 @@ describe("a practice combine of the changes waiting in line", () => {
     write(
       at.bare,
       "hooks/pre-receive",
-      '#!/bin/sh\nwhile read old new ref; do case "$ref" in refs/infinitary/*) echo "refs/infinitary is not accepted" >&2; exit 1;; esac; done\n',
+      '#!/bin/sh\nwhile read old new ref; do case "$ref" in refs/penny/*) echo "refs/penny is not accepted" >&2; exit 1;; esac; done\n',
     );
     chmodSync(hook, 0o755);
     const first = report(at, "task-first", "'date', 'total', 'tax'", 1_000);

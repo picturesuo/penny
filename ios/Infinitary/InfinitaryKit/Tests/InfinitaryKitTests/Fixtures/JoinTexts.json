@@ -1,5 +1,5 @@
 {
-  "about": "What a scanned code or pasted text is (docs/ios.md, \"Joining and trust\"; docs/android.md, \"Joining\"). Both kits' JoinText tests read this list, so both phones sort every text alike. Each text is one a person can meet: the desktop's own join link (home.json's), the codes Get the app and the downloads page show, and codes that join nothing.",
+  "about": "What a scanned code or pasted text is (docs/ios.md, \"Joining and trust\"; docs/android.md, \"Joining\"). Both kits' JoinText tests read this list, so both phones sort every text alike. Each text is one a person can meet: the desktop's own join link (home.json's), the page that says how to get the app, and codes that join nothing.",
   "texts": [
     {
       "text": "infinitary://join?as=mac&at=test-mac.local%3A47623&key=NVs213TzQW_dKdOOVW039h9Nu4bsdjR7LHCWjwZ3HrY&code=s_TBKlR3oVPw8KwRbm2AJVlPhSiVq1dnoY1C9hv1x7k&also=192.168.1.20%3A47623%2C%5Bfd00%3A%3A20%5D%3A47623",
@@ -28,21 +28,21 @@
     },
     {
       "text": "https://apps.apple.com/app/infinitary/id6838484382",
-      "read": "download",
-      "is": "the code Get the app shows"
+      "read": "other",
+      "is": "Infinitary's own App Store page, which gets another app than Penny"
     },
     {
-      "text": "https://getinfinitary.com/downloads/",
+      "text": "https://github.com/picturesuo/penny",
       "read": "download",
-      "is": "the downloads page"
+      "is": "the page that says how to get Penny"
     },
     {
-      "text": "https://getinfinitary.com/downloads",
+      "text": "https://github.com/picturesuo/penny/",
       "read": "download",
-      "is": "the downloads page without its last slash"
+      "is": "the same page with a last slash"
     },
     {
-      "text": "https://getinfinitary.com/",
+      "text": "https://github.com/",
       "read": "other",
       "is": "the site's front page"
     },

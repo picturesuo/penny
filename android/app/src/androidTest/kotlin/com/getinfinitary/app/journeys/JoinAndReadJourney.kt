@@ -89,7 +89,6 @@ class JoinAndReadJourney : Journey() {
         tap(By.res("settings-back"))
         settingsReveal(By.res("settings-about"), "Back shows the This phone side").tapWhenStill()
         settingsReveal(By.res("settings-version"), "About holds the version")
-        settingsReveal(By.res("privacy-policy"), "About holds the privacy policy")
         tap(By.res("settings-back"))
         back()
         assertTrue("Settings closes", waitForGone(By.res("settings-sheet")))
