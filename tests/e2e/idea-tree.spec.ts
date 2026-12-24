@@ -318,10 +318,22 @@ async function picture(page: Page, name: string): Promise<void> {
   if (evidence) await regionShot(shownEntry(page), join(evidence, `idea-tree-${name}.png`));
 }
 
+/** Waits until the card's rows, or its idea field while the tree is empty, hold the keyboard. */
+const untilTreeHoldsKeys = (page: Page) =>
+  expect
+    .poll(() => tree(page).evaluate((root) => root.contains(root.ownerDocument.activeElement)))
+    .toBe(true);
+
 async function openTree(launched: LaunchedApp): Promise<void> {
   await resizeWindow(launched.app, launched.page, WINDOW);
   await runFromSearch(launched.app, launched.page, OPEN_IDEA_TREE);
   await expect(treeCard(launched.page)).toBeVisible();
+  // Playwright's first key once a card's page holds the focus takes the focus back to the window for a
+  // moment, and on Linux the key can then miss the rows. A person's window has its focus already, so a
+  // Shift, which the tree has no use for, takes that turn.
+  await untilTreeHoldsKeys(launched.page);
+  await launched.page.keyboard.press("Shift");
+  await untilTreeHoldsKeys(launched.page);
 }
 
 test("told what the captain is building, the first mate fills the open idea tree, and a merge it records as a choice is refused", async () => {
