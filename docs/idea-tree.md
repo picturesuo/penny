@@ -27,6 +27,8 @@ The levels run top down: World, Secret, Who, Need, Part and Piece.
 A row's own rows take the next level down, and a Piece breaks into Pieces.
 A tree has one World row.
 A Need names its owner and its source; one with no source reads "why: missing" until the first mate finds the reason.
+The source says where the need was said and then why, in that person's own words: `Dec 9 call: any longer and nobody will do it`.
+A title holds 120 characters, an option 80, an owner 40 and a source 120 (`panel/model.ts`).
 
 The 3 px bar at a row's start, the row at the top of the view included, says who stands behind it, in three tokens every frame's stylesheet carries (`src/renderer/src/design/review.css`):
 
@@ -55,8 +57,9 @@ From the top it shows:
 5. The add-back meter of the focused branch: rows added back over rows cut.
    Under 10% it turns ember and says to cut more; it never blocks anything.
 6. The rows under the focused row, one line each.
-7. The selected row's options, up to five.
-8. One field to type an idea.
+7. The selected row's whole owner and source, wrapped, where its own line cuts them to fit; a cut row shows them too, and a need with no source says "why: missing".
+8. The selected row's options, up to five; a cut row shows none.
+9. One field to type an idea.
 
 An empty tree shows the field alone, and the first idea typed becomes the World row.
 
@@ -112,7 +115,7 @@ The first mate reaches the tree through one tool, `idea_tree`, with five actions
 
 `choice` takes the kind of thing chosen and refuses a merge, a payment, a sign-in and a public post, in words that say what does pass (`recordChoice`).
 What `set` changes and what `choice` records go in one open `fields` object: the guide spells it and the tool alone checks it, so the first mate's fixed prompt, sent with every request, carries none of it (`docs/orchestrator-contract.md`, "The fixed-context budget").
-A refusal names the line, the row or the field and what fits, so the first mate can correct the call.
+A refusal names the line, the row or the field and what fits, with the limit a long one broke, so the first mate can correct the call.
 While the runbook is off the tool answers that it is off and writes nothing.
 
 ## The outline
@@ -137,7 +140,7 @@ Two spaces and a bracket give the owner and the source, `[owner · source]`, or 
 ## What the first mate is told
 
 The runbook's guide (`guide.md`) is served as one index line and read whole when the captain explains what they are building or a report names a choice made alone.
-It says what each `idea_tree` action takes, how to break an idea down, to find the real reason for a need before asking, to write options, the order of the five steps, to propose more cuts under 10%, and how to record and undo choices.
+It says what each `idea_tree` action takes, how to break an idea down, how long each part may be, to find the real reason for a need before asking and keep it in the person's own words, to write options, the order of the five steps, to propose more cuts under 10%, and how to record and undo choices.
 The crew's section (`crew.md`) asks each crewmate, whatever its work or project, to name the choices it made alone in its report.
 It says a merge, a payment, a sign-in and a public post are never such choices: each keeps the card and the consent it has.
 What a model does with that guidance is its own judgment; the code holds only the typed rules above.

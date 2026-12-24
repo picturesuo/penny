@@ -2,6 +2,7 @@ import {
   childLevel,
   LEVELS,
   type Level,
+  NAME_MAX,
   type Row,
   SOURCE_MAX,
   TITLE_MAX,
@@ -46,6 +47,17 @@ export function levelName(level: Level): string {
 
 function levelOf(name: string): Level {
   return LEVELS.find((level) => LEVEL_NAMES[level] === name) as Level;
+}
+
+/** What is wrong with an owner or a source past its limit, naming that limit. */
+export function tooLong(owner = "", source = ""): string | null {
+  if (owner.length > NAME_MAX) {
+    return `owner is ${owner.length} characters: keep it to ${NAME_MAX}.`;
+  }
+  if (source.length > SOURCE_MAX) {
+    return `source is ${source.length} characters: keep it to ${SOURCE_MAX}.`;
+  }
+  return null;
 }
 
 /**
@@ -99,11 +111,8 @@ export function parseOutline(source: string, parentLevel: Level | null): Outline
     const hasOwner = rest.length > 0;
     const owner = hasOwner ? first.trim() : undefined;
     const from = (hasOwner ? rest.join(" ·") : first).trim();
-    if ((owner?.length ?? 0) > SOURCE_MAX || from.length > SOURCE_MAX) {
-      return {
-        error: `${at} has an owner or source longer than ${SOURCE_MAX} characters: name it shortly.`,
-      };
-    }
+    const long = tooLong(owner, from);
+    if (long) return { error: `${at}'s ${long}` };
     rows.push({
       depth,
       level,

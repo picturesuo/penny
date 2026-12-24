@@ -25,7 +25,10 @@ export const OPTIONS_MAX = 5;
 export const TITLE_MAX = 120;
 /** A typed idea is one line of the card, so it is cut shorter than a written row. */
 export const TYPED_TITLE_MAX = 80;
-export const SOURCE_MAX = 40;
+/** An owner, or the task that made a choice. */
+export const NAME_MAX = 40;
+/** Where a row came from and the reason given there, in the person's own words. */
+export const SOURCE_MAX = 120;
 export const WHY_MAX = 240;
 
 export const TOP_KEY = "top";
@@ -105,7 +108,7 @@ export function rowOf(id: string, value: unknown): Row | null {
   const title = text(value.title, TITLE_MAX);
   if (!level || !title) return null;
   const parent = typeof value.parent === "string" ? value.parent : null;
-  const owner = text(value.owner, SOURCE_MAX);
+  const owner = text(value.owner, NAME_MAX);
   const source = text(value.source, SOURCE_MAX);
   const before = oneOf(["reviewed", "unreviewed", "changed"] as const, value.before);
   const cut = oneOf(["cut", "back"] as const, value.cut);
@@ -149,7 +152,7 @@ export function choiceOf(id: string, value: unknown): Choice | null {
   const undo = oneOf(UNDO, value.undo);
   const reach = oneOf(REACH, value.reach);
   if (typeof value.row !== "string" || !what || !undo || !reach) return null;
-  const task = text(value.task, SOURCE_MAX);
+  const task = text(value.task, NAME_MAX);
   const state = oneOf(["kept", "reversed"] as const, value.state);
   return {
     id,

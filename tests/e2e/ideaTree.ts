@@ -109,9 +109,14 @@ export function options(page: Page): Locator {
   return tree(page).locator("[data-penny-option]");
 }
 
-/** The strip under the rows: the selected row's options, or the button that asks for them. */
+/** The strip under the rows: the selected row's reason, then its options or the button that asks for them. */
 export function optionStrip(page: Page): Locator {
   return tree(page).locator("[data-penny-options]");
+}
+
+/** The selected row's whole owner and source, on the strip's first line. */
+export function reasonLine(page: Page): Locator {
+  return optionStrip(page).locator("[data-penny-reason]");
 }
 
 export function askForOptions(page: Page): Locator {

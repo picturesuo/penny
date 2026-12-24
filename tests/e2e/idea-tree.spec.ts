@@ -35,6 +35,7 @@ import {
   optionStrip,
   options,
   pressIn,
+  reasonLine,
   reverseButton,
   reviewBar,
   row,
@@ -395,6 +396,20 @@ test("a row is one line that says its level, its title, where it came from and w
       await pressKey(crumbs(page).nth(2), "Enter");
       await expect(focusHead(page)).toContainText(PLANNER.who);
       await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.week);
+    });
+
+    // STRATEGY.md, "The idea tree": every requirement keeps a named owner and a sourced reason.
+    await test.step("the selected row's whole reason reads above its options, cut or not, and a need without one says so", async () => {
+      const whole = `${WEEK_REASON.owner} · ${WEEK_REASON.source}`;
+      await expect(reasonLine(page)).toHaveText(whole);
+      await expect(askForOptions(page)).toHaveCount(1);
+      await picture(page, "whole-reason");
+      await key(page, "d");
+      await expect(row(page, PLANNER.week)).toHaveAttribute("data-cut", "");
+      await expect(reasonLine(page)).toHaveText(whole);
+      await expect(askForOptions(page)).toHaveCount(0);
+      await pressIn(row(page, PLANNER.tablet));
+      await expect(reasonLine(page)).toHaveText(m.pennyPanelWhyMissing());
     });
   } finally {
     await launched.close();

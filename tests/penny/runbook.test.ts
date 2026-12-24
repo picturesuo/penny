@@ -1,7 +1,14 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CHOICE_KINDS, IDEA_TREE_RUNBOOK } from "../../penny/tree/ideaTree";
-import { REACH, UNDO } from "../../resources/runbooks/penny-tree/panel/model";
+import {
+  NAME_MAX,
+  REACH,
+  SOURCE_MAX,
+  TITLE_MAX,
+  TYPED_TITLE_MAX,
+  UNDO,
+} from "../../resources/runbooks/penny-tree/panel/model";
 import { Runbooks } from "../../src/core/runbooks/runbooks";
 import { openInMemoryDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
@@ -66,6 +73,7 @@ describe("the Idea tree runbook", () => {
       "set edits one row, named by row; fields holds what changes: title, owner, source, options (a list) or cut (cut, or back to add it back).",
       `fields holds what, why, undo (${oneOf(UNDO)}), reach (${oneOf(REACH)}), kind (${oneOf(CHOICE_KINDS)}) and task, the task that made it.`,
       "undone marks a reversed choice undone; choice is its id.",
+      `A title holds ${TITLE_MAX} characters, an option ${TYPED_TITLE_MAX}, an owner ${NAME_MAX} and a source ${SOURCE_MAX}.`,
     ]) {
       expect(guide).toContain(rule);
     }

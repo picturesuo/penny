@@ -49,8 +49,9 @@ import { type Saved, useSaved, type Write } from "../saved";
  * The idea tree's card (docs/idea-tree.md, "The card"): the whole front end.
  * One line a row, the branch the captain focused on at the top, the five
  * steps and the add-back meter of that branch above its rows, the selected
- * row's five options under them and one field to type an idea. A choice the
- * crew made alone hangs on its row as a numbered badge and opens under it.
+ * row's whole reason and five options under them and one field to type an
+ * idea. A choice the crew made alone hangs on its row as a numbered badge and
+ * opens under it.
  *
  * Every press writes only the tree's own rows and choices. Keep and Reverse
  * answer nothing else: a merge, a payment, a sign-in or a public post is
@@ -113,8 +114,15 @@ function provenance(row: Row): { text: string; missing: boolean } | null {
   if (whyMissing(row)) return { text: m.pennyPanelWhyMissing(), missing: true };
   if (row.mark === "picked") return { text: m.pennyPanelYouPicked(), missing: false };
   if (row.mark === "said") return { text: m.pennyPanelYouSaid(), missing: false };
-  const text = [row.owner, row.source].filter(Boolean).join(" · ");
+  const text = wholeReason(row)?.from;
   return text ? { text, missing: false } : null;
+}
+
+/** All a row says of where it came from: its row cuts this to fit, the selected row's line never does. */
+function wholeReason(row: Row): { from: string; missing: boolean } | null {
+  const from = [row.owner, row.source].filter(Boolean).join(" · ");
+  const missing = whyMissing(row);
+  return from || missing ? { from, missing } : null;
 }
 
 const SAY_ID = "fm-penny-tree-say";
@@ -515,6 +523,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   const meter = focusRow ? meterOf(tree, focusRow.id) : null;
   const crumbs = focusRow?.parent ? pathTo(tree, focusRow.id) : [];
   const options = selRow && selRow.cut !== "cut" ? (selRow.options ?? []) : [];
+  const reason = selRow ? wholeReason(selRow) : null;
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: the card's keys are heard from wherever its focus is
@@ -683,9 +692,16 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
               );
             })}
           </div>
-          {selRow && selRow.cut !== "cut" ? (
+          {selRow && (reason || selRow.cut !== "cut") ? (
             <div className="fm-penny-tree-options" data-penny-options="">
-              {options.length > 0 ? (
+              {reason ? (
+                <div className="fm-penny-tree-reason" data-penny-reason="">
+                  {reason.from}
+                  {reason.from && reason.missing ? " · " : null}
+                  {reason.missing ? <span>{m.pennyPanelWhyMissing()}</span> : null}
+                </div>
+              ) : null}
+              {selRow.cut === "cut" ? null : options.length > 0 ? (
                 options.map((option, index) => (
                   <button
                     type="button"

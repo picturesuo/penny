@@ -164,6 +164,48 @@ describe("the first mate's writes to the idea tree", () => {
     });
   });
 
+  // The four sources and the outline a real model wrote that a 40-character limit refused, which
+  // made it save reasons such as "Dec 9 call: longer and nobody will" (docs/idea-tree.md, "The tree").
+  it("keeps a reason in the person's own words", () => {
+    const { slice, newId } = tree();
+    const need = byTitle(slice, "Nothing merges without a yes");
+    for (const source of [
+      "phone call of Dec 9: it's the only device in the room",
+      "phone call of Dec 9: any longer and nobody will do it",
+      "message of Dec 23: today nobody knows until they're in line",
+      "Dec 23 message: own idea from a grocery store job; nobody at the pantry asked for it",
+    ]) {
+      expect(setRow(slice, need.id, { source }).ok).toBe(true);
+      expect(byTitle(slice, need.title).source).toBe(source);
+    }
+    const line =
+      "Need: Counting keeps working with no connection  [Marcus, Elm Street volunteer · Dec 22 call: no signal in the church basement on Saturdays]";
+    expect(
+      addRows(slice, byTitle(slice, "Solo builders with a half-built product").id, line, newId).ok,
+    ).toBe(true);
+    expect(readTree(slice).text).toContain(`${line}  #r9`);
+  });
+
+  // docs/idea-tree.md, "What the first mate writes": a refusal names the limit a long part broke.
+  it("refuses an owner past 40 characters and a source past 120, naming the limit", () => {
+    const { slice, newId } = tree();
+    const need = byTitle(slice, "Nothing merges without a yes").id;
+    const who = byTitle(slice, "Solo builders with a half-built product").id;
+    const owner = "o".repeat(41);
+    const source = "s".repeat(121);
+    expect(setRow(slice, need, { owner }).text).toBe("That owner is 41 characters: keep it to 40.");
+    expect(setRow(slice, need, { source }).text).toBe(
+      "That source is 121 characters: keep it to 120.",
+    );
+    expect(addRows(slice, who, `Need: One  [${owner} · call]`, newId).text).toBe(
+      "Line 1's owner is 41 characters: keep it to 40.",
+    );
+    expect(addRows(slice, who, `Need: One  [you · ${source}]`, newId).text).toBe(
+      "Line 1's source is 121 characters: keep it to 120.",
+    );
+    expect(rowsOf(slice)).toHaveLength(8);
+  });
+
   // STRATEGY.md, "The idea tree": each requirement keeps a named owner and a sourced reason.
   it("reads the tree back as an outline that marks a need with no reason", () => {
     const { slice } = tree();
