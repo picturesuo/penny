@@ -9,7 +9,7 @@ import {
 import { uptime } from "node:os";
 import { join } from "node:path";
 import { workLabelOf } from "@shared/codeNames";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { withInfinitaryOlderFolders } from "../../../tests/helpers/infinitaryOlderFolders";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { createKeyIdentity } from "../devices/identity";
@@ -21,7 +21,7 @@ import { type BackgroundContext, readInstalled, servicePlist, writeInstalled } f
 import { moveWork } from "./moveWork";
 import { helperPlace } from "./place";
 
-vi.mock("@shared/userDataFolders", async (real) => withInfinitaryOlderFolders(await real()));
+withInfinitaryOlderFolders();
 
 /**
  * The work's own part in the one-time move of the Infinitary rename

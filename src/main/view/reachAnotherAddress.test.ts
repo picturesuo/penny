@@ -28,9 +28,9 @@ import { ViewBackend } from "./viewBackend";
  */
 
 const HOME_KEY = "home-pin";
-const OLD = "192.168.1.20:47623";
+const OLD = "192.168.1.20:47625";
 const TYPED = ["10.0.0.5", "10.0.0.6:5000"] as const;
-const DIALED = ["10.0.0.5:47623", "10.0.0.6:5000"] as const;
+const DIALED = ["10.0.0.5:47625", "10.0.0.6:5000"] as const;
 type Answer = "home" | "other" | "none";
 type Step = { try: 0 | 1 } | { connect: string } | { drop: true };
 

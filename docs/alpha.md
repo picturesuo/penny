@@ -27,7 +27,8 @@ Historical download URLs stay available; the readers retain their exact-version 
 
 ## Update channels
 
-Penny Dev, the local development package, has no releases, so it reads no release source and says "No release is available on this channel yet." (`createInstalledUpdateChecker`, `src/core/update/updateChecker.ts`).
+Penny Dev, the local development package, has no releases, so it reads no release source and says "No release is available on this channel yet."
+(`createInstalledUpdateChecker`, `src/core/update/updateChecker.ts`).
 
 Every app update design follows the home-first rule (`docs/principles.md`, "The home computer updates first (captain, 2026-12-11)").
 `src/core/update/macUpdates.ts` owns the saved subscription, logical-version ordering and consent.

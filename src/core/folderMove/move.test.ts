@@ -38,7 +38,7 @@ import { dueMove, type FolderMove, holdsSavedWork, stagedFolderFor, stagedFolder
 import { type MoveDeps, type MoveItem, runMove, stageMove } from "./move";
 import { readMoveRecord, writeMoveRecord } from "./record";
 
-vi.mock("@shared/userDataFolders", async (real) => withInfinitaryOlderFolders(await real()));
+withInfinitaryOlderFolders();
 
 // Integration budget (docs/test-cohorts.md): real git, the system's copier,
 // SQLite, a vite build and the Electron binary on scratch folders; the slowest
