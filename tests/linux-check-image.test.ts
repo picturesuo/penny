@@ -1,10 +1,11 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import { hostEnv } from "../src/core/hostEnv";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
+import { pathWithTimeout } from "./helpers/timeoutStandIn";
 
 // Alpha.211's container package checks failed before installing anything:
 // Docker Hub refused every hosted runner's pull during a Docker outage, in
@@ -70,8 +71,6 @@ const images = [
 // SERVED, or of any name from the SERVED_FROM-th pull on, as a runner whose
 // network came back would; it refuses a Docker Hub name as alpha.211's
 // runners were refused. A stand-in sleep notes its pause and returns at once.
-// macOS ships no timeout, so a stand-in that only runs the command it was given
-// sits last on PATH, where a computer that has the real one still runs that.
 function pull(image: string, env: { SERVED?: string; SERVED_FROM?: string; WAIT: string }) {
   const root = scratchDir("inf-linux-check-image-");
   const calls = join(root, "calls");
@@ -92,14 +91,11 @@ function pull(image: string, env: { SERVED?: string; SERVED_FROM?: string; WAIT:
   writeFileSync(join(root, "sleep"), '#!/bin/bash\necho "sleep $*" >> "$DOCKER_CALLS"\n', {
     mode: 0o755,
   });
-  const fallback = join(root, "fallback");
-  mkdirSync(fallback);
-  writeFileSync(join(fallback, "timeout"), '#!/bin/bash\nshift 2\nexec "$@"\n', { mode: 0o755 });
   const result = spawnSync("bash", [PULL, image], {
     encoding: "utf8",
     env: {
       ...hostEnv(),
-      PATH: `${root}:${hostEnv().PATH}:${fallback}`,
+      PATH: `${root}:${pathWithTimeout()}`,
       DOCKER_CALLS: calls,
       REFUSAL,
       SERVED: env.SERVED ?? "",
