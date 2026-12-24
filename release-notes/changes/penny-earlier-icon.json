@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "penny-earlier-icon",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Penny's painted thought bubble is back as the app icon",
+      "body": "The orange disc with a white thought bubble replaces the copper coin on the Mac, Windows and Linux, and Infinitary's blue hexagon in the top bar and on phones.",
+      "picture": {
+        "dark": "penny-earlier-icon-dark.png",
+        "light": "penny-earlier-icon-light.png",
+        "alt": "Penny's icon in three sizes: a painted orange disc holding a white thought bubble with two dots under it, on a rounded paper-white tile"
+      },
+      "noDocsSite": "The docs site still describes Infinitary and shows its icon; Penny has no pages of its own there yet.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

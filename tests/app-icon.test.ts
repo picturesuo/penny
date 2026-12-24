@@ -295,10 +295,9 @@ it("installs the Linux icon at each application size the hicolor index lists", a
       const picture = iconPixels(readFileSync(file));
       expect([picture.width, picture.height], file).toEqual([size, size]);
       // The app's own icon at this size: each pixel against the average of the
-      // 1024px pixels it covers, by alpha and premultiplied colour. sips
-      // sharpens as it shrinks, up to 13 a channel at 16px; Electron's default
-      // icon differs by 68 or more, and the art before the current
-      // app-icon.svg by 21 or more.
+      // 1024px pixels it covers, by alpha and premultiplied colour. The
+      // resize differs by up to 3 a channel at 16px, Electron's default icon by
+      // 51 or more, and the art before the current app-icon.svg by 73 or more.
       let difference = 0;
       for (let y = 0; y < size; y++) {
         for (let x = 0; x < size; x++) {
