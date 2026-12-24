@@ -415,6 +415,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "tests/e2e-worker-crew-groups.test.ts",
       "tests/heavy-run-place-phone.test.ts",
       "tests/heavy-run-place.test.ts",
+      "tests/penny/testRepeatsPeak.test.ts",
       "tests/unit-repeats.test.ts",
     ],
   },

@@ -1,8 +1,8 @@
-import { spawn } from "node:child_process";
-import { accessSync, constants, readFileSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import { accessSync, constants, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import type { Socket } from "node:net";
 import { availableParallelism, totalmem } from "node:os";
-import { delimiter, join } from "node:path";
+import { delimiter, dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { emptyCapacity } from "../src/core/placed/resourceCapacity.ts";
@@ -175,6 +175,41 @@ export function oneRunMostMib(totalBytes = totalmem(), limitBytes = cgroupMemory
   const installed = emptyCapacity(availableParallelism(), totalBytes).memoryBytes;
   const most = Math.min(installed, limitBytes ?? Number.POSITIVE_INFINITY);
   return Math.floor(most / MIB / 256) * 256;
+}
+
+const LAST_PEAK_MARGIN = 1.5;
+
+/**
+ * What a `pnpm test:repeats` run asks instead of its fixed `sized` memory once a run of its size was measured on this
+ * computer: that run's peak plus 50%, at most `mostMib`. The peaks are in the git folder every working copy of the
+ * repository shares. Sizes within 2 GiB, about one doubling of the files, share a peak, since the margin covers what
+ * they differ by; one peak for all would let a one-file run size a wide one.
+ */
+export function lastPeakNeeds(
+  sized: { needs: HeavyRunNeeds; measuredMib?: number },
+  mostMib: number,
+  cwd: string,
+): { needs: HeavyRunNeeds; peakFile: string } {
+  const shared = execFileSync("git", ["rev-parse", "--git-common-dir"], { cwd, encoding: "utf8" }).trim();
+  const size = Math.ceil((sized.measuredMib ?? sized.needs.memoryMib) / 2048);
+  const peakFile = resolve(cwd, shared, "test-repeats-peaks", `${size}`);
+  const peakMib = Number(readOrNothing(peakFile));
+  if (!(peakMib > 0)) return { needs: sized.needs, peakFile };
+  const memoryMib = Math.min(mostMib, Math.ceil(peakMib * LAST_PEAK_MARGIN));
+  return { needs: { ...sized.needs, memoryMib }, peakFile };
+}
+
+/**
+ * Keeps the peak in the wrapper's end line (`peakLine`, src/core/axi/loadCommands.ts). It is read by this run's own
+ * declaration, not as the last line, since macOS's sh can still say it ended `SUPERVISE`'s watch.
+ * A run that did not pass may have ended before its widest round, so its peak only ever raises what the next run asks.
+ */
+export function keepLastPeak(file: string, askedMib: number, passed: boolean, errorOutput: string) {
+  const own = new RegExp(`peak memory (\\d+) MiB measured of ${askedMib} MiB declared`);
+  const peakMib = Number(own.exec(errorOutput)?.[1]);
+  if (!(peakMib > 0) || (!passed && peakMib * LAST_PEAK_MARGIN <= askedMib)) return;
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${peakMib}\n`);
 }
 
 /** INF-2165: local journeys default to two workers; CLI overrides are resolved by Playwright. */
@@ -406,6 +441,7 @@ function runAsHold(
   payload: string[],
   env: NodeJS.ProcessEnv,
   log: (line: string) => void,
+  peakFile?: string,
 ): Promise<number> {
   const { processors, memoryMib } = needs;
   log(heavyRunWords.asking(kind, needs));
@@ -414,18 +450,27 @@ function runAsHold(
     ["-c", SUPERVISE, "sh", command, "run", "--processors", `${processors}`, "--memory-mib", `${memoryMib}`, "--", ...payload],
     {
       env: { ...env, [OWN_HOLD_ENV]: `${kind}:${processors}:${memoryMib}` },
-      stdio: ["pipe", "inherit", "inherit"],
+      stdio: ["pipe", "inherit", peakFile ? "pipe" : "inherit"],
       detached: true,
     },
   );
-  const end = () => child.stdin.destroy();
+  let errorEnd = "";
+  child.stderr?.on("data", (part: Buffer) => {
+    process.stderr.write(part);
+    errorEnd = `${errorEnd}${part}`.slice(-1024);
+  });
+  // A program the run left behind can hold this pipe open, and `close` waits for it.
+  child.once("exit", () => setTimeout(() => child.stderr?.destroy(), 1_000).unref());
+  const end = () => child.stdin?.destroy();
   const signals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
   for (const signal of signals) process.on(signal, end);
   return new Promise((done, reject) => {
     child.once("error", reject);
     child.once("close", (code) => {
       for (const signal of signals) process.off(signal, end);
-      done(code ?? 1);
+      if (peakFile) keepLastPeak(peakFile, memoryMib, code === 0, errorEnd);
+      // The caller exits with this status, which would drop error output a pipe has not taken yet.
+      process.stderr.write("", () => done(code ?? 1));
     });
   });
 }
@@ -461,6 +506,8 @@ export async function takeHeavyRunPlace(
      * exits with its status once it ends, never resolving; elsewhere the run goes on here.
      */
     rerun?: string[];
+    /** Where to keep this run's measured peak once it ends (`lastPeakNeeds`); only a `rerun` has one. */
+    peakFile?: string;
   } = {},
 ): Promise<HeavyRunPlace> {
   const env = options.env ?? process.env;
@@ -501,8 +548,8 @@ export async function takeHeavyRunPlace(
     // A payload its line started with no hold, as a listed command, keeps a place beside
     // itself rather than start itself again.
     if (options.rerun && !env[OWN_HOLD_ENV]) {
-      if (!options.env && process.execve) await waitLean(command, kind, needs, options.rerun);
-      process.exit(await runAsHold(command, kind, needs, options.rerun, env, log));
+      if (!options.env && process.execve) await waitLean(command, kind, needs, options.rerun, options.peakFile);
+      process.exit(await runAsHold(command, kind, needs, options.rerun, env, log, options.peakFile));
     }
     return takeLine(command, kind, needs, env, log);
   }
@@ -519,17 +566,17 @@ const WAIT_AS_HOLD = "--wait-as-hold";
  * this one started ends with the pipes it reads, which close on exec. Windows has no `process.execve`,
  * so a run there still waits in the process that sized it.
  */
-async function waitLean(command: string, kind: HeavyRunKind, needs: HeavyRunNeeds, payload: string[]) {
+async function waitLean(command: string, kind: HeavyRunKind, needs: HeavyRunNeeds, payload: string[], peakFile = "") {
   // Output to a pipe is asynchronous on macOS; what is not yet written would be lost with the process image.
   for (const stream of [process.stdout, process.stderr])
     await new Promise<void>((done) => stream.write("", () => done()));
   const self = fileURLToPath(import.meta.url);
-  const args = [WAIT_AS_HOLD, command, kind, `${needs.processors}`, `${needs.memoryMib}`, ...payload];
+  const args = [WAIT_AS_HOLD, command, kind, `${needs.processors}`, `${needs.memoryMib}`, peakFile, ...payload];
   process.execve?.(process.execPath, [process.execPath, self, ...args], process.env as Record<string, string>);
 }
 
 if (process.argv[2] === WAIT_AS_HOLD && process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [command, kind, processors, memoryMib, ...payload] = process.argv.slice(3) as [string, HeavyRunKind, string, string];
+  const [command, kind, processors, memoryMib, peakFile, ...payload] = process.argv.slice(3) as [string, HeavyRunKind, string, string, string];
   const needs = { processors: Number(processors), memoryMib: Number(memoryMib) };
-  process.exit(await runAsHold(command, kind, needs, payload, process.env, (line) => console.error(line)));
+  process.exit(await runAsHold(command, kind, needs, payload, process.env, (line) => console.error(line), peakFile));
 }
