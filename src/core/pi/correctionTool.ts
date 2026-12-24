@@ -20,11 +20,11 @@ export function createCorrectionTool(handle: (request: CorrectionCaseRequest) =>
         // i18n-exempt: a parameter description served only to the first mate's model
         Type.String({
           description:
-            'On offer, where the instruction applies, named on the card\'s question and its default Keep: a project\'s id, "everywhere" or "captain" (First mate only). A replacement keeps its kept direction\'s reach unless this names another.',
+            'A project\'s id, "everywhere" or "captain" (First mate only). A replacement keeps its kept direction\'s reach unless this names another.',
         }),
       ),
-      // The flagged correction-review wake says what secondReach, directionId and untilTask
-      // carry on an offer, so they are served bare.
+      // The flagged correction-review wake says what secondReach, directionId, untilTask,
+      // expectedRevision and reply carry on an offer, so they are served bare.
       secondReach: Type.Optional(Type.String()),
       projectId: Type.Optional(
         // i18n-exempt: a parameter description served only to the first mate's model
@@ -33,16 +33,9 @@ export function createCorrectionTool(handle: (request: CorrectionCaseRequest) =>
       text: Type.Optional(Type.String()),
       directionId: Type.Optional(Type.String()),
       untilTask: Type.Optional(Type.String()),
-      expectedRevision: Type.Optional(
-        // i18n-exempt: a parameter description served only to the first mate's model
-        Type.Integer({ description: "On offer, that kept direction's current revision." }),
-      ),
+      expectedRevision: Type.Optional(Type.Integer()),
       affectedTaskIds: Type.Optional(Type.Array(Type.String())),
-      reply: Type.Optional(
-        Type.String({
-          description: "On offer, answer a wording reply on the same ordinary card.",
-        }),
-      ),
+      reply: Type.Optional(Type.String()),
       answersMessage: Type.Optional(
         Type.Integer({
           description:

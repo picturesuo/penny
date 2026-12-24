@@ -442,7 +442,7 @@ const SHAPE_FIELD_RULES = {
     "Low, medium or high; premium needs the captain's premium ask. To the captain a level is its difficulty: high Hard, medium Normal, low Simple, premium On demand.",
   kind: "Declare kind: read-only answers use plan/retrieval/research/reproduce; changes use implement/fix/chore. The classifier sorts what you omit; review is host-owned.",
   delivery_ask:
-    "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged. Or when a standing direction says so, cited in direction.",
+    "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged.",
   basis: BASIS_DESCRIPTION,
   premium_ask:
     'True only when the user asked for an on demand (premium) model or the best model in words, or clicked your "Try an on demand model" action. Never your own judgment.',
@@ -452,14 +452,13 @@ const SHAPE_FIELD_RULES = {
     "The user-named model, as the task-settings guide says. Only when named by the user; it wins when available; otherwise the task waits for a computer serving it. Omit for normal routing.",
   escalate_from:
     "Task (id or key) whose result the user rejected, only under the escalation rule. The host stops that attempt, keeps its branch and report, and runs this one a tier up.",
-  rigor_ask:
-    "Only when the user said in words how careful to be. Or when a standing direction says so, cited in direction.",
+  rigor_ask: "Only when the user said in words how careful to be.",
   autonomy_ask:
     "Only when the user said in words whether this task merges its green work itself (true) or asks first (false). The repository default is unchanged.",
   runs_on_ask: "As update_task's runs_on.",
   internal_step: INTERNAL_STEP_DESCRIPTION,
   unsafe_data_reader:
-    "True only on a read-only task, given the read-only constraint, whose brief reads words strangers can write, such as its project's issues and pull requests. Its crewmate gets no shell or browser and reads only its own project (or with no repo_id an empty folder of its own), the integrations' reads the captain set to Always allow, and public web pages, each new address waiting for the captain's click once it holds something of theirs; every other call it makes waits for the captain's click. It has no folder for files, so it can never open an email's attachment or any other file an integration saves: a brief that needs one is not a reader's.",
+    "True only on a read-only task, given the read-only constraint, whose brief reads words strangers can write, such as its project's issues and pull requests. What it can reach, read before setting it: the delivery guide.",
   in_folder: "Operate in the project's folder; ships nothing.",
   skipped_plan_because:
     "For a direct build without a chosen basis, which sequences test parts passed. The host shows it unjudged.",
@@ -914,8 +913,8 @@ export function createCrewTools(delegate: CrewDelegate) {
       "Send guidance, feedback or a follow-up to a crewmate's running or idle task. " +
       "Messages expect a correlated response by default; guidance-only response_mode needs none. Responses wake you at once.",
     parameters: Type.Object({
-      task_id: Type.String({ description: "Task id or key from context or spawn" }),
-      message: Type.String({ description: "What the crewmate should know or do next" }),
+      task_id: Type.String(),
+      message: Type.String(),
       // Its default and guidance-only behavior are in the tool description.
       response_mode: Type.Optional(stringEnum(["expected", "guidance-only"])),
       response_context: Type.Optional(
@@ -1041,7 +1040,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       "a report, its pull request closed or merged, and its work merged or named elsewhere. " +
       "captain_words passes them all. Use crew_status to pick the task id; never guess among several matches.",
     parameters: Type.Object({
-      task_id: Type.String({ description: "Task id" }),
+      task_id: Type.String(),
       mode: stringEnum(["merge-pr", "land", "discard", "done"]),
       why: Type.Optional(stringEnum([...DONE_WHYS])),
       carried_by: Type.Optional(
@@ -1111,8 +1110,7 @@ export function createCrewTools(delegate: CrewDelegate) {
     description:
       "Moves started work to another work computer or this computer at a safe pause; what it waits for and keeps: the task-settings guide. " +
       "Only on the captain's ask, never to balance load. " +
-      "Off a computer out of reach it refuses, saying what stays behind; leave_behind, only once " +
-      "the captain heard that and said yes, continues from the commit this computer holds.",
+      "Off a computer out of reach, leave_behind only on the captain's yes, as that guide says.",
     parameters: Type.Object({
       task_id: Type.String(),
       computer: Type.Optional(
@@ -1189,7 +1187,7 @@ export function createCrewStatusTool(crewStatus: (taskId?: string) => CrewStatus
       "Fresh structured state of the crew - one task or all. Check here before steering " +
       "or re-escalating.",
     parameters: Type.Object({
-      task_id: Type.Optional(Type.String({ description: "One task id; omit for the whole crew" })),
+      task_id: Type.Optional(Type.String()),
     }),
     run: async (params) => {
       const entries = crewStatus(params.task_id);

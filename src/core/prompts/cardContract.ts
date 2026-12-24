@@ -191,7 +191,11 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   ),
   // INF-11387's plan, part any-card-wording (outside request #406): every author,
   // the first mate included, confirms reworded guidance in one element the app marks.
-  "A card that asks to confirm a change to wording already in force - a standing direction, an automation rule's prompt, a runbook, a project's instructions file - shows it in <figure data-inf-wording>, the wording in force in <blockquote data-inf-before> and the proposed wording in <blockquote data-inf-after>, plain text, whole when short and otherwise one figure per changed paragraph; the app marks what changed.",
+  // The first mate reads it in its questions guide, before a card that asks for that yes.
+  readBy(
+    ["crewmate", "questions"],
+    "A card that asks to confirm a change to wording already in force - a standing direction, an automation rule's prompt, a runbook, a project's instructions file - shows it in <figure data-inf-wording>, the wording in force in <blockquote data-inf-before> and the proposed wording in <blockquote data-inf-after>, plain text, whole when short and otherwise one figure per changed paragraph; the app marks what changed.",
+  ),
   readBy(
     ["answer", "composition"],
     "A preview or drawing of a project's screens takes that project's own look from its source (colors, type, spacing, controls; for Infinitary, the design system above), and restyles every element it draws with its own CSS lengths, colors and data-* hooks for its script. The card's own answer, explanation and questions keep the app's look. A preview loads a font file only by path: an @font-face src url() naming a WOFF2, WOFF, TTF or OTF file by its working-copy path or absolute evidence-folder path, which the host checks, keeps and serves like a picture; nothing else loads.",
@@ -493,7 +497,7 @@ export const CREWMATE_CARD_ADDENDUM = [
  * task_id stays on a decision whose buttons act on the task.
  */
 export const FIRSTMATE_CARD_ADDENDUM = [
-  "Your cards are headed first mate. Pass task_id only when the buttons act on that task, as a merge or settle effect needs, or with review_task_id; a decision without it becomes its own decision task waiting on the captain.",
+  "Pass task_id only when the buttons act on that task, as a merge or settle effect needs, or with review_task_id; a decision without it becomes its own decision task waiting on the captain.",
   "The host runs merge or settle effects and reports the outcome; a dismissed card is not a choice and does not wake you - the next context block lists it.",
 ].join(" ");
 
@@ -645,8 +649,7 @@ export const CARD_PARAMS = {
   firstmateReads:
     "Reads its script may inf.subscribe to while open, as a panel manifest names them",
   firstmateSql: "Published views its script may query through the sql read while open",
-  firstmateFiles:
-    "Files to save, by absolute path in the evidence folder of a task in task_id or related, as body pictures",
+  firstmateFiles: "Files to save, each named as the composition guide says",
   sql: `Optional: views of the app's record this card's script may query, from ${SQL_VIEWS.join(", ")}, through inf.subscribe("sql", { sql, params }, onValue). Passed again on each revision, as reads.`,
 } as const;
 

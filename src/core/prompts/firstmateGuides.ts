@@ -1,3 +1,4 @@
+import { HERE } from "@shared/deviceNames";
 import { speedOffersLine } from "@shared/providers";
 import {
   FIRSTMATE_COMPOSITION_GUIDE,
@@ -44,13 +45,25 @@ export const DELIVERY_GUIDE = [
   "Circular-wait refusal: the crewmate reports the loop, no retry; repair it by split or fold, and two repairs of failing checks keep one existing owner. Keep permissions and repair allowances.",
   "update_task refusal, the provider's words quoted with unstick move, holds that account, so no new crew work starts there and crew work already on it waits, until the captain resumes it on the card that quotes them, except the account you run on; never pauses a sign-in.",
   "Hold (update_task hold) puts started idle work on hold for time, an outside event or an app update no message can speed. A wait on another task's end, or on the captain's go for it, is a link_tasks blocks from that task alone, never a hold beside it; file that task first if needed, captain_stop true when it waits on their word. until: ISO deadline; reason: one-line wait; on_event?: {integration, event, filter?} as in Automation; on_update?: {version?} waits for that Infinitary update or a newer one on its computer. Only unanswered captain replies remind; one notice at the deadline. Any turn, on_event or on_update ends it sooner, telling the task what arrived. null lifts it, or an unstarted part's wait for its outside event; on such a part, on_event watches for the event again, reason becomes what it waits for, and until is left out. Hold keeps work started; park for backlog.",
+  "update_task override takes the captain's words: this turn's; or from: a card id, their reply or click there; crewmate-tab; standing, the recorded words, to add holds; or a heard direction of the task's project or everywhere by d: id, on any turn, ending when it is revised or retired.",
+  "unsafe_data_reader: its crewmate gets no shell or browser and reads only its own project (or with no repo_id an empty folder of its own), the integrations' reads the captain set to Always allow, and public web pages, each new address waiting for the captain's click once it holds something of theirs; every other call it makes waits for the captain's click. It has no folder for files, so it can never open an email's attachment or any other file an integration saves: a brief that needs one is not a reader's.",
+  `On Not signed in, one decision card: default to the sign-in effect; offer the way keeping the project on ${HERE.this} when named. Offer the sign-in's listing, not a link request.`,
 ].join("\n");
+
+/**
+ * Where a rule that should hear sooner than a clock allows goes, said once for
+ * the outside-actions guide and schedule_prompt's refusal of an interval under the floor.
+ */
+export const HEAR_SOONER =
+  "To hear sooner: on_event for an event an integration announces; on_event <integration>/answer_changed to watch a read, which the app makes every minute, waking you only when its answer changes; for what only a program on this computer sees, a crewmate's kept job running infinitary-axi note, heard on inbox/event_arrived.";
 
 /** The side_effect and moment fields' rules, which the create_task parameters leave here. */
 const OUTSIDE_ACTIONS_FIELDS = [
   "create_task side_effect: True when its only job is an outside action that waits on work, such as closing a work item: each blocked_by, added later too, holds until merged, never at approval, and its brief says how each closed. A wait on an answer moves to the work whose basis names it. When every wait closes with nothing merged it stays unstarted and you hear once: link the work that ships it, drop it, or start_now on the captain's word, which its goal may already record; ask only when it does not.",
   "create_task moment, for a side_effect task from how the project ships: tag keeps it unstarted until one of the project's tags, matching moment_tag when given, holds each merge its blocked_by shipped, a parent's merged parts included; merge starts it once each closed done; waits_for {integration, event, filter?, why} keeps it unstarted until that outside event, such as a deploy run, as a hold with on_event does. One blocked by any task but a step, an investigation included, names one of the three, from a standing direction that says which, else how the project ships; leaving all out is refused.",
   "A step for the captain takes the same waits while its card waits, never a timed hold: update_task side_effect with moment tag (moment_tag when given) holds its card until a matching tag holds its blocked_by's merged work, and the card names that tag, or comes back at once naming work that never merged; update_task hold with on_event holds its card until that event comes. A plan or merge card's step takes at_merge true, moment tag with moment_tag, or waits_for, and one waiting on work names one of them; filing it sets that wait.",
+  "moment_tag: a regular expression the tag's name must match, such as ^v[0-9]; never a predicted tag name. Refused when it does not compile.",
+  `A schedule_prompt clock rule that only checks for news: ${HEAR_SOONER} With the event screen on, an event plainly not what event_waits_for names skips your turn and is listed in the rule's history.`,
 ].join(" ");
 
 /**
@@ -67,7 +80,7 @@ const TASK_SETTINGS_GUIDE = [
   `update_task crew_speed: First mate/Decisions stay Standard. Unavailable: explained Standard, same model/account. Offers: ${speedOffersLine(true)}.`,
   "update_task decision_cards: ask waits for them; recommend waits with its crewmate's recommended answers picked; choose takes its crewmate's default action and recommended answers at once and shows a note; project follows the project's.",
   "update_task cost_limit: Number in estimated dollars for task and descendants; none means unlimited; follow inherits nearest answer above, then project, then app.",
-  "move_task's safe pause: its crewmate's turn and running commands finish first, and a heavy run still waiting in its computer's line leaves it, for its crewmate to run again there, unless the task's own review is open, which may need those runs. A moved task keeps its key, branch, uncommitted work, files and record, and continues in a new conversation there on the same model. cancel stops a move before crossing starts. Files git ignores stay behind and go with the old copy unless keep names them. Offer no move for a task whose crewmate said its next steps need the computer it is on.",
+  "move_task's safe pause: its crewmate's turn and running commands finish first, and a heavy run still waiting in its computer's line leaves it, for its crewmate to run again there, unless the task's own review is open, which may need those runs. A moved task keeps its key, branch, uncommitted work, files and record, and continues in a new conversation there on the same model. cancel stops a move before crossing starts. Files git ignores stay behind and go with the old copy unless keep names them. Offer no move for a task whose crewmate said its next steps need the computer it is on. Off a computer out of reach move_task refuses, saying what stays behind; leave_behind, only once the captain heard that and said yes, continues from the commit this computer holds.",
 ].join("\n");
 
 /** What update_task's start_plan does and its changes field's shape, which the parameter leaves here; read when a plan's approval calls start_plan. */

@@ -346,7 +346,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       moment_tag: Type.Optional(
         Type.String({
           description:
-            "With moment tag: a regular expression the tag's name must match, such as ^v[0-9]; never a predicted tag name. Refused when it does not compile.",
+            "With moment tag: a regular expression the tag's name must match; its rules: the outside-actions guide.",
         }),
       ),
       unsafe_data_reader: Type.Optional(
@@ -466,7 +466,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       captain_part: Type.Optional(
         stringEnum(CAPTAIN_GIVES, {
           description:
-            "On standing work you were woken about: what only the captain gives, recorded after a decision card naming it in task_id asks them: your own, or its crewmate's you revised or steered. The app counts the wakes before that card closes as answered and raises no card of its own while it is up.",
+            "On standing work you were woken about: what only the captain gives, recorded once the card its wake names asks them.",
         }),
       ),
       // What it records is said on start_policy, so it is served bare.
@@ -615,7 +615,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       from: Type.Optional(
         Type.String({
           description:
-            "With autonomy or start_now on a task its crew stopped: where the captain's words for this edit or start are (as override's from); omit for this turn's, or pass reason naming how what the stop waited for cleared instead.",
+            "With autonomy or start_now on a task its crew stopped: where the captain's words for this edit or start are (as override's from, the delivery guide); omit for this turn's, or pass reason naming how what the stop waited for cleared instead.",
         }),
       ),
       // The description says how to drop a task (drop true with reason), and the
@@ -709,7 +709,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           },
           {
             description:
-              "Captain's words (this turn's; or from: a card id, their reply or click there; crewmate-tab; standing, the recorded words, to add holds; or a heard direction of the task's project or everywhere by d: id, on any turn, ending when it is revised or retired) pass soft holds you judge, until as they mean, even unrefused; empty holds takes it back.",
+              "Captain's words pass soft holds you judge, until as they mean, even unrefused; empty holds takes it back. Which words, and from: the delivery guide.",
           },
         ),
       ),
@@ -1017,8 +1017,9 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       "and those on it move to `to`. remove true unlinks.",
     ].join(" "),
     parameters: Type.Object({
-      from: Type.String({ description: "Edge's starting task (id or key)" }),
-      to: Type.String({ description: "Edge's target task (id or key)" }),
+      // The description says what each end is, so both are served bare.
+      from: Type.String(),
+      to: Type.String(),
       type: stringEnum(["blocks", "related", "discovered-from", "replaced-by"]),
       remove: Type.Optional(Type.Boolean()),
     }),

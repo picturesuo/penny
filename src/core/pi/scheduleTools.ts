@@ -3,6 +3,7 @@ import { Type } from "typebox";
 import { seatTool } from "../axi/appToolWords";
 import { localTimeZone } from "../orchestrator/calendar";
 import { scheduleText } from "../orchestrator/scheduler";
+import { HEAR_SOONER } from "../prompts/firstmateGuides";
 import { boundTool, parseWithZodRefusal, stringEnum } from "../session/tools";
 import {
   MIN_INTERVAL_MINUTES,
@@ -37,18 +38,11 @@ export type ScheduleDelegate = {
 
 const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
 
-/**
- * Where to send a rule that should hear sooner than a clock allows, said
- * once for the description and the refusal of an interval under the floor.
- */
-const SOONER =
-  "To hear sooner: on_event for an event an integration announces; on_event <integration>/answer_changed to watch a read, which the app makes every minute, waking you only when its answer changes; for what only a program on this computer sees, a crewmate's kept job running infinitary-axi note, heard on inbox/event_arrived.";
-
 export function createScheduleTools(delegate: ScheduleDelegate) {
   const schedule = boundTool({
     name: "schedule_prompt",
     label: "Schedule prompt",
-    description: `Schedule [fm-op]: one of every_minutes (min 15), daily_at (HH:MM, or several comma-separated for one rule that runs at each; optional days, IANA time_zone; default local), at_time (ISO 8601), on_event (integration/event; event_filter from integrations). Every clock run is a turn of yours even when nothing changed, so keep clocks for jobs that need judgment each run. ${SOONER} A started task's wait on a time is update_task hold, not a schedule. Put all context in prompt. Runs while the app does; missed runs fold. Closing words are its found line. Draft if details open.`,
+    description: `Schedule [fm-op]: one of every_minutes (min 15), daily_at (HH:MM, or several comma-separated for one rule that runs at each; optional days, IANA time_zone; default local), at_time (ISO 8601), on_event (integration/event; event_filter from integrations). Every clock run is a turn of yours even when nothing changed, so keep clocks for jobs that need judgment each run. For announced results, on_event; to watch anything else sooner, the outside-actions guide first. A started task's wait on a time is update_task hold, not a schedule. Put all context in prompt. Runs while the app does; missed runs fold. Closing words are its found line. Draft if details open.`,
     parameters: Type.Object({
       prompt: Type.String(),
       every_minutes: Type.Optional(Type.Number()),
@@ -63,7 +57,7 @@ export function createScheduleTools(delegate: ScheduleDelegate) {
       event_waits_for: Type.Optional(
         Type.String({
           description:
-            "With on_event: the rule's Only if in plain words; act only on matching events. With the event screen on, an event plainly not that skips your turn and is listed in the rule's history. Omit to act on all.",
+            "With on_event: the rule's Only if in plain words; act only on matching events. Omit to act on all.",
         }),
       ),
       name: Type.Optional(Type.String()),
@@ -131,7 +125,7 @@ function specFrom(params: {
   }
   if (params.every_minutes !== undefined && params.every_minutes < MIN_INTERVAL_MINUTES) {
     throw new Error(
-      `every_minutes is at least ${MIN_INTERVAL_MINUTES}: each run is a turn of yours even when nothing changed. ${SOONER} Keep a clock for a job that needs judgment each run.`,
+      `every_minutes is at least ${MIN_INTERVAL_MINUTES}: each run is a turn of yours even when nothing changed. ${HEAR_SOONER} Keep a clock for a job that needs judgment each run.`,
     );
   }
   if ((params.days !== undefined || params.time_zone !== undefined) && !params.daily_at) {
