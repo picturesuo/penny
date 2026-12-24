@@ -351,6 +351,12 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     specs: ["knowledge-directions.spec.ts"],
     request: true,
   },
+  {
+    // Penny's idea tree lives outside src/, which the rules above read as the product.
+    paths: ["penny/tree/", "resources/runbooks/penny-tree/"],
+    specs: ["idea-tree.spec.ts"],
+    request: true,
+  },
 ];
 
 /**
