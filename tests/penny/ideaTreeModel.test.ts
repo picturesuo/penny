@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  addedPress,
   type Choice,
   changedFields,
   cutToggled,
@@ -266,11 +267,31 @@ describe("the idea tree's rules", () => {
     });
 
     it("takes an added row away until something hangs on it", () => {
-      const added: Press = { row: "tree", added: true, was: {}, now: {} };
-      expect(takeBack(tree, [], [added])?.gone?.id).toBe("tree");
-      expect(takeBack(tree, [choice("on-it", "easy", "you", 1)], [added])).toBeNull();
-      const broken = treeOf([...rows, row("piece", "tree", 0, { level: "piece" })], "world");
+      const added = addedPress(part);
+      expect(takeBack(withRow(part), [], [added])?.gone).toEqual(part);
+      expect(takeBack(withRow(part), [choice("on-it", "easy", "you", 1)], [added])).toBeNull();
+      const broken = treeOf(
+        [...withRow(part).byId.values(), row("piece", "tree", 0, { level: "piece" })],
+        "world",
+      );
       expect(takeBack(broken, [], [added])).toBeNull();
+    });
+
+    it.each<[string, Partial<Row>]>([
+      ["a new title", { title: "A tree of ideas" }],
+      ["an owner", { owner: "Dana" }],
+      ["a source", { source: "message of Dec 22" }],
+      ["options", { options: ["Draw it as a graph"] }],
+      ["a cut", { cut: "cut" }],
+      ["a task", { task: "PENN-12" }],
+    ])("leaves an added row alone once it has %s, and takes back no older press", (_, since) => {
+      const typed = row("typed", "need", 9, { level: "piece", mark: "said" });
+      const older = pressOn(part, { ...part, review: "reviewed" });
+      const presses = [older, addedPress(typed)];
+      const holding = (now: Row) =>
+        treeOf([...withRow({ ...part, review: "reviewed" }).byId.values(), now], "world");
+      expect(takeBack(holding(typed), [], presses)?.gone).toEqual(typed);
+      expect(takeBack(holding({ ...typed, ...since }), [], presses)).toBeNull();
     });
 
     it("gives a reversed choice and its row back, and never once the crew undid it", () => {

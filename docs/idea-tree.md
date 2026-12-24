@@ -127,7 +127,8 @@ Moving, opening and closing rows change no tree and are not taken back.
 Pressed again it takes back the one before, up to 20 (`PRESSES_MAX`), and brings the row it changed into view.
 The presses are saved with the tree, so U works the same after a restart and on another computer or phone.
 It puts back only what the press changed, so what the first mate changed on the row since stays (`takeBack` in `panel/model.ts`).
-Undo is gone from the top line while the last press is past taking back, and never offers an older one in its place: the crew undid the reversal, rows or a choice hang on the added row, the row was changed again since, or the Piece has its task.
+A picked option or a typed idea goes away only while its row still reads as the press made it: once the first mate gave it a reason, options or a new title, it stays.
+Undo is gone from the top line while the last press is past taking back, and never offers an older one in its place: the crew undid the reversal, rows or a choice hang on the added row, or the row was changed again since, such as a Piece given its task.
 A task the first mate is already filing when its ask is taken back is still filed; it waits and starts nothing.
 A tree saved before its presses were offers its newest Keep or Reverse until the next press.
 

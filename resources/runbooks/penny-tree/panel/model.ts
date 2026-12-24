@@ -496,6 +496,11 @@ export function changedFields(before: Row, after: Row): Pick<Press, "was" | "now
   return fields.length > 0 ? { was: pick(old), now: pick(next) } : null;
 }
 
+/** The press that made a row, keeping it whole: U takes it away only while it still reads so. */
+export function addedPress(row: Row): Press {
+  return { row: row.id, added: true, was: {}, now: rowValue(row) };
+}
+
 /** The saved presses read back, oldest first; a damaged one is left out. */
 export function pressesOf(value: unknown): Press[] {
   if (!Array.isArray(value)) return [];
@@ -522,8 +527,9 @@ export type TakenBack = { row: Row | null; gone: Row | null; choice: Choice | nu
 /**
  * What U does to the newest press, or null once it is past taking back: the
  * crew undid the reversal, something hangs on the added row, or the row no
- * longer says what the press made it say. An older press is not taken back in
- * its place, since that is not what the captain just did.
+ * longer says what the press made it say, which for an added row is all of
+ * it. An older press is not taken back in its place, since that is not what
+ * the captain just did.
  */
 export function takeBack(
   tree: Tree,
@@ -536,7 +542,9 @@ export function takeBack(
   if (!row) return null;
   if (press.added) {
     const holds = tree.kids(row.id).length > 0 || choices.some((choice) => choice.row === row.id);
-    return holds || row.task ? null : { row: null, gone: row, choice: null };
+    const made = rowOf(row.id, press.now);
+    const asMade = made !== null && changedFields(made, row) === null;
+    return holds || !asMade ? null : { row: null, gone: row, choice: null };
   }
   const value = rowValue(row);
   const stands = Object.entries(press.now).every(([field, now]) => same(value[field], now));

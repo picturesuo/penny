@@ -12,6 +12,7 @@ import {
 } from "react";
 import * as m from "../messages.generated";
 import {
+  addedPress,
   automateOpen,
   CHOICE_PREFIX,
   type Choice,
@@ -490,7 +491,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     };
     fresh.current = row.id;
     show(setOpenRow(parent, true, from));
-    return save({ row }, remember({ row: row.id, added: true, was: {}, now: {} }));
+    return save({ row }, remember(addedPress(row)));
   };
 
   const pick = (index: number) => {
@@ -542,7 +543,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       ...(slot?.project ? { project: slot.project.id } : {}),
     };
     show({ ...here(), focus: id, sel: id });
-    const press: Press = { row: id, added: true, was: {}, now: {} };
+    const press = addedPress(started);
     return save({ row: started }, remember(tree.top ? { ...press, top: tree.top.id } : press), id);
   };
 
