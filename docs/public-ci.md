@@ -1,6 +1,6 @@
 # Public CI and release access
 
-Penny leaves out `contributors.yml`, `contributor-stop.yml`, `careful-review-check.yml`, `check-file-flag.yml`, `failed-checks.yml`, `triage-mark.yml` and `waiting-on-author.yml` (`penny/README.md`, "GitHub workflows"); what this page says of them is Infinitary's own project.
+Penny leaves out `contributors.yml`, `contributor-stop.yml`, `careful-review-check.yml`, `check-file-flag.yml`, `failed-checks.yml`, `intake-shadow.yml`, `triage-mark.yml` and `waiting-on-author.yml` (`penny/README.md`, "GitHub workflows"); what this page says of them is Infinitary's own project.
 Penny's `main` requires no status, and its agreement check sets no label.
 
 `infinitary-apps` is the new home for development, pull requests, batches and releases after cutover.
