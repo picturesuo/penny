@@ -181,6 +181,24 @@ export function hookedClient<T extends { rest?: object; paginate?: unknown }>(
   };
 }
 
+/**
+ * A step's script as GitHub Actions runs one that names no shell, given `env` beside the PATH.
+ * `--norc` is what keeps the account's ~/.bashrc out: bash started with an environment this bare
+ * takes its socket stdin for a remote shell and runs that file first, which can stop it there.
+ */
+export function runStep(
+  step: { run?: string } | undefined,
+  env: Record<string, string>,
+  cwd?: string,
+) {
+  if (!step?.run) throw new Error("No step with a script to run");
+  return spawnSync("bash", ["--noprofile", "--norc", "-e", "-c", step.run], {
+    cwd,
+    encoding: "utf8",
+    env: { PATH: process.env.PATH, ...env },
+  });
+}
+
 /** INF-2259: execute the real dispatch shell, recording only its expensive command. */
 export function recordedWorkflowCall(
   command: string,

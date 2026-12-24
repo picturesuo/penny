@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "batch-stop-steps-profile",
+      "reason": "Internal: the tests that run a workflow's step start bash without the account's own profile, so a profile that stops without HOME no longer fails them. Only four test files and their shared helper change."
+    }
+  ]
+}

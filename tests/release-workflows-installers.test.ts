@@ -1,11 +1,16 @@
-import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { SIGNED_BUILD_STEP } from "../scripts/installer-reuse";
 import { SIGNING_TEAMS } from "../scripts/release-signing-team.ts";
 import { releaseSource } from "../src/core/update/releaseSource";
-import { loadYamlFile, read, workflowString, workflowValue } from "./helpers/releaseWorkflows";
+import {
+  loadYamlFile,
+  read,
+  runStep,
+  workflowString,
+  workflowValue,
+} from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // INF-2267: portable workflow contracts keep the integration cohort and its isolation;
@@ -392,24 +397,19 @@ it("selects Homebrew/Linux-only for a stable before storage setup, refuses an al
   const workflow = loadYamlFile(".github/workflows/release.yml") as {
     jobs: { release: { steps: { id?: string; run?: string }[] } };
   };
-  const command = workflow.jobs.release.steps.find((step) => step.id === "visibility")?.run;
-  if (!command) throw new Error("Missing download activation command");
+  const activation = workflow.jobs.release.steps.find((step) => step.id === "visibility");
   for (const channel of ["stable", "alpha"])
     for (const configuration of ["absent", "complete", "partial"]) {
       const folder = scratchDir("infinitary-r2-activation-");
       const output = join(folder, "output");
-      const result = spawnSync("bash", ["-e", "-c", command], {
-        encoding: "utf8",
-        env: {
-          PATH: process.env.PATH,
-          CHANNEL: channel,
-          R2_ENDPOINT: configuration === "absent" ? "" : "https://account.r2.cloudflarestorage.com",
-          R2_BUCKET: configuration === "absent" ? "" : "installers",
-          HAS_ACCESS_KEY: configuration === "absent" ? "false" : "true",
-          HAS_SECRET_KEY: configuration === "complete" ? "true" : "false",
-          GITHUB_OUTPUT: output,
-          GITHUB_STEP_SUMMARY: join(folder, "summary"),
-        },
+      const result = runStep(activation, {
+        CHANNEL: channel,
+        R2_ENDPOINT: configuration === "absent" ? "" : "https://account.r2.cloudflarestorage.com",
+        R2_BUCKET: configuration === "absent" ? "" : "installers",
+        HAS_ACCESS_KEY: configuration === "absent" ? "false" : "true",
+        HAS_SECRET_KEY: configuration === "complete" ? "true" : "false",
+        GITHUB_OUTPUT: output,
+        GITHUB_STEP_SUMMARY: join(folder, "summary"),
       });
       if (configuration === "partial") {
         expect(result.status).not.toBe(0);

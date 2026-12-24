@@ -3,7 +3,12 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { expect, it, vi } from "vitest";
 import { codeChecksFailure, cut, watch } from "../scripts/batch-stop.mjs";
-import { loadYamlFile, workflowString, workflowValue } from "./helpers/releaseWorkflows.ts";
+import {
+  loadYamlFile,
+  runStep,
+  workflowString,
+  workflowValue,
+} from "./helpers/releaseWorkflows.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
@@ -129,11 +134,15 @@ type Step = { run: string; env?: Record<string, string> };
 const batchJobs = (
   loadYamlFile(".github/workflows/batch-checks.yml") as { jobs: Record<string, { steps: Step[] }> }
 ).jobs;
-const runStep = (step: Step, stepEnv: Record<string, string>) =>
-  spawnSync("bash", ["-e", "-c", step.run], {
-    encoding: "utf8",
-    env: { PATH: process.env.PATH, ...stepEnv },
-  });
+
+// Four test files failed on a Mac whose ~/.bashrc stops the shell when HOME is not set.
+it("runs a workflow's step without the account's bash profile", () => {
+  const home = scratchDir("infinitary-step-profile-");
+  writeFileSync(join(home, ".bashrc"), "exit 1\n");
+  const ran = runStep({ run: "echo the step ran" }, { HOME: home });
+  expect(ran.stdout).toBe("the step ran\n");
+  expect(ran.status).toBe(0);
+});
 
 it("passes each batch stop, with a notice, so the stops add no failure beside the real one", () => {
   const [step, ...rest] = batchJobs.stop!.steps;
