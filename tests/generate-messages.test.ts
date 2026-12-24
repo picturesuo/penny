@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import {
   CATALOG_DIR,
   catalogLayout,
@@ -105,6 +105,19 @@ describe("the message compiler", () => {
         ),
       ]),
     );
+  });
+
+  // Node with ICU 79.1, as Homebrew's Node 26 has, answers `one` and `other` for
+  // Vietnamese and refused 291 messages; with ICU 78.3 it answers `other` alone.
+  it("accepts the project's catalogs on a Node whose Vietnamese has a second plural form", () => {
+    const real = Intl.PluralRules.prototype.resolvedOptions;
+    const answers = vi.spyOn(Intl.PluralRules.prototype, "resolvedOptions");
+    onTestFinished(() => answers.mockRestore());
+    answers.mockImplementation(function (this: Intl.PluralRules) {
+      const options = real.call(this);
+      return options.locale === "vi" ? { ...options, pluralCategories: ["one", "other"] } : options;
+    });
+    expect(compileCatalogs(readCatalogs()).problems).toEqual([]);
   });
 
   it("refuses a hand-written pseudo-language and a placeholder that is not one", () => {

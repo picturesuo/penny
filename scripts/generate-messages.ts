@@ -255,14 +255,31 @@ function placeholdersOf(message: Message): string[] {
   return [...names].sort();
 }
 
-/** The plural forms a language's messages must each give, from the runtime's own plural rules. */
-function categoriesOf(tag: string): string[] {
-  return [...new Intl.PluralRules(tag).resolvedOptions().pluralCategories].sort();
-}
+/**
+ * The plural forms each language's messages give. Written here rather than
+ * read from `Intl.PluralRules`, whose answer moves with the runtime's ICU: ICU
+ * 79 gives Vietnamese a `one`, so one Node would refuse a catalog another
+ * accepts. A form the app's runtime picks and a message lacks reads as `other`.
+ */
+const PLURAL_FORMS: Readonly<Record<string, readonly string[]>> = {
+  ar: ["few", "many", "one", "other", "two", "zero"],
+  de: ["one", "other"],
+  en: ["one", "other"],
+  es: ["many", "one", "other"],
+  fr: ["many", "one", "other"],
+  ja: ["other"],
+  ko: ["other"],
+  pl: ["few", "many", "one", "other"],
+  "pt-BR": ["many", "one", "other"],
+  ru: ["few", "many", "one", "other"],
+  vi: ["other"],
+  "zh-Hans": ["other"],
+  "zh-Hant": ["other"],
+};
 
 function checkPluralForms(message: Message, tag: string, where: string, problems: string[]): void {
   if (message.kind !== "plural") return;
-  const wanted = categoriesOf(tag);
+  const wanted = PLURAL_FORMS[tag] ?? [];
   const given = [...message.forms.keys()].sort();
   const missing = wanted.filter((category) => !given.includes(category));
   const unused = given.filter((category) => !wanted.includes(category));
@@ -754,6 +771,10 @@ export function compileCatalogs(sources: Record<string, string>, infoPlist?: str
       new Intl.Locale(tag);
     } catch {
       problems.push(`${CATALOG_DIR}/${tag}: ${tag} is not a language tag`);
+      continue;
+    }
+    if (!PLURAL_FORMS[tag]) {
+      problems.push(`${CATALOG_DIR}/${tag}: add the plural forms of ${tag} to PLURAL_FORMS in scripts/generate-messages.ts`);
       continue;
     }
     const catalog = parseCatalog(tag, source, problems);
