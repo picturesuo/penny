@@ -1520,8 +1520,15 @@ test("a cut keeps a closed row closed and works at the top of the view, an idea 
       expect(await cutOptions(page)).toEqual([]);
       await pressIn(reviewButton(page));
       await expect
-        .poll(() => savedReview(userDataDir, PLANNER.tablet), { message: "saved before the quit" })
-        .toBe("reviewed");
+        .poll(
+          () => {
+            const { rows: saved, view } = savedTree(userDataDir);
+            const selected = saved.find((entry) => entry.id === view.sel);
+            return { selected: selected?.title, review: selected?.review };
+          },
+          { message: "the mark and the place are saved before the quit" },
+        )
+        .toEqual({ selected: PLANNER.tablet, review: "reviewed" });
     });
 
     await launched.close();
