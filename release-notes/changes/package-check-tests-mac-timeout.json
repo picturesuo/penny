@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "package-check-tests-mac-timeout",
+      "reason": "Internal: the tests of the scripts that retry a Linux package check's downloads now run on a Mac without the timeout command. Only test files change."
+    }
+  ]
+}

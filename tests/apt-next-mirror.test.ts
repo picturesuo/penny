@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { afterEach, expect, it, vi } from "vitest";
 import { hostEnv } from "../src/core/hostEnv";
 import { scratchDir } from "./helpers/scratchDirs";
+import { pathWithTimeout } from "./helpers/timeoutStandIn";
 
 // alpha.102's Ubuntu 26.04 container check ran on a runner hosted in AWS, and
 // apt fetched from that runner's own mirror at 72-145 kB/s seven times, which
@@ -53,7 +54,7 @@ const listOf = (mirrors: Mirror[]) =>
 
 // Each test runs the helper for a few seconds of real time, most of it the
 // helper's own one-second sleeps: the slowest test's fastest measured run took
-// 6.1 s (docs/test-cohorts.md, "A budget").
+// 6.1 s (docs/test-cohorts.md, "Budgets").
 vi.setConfig({ testTimeout: 35_000 });
 
 // The helper's window and floor, shortened so a test takes seconds.
@@ -117,7 +118,7 @@ async function fetchWith(
   const child = spawn("bash", ["scripts/apt-next-mirror.sh", folder, "update", "-qq"], {
     env: {
       ...hostEnv(),
-      PATH: `${bin}:${hostEnv().PATH}`,
+      PATH: `${bin}:${pathWithTimeout()}`,
       FOLDER: folder,
       CALLS: calls,
       FAIL_NOW: failNow,
