@@ -67,6 +67,7 @@ import {
 } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import pennyIdentity from "../src/shared/pennyIdentity.json" with { type: "json" };
 
 /** Subject common name of the generated certificate, and the codesign identity name. */
 export const LOCAL_IDENTITY_NAME = "Infinitary Local Dev";
@@ -78,7 +79,7 @@ export const LOCAL_IDENTITY_NAME = "Infinitary Local Dev";
  * with `--identifier` so the two produce the SAME designated requirement and
  * therefore share one Keychain grant.
  */
-export const LOCAL_SIGNING_IDENTIFIER = "com.getinfinitary.infinitary.dev";
+export const LOCAL_SIGNING_IDENTIFIER = `${pennyIdentity.bundleId}.dev`;
 
 const OPENSSL = "/usr/bin/openssl";
 const SECURITY = "/usr/bin/security";

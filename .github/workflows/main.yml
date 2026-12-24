@@ -294,10 +294,11 @@ jobs:
   # every check above passed, the last job starts release.yml by dispatch,
   # naming this run. The release names itself after this run, waits for it to
   # end and reads its proof (scripts/main-alpha-proof.mjs). A check started
-  # by hand cuts no alpha.
+  # by hand cuts no alpha. Penny has no signing or download-storage secrets, so
+  # an alpha cut there could only fail: Infinitary's own project alone cuts one.
   alpha:
     needs: [alpha-wait, sort, covered, partial, outside, verify, startup]
-    if: ${{ !cancelled() && !failure() && github.event_name != 'workflow_dispatch' && (needs.sort.outputs.kind == 'full' || needs.sort.outputs.kind == 'covered' || needs.sort.outputs.kind == 'partial') }}
+    if: ${{ github.repository == 'infinitary-labs/infinitary-apps' && !cancelled() && !failure() && github.event_name != 'workflow_dispatch' && (needs.sort.outputs.kind == 'full' || needs.sort.outputs.kind == 'covered' || needs.sort.outputs.kind == 'partial') }}
     name: ${{ format('{0} · Start the alpha cut', (github.event_name != 'workflow_dispatch' && 'Main push' || 'Manual request')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10

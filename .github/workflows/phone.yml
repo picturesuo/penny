@@ -48,8 +48,9 @@ name: phone
 # part-times.json a check of every part kept before it was dealt, the phone release's among them, and INF-7181 their
 # work into its part-work.json.
 # Only an affected request of the whole change on every device takes this title, so a later request finds it as a pass;
-# every other run keeps the workflow's name, and a call keeps its caller's.
-run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.affected && inputs.parts == '' && inputs.device == '' && !inputs.waits && !inputs.tools && inputs.evidence_run == '' && 'phone · affected request' || 'phone' }}
+# every other run keeps the workflow's name, and a call keeps its caller's. A request made while MAC_QUEUES names no
+# phone queue checks nothing on a phone, so it never takes the title.
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.affected && inputs.parts == '' && inputs.device == '' && !inputs.waits && !inputs.tools && inputs.evidence_run == '' && fromJSON(vars.MAC_QUEUES || '{}').phone && 'phone · affected request' || 'phone' }}
 on:
   workflow_call:
     inputs:
@@ -219,6 +220,12 @@ jobs:
             }
           fi
           printf 'Phone request: every_part=%s affected=%s parts=%s device=%s%s task=%s reason=%s\n' "$EVERY_PART" "$AFFECTED" "$PARTS" "${DEVICE:-every}" "${LAST_PASS:+ last_pass=$LAST_PASS}" "$TASK" "$REASON" >> "$GITHUB_STEP_SUMMARY"
+      - name: Say that no phone Mac is set up
+        if: github.event_name == 'workflow_dispatch' && !inputs.source_commit && inputs.evidence_run == '' && !fromJSON(vars.MAC_QUEUES || '{}').phone
+        run: |
+          said='The MAC_QUEUES repository variable names no phone queue, so no phone check runs. This run proves nothing about the phone app.'
+          echo "::warning title=Phone checks not run::$said"
+          echo "$said" >> "$GITHUB_STEP_SUMMARY"
       # Fix 7 of a daily velocity review: the chooser reads main's whole history, the batch branches, the practice
       # versions the batch line tells a change to rebuild on (refs/infinitary/practice/<id>, which no branch holds) and
       # the requested commit, and a named base besides main. The other task branches, about a thousand, no step reads,
@@ -332,7 +339,9 @@ jobs:
   native-phone:
     needs: request
     name: ${{ inputs.evidence_run != '' && 'Manual request · Phone checks not requested' || format(inputs.waits && '{0} · Wait-clock tests ({1})' || inputs.tools && '{0} · Tool tests ({1})' || '{0} · Phone checks ({1})', inputs.trigger || 'Manual request', matrix.label || matrix.device == 'ipad' && 'iPad' || matrix.device == 'duo' && 'iPhone Duo' || matrix.device == 'every' && 'every device' || 'iPhone') }}
-    if: inputs.evidence_run == '' && needs.request.outputs.jobs != '[]'
+    # A request in a project whose MAC_QUEUES names no phone queue skips the phone jobs, and its request job says so. The
+    # phone release's call never skips: with no phone queue it has no machine and fails, so nothing ships unchecked.
+    if: inputs.evidence_run == '' && needs.request.outputs.jobs != '[]' && (inputs.source_commit != '' || fromJSON(vars.MAC_QUEUES || '{}').phone)
     # INF-5387's plan, piece 2: a request the Linux chooser chose, and the phone release's call (INF-7079's fix 5), run
     # one job for each job it dealt, each on its own phone Mac, with `key` (job-1, job-2, ...) naming its groups, saved
     # passes and artifacts, `label` its name and `passes` what its gate runs. A call naming a device, and a wait-clock or

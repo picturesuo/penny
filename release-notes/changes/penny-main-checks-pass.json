@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "penny-main-checks-pass",
+      "reason": "Internal: repairs Penny's own checks after the rename. The local signing scripts and the update tests use Penny's names, a phone check request without a phone Mac says it did not run instead of failing, and a passing main check starts no alpha release, which Penny has no release secrets for. The installed app behaves as before."
+    }
+  ]
+}

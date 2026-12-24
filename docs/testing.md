@@ -1332,6 +1332,8 @@ Unreadable test changes retain all-parts repeats; a product-only shared input do
 Within a job the iPhone runs a later pass only after its own ordinary pass, each pass of a part starts from a fresh test home and app, and in a complete selection or a request with edited-part passes the first failure stops every later part and pass, with no retries, and the first failed job cancels the request's other jobs (`fail-fast`).
 A later pass writes its part's folder beside the ordinary one, named `<part>-round-<n>`, so its logs, pictures and failure results ride the ordinary artifacts.
 An unavailable CI route leaves missing proof, never an automatic complete local fallback.
+While `MAC_QUEUES` names no `phone` queue, as in Penny, a request skips its phone jobs and ends green with the warning "Phone checks not run": it proves nothing about the phone app, and a later request never takes it as a last pass.
+The phone release's call is never skipped this way, so without a phone queue it fails.
 Neither route starts a release, TestFlight or App Store step.
 Complete branch selections and requests with edited-part passes stop at the first failed part; other proper-subset requests and main keep full discovery.
 Inside the gate a failed Swift package test no longer skips the simulator tests (`scripts/phone-checks.ts`); every failure is reported and fails the job.

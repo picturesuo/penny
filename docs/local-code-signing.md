@@ -63,7 +63,7 @@ A **self-signed certificate generated on the developer's machine** replaces the 
 A signature made with a real leaf certificate has a designated requirement that names the certificate, not the build:
 
 ```
-designated => identifier "com.getinfinitary.infinitary.dev" and certificate leaf = H"<cert sha1>"
+designated => identifier "com.picturesuo.penny.dev" and certificate leaf = H"<cert sha1>"
 ```
 
 Nothing in that sentence is a cdhash, a path, or an Electron version, so it survives a rebuild, a `node_modules` wipe, a pnpm store move, and an Electron upgrade.
@@ -153,7 +153,7 @@ rm -rf ~/.infinitary/local-codesign   # full reset (costs one fresh grant)
 
 ## After the Infinitary rename
 
-The certificate is "Infinitary Local Dev", in `~/.infinitary/local-codesign`, and the signing identifier is `com.getinfinitary.infinitary.dev`.
+The certificate is "Infinitary Local Dev", in `~/.infinitary/local-codesign`, and the signing identifier is `com.picturesuo.penny.dev`.
 The captain runs `pnpm codesign:local` once before the captain's next `pnpm dev`, which makes Infinitary Local Dev in `~/.infinitary/local-codesign` and signs the dev Electron with it.
 A new certificate is a new designated requirement, so macOS asks for the Claude credential once more.
 `~/.firstmate-3000/local-codesign` stays as it was, for a rollback: the signer never reads, moves or deletes it.
@@ -188,7 +188,7 @@ To check a requirement directly the way macOS does:
 
 ```
 codesign --verify --strict -R "=$(cat ~/.infinitary/local-codesign/designated-requirement.txt)" \
-  "dist/mac-universal/Infinitary Dev.app"
+  "dist/mac-universal/Penny for your thoughts Dev.app"
 ```
 
 ## Verifying the prompt itself (manual, and required)
@@ -210,7 +210,7 @@ Confirm the actual behaviour by hand:
    **Expected: no prompt.**
 4. `rm -rf node_modules && pnpm install && pnpm dev`, connect again.
    **Expected: no prompt** (`pnpm codesign:verify` should show a new cdhash and the same designated requirement).
-5. `pnpm package:mac`, launch `dist/mac-universal/Infinitary Dev.app`, connect.
+5. `pnpm package:mac`, launch `dist/mac-universal/Penny for your thoughts Dev.app`, connect.
    **Expected: no prompt** - the packaged app shares the dev run's identifier and certificate, so it is covered by the same grant.
 6. Rebuild with `pnpm package:mac` and launch again.
    **Expected: no prompt.**
