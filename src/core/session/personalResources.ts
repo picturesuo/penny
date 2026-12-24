@@ -13,6 +13,9 @@ import { INFINITARY_COMMAND } from "../integrations/commandWords";
 import { type ProjectInstructions, skillFolders } from "./projectResources";
 import type { SessionSpec } from "./session";
 
+/** The skill folders Penny's command and Infinitary's own write (`skillText.ts`). */
+const COMMAND_SKILLS = [INFINITARY_COMMAND, "infinitary-axi"];
+
 export const PERSONAL_INSTRUCTION_FILES = [
   "AGENTS.md",
   ".claude/CLAUDE.md",
@@ -85,10 +88,10 @@ export function personalResources(
   }
   const folders = skillFolders([join(home, ".agents", "skills"), join(home, ".claude", "skills")]);
   const skills = folders
-    // The skill `infinitary-axi setup` writes is the person's own: it points
-    // their agents at a command that reads Infinitary as them, so it stays in
-    // their folder and is never handed to a crewmate.
-    .filter((skill) => skill.name !== INFINITARY_COMMAND && !excluded.has(skill.name))
+    // The skills Penny's and Infinitary's `setup` write are the person's own:
+    // each points their agents at a command that reads that app as them, so it
+    // stays in their folder and is never handed to a crewmate.
+    .filter((skill) => !COMMAND_SKILLS.includes(skill.name) && !excluded.has(skill.name))
     .slice(0, 256)
     .flatMap((skill) => {
       const content = read(join(skill.dir, "SKILL.md"));
@@ -96,7 +99,7 @@ export function personalResources(
     });
   // A name already taken - the project's, the person's own skill folders,
   // an earlier plugin's - wins over a plugin's skill, on every provider.
-  const taken = new Set([...excluded, INFINITARY_COMMAND, ...skills.map((skill) => skill.name)]);
+  const taken = new Set([...excluded, ...COMMAND_SKILLS, ...skills.map((skill) => skill.name)]);
   const plugins = (
     "none" in source
       ? []

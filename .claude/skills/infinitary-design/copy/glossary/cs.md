@@ -133,7 +133,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | exempt (from a host's rule set) | vyjmuto | "vyjmuto ze sady pravidel"; the rule set applies none of its rules to that sign-in. |
 | extra usage (Claude's credits past the allowance) | využití navíc | |
 | feed / activity | Aktivita | |
-| feedback (/feedback, to Infinitary's maker) | zpětná vazba | "Poslat zpětnou vazbu"; the card's button is "Odeslat zpětnou vazbu". |
+| feedback (/feedback, to Penny's maker) | zpětná vazba | "Poslat zpětnou vazbu"; the card's button is "Odeslat zpětnou vazbu". |
 | file (to the backlog) | zařadit do backlogu | "Proč byl zařazen". |
 | file picker (the computer's own) | výběr souboru | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | otisk |  |

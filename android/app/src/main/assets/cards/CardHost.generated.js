@@ -61287,37 +61287,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const command = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `${command}: أخبر صانع Infinitary بمشكلة أو فكرة`;
+        return `${command}: أخبر صانع Penny بمشكلة أو فكرة`;
       case "cs":
-        return `${command}: sdělit tvůrci aplikace Infinitary problém nebo nápad`;
+        return `${command}: sdělit tvůrci aplikace Penny problém nebo nápad`;
       case "de":
-        return `${command}: dem Macher von Infinitary ein Problem oder eine Idee mitteilen`;
+        return `${command}: dem Macher von Penny ein Problem oder eine Idee mitteilen`;
       case "es":
-        return `${command}: cuéntale al creador de Infinitary un problema o una idea`;
+        return `${command}: cuéntale al creador de Penny un problema o una idea`;
       case "fr":
-        return `${command} : signalez un problème ou une idée au créateur d’Infinitary`;
+        return `${command} : signalez un problème ou une idée au créateur de Penny`;
       case "ja":
-        return `${command}：Infinitary の開発者に問題やアイデアを伝えます`;
+        return `${command}：Penny の開発者に問題やアイデアを伝えます`;
       case "ko":
-        return `${command}: Infinitary 제작자에게 문제나 아이디어를 알립니다`;
+        return `${command}: Penny 제작자에게 문제나 아이디어를 알립니다`;
       case "pl":
-        return `${command}: powiedz twórcy Infinitary o problemie lub pomyśle`;
+        return `${command}: powiedz twórcy Penny o problemie lub pomyśle`;
       case "pt-BR":
-        return `${command}: conte ao criador do Infinitary um problema ou uma ideia`;
+        return `${command}: conte ao criador do Penny um problema ou uma ideia`;
       case "ru":
-        return `${command}: рассказать создателю Infinitary о проблеме или идее`;
+        return `${command}: рассказать создателю Penny о проблеме или идее`;
       case "vi":
-        return `${command}: báo cho người tạo Infinitary về một vấn đề hoặc ý tưởng`;
+        return `${command}: báo cho người tạo Penny về một vấn đề hoặc ý tưởng`;
       case "zh-Hans":
-        return `${command}：向 Infinitary 的开发者报告问题或提出想法`;
+        return `${command}：向 Penny 的开发者报告问题或提出想法`;
       case "zh-Hant":
-        return `${command}：向 Infinitary 的開發者回報問題或提出想法`;
+        return `${command}：向 Penny 的開發者回報問題或提出想法`;
       case "en-XA":
-        return `[${command}: ţéļļ Îñƒîñîţáŕý'š ɱáķéŕ áƀöûţ á þŕöƀļéɱ öŕ áñ îðéá ~~~~~~~~~~~~~~~~~~]`;
+        return `[${command}: ţéļļ Þéññý'š ɱáķéŕ áƀöûţ á þŕöƀļéɱ öŕ áñ îðéá ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${command}‮: tell Infinitary's maker about a problem or an idea‬`;
+        return `${command}‮: tell Penny's maker about a problem or an idea‬`;
     }
-    return `${command}: tell Infinitary's maker about a problem or an idea`;
+    return `${command}: tell Penny's maker about a problem or an idea`;
   }
   function composerHintReplaces() {
     switch (currentLanguage()) {
@@ -90187,37 +90187,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function feedbackTaskTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `ملاحظات لصانع Infinitary`;
+        return `ملاحظات لصانع Penny`;
       case "cs":
-        return `Zpětná vazba pro tvůrce aplikace Infinitary`;
+        return `Zpětná vazba pro tvůrce aplikace Penny`;
       case "de":
-        return `Feedback an den Macher von Infinitary`;
+        return `Feedback an den Macher von Penny`;
       case "es":
-        return `Comentarios para el creador de Infinitary`;
+        return `Comentarios para el creador de Penny`;
       case "fr":
-        return `Avis pour le créateur d’Infinitary`;
+        return `Avis pour le créateur de Penny`;
       case "ja":
-        return `Infinitary の開発者へのフィードバック`;
+        return `Penny の開発者へのフィードバック`;
       case "ko":
-        return `Infinitary 제작자에게 보내는 피드백`;
+        return `Penny 제작자에게 보내는 피드백`;
       case "pl":
-        return `Opinia dla twórcy Infinitary`;
+        return `Opinia dla twórcy Penny`;
       case "pt-BR":
-        return `Feedback para o criador do Infinitary`;
+        return `Feedback para o criador do Penny`;
       case "ru":
-        return `Отзыв для создателя Infinitary`;
+        return `Отзыв для создателя Penny`;
       case "vi":
-        return `Phản hồi gửi người tạo Infinitary`;
+        return `Phản hồi gửi người tạo Penny`;
       case "zh-Hans":
-        return `给 Infinitary 开发者的反馈`;
+        return `给 Penny 开发者的反馈`;
       case "zh-Hant":
-        return `給 Infinitary 開發者的意見回饋`;
+        return `給 Penny 開發者的意見回饋`;
       case "en-XA":
-        return `[Ƒééðƀáçķ ƒöŕ Îñƒîñîţáŕý'š ɱáķéŕ ~~~~~~~~~~~]`;
+        return `[Ƒééðƀáçķ ƒöŕ Þéññý'š ɱáķéŕ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Feedback for Infinitary's maker‬`;
+        return `‮Feedback for Penny's maker‬`;
     }
-    return `Feedback for Infinitary's maker`;
+    return `Feedback for Penny's maker`;
   }
   function fileAdd() {
     switch (currentLanguage()) {
@@ -90947,76 +90947,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A crewmate is on it‬`;
     }
     return `A crewmate is on it`;
-  }
-  function followOnXLead() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `Infinitary موجود على X: تابع `;
-      case "cs":
-        return `Infinitary je na síti X: sledujte `;
-      case "de":
-        return `Infinitary ist auf X: Folge `;
-      case "es":
-        return `Infinitary está en X: sigue a `;
-      case "fr":
-        return `Infinitary est sur X : suivez `;
-      case "ja":
-        return `Infinitary は X にいます。リリースの合間のニュースは `;
-      case "ko":
-        return `Infinitary가 X에 있어요. 릴리스 사이의 소식은 `;
-      case "pl":
-        return `Infinitary jest na X: obserwuj `;
-      case "pt-BR":
-        return `O Infinitary está no X: siga `;
-      case "ru":
-        return `Infinitary есть в X: подписывайтесь на `;
-      case "vi":
-        return `Infinitary có mặt trên X: theo dõi `;
-      case "zh-Hans":
-        return `Infinitary 已入驻 X：关注 `;
-      case "zh-Hant":
-        return `Infinitary 已進駐 X：追蹤 `;
-      case "en-XA":
-        return `[Îñƒîñîţáŕý îš öñ Ẋ: ƒöļļöŵ  ~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Infinitary is on X: follow ‬`;
-    }
-    return `Infinitary is on X: follow `;
-  }
-  function followOnXTail() {
-    switch (currentLanguage()) {
-      case "ar":
-        return ` لمعرفة الأخبار بين الإصدارات.`;
-      case "cs":
-        return ` a dozvíte se novinky i mezi vydáními.`;
-      case "de":
-        return ` für Neuigkeiten zwischen den Releases.`;
-      case "es":
-        return ` para enterarte de las novedades entre versiones.`;
-      case "fr":
-        return ` pour les nouvelles entre les versions.`;
-      case "ja":
-        return ` をフォローしてください。`;
-      case "ko":
-        return ` 계정을 팔로우해 받아 보세요.`;
-      case "pl":
-        return ` i poznawaj nowości między wydaniami.`;
-      case "pt-BR":
-        return ` para ver as novidades entre as versões.`;
-      case "ru":
-        return ` — там новости между выпусками.`;
-      case "vi":
-        return ` để xem tin tức giữa các bản phát hành.`;
-      case "zh-Hans":
-        return `，获取版本之间的最新消息。`;
-      case "zh-Hant":
-        return `，取得版本之間的最新消息。`;
-      case "en-XA":
-        return `[ ƒöŕ ñéŵš ƀéţŵééñ ŕéļéášéš. ~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮ for news between releases.‬`;
-    }
-    return ` for news between releases.`;
   }
   function fseventsdAfter(input2) {
     const after = input2.after;
@@ -229143,37 +229073,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookFeedbackDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `يحوّل /feedback إلى بلاغ لصانع Infinitary تراجعه قبل نشره.`;
+        return `يحوّل /feedback إلى بلاغ لصانع Penny تراجعه قبل نشره.`;
       case "cs":
-        return `Udělá z /feedback issue pro tvůrce aplikace Infinitary, které před zveřejněním zkontrolujete.`;
+        return `Udělá z /feedback issue pro tvůrce aplikace Penny, které před zveřejněním zkontrolujete.`;
       case "de":
-        return `Macht aus /feedback ein Issue für den Hersteller von Infinitary, das du prüfst, bevor es veröffentlicht wird.`;
+        return `Macht aus /feedback ein Issue für den Hersteller von Penny, das du prüfst, bevor es veröffentlicht wird.`;
       case "es":
-        return `Convierte /feedback en una incidencia para quien hace Infinitary, que revisas antes de que se publique.`;
+        return `Convierte /feedback en una incidencia para quien hace Penny, que revisas antes de que se publique.`;
       case "fr":
-        return `Transforme /feedback en un ticket pour l’auteur d’Infinitary, que vous relisez avant sa publication.`;
+        return `Transforme /feedback en un ticket pour l’auteur de Penny, que vous relisez avant sa publication.`;
       case "ja":
-        return `/feedback を Infinitary の作り手への Issue にし、公開前にあなたが確認します。`;
+        return `/feedback を Penny の作り手への Issue にし、公開前にあなたが確認します。`;
       case "ko":
-        return `/feedback를 Infinitary 제작자에게 보내는 이슈로 만들고, 게시하기 전에 직접 검토해요.`;
+        return `/feedback를 Penny 제작자에게 보내는 이슈로 만들고, 게시하기 전에 직접 검토해요.`;
       case "pl":
-        return `Zamienia /feedback w zgłoszenie dla twórcy Infinitary, które przeglądasz przed publikacją.`;
+        return `Zamienia /feedback w zgłoszenie dla twórcy Penny, które przeglądasz przed publikacją.`;
       case "pt-BR":
-        return `Transforma /feedback em uma issue para quem faz o Infinitary, que você revisa antes de ser publicada.`;
+        return `Transforma /feedback em uma issue para quem faz o Penny, que você revisa antes de ser publicada.`;
       case "ru":
-        return `Превращает /feedback в issue для создателя Infinitary, которое вы просматриваете перед публикацией.`;
+        return `Превращает /feedback в issue для создателя Penny, которое вы просматриваете перед публикацией.`;
       case "vi":
-        return `Chuyển /feedback thành một issue gửi tới người tạo ra Infinitary để bạn rà soát trước khi đăng.`;
+        return `Chuyển /feedback thành một issue gửi tới người tạo ra Penny để bạn rà soát trước khi đăng.`;
       case "zh-Hans":
-        return `把 /feedback 变成发给 Infinitary 制作者的议题，发布前由你审阅。`;
+        return `把 /feedback 变成发给 Penny 制作者的议题，发布前由你审阅。`;
       case "zh-Hant":
-        return `把 /feedback 變成發給 Infinitary 製作者的議題，發布前由你審閱。`;
+        return `把 /feedback 變成發給 Penny 製作者的議題，發布前由你審閱。`;
       case "en-XA":
-        return `[Ţûŕñš /ƒééðƀáçķ îñţö áñ îššûé ƒöŕ Îñƒîñîţáŕý'š ɱáķéŕ ţĥáţ ýöû ŕéṽîéŵ ƀéƒöŕé îţ îš þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţûŕñš /ƒééðƀáçķ îñţö áñ îššûé ƒöŕ Þéññý'š ɱáķéŕ ţĥáţ ýöû ŕéṽîéŵ ƀéƒöŕé îţ îš þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Turns /feedback into an issue for Infinitary's maker that you review before it is published.‬`;
+        return `‮Turns /feedback into an issue for Penny's maker that you review before it is published.‬`;
     }
-    return `Turns /feedback into an issue for Infinitary's maker that you review before it is published.`;
+    return `Turns /feedback into an issue for Penny's maker that you review before it is published.`;
   }
   function settingsRunbookFeedbackName() {
     switch (currentLanguage()) {
@@ -238316,37 +238246,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSharingUpdateCheck() {
     switch (currentLanguage()) {
       case "ar":
-        return `أيًّا كان إعداد التشخيص، يُخبر التحقق من وجود تحديثات Infinitary Labs أيضًا بما إذا كان Infinitary على هذا الحاسوب قد تحقّق اليوم وهذا الشهر، لكي تُحصي عدد الحواسيب التي تستخدم التطبيق. ولا يحمل أي معرّف.`;
+        return `أيًّا كان إعداد التشخيص، يُخبر التحقق من وجود تحديثات GitHub أيضًا، حيث تُستضاف تحديثات Penny، بما إذا كان هذا الحاسوب قد تحقّق اليوم وهذا الشهر. ولا يحمل أي معرّف.`;
       case "cs":
-        return `Bez ohledu na Diagnostiku sděluje kontrola aktualizací společnosti Infinitary Labs také, zda aplikace Infinitary na tomto počítači už dnes a tento měsíc kontrolu provedla, aby šlo spočítat, kolik počítačů aplikaci používá. Nenese žádné ID.`;
+        return `Bez ohledu na Diagnostiku sděluje kontrola aktualizací také GitHubu, který hostuje aktualizace aplikace Penny, zda tento počítač už dnes a tento měsíc kontrolu provedl. Nenese žádné ID.`;
       case "de":
-        return `Unabhängig von Diagnose teilt die Suche nach Updates Infinitary Labs außerdem mit, ob Infinitary auf diesem Computer heute und in diesem Monat schon gesucht hat, damit Infinitary Labs zählen kann, wie viele Computer die App nutzen. Sie enthält keine ID.`;
+        return `Unabhängig von Diagnose teilt die Suche nach Updates auch GitHub, wo die Updates von Penny liegen, mit, ob dieser Computer heute und in diesem Monat schon gesucht hat. Sie enthält keine ID.`;
       case "es":
-        return `Diga lo que diga Diagnósticos, la búsqueda de actualizaciones también le indica a Infinitary Labs si Infinitary en esta computadora ya buscó hoy y este mes, para contar cuántas computadoras usan la app. No lleva ningún ID.`;
+        return `Diga lo que diga Diagnósticos, la búsqueda de actualizaciones también le indica a GitHub, que aloja las actualizaciones de Penny, si esta computadora ya buscó hoy y este mes. No lleva ningún ID.`;
       case "fr":
-        return `Quel que soit le réglage de Diagnostics, la recherche de mises à jour indique aussi à Infinitary Labs si Infinitary sur cet ordinateur a déjà vérifié aujourd’hui et ce mois-ci, pour compter combien d’ordinateurs utilisent l’application. Elle ne contient aucun identifiant.`;
+        return `Quel que soit le réglage de Diagnostics, la recherche de mises à jour indique aussi à GitHub, qui héberge les mises à jour de Penny, si cet ordinateur a déjà vérifié aujourd’hui et ce mois-ci. Elle ne contient aucun identifiant.`;
       case "ja":
-        return `診断の設定にかかわらず、アップデートの確認では、このコンピューターの Infinitary が今日と今月すでに確認したかどうかも Infinitary Labs に伝わります。Infinitary を使っているコンピューターの台数を数えるためで、ID は含まれません。`;
+        return `診断の設定にかかわらず、アップデートの確認では、このコンピューターが今日と今月すでに確認したかどうかも、Penny のアップデートを置いている GitHub に伝わります。ID は含まれません。`;
       case "ko":
-        return `진단 설정과 관계없이, 업데이트 확인은 이 컴퓨터의 Infinitary가 오늘과 이번 달에 이미 확인했는지도 Infinitary Labs에 알려요. 앱을 쓰는 컴퓨터 수를 세기 위해서이고, ID는 담기지 않아요.`;
+        return `진단 설정과 관계없이, 업데이트 확인은 이 컴퓨터가 오늘과 이번 달에 이미 확인했는지도 Penny의 업데이트를 호스팅하는 GitHub에 알려요. ID는 담기지 않아요.`;
       case "pl":
-        return `Niezależnie od ustawienia Diagnostyki sprawdzanie aktualizacji informuje też Infinitary Labs, czy Infinitary na tym komputerze sprawdzało już aktualizacje dzisiaj i w tym miesiącu, aby można było policzyć, na ilu komputerach aplikacja jest używana. Nie zawiera żadnego identyfikatora.`;
+        return `Niezależnie od ustawienia Diagnostyki sprawdzanie aktualizacji informuje też GitHub, na którym znajdują się aktualizacje Penny, czy ten komputer sprawdzał już aktualizacje dzisiaj i w tym miesiącu. Nie zawiera żadnego identyfikatora.`;
       case "pt-BR":
-        return `Seja qual for o Diagnóstico, a verificação de atualizações também informa à Infinitary Labs se o Infinitary neste computador já verificou hoje e neste mês, para contar quantos computadores usam o app. Ela não leva nenhum ID.`;
+        return `Seja qual for o Diagnóstico, a verificação de atualizações também informa ao GitHub, que hospeda as atualizações do Penny, se este computador já verificou hoje e neste mês. Ela não leva nenhum ID.`;
       case "ru":
-        return `Независимо от «Диагностики», проверка обновлений также сообщает Infinitary Labs, проверяло ли приложение Infinitary на этом компьютере обновления сегодня и в этом месяце, чтобы считать, сколько компьютеров им пользуются. Идентификатора она не передаёт.`;
+        return `Независимо от «Диагностики», проверка обновлений также сообщает GitHub, где размещены обновления Penny, проверял ли этот компьютер обновления сегодня и в этом месяце. Идентификатора она не передаёт.`;
       case "vi":
-        return `Dù Chẩn đoán đang bật hay tắt, lần kiểm tra cập nhật vẫn cho Infinitary Labs biết Infinitary trên máy tính này đã kiểm tra trong hôm nay và trong tháng này hay chưa, để đếm số lượng máy tính đang dùng ứng dụng. Lần kiểm tra này không kèm mã nào.`;
+        return `Dù Chẩn đoán đang bật hay tắt, lần kiểm tra cập nhật vẫn cho GitHub, nơi lưu trữ các bản cập nhật của Penny, biết máy tính này đã kiểm tra trong hôm nay và trong tháng này hay chưa. Lần kiểm tra này không kèm mã nào.`;
       case "zh-Hans":
-        return `无论诊断是否开启，检查更新时也会告诉 Infinitary Labs 这台电脑上的 Infinitary 今天和本月是否已经检查过，以便统计有多少台电脑在使用它。其中不含任何 ID。`;
+        return `无论诊断是否开启，检查更新时也会告诉托管 Penny 更新的 GitHub：这台电脑今天和本月是否已经检查过。其中不含任何 ID。`;
       case "zh-Hant":
-        return `無論診斷是否開啟，檢查更新時也會告訴 Infinitary Labs 這台電腦上的 Infinitary 今天和本月是否已經檢查過，以便統計有多少台電腦在使用它。其中不含任何 ID。`;
+        return `無論診斷是否開啟，檢查更新時也會告訴託管 Penny 更新的 GitHub：這台電腦今天和本月是否已經檢查過。其中不含任何 ID。`;
       case "en-XA":
-        return `[Ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, ţĥé ûþðáţé çĥéçķ áļšö ţéļļš Îñƒîñîţáŕý Ļáƀš ŵĥéţĥéŕ Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ áļŕéáðý çĥéçķéð ţöðáý áñð ţĥîš ɱöñţĥ, šö îţ çáñ çöûñţ ĥöŵ ɱáñý çöɱþûţéŕš ûšé ţĥé áþþ. Îţ çáŕŕîéš ñö ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, ţĥé ûþðáţé çĥéçķ áļšö ţéļļš ĜîţĤûƀ, ŵĥîçĥ ĥöšţš Þéññý'š ûþðáţéš, ŵĥéţĥéŕ ţĥîš çöɱþûţéŕ áļŕéáðý çĥéçķéð ţöðáý áñð ţĥîš ɱöñţĥ. Îţ çáŕŕîéš ñö ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Whatever Diagnostics says, the update check also tells Infinitary Labs whether Infinitary on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID.‬`;
+        return `‮Whatever Diagnostics says, the update check also tells GitHub, which hosts Penny's updates, whether this computer already checked today and this month. It carries no ID.‬`;
     }
-    return `Whatever Diagnostics says, the update check also tells Infinitary Labs whether Infinitary on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID.`;
+    return `Whatever Diagnostics says, the update check also tells GitHub, which hosts Penny's updates, whether this computer already checked today and this month. It carries no ID.`;
   }
   function settingsSharingWhatWouldLeave(input2) {
     const place = input2.place;
@@ -296749,8 +296679,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     firstCrewmateNowWorks,
     firstCrewmatePutAway,
     firstCrewmateTitle,
-    followOnXLead,
-    followOnXTail,
     fseventsdAfter,
     fseventsdAsking,
     fseventsdAutoAfter,
@@ -304244,8 +304172,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "firstCrewmateNowWorks": [],
     "firstCrewmatePutAway": [],
     "firstCrewmateTitle": [],
-    "followOnXLead": [],
-    "followOnXTail": [],
     "fseventsdAfter": ["after", "before"],
     "fseventsdAsking": [],
     "fseventsdAutoAfter": ["after", "before"],
@@ -326184,6 +326110,8 @@ ${startersHtml()}`;
     codexClientVersion: string().regex(CODEX_CLIENT_VERSION_PATTERN).optional().catch(void 0)
   });
   object({
+    /** The address that gave the answer; absent on one kept before it was recorded. */
+    url: string().optional(),
     starters: servedStartersSchema.shape.starters.nullable(),
     checkedAt: number(),
     codexClientVersion: string().regex(CODEX_CLIENT_VERSION_PATTERN).optional()

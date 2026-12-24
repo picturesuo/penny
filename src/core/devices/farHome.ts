@@ -159,8 +159,11 @@ const ADD_KEYS = [
   'chmod 600 "$1/.ssh/authorized_keys"',
 ].join("\n");
 
-/** The account a root sign-in makes there for the first mate. */
-export const HOME_ACCOUNT = "infinitary";
+/**
+ * The account a root sign-in makes there for the first mate. An account of
+ * this name already there is kept, so it is never Infinitary's.
+ */
+export const HOME_ACCOUNT = "penny";
 
 /**
  * What root runs once the person agreed to make an account there: an

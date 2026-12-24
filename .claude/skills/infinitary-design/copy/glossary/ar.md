@@ -113,7 +113,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | exempt (from a host's rule set) | معفى | The rule set applies none of its rules to that sign-in. |
 | extra usage (Claude's credits past the allowance) | الاستخدام الإضافي | |
 | feed / activity | النشاط | |
-| feedback (/feedback, to Infinitary's maker) | ملاحظات | Plural, as in "إرسال ملاحظات"; the card's button is "تقديم الملاحظات". |
+| feedback (/feedback, to Penny's maker) | ملاحظات | Plural, as in "إرسال ملاحظات"; the card's button is "تقديم الملاحظات". |
 | file (to the backlog) | إدراج | Used only for the backlog, never for a task that starts now. |
 | file picker (the computer's own) | منتقي الملفات | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | بصمة |  |

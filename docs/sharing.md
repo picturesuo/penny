@@ -52,7 +52,8 @@ Widening what leaves is an edit to the allowlist, reviewed, and moves `diagnosti
 ### The update check's active mark
 
 The first answered read of the release feed each Pacific day carries one header, `Infinitary-Active: day`, and the first of each Pacific month `Infinitary-Active: day, month`, whatever the Diagnostics switch says.
-It lets Infinitary Labs count the copies in use when Diagnostics is off: the download server passes each mark on as one count with no address, ID or version, stores nothing, and counts nothing for a request without a mark.
+In Infinitary it lets Infinitary Labs count the copies in use when Diagnostics is off.
+Penny's release feed is on GitHub Pages, so GitHub receives Penny's mark and nobody counts it; Settings → Diagnostics names GitHub (`settingsSharingUpdateCheck`).
 Days and months are Pacific, the stats page's own day, so a copy counts at most once a day there.
 
 - `src/core/update/activeMark.ts` owns it: `createActiveMarks(dataRoot)` answers the mark the next read carries, or none once the day is marked.
@@ -113,7 +114,8 @@ Nothing about this shows on the phone.
 
 ### A report of a model's words
 
-The captain's choice on INF-14415 ("Privately to Infinitary Labs, typed facts only, no words"): Google Play asks an app whose AI writes content to let a person report offensive output without leaving the app, so the phone apps offer Report, and a report reaches Infinitary Labs as a few typed facts.
+The captain's choice on INF-14415 ("Privately to Infinitary Labs, typed facts only, no words"): Google Play asks an app whose AI writes content to let a person report offensive output without leaving the app, so the phone apps offer Report, and a report reaches the app's maker as a few typed facts.
+Penny's phone words name Penny's maker.
 
 - On Android, iPhone and iPad, Report sits in a card's top bar, on a card the first mate or a crewmate wrote, and in the long-press menu of the first mate's reply on the home screen; the app's own cards have none.
   The desktop app has no Report and keeps `/feedback`.
@@ -127,7 +129,7 @@ The captain's choice on INF-14415 ("Privately to Infinitary Labs, typed facts on
 - The words, the card, its task, the person's work and names, and every install ID never go.
 - The sent sheet points to `/feedback` for anyone who wants to say more, which they write and publish themselves.
 - The sample shows Report as well, and its Send says the sample sends nothing.
-- Reports land on the same endpoint as Diagnostics, where Infinitary Labs reads them by reason, writer and kind of model.
+- Reports land on the same endpoint as Diagnostics, where the app's maker reads them by reason, writer and kind of model.
 
 ### The administrator's policy
 

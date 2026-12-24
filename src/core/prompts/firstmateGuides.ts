@@ -55,7 +55,7 @@ export const DELIVERY_GUIDE = [
  * the outside-actions guide and schedule_prompt's refusal of an interval under the floor.
  */
 export const HEAR_SOONER =
-  "To hear sooner: on_event for an event an integration announces; on_event <integration>/answer_changed to watch a read, which the app makes every minute, waking you only when its answer changes; for what only a program on this computer sees, a crewmate's kept job running infinitary-axi note, heard on inbox/event_arrived.";
+  "To hear sooner: on_event for an event an integration announces; on_event <integration>/answer_changed to watch a read, which the app makes every minute, waking you only when its answer changes; for what only a program on this computer sees, a crewmate's kept job running penny-axi note, heard on inbox/event_arrived.";
 
 /** The side_effect and moment fields' rules, which the create_task parameters leave here. */
 const OUTSIDE_ACTIONS_FIELDS = [

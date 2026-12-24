@@ -111,7 +111,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | exempt (from a host's rule set) | được miễn | The rule set applies none of its rules to that sign-in. |
 | extra usage (Claude's credits past the allowance) | mức dùng thêm | |
 | feed / activity | Hoạt động | |
-| feedback (/feedback, to Infinitary's maker) | phản hồi | "Gửi phản hồi". |
+| feedback (/feedback, to Penny's maker) | phản hồi | "Gửi phản hồi". |
 | fetch (a server's list of models) | lấy danh sách | "Lấy từ máy chủ", "Đang lấy…". |
 | file (to the backlog) | đưa vào kho chờ | Only for the backlog. |
 | file chip (an attachment in the message box) | chip tệp | Never "thẻ", which is a card. |

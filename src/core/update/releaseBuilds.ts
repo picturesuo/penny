@@ -1,7 +1,6 @@
 import type { UpdateChannel } from "@shared/updateChannel";
 import { z } from "zod";
 import {
-  buildsUrlOf,
   channelVersionProblem,
   downloadPrefixOf,
   GIT_COMMIT,
@@ -30,7 +29,6 @@ import {
  * this one.
  */
 export const BUILDS_FILE = TAP.buildsFile;
-export const BUILDS_URL = buildsUrlOf(TAP);
 
 /** The Windows installer's kind under `windows`, then its chip (docs/alpha.md "Updates on Windows"). */
 export const WINDOWS_INSTALLER = "exe";

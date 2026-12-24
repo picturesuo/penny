@@ -489,7 +489,7 @@ The phone containment review is in `docs/live-prototype-security.md`, “Phone c
 
 ### Reporting a model's words
 
-Report lets a person tell Infinitary Labs that a model wrote something offensive or harmful without leaving the app, as app stores ask of an app whose AI writes content (`docs/sharing.md`, "A report of a model's words").
+Report lets a person tell Penny's maker that a model wrote something offensive or harmful without leaving the app, as app stores ask of an app whose AI writes content (`docs/sharing.md`, "A report of a model's words").
 Report's flag, labeled Report this card (`card-report` on the face, `thread-report` on the back), stands before the size control on every card the first mate or a crewmate wrote, past cards included, and never on the app's own cards.
 A long press on the first mate's reply on the strip (`last-turn-reply`, `last-turn-older-reply`) offers Report this reply, unless the line is a problem or a withdrawn message; the Conversation sheet has no Report.
 A long press has no key, so on an iPad the View menu lists Report this card and Report this reply with no key of their own (`docs/keyboard.md`).

@@ -35,17 +35,19 @@ import {
  * default branch, one commit per change. It runs in the project's own
  * folder with git's plumbing alone, so no file of that folder moves and
  * no branch of it changes; the fetched and written commits are kept under
- * `refs/infinitary/batch/`, and a practice combine's under
- * `refs/infinitary/practice/` (docs/forge.md, "A change rebuilt while it waits").
+ * `refs/penny/batch/`, and a practice combine's under
+ * `refs/penny/practice/` (docs/forge.md, "A change rebuilt while it waits").
+ * They are Penny's own: each name is fixed, so a combine of Infinitary's on the
+ * same project at the same time would move a shared one midway.
  */
 
-const BASE_REF = "refs/infinitary/batch/base";
-const CHANGE_REF = "refs/infinitary/batch/change";
-const HEAD_REF = "refs/infinitary/batch/head";
-const STACK_REF = "refs/infinitary/batch/stack";
-const BUILT_REF = "refs/infinitary/batch/built-on";
-const BUILT_DEFAULT_REF = "refs/infinitary/batch/built-default";
-const GENERATED_REF = "refs/infinitary/batch/generated";
+const BASE_REF = "refs/penny/batch/base";
+const CHANGE_REF = "refs/penny/batch/change";
+const HEAD_REF = "refs/penny/batch/head";
+const STACK_REF = "refs/penny/batch/stack";
+const BUILT_REF = "refs/penny/batch/built-on";
+const BUILT_DEFAULT_REF = "refs/penny/batch/built-default";
+const GENERATED_REF = "refs/penny/batch/generated";
 
 /**
  * How a fetch or push goes where the project lives: git never waits on a
@@ -632,7 +634,7 @@ export async function readRebuildBatch(input: {
 }): Promise<boolean> {
   if ((await readable(input.repoDir, input.head)) && (await readable(input.repoDir, input.base)))
     return true;
-  const ref = "refs/infinitary/batch/rebuild-probe";
+  const ref = "refs/penny/batch/rebuild-probe";
   await git(
     input.repoDir,
     [
@@ -1314,7 +1316,7 @@ export async function pushBatch(input: {
  * `refs/heads/` and `refs/tags/`, the only refs a host's branch and tag push
  * triggers watch, so publishing one starts no check run on any project.
  */
-export const PRACTICE_REF_PREFIX = "refs/infinitary/practice/";
+export const PRACTICE_REF_PREFIX = "refs/penny/practice/";
 
 /** Publish `head` at `ref` where the project lives; refused when the ref is there already. */
 export async function pushRef(input: {

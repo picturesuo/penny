@@ -211,8 +211,8 @@ A run from source on the person's own data records nothing, since its package.js
   The full list groups by area in the `NOTE_AREAS` order, skipping empty ones, features first inside each, then improvements, fixes, removals and maintenance, each tagged with its kind; an entry with no area is under Other changes, and the range line, not the list, names the versions.
   With no highlights the disclosure starts open.
   Between the highlights and the full list, a note may carry the ask to star the project ("The star ask").
-  It closes on where the notes came from and then, for a note that lists changes, on where to read it again: the Help menu's What’s New (`READ_AGAIN`), and last on a line naming the project's account on X, whose handle alone links to it (`X_PAGE_URL` in `src/shared/releaseTracking.ts`); the words before and after the handle are saved facts, so each window and the phone word them in their own language.
-  A note that says nothing is new, or that the notes could not be read, names no way back and no account, because What's new opens the newest note that listed changes ("Reading a note again").
+  It closes on where the notes came from and then, for a note that lists changes, on where to read it again: the Help menu's What’s New (`READ_AGAIN`).
+  A note that says nothing is new, or that the notes could not be read, names no way back, because What's new opens the newest note that listed changes ("Reading a note again").
   Catalog text is escaped into these templates; the catalog never supplies markup, and the body carries no script or stylesheet of its own.
 - **Its pictures.**
   Both pictures of a highlight's pair ride the note, each `<img>` marked `data-inf-theme`; the frame stylesheet shows the one matching the frame's theme, so a theme switch swaps them live.
@@ -254,12 +254,12 @@ It is never a card, toast or setting of its own, and it offers no reward.
   It stops for good once the person's github.com sign-in shows a star, or once they opened the project's page.
   With a github.com sign-in on file and no answer read yet, the note goes without it.
 - **What the button does.**
-  It is a plain link to `https://github.com/infinitary-labs/infinitary-apps`, where the person stars it themselves; the app never stars anything, since GitHub forbids automated starring.
+  It is a plain link to Penny's project page (`STAR_PAGE_URL`), where the person stars it themselves; the app never stars anything, since GitHub forbids automated starring.
   Opening that address from a window of the computer that keeps the record stamps `starAsk.openedAt` (`src/main/ipc/index.ts`); a window controlling another computer, and the phone, record nothing.
 - **The star read** (`StarRead`, `src/core/forge/starRead.ts`).
-  Each time the github.com sign-in's health turns ok, as it does at each start, the app asks GitHub `GET /user/starred/infinitary-labs/infinitary-apps` through that sign-in, at most once a day and only while the ask could still show.
+  Each time the github.com sign-in's health turns ok, as it does at each start, the app asks GitHub `GET /user/starred/picturesuo/penny` through that sign-in, at most once a day and only while the ask could still show.
   204 is starred and 404 is not; any other answer or a failure keeps the last one.
-  The answer waits on the record for the next note, which is built offline; nothing reaches Infinitary's makers.
+  The answer waits on the record for the next note, which is built offline; nothing reaches Penny's maker.
 - **The record.**
   `starAsk` on the version tracking record keeps each show, the visit and the last answer (`src/shared/releaseTracking.ts`).
   A show is stamped in the same transaction as its note's delivery, so a failed write counts none.

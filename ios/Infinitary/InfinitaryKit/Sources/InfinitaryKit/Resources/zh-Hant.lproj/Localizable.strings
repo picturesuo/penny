@@ -1489,7 +1489,7 @@
 "composerFilesBudget" = "一則訊息的檔案合計最多 %1$@ MB。";
 "composerFolderNotProject" = "無法將該資料夾加入為專案。";
 "composerFolderProject" = "該資料夾已經是你的專案了。";
-"composerHintFeedback" = "%1$@：向 Infinitary 的開發者回報問題或提出想法";
+"composerHintFeedback" = "%1$@：向 Penny 的開發者回報問題或提出想法";
 "composerHintReplaces" = "取代 ·";
 "composerHintSendsAsNew" = "作為新訊息送出";
 "composerPictureOpen" = "開啟 %1$@";
@@ -2233,7 +2233,7 @@
 "feedbackStripIdea" = "一個新想法";
 "feedbackStripNoAccount" = "按下之前不會傳送任何內容。它會以你的 GitHub 帳號發布。";
 "feedbackSubmitButton" = "送出意見回饋";
-"feedbackTaskTitle" = "給 Infinitary 開發者的意見回饋";
+"feedbackTaskTitle" = "給 Penny 開發者的意見回饋";
 "fileAdd" = "加入檔案";
 "fileCancel" = "取消準備 %1$@";
 "fileDropHere" = "放開即可加入檔案";
@@ -2251,8 +2251,6 @@
 "firstCrewmateNowWorks" = "船員在工作";
 "firstCrewmatePutAway" = "你可以收起這張卡片。工作會繼續進行，同時你也可以請我做別的事。";
 "firstCrewmateTitle" = "一位船員已接手";
-"followOnXLead" = "Infinitary 已進駐 X：追蹤 ";
-"followOnXTail" = "，取得版本之間的最新消息。";
 "fseventsdAfter" = "檔案變更服務的記憶體用量由 %2$@ 降至 %1$@。Infinitary 會在下一回合重新開啟受影響的 Claude Code 工作階段。";
 "fseventsdAsking" = "請在這部 Mac 的 macOS 提示中批准重新啟動。";
 "fseventsdAutoAfter" = "這項服務佔用了 %2$@，所以這台 Mac 在儲存診斷樣本後自動將它重新啟動。新的程序佔用 %1$@。Infinitary 會在下一回合重新開啟受影響的 Claude Code 工作階段。";
@@ -3810,19 +3808,19 @@
 "phoneReportFactReason" = "你選擇的原因";
 "phoneReportFactReply" = "這是對你訊息的回覆";
 "phoneReportFailed" = "檢舉沒有傳送成功。請稍後再試。";
-"phoneReportLead" = "告訴開發 Infinitary 的 Infinitary Labs：模型寫了冒犯性或有害的內容。";
+"phoneReportLead" = "告訴 Penny 的開發者：模型寫了冒犯性或有害的內容。";
 "phoneReportMore" = "想說得更詳細，請在訊息框中輸入 /feedback。";
 "phoneReportNever" = "所寫的文字本身、你的工作、你的名字，以及其他任何能識別你的資訊";
 "phoneReportNeverHeading" = "絕不傳送";
 "phoneReportNowhere" = "%1$@ 上的 Infinitary 沒有可以傳送檢舉的位址。";
-"phoneReportOff" = "你的組織已關閉從 %1$@ 傳送內容給 Infinitary Labs。";
+"phoneReportOff" = "你的組織已關閉從 %1$@ 傳送內容給 Penny 的開發者。";
 "phoneReportOffensive" = "冒犯或仇恨";
 "phoneReportOther" = "其他";
 "phoneReportOutOfReach" = "無法連上 %1$@。它恢復連線後，你就可以傳送這則檢舉。";
 "phoneReportReply" = "檢舉這則回覆";
 "phoneReportSample" = "這是範例，所以沒有傳送任何內容。";
 "phoneReportSend" = "傳送檢舉";
-"phoneReportSent" = "檢舉已傳送給 Infinitary Labs。謝謝。";
+"phoneReportSent" = "檢舉已傳送給 Penny 的開發者。謝謝。";
 "phoneReportSexual" = "色情";
 "phoneReportUpdate" = "請更新 %1$@ 上的 Infinitary 以傳送檢舉。";
 "phoneReportViolent" = "暴力或危險";
@@ -6955,7 +6953,7 @@
 "settingsRunbookComputerCleanupName" = "電腦清理";
 "settingsRunbookDeliveryDescription" = "船員如何判斷檢查、修正以及是否可以合併。";
 "settingsRunbookDeliveryName" = "交付判斷";
-"settingsRunbookFeedbackDescription" = "把 /feedback 變成發給 Infinitary 製作者的議題，發布前由你審閱。";
+"settingsRunbookFeedbackDescription" = "把 /feedback 變成發給 Penny 製作者的議題，發布前由你審閱。";
 "settingsRunbookFeedbackName" = "意見回饋";
 "settingsRunbookFormalVerificationDescription" = "用機器在大量情形中檢查一次變更定下的、必須在每種情形下都成立的每條規則。實驗性。";
 "settingsRunbookFormalVerificationName" = "形式化驗證";
@@ -7211,7 +7209,7 @@
 "settingsSharingReportNoCard" = "這台電腦沒有這張卡片。";
 "settingsSharingReportOnlyPhone" = "只有已配對的手機可以傳送對模型文字的檢舉。";
 "settingsSharingTerms" = "條款";
-"settingsSharingUpdateCheck" = "無論診斷是否開啟，檢查更新時也會告訴 Infinitary Labs 這台電腦上的 Infinitary 今天和本月是否已經檢查過，以便統計有多少台電腦在使用它。其中不含任何 ID。";
+"settingsSharingUpdateCheck" = "無論診斷是否開啟，檢查更新時也會告訴託管 Penny 更新的 GitHub：這台電腦今天和本月是否已經檢查過。其中不含任何 ID。";
 "settingsSharingWhatWouldLeave" = "會離開 %1$@ 的內容";
 "settingsSoundAmbientMusic" = "環境音樂";
 "settingsSoundAmbientMusicDescription" = "在你的電腦上邊播放邊程序化生成的舒緩音樂，因此從不循環。它隨船員的工作變化，有事等你時會輕聲提示。";

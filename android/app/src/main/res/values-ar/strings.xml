@@ -2100,7 +2100,7 @@
     <string name="composerFilesBudget">تحمل الرسالة حتى %1$s ميغابايت من الملفات معًا.</string>
     <string name="composerFolderNotProject">تعذّرت إضافة هذا المجلد كمشروع.</string>
     <string name="composerFolderProject">هذا المجلد من مشاريعك بالفعل.</string>
-    <string name="composerHintFeedback">%1$s: أخبر صانع Infinitary بمشكلة أو فكرة</string>
+    <string name="composerHintFeedback">%1$s: أخبر صانع Penny بمشكلة أو فكرة</string>
     <string name="composerHintReplaces">يستبدل ·</string>
     <string name="composerHintSendsAsNew">يرسل كرسالة جديدة</string>
     <plurals name="composerLines">
@@ -2980,7 +2980,7 @@
     <string name="feedbackStripIdea">فكرة جديدة</string>
     <string name="feedbackStripNoAccount">لا يُرسل شيء قبل نقرتك. يُنشر باسم حسابك على GitHub.</string>
     <string name="feedbackSubmitButton">تقديم الملاحظات</string>
-    <string name="feedbackTaskTitle">ملاحظات لصانع Infinitary</string>
+    <string name="feedbackTaskTitle">ملاحظات لصانع Penny</string>
     <string name="fileAdd">إضافة ملفات</string>
     <string name="fileCancel">إلغاء تجهيز %1$s</string>
     <string name="fileDropHere">أفلت الملفات لإضافتها</string>
@@ -3006,8 +3006,6 @@
     <string name="firstCrewmateNowWorks">فرد من الطاقم يعمل</string>
     <string name="firstCrewmatePutAway">يمكنك إخفاء هذه البطاقة. يستمر العمل، ويمكنك أن تطلب مني شيئًا آخر في الأثناء.</string>
     <string name="firstCrewmateTitle">أحد أفراد الطاقم يتولى الأمر</string>
-    <string name="followOnXLead">Infinitary موجود على X: تابع\u0020</string>
-    <string name="followOnXTail">\u0020لمعرفة الأخبار بين الإصدارات.</string>
     <string name="fseventsdAfter">تغير استخدام خدمة تغييرات الملفات للذاكرة من %2$s إلى %1$s. سيعيد Infinitary فتح جلسات Claude Code المتأثرة في دورها التالي.</string>
     <string name="fseventsdAsking">وافق على إعادة التشغيل في نافذة macOS على هذا الـ Mac.</string>
     <string name="fseventsdAutoAfter">كانت الخدمة تستخدم %2$s، لذا أعاد هذا الـ Mac تشغيلها تلقائيًا بعد حفظ عينة تشخيصية. تستخدم النسخة الجديدة %1$s. سيعيد Infinitary فتح جلسات Claude Code المتأثرة في دورها التالي.</string>
@@ -5021,19 +5019,19 @@
     <string name="phoneReportFactReason">السبب الذي تختاره</string>
     <string name="phoneReportFactReply">أنه كان ردًا على رسالتك</string>
     <string name="phoneReportFailed">لم يُرسَل البلاغ. حاول مرة أخرى بعد لحظة.</string>
-    <string name="phoneReportLead">أخبر Infinitary Labs، صانعة Infinitary، بأن نموذجًا كتب شيئًا مسيئًا أو ضارًا.</string>
+    <string name="phoneReportLead">أخبر صانع Penny بأن نموذجًا كتب شيئًا مسيئًا أو ضارًا.</string>
     <string name="phoneReportMore">لقول المزيد، اكتب /feedback في مربع الرسالة.</string>
     <string name="phoneReportNever">الكلمات نفسها وعملك واسمك وأي شيء آخر يدل عليك</string>
     <string name="phoneReportNeverHeading">لا يُرسَل أبدًا</string>
     <string name="phoneReportNowhere">ليس لدى Infinitary على %1$s عنوان يرسل إليه البلاغات.</string>
-    <string name="phoneReportOff">أوقفت مؤسستك الإرسال إلى Infinitary Labs من %1$s.</string>
+    <string name="phoneReportOff">أوقفت مؤسستك الإرسال إلى صانع Penny من %1$s.</string>
     <string name="phoneReportOffensive">مسيء أو يحض على الكراهية</string>
     <string name="phoneReportOther">شيء آخر</string>
     <string name="phoneReportOutOfReach">%1$s خارج المتناول. يمكنك إرسال هذا البلاغ عند عودته.</string>
     <string name="phoneReportReply">الإبلاغ عن هذا الرد</string>
     <string name="phoneReportSample">هذا نموذج للعرض، لذا لم يُرسَل شيء.</string>
     <string name="phoneReportSend">إرسال البلاغ</string>
-    <string name="phoneReportSent">أُرسل البلاغ إلى Infinitary Labs. شكرًا لك.</string>
+    <string name="phoneReportSent">أُرسل البلاغ إلى صانع Penny. شكرًا لك.</string>
     <string name="phoneReportSexual">جنسي</string>
     <string name="phoneReportUpdate">حدّث Infinitary على %1$s لإرسال البلاغات.</string>
     <string name="phoneReportViolent">عنيف أو خطير</string>
@@ -9070,7 +9068,7 @@
     <string name="settingsRunbookComputerCleanupName">تنظيف الحاسوب</string>
     <string name="settingsRunbookDeliveryDescription">كيف يحكم أفراد الطاقم على الفحوص والإصلاحات والجاهزية للدمج.</string>
     <string name="settingsRunbookDeliveryName">تقدير التسليم</string>
-    <string name="settingsRunbookFeedbackDescription">يحوّل /feedback إلى بلاغ لصانع Infinitary تراجعه قبل نشره.</string>
+    <string name="settingsRunbookFeedbackDescription">يحوّل /feedback إلى بلاغ لصانع Penny تراجعه قبل نشره.</string>
     <string name="settingsRunbookFeedbackName">الملاحظات</string>
     <string name="settingsRunbookFormalVerificationDescription">افحص آليًا، عبر حالات كثيرة، كل قاعدة يضعها التغيير ويجب أن تصح في كل حالة. تجريبي.</string>
     <string name="settingsRunbookFormalVerificationName">التحقق الرسمي</string>
@@ -9334,7 +9332,7 @@
     <string name="settingsSharingReportNoCard">لا يحتفظ هذا الحاسوب بهذه البطاقة.</string>
     <string name="settingsSharingReportOnlyPhone">لا يرسل البلاغ عن كلمات نموذج إلا هاتف مقترن.</string>
     <string name="settingsSharingTerms">الشروط</string>
-    <string name="settingsSharingUpdateCheck">أيًّا كان إعداد التشخيص، يُخبر التحقق من وجود تحديثات Infinitary Labs أيضًا بما إذا كان Infinitary على هذا الحاسوب قد تحقّق اليوم وهذا الشهر، لكي تُحصي عدد الحواسيب التي تستخدم التطبيق. ولا يحمل أي معرّف.</string>
+    <string name="settingsSharingUpdateCheck">أيًّا كان إعداد التشخيص، يُخبر التحقق من وجود تحديثات GitHub أيضًا، حيث تُستضاف تحديثات Penny، بما إذا كان هذا الحاسوب قد تحقّق اليوم وهذا الشهر. ولا يحمل أي معرّف.</string>
     <string name="settingsSharingWhatWouldLeave">ما الذي سيخرج من %1$s</string>
     <string name="settingsSoundAmbientMusic">موسيقى هادئة</string>
     <string name="settingsSoundAmbientMusicDescription">موسيقى هادئة تُولَّد إجرائيًا على حاسوبك أثناء تشغيلها، فلا تتكرر أبدًا. تتبع الطاقم وترن نغمة عندما ينتظرك شيء.</string>

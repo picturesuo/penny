@@ -392,7 +392,7 @@ private fun RoundView(session: PhoneSession, round: PhoneConversationRound, befo
         val choice = round.kind == PhoneConversationRound.Kind.choice
         val rowsOnly = !choice && round.shown.isBlank() && (round.sent != null || round.files.isNotEmpty())
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (round.through) Text(PhoneMessages.`shellLastTurnFromCommand`(`command` = "infinitary-axi"), style = PhoneFonts.micro, color = palette.muted)
+            if (round.through) Text(PhoneMessages.`shellLastTurnFromCommand`(`command` = "penny-axi"), style = PhoneFonts.micro, color = palette.muted)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (round.takenBack) Text(PhoneMessages.`shellLastTurnReverted`(), style = PhoneFonts.caption, color = palette.muted,
                     modifier = Modifier.testTag("conversation-reverted"))

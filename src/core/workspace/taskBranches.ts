@@ -15,7 +15,7 @@ import { git, withWorktreeFiles } from "./git";
  * branch (`adoptTaskBranch`, docs/forge.md "A rebuild on a new branch").
  *
  * The repository says which task a branch belongs to with a per-branch git
- * setting, `branch.<name>.infinitaryTask=<task id>`, which git moves with a
+ * setting, `branch.<name>.pennyTask=<task id>`, which git moves with a
  * renamed branch and removes with a deleted one. A branch named
  * `fm/task-<id>` from before the mark existed is still the task's.
  */
@@ -23,8 +23,12 @@ import { git, withWorktreeFiles } from "./git";
 /** The name every task branch had before the name came from the task: `fm/task-<id>`. */
 export const TASK_BRANCH_PREFIX = "fm/task-";
 
-/** The per-branch git setting that names the task a branch belongs to. */
-const MARK = "infinitaryTask";
+/**
+ * The per-branch git setting that names the task a branch belongs to. Never
+ * Infinitary's `infinitaryTask`: a start deletes each marked branch whose task
+ * it does not know (`leftoverBranches.ts`), which would be the other app's.
+ */
+const MARK = "pennyTask";
 
 /**
  * The branch a working copy is made on when no name reaches it: a computer

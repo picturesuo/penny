@@ -160,7 +160,7 @@ export function SharingSectionView({
             }
           />
         ) : null}
-        {/* The one thing that leaves for us whatever the switches say: the update
+        {/* The one thing that leaves whatever the switches say: the update
             check's active mark (docs/sharing.md, "The update check's active mark"). */}
         <p
           data-sharing-update-check
@@ -168,17 +168,19 @@ export function SharingSectionView({
         >
           {m.settingsSharingUpdateCheck()}
         </p>
-        <div data-sharing-privacy>
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() =>
-              void window.infinitary.app.openExternal(PRIVACY_POLICY_PAGE).catch(() => {})
-            }
-          >
-            {m.settingsSharingPrivacyPolicy()}
-          </Button>
-        </div>
+        {PRIVACY_POLICY_PAGE ? (
+          <div data-sharing-privacy>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() =>
+                void window.infinitary.app.openExternal(PRIVACY_POLICY_PAGE ?? "").catch(() => {})
+              }
+            >
+              {m.settingsSharingPrivacyPolicy()}
+            </Button>
+          </div>
+        ) : null}
         <div style={{ display: "flex", flexDirection: "column", gap: 6, margin: "0 -6px 0" }}>
           <Disclosure
             label={m.settingsSharingWhatWouldLeave({ place: place.this })}

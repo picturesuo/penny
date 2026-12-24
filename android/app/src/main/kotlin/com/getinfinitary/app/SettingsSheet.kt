@@ -393,7 +393,7 @@ fun SettingsSheet(
                         PhoneMessages.`phoneSettingsVersion`(`version` = appVersion(LocalContext.current)),
                         style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("settings-version"),
                     )
-                    Group { PrivacyPolicyLink() }
+                    PhoneContract.privacyPolicyPage?.let { page -> Group { PrivacyPolicyLink(page) } }
                 }
                 SettingsPage.Appearance -> if (appearance != null) {
                     Heading(PhoneMessages.`phoneSettingsAppearance`())
@@ -678,18 +678,18 @@ private fun Window(palette: PhonePalette, shape: RoundedCornerShape, half: Boole
 }
 
 /**
- * About's last row, the published privacy policy in the phone's browser, as the iPhone's About ends; Google Play asks
- * for the policy inside the app as well as on its listing.
+ * About's last row once Penny publishes a privacy policy, opened in the phone's browser; Google Play asks for the policy
+ * inside the app as well as on its listing.
  */
 @Composable
-private fun PrivacyPolicyLink() {
+private fun PrivacyPolicyLink(page: String) {
     val palette = LocalPalette.current
     // A phone with no app for https links makes openUri throw; the press then does nothing.
     val links = LocalUriHandler.current
     Text(
         PhoneMessages.`phoneSettingsPrivacy`(), style = PhoneFonts.callout, color = palette.accent,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-            .clickable(role = Role.Button) { runCatching { links.openUri(PhoneContract.privacyPolicyPage) } }
+            .clickable(role = Role.Button) { runCatching { links.openUri(page) } }
             .padding(horizontal = PhoneTheme.space3, vertical = PhoneTheme.space2).wrapContentHeight(Alignment.CenterVertically)
             .testTag("privacy-policy"),
     )

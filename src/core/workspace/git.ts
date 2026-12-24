@@ -293,7 +293,7 @@ export function setManagedOriginPush(repo: string, push: string): Promise<void> 
         await unsetConfig(repo, ["config", "--file", lock, "--unset-all", "remote.origin.pushurl"]);
         await appendFile(
           lock,
-          `\n[remote "origin"]\n\tpushurl = ${gitConfigValue(push)}\n[infinitary]\n\tcontributionPush = ${gitConfigValue(push)}\n\tcontributionPushPrevious = ${gitConfigValue(JSON.stringify(previous))}\n`,
+          `\n[remote "origin"]\n\tpushurl = ${gitConfigValue(push)}\n[penny]\n\tcontributionPush = ${gitConfigValue(push)}\n\tcontributionPushPrevious = ${gitConfigValue(JSON.stringify(previous))}\n`,
         );
       },
       true,
@@ -306,11 +306,11 @@ export function clearManagedOriginPush(repo: string): Promise<void> {
     const file = await git(repo, ["rev-parse", "--path-format=absolute", "--git-path", "config"]);
     await editGitConfig(file, async (lock) => {
       const scope = ["--file", lock];
-      const managed = (await configValues(repo, scope, "infinitary.contributionPush"))[0];
+      const managed = (await configValues(repo, scope, "penny.contributionPush"))[0];
       if (managed === undefined) return;
       const pushes = await configValues(repo, scope, "remote.origin.pushurl");
       const saved: unknown = JSON.parse(
-        (await configValues(repo, scope, "infinitary.contributionPushPrevious"))[0] ?? "[]",
+        (await configValues(repo, scope, "penny.contributionPushPrevious"))[0] ?? "[]",
       );
       if (!Array.isArray(saved) || saved.some((value) => typeof value !== "string"))
         throw new Error("The saved project push configuration is unreadable.");
@@ -320,8 +320,8 @@ export function clearManagedOriginPush(repo: string): Promise<void> {
           : pushes.filter((value) => value !== managed);
       for (const key of [
         "remote.origin.pushurl",
-        "infinitary.contributionPush",
-        "infinitary.contributionPushPrevious",
+        "penny.contributionPush",
+        "penny.contributionPushPrevious",
       ])
         await unsetConfig(repo, ["config", "--file", lock, "--unset-all", key]);
       if (retained.length)
@@ -358,7 +358,7 @@ export function placeMovedPushes(
   const managed = remotes.find(({ name }) => name === "origin")?.managedPush;
   if (managed)
     lines.push(
-      "[infinitary]",
+      "[penny]",
       `\tcontributionPush = ${gitConfigValue(managed.push)}`,
       `\tcontributionPushPrevious = ${gitConfigValue(JSON.stringify(managed.previous))}`,
     );

@@ -1,6 +1,7 @@
 import { formatNumber } from "@shared/i18n/format";
 import { textDirection } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
+import { STAR_PAGE_URL } from "@shared/releaseTracking";
 import type { UsageWrapped } from "@shared/usageWrapped";
 import {
   drawnDays,
@@ -105,7 +106,7 @@ const PALETTES: Readonly<Record<WrappedColors, Palette>> = {
 };
 
 /** The domain every picture names in its corner; a web address, never translated. */
-const SITE = "getinfinitary.com";
+const SITE = STAR_PAGE_URL.replace("https://", "");
 
 type TextStyle = {
   size: number;

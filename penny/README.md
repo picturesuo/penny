@@ -72,8 +72,9 @@ Settle the conflicts in this order:
 1. **Workflows.** A workflow Penny leaves out stays deleted when Infinitary changes it.
    Delete a new Infinitary workflow that only serves its outside intake, releases or docs site, delete the test that only reads it, and add it to the list above.
 2. **Words.** Penny's own words live in each language's `penny.json` under `src/shared/i18n/messages/`, so keep them out of Infinitary's catalogs.
-   Its only other words are two rows in each `settings.json`, the app's name in each `shell.json`, and the idea tree rows of the glossaries.
-   A language new to Infinitary needs all four, and an entry in `PLURAL_FORMS` in `scripts/generate-messages.ts`.
+   Its only other words are the idea tree's two rows in each `settings.json`, the app's name in each `shell.json`, the idea tree rows of the glossaries, and the lines that name who gets a person's data: `settingsSharingUpdateCheck` and `settingsRunbookFeedbackDescription` in `settings.json`, `composerHintFeedback` in `composer.json`, `feedbackTaskTitle` in `feedback.json`, and `phoneReportLead`, `phoneReportOff` and `phoneReportSent` in `phone.json`.
+   A language new to Infinitary needs all of them, and an entry in `PLURAL_FORMS` in `scripts/generate-messages.ts`.
+   Infinitary's `follow.json`, its line about following it on X, stays deleted in every language.
 3. **Generated files.** Never settle one by hand: take Infinitary's side of each file `.gitattributes` marks generated, then run the generators in `BATCH_GENERATORS` (`scripts/batch-regenerate.ts`) in their order.
 4. **Test timings.** Take Infinitary's `tests/helpers/reachTimings.json` and `shardTimings.json`, then drop the rows of tests Penny does not have.
 5. **The first mate's prompt.** Each pull brings new served text, so run `node scripts/prompt-budget.ts`.
@@ -88,4 +89,12 @@ The icon's pictures, `scripts/render-tray-icon.mjs`, `scripts/render-phone-icon.
 Penny's own home takes the place of Infinitary's at three points, so a conflict there keeps Penny's side: `PennyStage` in `src/renderer/src/app/App.tsx`, and `PennyGate` and `PennyGreeting` in `src/renderer/src/app/HomeScreen.tsx`.
 Purge task data keeps the idea trees through `holdsIdeaTree` in `src/core/personal/personalStore.ts` (`clear`), so a conflict there keeps that check.
 The rename lives in a few places, so a conflict usually lands in one of them: `src/shared/pennyIdentity.json`, `src/shared/codeNames.ts` and `src/shared/userDataFolders.ts` (name, bundle id, data folders), `electron-builder.yml`, `package.json`, `packaging/release-source.json` and `packaging/release-identity.json` (update source), `src/core/telemetry.ts` (no diagnostics), and the Keychain names in `src/main/host/nativeSecrets.ts`.
+Four more names keep one app from acting on the other, so a conflict there keeps Penny's:
+
+- **Updates, builds and starting models** come from Penny's feed alone (`src/core/update/updateChecker.ts`, `src/core/devices/publishedBuilds.ts` and `STARTERS_URL` in `src/core/update/releaseSource.ts`): never bring back a fallback to Infinitary's Homebrew tap.
+- **The installed program on another computer** is `penny-for-your-thoughts` (`UBUNTU_PACKAGE` in `src/core/devices/ubuntuPackage.ts`, `LINUX_APP_FILE` in `farSystems.ts`), and the account made there is `penny` (`HOME_ACCOUNT` in `farHome.ts`).
+- **What the app writes into a person's git project** says `penny`: the task branch mark (`src/core/workspace/taskBranches.ts`), the batch and practice refs (`src/core/batches/`) and the `[penny]` settings (`src/core/workspace/git.ts`).
+- **The person's own command** is `penny-axi` (`src/shared/through.ts` and `resources/axi-bin/`); Infinitary's comments and pages still say `infinitary-axi`.
+
+`src/shared/sitePages.ts` holds the pages Penny links to: a page Penny does not have yet, such as a privacy policy or an app store listing, is `null` there, and its link does not show.
 `pnpm test:repeats` asks for its last measured peak plus 50% (`docs/testing.md`), so a conflict in `scripts/heavy-run-place.ts` or `scripts/unit-repeats.ts` keeps `lastPeakNeeds`, `keepLastPeak` and the `peakFile` they pass along.

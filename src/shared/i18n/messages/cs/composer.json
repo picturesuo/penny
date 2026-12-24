@@ -4,7 +4,7 @@
   "composerFilesBudget": "Zpráva pojme soubory celkem do {max} MB.",
   "composerFolderNotProject": "Tuto složku se nepodařilo přidat jako projekt.",
   "composerFolderProject": "Tato složka už je jedním z vašich projektů.",
-  "composerHintFeedback": "{command}: sdělit tvůrci aplikace Infinitary problém nebo nápad",
+  "composerHintFeedback": "{command}: sdělit tvůrci aplikace Penny problém nebo nápad",
   "composerHintReplaces": "nahradí ·",
   "composerHintSendsAsNew": "odešle jako novou",
   "composerLines": {

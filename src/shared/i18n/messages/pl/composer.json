@@ -4,7 +4,7 @@
   "composerFilesBudget": "Wiadomość mieści łącznie do {max} MB plików.",
   "composerFolderNotProject": "Tego folderu nie udało się dodać jako projektu.",
   "composerFolderProject": "Ten folder jest już jednym z twoich projektów.",
-  "composerHintFeedback": "{command}: powiedz twórcy Infinitary o problemie lub pomyśle",
+  "composerHintFeedback": "{command}: powiedz twórcy Penny o problemie lub pomyśle",
   "composerHintReplaces": "zastępuje ·",
   "composerHintSendsAsNew": "wysyła jako nową",
   "composerLines": {

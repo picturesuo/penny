@@ -47,3 +47,6 @@ export const PUBLIC_RELEASE_NAMES: TapNames = {
   alphaTagPrefix: "v",
 };
 export const publicBuildsUrl = new URL(PUBLIC_RELEASE_NAMES.buildsFile, releaseSource.feedUrl).href;
+
+/** The starter list served beside the builds file (docs/model-lists.md, "The served starter list"). */
+export const STARTERS_URL = new URL("infinitary-starters.json", releaseSource.feedUrl).href;

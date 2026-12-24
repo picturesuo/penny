@@ -1489,7 +1489,7 @@
 "composerFilesBudget" = "Un message porte jusqu’à %1$@ Mo de fichiers au total.";
 "composerFolderNotProject" = "Impossible d’ajouter ce dossier comme projet.";
 "composerFolderProject" = "Ce dossier fait déjà partie de vos projets.";
-"composerHintFeedback" = "%1$@ : signalez un problème ou une idée au créateur d’Infinitary";
+"composerHintFeedback" = "%1$@ : signalez un problème ou une idée au créateur de Penny";
 "composerHintReplaces" = "remplace ·";
 "composerHintSendsAsNew" = "envoie comme nouveau";
 "composerPictureOpen" = "Ouvrir %1$@";
@@ -2233,7 +2233,7 @@
 "feedbackStripIdea" = "Une nouvelle idée";
 "feedbackStripNoAccount" = "Rien n’est envoyé avant votre clic. Il est publié sous votre compte GitHub.";
 "feedbackSubmitButton" = "Envoyer l’avis";
-"feedbackTaskTitle" = "Avis pour le créateur d’Infinitary";
+"feedbackTaskTitle" = "Avis pour le créateur de Penny";
 "fileAdd" = "Ajouter des fichiers";
 "fileCancel" = "Annuler la préparation de %1$@";
 "fileDropHere" = "Déposez des fichiers pour les ajouter";
@@ -2251,8 +2251,6 @@
 "firstCrewmateNowWorks" = "Un équipier travaille";
 "firstCrewmatePutAway" = "Vous pouvez ranger cette carte. Le travail continue, et vous pouvez me demander autre chose en attendant.";
 "firstCrewmateTitle" = "Un équipier s'en occupe";
-"followOnXLead" = "Infinitary est sur X : suivez ";
-"followOnXTail" = " pour les nouvelles entre les versions.";
 "fseventsdAfter" = "La mémoire utilisée par le service de suivi des fichiers est passée de %2$@ à %1$@. Infinitary rouvrira les sessions Claude Code concernées à leur prochain tour.";
 "fseventsdAsking" = "Autorisez le redémarrage dans la fenêtre de macOS sur ce Mac.";
 "fseventsdAutoAfter" = "Le service utilisait %2$@ : ce Mac l’a donc redémarré de lui-même après avoir enregistré un échantillon de diagnostic. La nouvelle instance utilise %1$@. Infinitary rouvrira les sessions Claude Code concernées à leur prochain tour.";
@@ -3810,19 +3808,19 @@
 "phoneReportFactReason" = "Le motif que vous choisissez";
 "phoneReportFactReply" = "Qu’il s’agissait d’une réponse à votre message";
 "phoneReportFailed" = "Le signalement n’est pas parti. Réessayez dans un instant.";
-"phoneReportLead" = "Signalez à Infinitary Labs, qui crée Infinitary, qu’un modèle a écrit quelque chose d’offensant ou de nuisible.";
+"phoneReportLead" = "Signalez au créateur de Penny qu’un modèle a écrit quelque chose d’offensant ou de nuisible.";
 "phoneReportMore" = "Pour en dire plus, tapez /feedback dans la zone de message.";
 "phoneReportNever" = "Les mots eux-mêmes, votre travail, votre nom ni rien d’autre qui vous identifie";
 "phoneReportNeverHeading" = "Jamais envoyé";
 "phoneReportNowhere" = "Infinitary sur %1$@ n’a aucune adresse où envoyer les signalements.";
-"phoneReportOff" = "Votre organisation a désactivé les envois à Infinitary Labs depuis %1$@.";
+"phoneReportOff" = "Votre organisation a désactivé les envois au créateur de Penny depuis %1$@.";
 "phoneReportOffensive" = "Offensant ou haineux";
 "phoneReportOther" = "Autre chose";
 "phoneReportOutOfReach" = "%1$@ est hors de portée. Vous pourrez envoyer ce signalement dès son retour.";
 "phoneReportReply" = "Signaler cette réponse";
 "phoneReportSample" = "Ceci est l’exemple, donc rien n’a été envoyé.";
 "phoneReportSend" = "Envoyer le signalement";
-"phoneReportSent" = "Signalement envoyé à Infinitary Labs. Merci.";
+"phoneReportSent" = "Signalement envoyé au créateur de Penny. Merci.";
 "phoneReportSexual" = "Sexuel";
 "phoneReportUpdate" = "Mettez à jour Infinitary sur %1$@ pour envoyer des signalements.";
 "phoneReportViolent" = "Violent ou dangereux";
@@ -6955,7 +6953,7 @@
 "settingsRunbookComputerCleanupName" = "Nettoyage de l’ordinateur";
 "settingsRunbookDeliveryDescription" = "Comment les équipiers jugent les vérifications, les réparations et si un changement est prêt à fusionner.";
 "settingsRunbookDeliveryName" = "Jugement de livraison";
-"settingsRunbookFeedbackDescription" = "Transforme /feedback en un ticket pour l’auteur d’Infinitary, que vous relisez avant sa publication.";
+"settingsRunbookFeedbackDescription" = "Transforme /feedback en un ticket pour l’auteur de Penny, que vous relisez avant sa publication.";
 "settingsRunbookFeedbackName" = "Avis";
 "settingsRunbookFormalVerificationDescription" = "Vérifiez par machine, sur de nombreux cas, chaque règle qu’un changement établit et qui doit tenir dans tous les cas. Expérimental.";
 "settingsRunbookFormalVerificationName" = "Vérification formelle";
@@ -7211,7 +7209,7 @@
 "settingsSharingReportNoCard" = "Cet ordinateur ne garde aucune carte de ce nom.";
 "settingsSharingReportOnlyPhone" = "Seul un téléphone associé envoie un signalement des mots d’un modèle.";
 "settingsSharingTerms" = "Les conditions";
-"settingsSharingUpdateCheck" = "Quel que soit le réglage de Diagnostics, la recherche de mises à jour indique aussi à Infinitary Labs si Infinitary sur cet ordinateur a déjà vérifié aujourd’hui et ce mois-ci, pour compter combien d’ordinateurs utilisent l’application. Elle ne contient aucun identifiant.";
+"settingsSharingUpdateCheck" = "Quel que soit le réglage de Diagnostics, la recherche de mises à jour indique aussi à GitHub, qui héberge les mises à jour de Penny, si cet ordinateur a déjà vérifié aujourd’hui et ce mois-ci. Elle ne contient aucun identifiant.";
 "settingsSharingWhatWouldLeave" = "Ce qui quitterait %1$@";
 "settingsSoundAmbientMusic" = "Musique d’ambiance";
 "settingsSoundAmbientMusicDescription" = "Une musique apaisante, générée de façon procédurale sur votre ordinateur au fil de l’écoute, si bien qu’elle ne tourne jamais en boucle. La musique suit l’équipage et sonne un carillon quand quelque chose vous attend.";

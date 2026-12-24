@@ -111,7 +111,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | exempt (from a host's rule set) | 免除 | 「適用を免除されている」; the rule set applies none of its rules to that sign-in. |
 | extra usage (Claude's credits past the allowance) | 追加使用量 | |
 | feed / activity | アクティビティ | The pane's name. |
-| feedback (/feedback, to Infinitary's maker) | フィードバック | 「フィードバックを送信」. |
+| feedback (/feedback, to Penny's maker) | フィードバック | 「フィードバックを送信」. |
 | file (to the backlog) | バックログに登録 | 登録 for filing; a task that starts now is 開始, never 登録. |
 | file picker (the computer's own) | ファイル選択画面 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | finding | 知見 | A recorded claim with evidence, as on cards. |

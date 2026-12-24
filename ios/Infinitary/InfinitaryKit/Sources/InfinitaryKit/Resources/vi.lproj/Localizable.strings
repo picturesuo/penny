@@ -1489,7 +1489,7 @@
 "composerFilesBudget" = "Một tin nhắn nhận tối đa tổng cộng %1$@ MB tệp.";
 "composerFolderNotProject" = "Không thể thêm thư mục đó làm dự án.";
 "composerFolderProject" = "Thư mục đó đã là một trong các dự án của bạn.";
-"composerHintFeedback" = "%1$@: báo cho người tạo Infinitary về một vấn đề hoặc ý tưởng";
+"composerHintFeedback" = "%1$@: báo cho người tạo Penny về một vấn đề hoặc ý tưởng";
 "composerHintReplaces" = "thay thế ·";
 "composerHintSendsAsNew" = "gửi như tin mới";
 "composerPictureOpen" = "Mở %1$@";
@@ -2233,7 +2233,7 @@
 "feedbackStripIdea" = "Ý tưởng mới";
 "feedbackStripNoAccount" = "Không có gì được gửi trước khi bạn nhấn. Nội dung sẽ được đăng dưới tài khoản GitHub của bạn.";
 "feedbackSubmitButton" = "Gửi phản hồi";
-"feedbackTaskTitle" = "Phản hồi gửi người tạo Infinitary";
+"feedbackTaskTitle" = "Phản hồi gửi người tạo Penny";
 "fileAdd" = "Thêm tệp";
 "fileCancel" = "Hủy chuẩn bị %1$@";
 "fileDropHere" = "Thả tệp để thêm";
@@ -2251,8 +2251,6 @@
 "firstCrewmateNowWorks" = "Một thủy thủ đang làm";
 "firstCrewmatePutAway" = "Bạn có thể cất thẻ này đi. Công việc vẫn tiếp tục, và trong lúc đó bạn có thể nhờ tôi việc khác.";
 "firstCrewmateTitle" = "Một thủy thủ đang xử lý";
-"followOnXLead" = "Infinitary có mặt trên X: theo dõi ";
-"followOnXTail" = " để xem tin tức giữa các bản phát hành.";
 "fseventsdAfter" = "Dịch vụ theo dõi thay đổi tệp đã giảm từ %2$@ xuống %1$@. Infinitary sẽ mở lại các cuộc trò chuyện Claude Code bị ảnh hưởng ở lượt tiếp theo.";
 "fseventsdAsking" = "Phê duyệt việc khởi động lại trong hộp thoại macOS trên máy Mac này.";
 "fseventsdAutoAfter" = "Dịch vụ này giữ %2$@, nên máy Mac này đã tự khởi động lại nó sau khi lưu một mẫu chẩn đoán. Bản mới dùng %1$@. Infinitary sẽ mở lại các cuộc trò chuyện Claude Code bị ảnh hưởng ở lượt tiếp theo.";
@@ -3810,19 +3808,19 @@
 "phoneReportFactReason" = "Lý do bạn chọn";
 "phoneReportFactReply" = "Đó là câu trả lời cho tin nhắn của bạn";
 "phoneReportFailed" = "Báo cáo chưa gửi được. Hãy thử lại sau giây lát.";
-"phoneReportLead" = "Cho Infinitary Labs, nơi làm ra Infinitary, biết rằng một mô hình đã viết nội dung xúc phạm hoặc có hại.";
+"phoneReportLead" = "Cho người tạo Penny biết rằng một mô hình đã viết nội dung xúc phạm hoặc có hại.";
 "phoneReportMore" = "Để nói thêm, hãy gõ /feedback vào ô tin nhắn.";
 "phoneReportNever" = "Chính những lời đã viết, công việc của bạn, tên của bạn hay bất cứ điều gì khác cho biết bạn là ai";
 "phoneReportNeverHeading" = "Không bao giờ gửi";
 "phoneReportNowhere" = "Infinitary trên %1$@ không có địa chỉ để gửi báo cáo.";
-"phoneReportOff" = "Tổ chức của bạn đã tắt việc gửi đến Infinitary Labs từ %1$@.";
+"phoneReportOff" = "Tổ chức của bạn đã tắt việc gửi đến người tạo Penny từ %1$@.";
 "phoneReportOffensive" = "Xúc phạm hoặc thù ghét";
 "phoneReportOther" = "Lý do khác";
 "phoneReportOutOfReach" = "%1$@ đang ngoài tầm với. Bạn có thể gửi báo cáo này khi máy trở lại.";
 "phoneReportReply" = "Báo cáo câu trả lời này";
 "phoneReportSample" = "Đây là bản mẫu nên không có gì được gửi.";
 "phoneReportSend" = "Gửi báo cáo";
-"phoneReportSent" = "Đã gửi báo cáo đến Infinitary Labs. Cảm ơn bạn.";
+"phoneReportSent" = "Đã gửi báo cáo đến người tạo Penny. Cảm ơn bạn.";
 "phoneReportSexual" = "Tình dục";
 "phoneReportUpdate" = "Hãy cập nhật Infinitary trên %1$@ để gửi báo cáo.";
 "phoneReportViolent" = "Bạo lực hoặc nguy hiểm";
@@ -6955,7 +6953,7 @@
 "settingsRunbookComputerCleanupName" = "Dọn dẹp máy tính";
 "settingsRunbookDeliveryDescription" = "Cách thủy thủ đoàn đánh giá các kiểm tra, việc sửa chữa và mức độ sẵn sàng để gộp.";
 "settingsRunbookDeliveryName" = "Đánh giá bàn giao";
-"settingsRunbookFeedbackDescription" = "Chuyển /feedback thành một issue gửi tới người tạo ra Infinitary để bạn rà soát trước khi đăng.";
+"settingsRunbookFeedbackDescription" = "Chuyển /feedback thành một issue gửi tới người tạo ra Penny để bạn rà soát trước khi đăng.";
 "settingsRunbookFeedbackName" = "Phản hồi";
 "settingsRunbookFormalVerificationDescription" = "Kiểm tra tự động bằng máy, qua nhiều trường hợp, từng quy tắc mà một thay đổi đặt ra và phải đúng trong mọi tình huống. Thử nghiệm.";
 "settingsRunbookFormalVerificationName" = "Kiểm chứng hình thức";
@@ -7211,7 +7209,7 @@
 "settingsSharingReportNoCard" = "Máy tính này không có thẻ đó.";
 "settingsSharingReportOnlyPhone" = "Chỉ điện thoại đã ghép nối mới gửi được báo cáo về lời của một mô hình.";
 "settingsSharingTerms" = "Điều khoản";
-"settingsSharingUpdateCheck" = "Dù Chẩn đoán đang bật hay tắt, lần kiểm tra cập nhật vẫn cho Infinitary Labs biết Infinitary trên máy tính này đã kiểm tra trong hôm nay và trong tháng này hay chưa, để đếm số lượng máy tính đang dùng ứng dụng. Lần kiểm tra này không kèm mã nào.";
+"settingsSharingUpdateCheck" = "Dù Chẩn đoán đang bật hay tắt, lần kiểm tra cập nhật vẫn cho GitHub, nơi lưu trữ các bản cập nhật của Penny, biết máy tính này đã kiểm tra trong hôm nay và trong tháng này hay chưa. Lần kiểm tra này không kèm mã nào.";
 "settingsSharingWhatWouldLeave" = "Những gì sẽ rời khỏi %1$@";
 "settingsSoundAmbientMusic" = "Nhạc nền";
 "settingsSoundAmbientMusicDescription" = "Nhạc dịu nhẹ, được tạo trực tiếp theo thuật toán trên máy tính của bạn khi phát nên không bao giờ lặp lại. Nhạc đi theo nhịp thủy thủ đoàn và ngân chuông khi có việc chờ bạn.";

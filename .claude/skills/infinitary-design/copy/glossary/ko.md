@@ -104,7 +104,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | exempt (from a host's rule set) | 면제 | The rule set applies none of its rules to that sign-in. |
 | extra usage (Claude's credits past the allowance) | 추가 사용량 | |
 | feed / activity | 활동 | |
-| feedback (/feedback, to Infinitary's maker) | 피드백 | "피드백 보내기"; the card's button is "피드백 제출". |
+| feedback (/feedback, to Penny's maker) | 피드백 | "피드백 보내기"; the card's button is "피드백 제출". |
 | file (to the backlog) | 백로그에 등록 | "Why it was filed" is 등록한 이유 |
 | file picker (the computer's own) | 파일 선택 창 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | 지문 |  |

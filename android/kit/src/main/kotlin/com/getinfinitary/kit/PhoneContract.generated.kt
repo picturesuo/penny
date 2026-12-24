@@ -34,12 +34,12 @@ object PhoneContract {
     const val homeMoveReachPhone = "home-move-reach-phone"
     const val homeAddedAddresses = "home-added-addresses"
     const val pushRelay = "https://push.getinfinitary.com/v1/push"
-    const val privacyPolicyPage = "https://getinfinitary.com/privacy/"
-    const val downloadsPage = "https://getinfinitary.com/downloads/"
-    const val appStorePage = "https://apps.apple.com/app/infinitary/id6838484382"
+    const val downloadsPage = "https://github.com/picturesuo/penny"
     const val messagesWhileReading = "messages-while-reading"
     const val homeUpdate = "home-update"
     const val homeUpdateChecks = "home-update-check"
+    val privacyPolicyPage: String? = null
+    val appStorePage: String? = null
     val googlePlayPage: String? = null
     const val homeUpdateFolded = 17
     const val homeUpdateSaveMinutes = 2

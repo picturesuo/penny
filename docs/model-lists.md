@@ -46,14 +46,14 @@ So the listed rows are the head of each family group, a newcomer lands at the to
 ## The served starter list
 
 The starting levels can move for every install without an app release (captain, INF-1904: "a starter list served by us so defaults move for every install without a release").
-The file is `infinitary-starters.json` in the public tap `infinitary-labs/homebrew-tap`, beside the update targets file, read from its default branch (`STARTERS_URL` in `src/core/update/updateChannels.ts`).
+The file is `infinitary-starters.json` beside Penny's own release feed (`STARTERS_URL` in `src/core/update/releaseSource.ts`), never Infinitary's; until Penny publishes one, the shipped map alone applies.
 Its shape is `servedStartersSchema` in `src/shared/modelSlots.ts`: `{ "schema": 1, "starters": { "<provider>": { "<model id>": ["medium"] } }, "codexClientVersion": "0.178.0" }`, where `codexClientVersion` is optional.
 Each provider it names replaces that provider's `STARTER_SLOTS` rows whole; a provider it leaves out keeps the shipped rows.
-`createServedStarters` (`src/core/models/servedStarters.ts`) is its one reader: it asks at start and then once a day, keeps the last answer in the `served-starters` settings row, and puts it in force (`starterMap()`) for seeding, reset, the fallback, listing and the account-list rail.
-A 404 withdraws the list, so the shipped map alone applies; a failed request or a file that does not parse keeps the last answer.
+`createServedStarters` (`src/core/models/servedStarters.ts`) is its one reader: it asks at start and then once a day, keeps the last answer and the address it came from in the `served-starters` settings row, and puts it in force (`starterMap()`) for seeding, reset, the fallback, listing and the account-list rail.
+A 404 withdraws the list, so the shipped map alone applies; a failed request or a file that does not parse keeps the last answer from that same address, so a list kept from another address never applies.
 A served row changes where a model starts, never a level an install already saved: a model this install has seen keeps its levels until the person moves it or resets the provider's levels.
 The catalog checks read the shipped map, since that is what a release puts in the bundle.
-Changing the starting levels is a commit to that file in the tap; a development run names its own file with `INFINITARY_STARTERS_URL`, and every journey points it at an unused port.
+Changing the starting levels is a new version of that file on the feed; a development run names its own file with `INFINITARY_STARTERS_URL`, and every journey points it at an unused port.
 
 The same file moves the Codex client version Codex's own model list is asked as (below, "Where "served" comes from"), so a new Codex model reaches every install with no release (INF-12506's finding 1).
 `codexClientVersion` is used only when it is newer than the shipped `CODEX_MODELS_CLIENT_VERSION`; a lower one is ignored, since an older version only hides models, and a value that is not three dotted numbers is dropped without failing the rest of the file.

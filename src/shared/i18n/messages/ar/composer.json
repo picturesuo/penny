@@ -4,7 +4,7 @@
   "composerFilesBudget": "تحمل الرسالة حتى {max} ميغابايت من الملفات معًا.",
   "composerFolderNotProject": "تعذّرت إضافة هذا المجلد كمشروع.",
   "composerFolderProject": "هذا المجلد من مشاريعك بالفعل.",
-  "composerHintFeedback": "{command}: أخبر صانع Infinitary بمشكلة أو فكرة",
+  "composerHintFeedback": "{command}: أخبر صانع Penny بمشكلة أو فكرة",
   "composerHintReplaces": "يستبدل ·",
   "composerHintSendsAsNew": "يرسل كرسالة جديدة",
   "composerLines": {

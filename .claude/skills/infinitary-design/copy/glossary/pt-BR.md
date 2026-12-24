@@ -102,7 +102,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | exempt (from a host's rule set) | isento | The rule set applies none of its rules to that sign-in. |
 | extra usage (Claude's credits past the allowance) | uso extra | |
 | feed / activity | Atividade | |
-| feedback (/feedback, to Infinitary's maker) | feedback | Masculine: "Enviar feedback", "o feedback". |
+| feedback (/feedback, to Penny's maker) | feedback | Masculine: "Enviar feedback", "o feedback". |
 | fetch (a server's list of models) | buscar | "Buscar no servidor", "Buscando…". |
 | file (to the backlog) | registrar no backlog | "Por que foi registrada". |
 | file picker (the computer's own) | seletor de arquivos | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |

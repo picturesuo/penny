@@ -1720,7 +1720,7 @@
     <string name="composerFilesBudget">Một tin nhắn nhận tối đa tổng cộng %1$s MB tệp.</string>
     <string name="composerFolderNotProject">Không thể thêm thư mục đó làm dự án.</string>
     <string name="composerFolderProject">Thư mục đó đã là một trong các dự án của bạn.</string>
-    <string name="composerHintFeedback">%1$s: báo cho người tạo Infinitary về một vấn đề hoặc ý tưởng</string>
+    <string name="composerHintFeedback">%1$s: báo cho người tạo Penny về một vấn đề hoặc ý tưởng</string>
     <string name="composerHintReplaces">thay thế ·</string>
     <string name="composerHintSendsAsNew">gửi như tin mới</string>
     <plurals name="composerLines">
@@ -2515,7 +2515,7 @@
     <string name="feedbackStripIdea">Ý tưởng mới</string>
     <string name="feedbackStripNoAccount">Không có gì được gửi trước khi bạn nhấn. Nội dung sẽ được đăng dưới tài khoản GitHub của bạn.</string>
     <string name="feedbackSubmitButton">Gửi phản hồi</string>
-    <string name="feedbackTaskTitle">Phản hồi gửi người tạo Infinitary</string>
+    <string name="feedbackTaskTitle">Phản hồi gửi người tạo Penny</string>
     <string name="fileAdd">Thêm tệp</string>
     <string name="fileCancel">Hủy chuẩn bị %1$s</string>
     <string name="fileDropHere">Thả tệp để thêm</string>
@@ -2536,8 +2536,6 @@
     <string name="firstCrewmateNowWorks">Một thủy thủ đang làm</string>
     <string name="firstCrewmatePutAway">Bạn có thể cất thẻ này đi. Công việc vẫn tiếp tục, và trong lúc đó bạn có thể nhờ tôi việc khác.</string>
     <string name="firstCrewmateTitle">Một thủy thủ đang xử lý</string>
-    <string name="followOnXLead">Infinitary có mặt trên X: theo dõi\u0020</string>
-    <string name="followOnXTail">\u0020để xem tin tức giữa các bản phát hành.</string>
     <string name="fseventsdAfter">Dịch vụ theo dõi thay đổi tệp đã giảm từ %2$s xuống %1$s. Infinitary sẽ mở lại các cuộc trò chuyện Claude Code bị ảnh hưởng ở lượt tiếp theo.</string>
     <string name="fseventsdAsking">Phê duyệt việc khởi động lại trong hộp thoại macOS trên máy Mac này.</string>
     <string name="fseventsdAutoAfter">Dịch vụ này giữ %2$s, nên máy Mac này đã tự khởi động lại nó sau khi lưu một mẫu chẩn đoán. Bản mới dùng %1$s. Infinitary sẽ mở lại các cuộc trò chuyện Claude Code bị ảnh hưởng ở lượt tiếp theo.</string>
@@ -4266,19 +4264,19 @@
     <string name="phoneReportFactReason">Lý do bạn chọn</string>
     <string name="phoneReportFactReply">Đó là câu trả lời cho tin nhắn của bạn</string>
     <string name="phoneReportFailed">Báo cáo chưa gửi được. Hãy thử lại sau giây lát.</string>
-    <string name="phoneReportLead">Cho Infinitary Labs, nơi làm ra Infinitary, biết rằng một mô hình đã viết nội dung xúc phạm hoặc có hại.</string>
+    <string name="phoneReportLead">Cho người tạo Penny biết rằng một mô hình đã viết nội dung xúc phạm hoặc có hại.</string>
     <string name="phoneReportMore">Để nói thêm, hãy gõ /feedback vào ô tin nhắn.</string>
     <string name="phoneReportNever">Chính những lời đã viết, công việc của bạn, tên của bạn hay bất cứ điều gì khác cho biết bạn là ai</string>
     <string name="phoneReportNeverHeading">Không bao giờ gửi</string>
     <string name="phoneReportNowhere">Infinitary trên %1$s không có địa chỉ để gửi báo cáo.</string>
-    <string name="phoneReportOff">Tổ chức của bạn đã tắt việc gửi đến Infinitary Labs từ %1$s.</string>
+    <string name="phoneReportOff">Tổ chức của bạn đã tắt việc gửi đến người tạo Penny từ %1$s.</string>
     <string name="phoneReportOffensive">Xúc phạm hoặc thù ghét</string>
     <string name="phoneReportOther">Lý do khác</string>
     <string name="phoneReportOutOfReach">%1$s đang ngoài tầm với. Bạn có thể gửi báo cáo này khi máy trở lại.</string>
     <string name="phoneReportReply">Báo cáo câu trả lời này</string>
     <string name="phoneReportSample">Đây là bản mẫu nên không có gì được gửi.</string>
     <string name="phoneReportSend">Gửi báo cáo</string>
-    <string name="phoneReportSent">Đã gửi báo cáo đến Infinitary Labs. Cảm ơn bạn.</string>
+    <string name="phoneReportSent">Đã gửi báo cáo đến người tạo Penny. Cảm ơn bạn.</string>
     <string name="phoneReportSexual">Tình dục</string>
     <string name="phoneReportUpdate">Hãy cập nhật Infinitary trên %1$s để gửi báo cáo.</string>
     <string name="phoneReportViolent">Bạo lực hoặc nguy hiểm</string>
@@ -7750,7 +7748,7 @@
     <string name="settingsRunbookComputerCleanupName">Dọn dẹp máy tính</string>
     <string name="settingsRunbookDeliveryDescription">Cách thủy thủ đoàn đánh giá các kiểm tra, việc sửa chữa và mức độ sẵn sàng để gộp.</string>
     <string name="settingsRunbookDeliveryName">Đánh giá bàn giao</string>
-    <string name="settingsRunbookFeedbackDescription">Chuyển /feedback thành một issue gửi tới người tạo ra Infinitary để bạn rà soát trước khi đăng.</string>
+    <string name="settingsRunbookFeedbackDescription">Chuyển /feedback thành một issue gửi tới người tạo ra Penny để bạn rà soát trước khi đăng.</string>
     <string name="settingsRunbookFeedbackName">Phản hồi</string>
     <string name="settingsRunbookFormalVerificationDescription">Kiểm tra tự động bằng máy, qua nhiều trường hợp, từng quy tắc mà một thay đổi đặt ra và phải đúng trong mọi tình huống. Thử nghiệm.</string>
     <string name="settingsRunbookFormalVerificationName">Kiểm chứng hình thức</string>
@@ -8009,7 +8007,7 @@
     <string name="settingsSharingReportNoCard">Máy tính này không có thẻ đó.</string>
     <string name="settingsSharingReportOnlyPhone">Chỉ điện thoại đã ghép nối mới gửi được báo cáo về lời của một mô hình.</string>
     <string name="settingsSharingTerms">Điều khoản</string>
-    <string name="settingsSharingUpdateCheck">Dù Chẩn đoán đang bật hay tắt, lần kiểm tra cập nhật vẫn cho Infinitary Labs biết Infinitary trên máy tính này đã kiểm tra trong hôm nay và trong tháng này hay chưa, để đếm số lượng máy tính đang dùng ứng dụng. Lần kiểm tra này không kèm mã nào.</string>
+    <string name="settingsSharingUpdateCheck">Dù Chẩn đoán đang bật hay tắt, lần kiểm tra cập nhật vẫn cho GitHub, nơi lưu trữ các bản cập nhật của Penny, biết máy tính này đã kiểm tra trong hôm nay và trong tháng này hay chưa. Lần kiểm tra này không kèm mã nào.</string>
     <string name="settingsSharingWhatWouldLeave">Những gì sẽ rời khỏi %1$s</string>
     <string name="settingsSoundAmbientMusic">Nhạc nền</string>
     <string name="settingsSoundAmbientMusicDescription">Nhạc dịu nhẹ, được tạo trực tiếp theo thuật toán trên máy tính của bạn khi phát nên không bao giờ lặp lại. Nhạc đi theo nhịp thủy thủ đoàn và ngân chuông khi có việc chờ bạn.</string>
