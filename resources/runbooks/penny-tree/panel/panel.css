@@ -98,7 +98,6 @@
   /* The row at the top of the view carries its review bar, as the rows under it do. */
   padding: 3px 6px;
   border-inline-start: 3px solid transparent;
-  border-radius: var(--radius-s);
   font-size: var(--text-base);
   font-weight: 500;
   cursor: pointer;
@@ -162,7 +161,7 @@
   inline-size: 120px;
   block-size: 4px;
   border-radius: var(--radius-xs);
-  background: var(--bg-3);
+  background: var(--line-1);
 }
 
 .fm-penny-tree-bar > span {
@@ -238,19 +237,29 @@
   box-sizing: border-box;
   padding: 3px 6px;
   border-inline-start: 3px solid transparent;
-  border-radius: var(--radius-s);
   cursor: pointer;
+}
+
+/* The far corners round only under a fill: with none, an iPhone's engine draws them as faint arcs. */
+.fm-penny-tree-head,
+.fm-penny-tree-row {
+  border-start-start-radius: var(--radius-s);
+  border-end-start-radius: var(--radius-s);
 }
 
 @media (hover: hover) {
   .fm-penny-tree-head:hover,
   .fm-penny-tree-row:hover {
-    background: var(--bg-2);
+    border-radius: var(--radius-s);
+    background: color-mix(in srgb, var(--fg-1) 5%, transparent);
   }
 }
 
+/* Clear tints, here, under the pointer and on the meter's track: an Android phone's card is --bg-3
+   itself, so no solid surface color shows on every card. */
 .fm-penny-tree [data-selected] {
-  background: var(--bg-3);
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--fg-1) 10%, transparent);
   box-shadow: inset 0 0 0 1px var(--line-2);
 }
 
@@ -273,6 +282,11 @@
 
 .fm-penny-tree [data-cut] {
   border-inline-start-color: var(--idle);
+}
+
+/* The title and where it came from share the row's line. */
+.fm-penny-tree-what {
+  display: contents;
 }
 
 .fm-penny-tree-title {
@@ -328,8 +342,38 @@
   white-space: nowrap;
 }
 
-.fm-penny-tree-source[data-missing] {
+.fm-penny-tree-source[data-kind="missing"] {
   color: var(--warn);
+}
+
+/* On a card as narrow as a phone's the title has the row's whole width and up to two lines, which
+   fit a finger-high row. The owner and source stand whole under the rows for the selected row
+   alone; a short note, such as a missing reason, stands under its title. */
+@media (max-width: 480px) {
+  .fm-penny-tree-what {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+    line-height: 1.25;
+  }
+
+  .fm-penny-tree-title {
+    display: -webkit-box;
+    flex: none;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .fm-penny-tree-source {
+    max-inline-size: 100%;
+  }
+
+  .fm-penny-tree-source[data-kind="reason"] {
+    display: none;
+  }
 }
 
 .fm-penny-tree .fm-penny-tree-badge {

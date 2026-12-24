@@ -25,13 +25,16 @@ import {
   choiceCard,
   crumbs,
   cutButton,
+  cutTitles,
   everyRow,
+  fillOver,
   focusHead,
   headBadges,
   holdKey,
   ideaField,
   keepButton,
   meter,
+  meterTrack,
   OPEN_IDEA_TREE,
   openMark,
   optionStrip,
@@ -105,6 +108,9 @@ import {
 /** #f2d45c and #b08a00, the yellow of a row whose ground changed (src/renderer/src/design/review.css). */
 const YELLOW_DARK = "rgb(242, 212, 92)";
 const YELLOW_LIGHT = "rgb(176, 138, 0)";
+
+/** Two fills this far apart, of 255, are told apart at a glance. */
+const SEEN = 12;
 
 /** Tall enough that a choice card opens under its row with the rows above it still whole. */
 const WINDOW = { width: 1280, height: 900 };
@@ -713,6 +719,18 @@ test("a press on a row's open mark closes it, and on a touch screen the selected
       await expect.poll(() => savedReview(userDataDir, PLANNER.world)).toBe("reviewed");
     });
 
+    // docs/idea-tree.md, "On a phone": beside its owner and source a need read "See the ...".
+    await test.step("on a phone every row shows its whole title, with no owner or source beside it", async () => {
+      // What a 411 by 914 Android phone leaves the card's page.
+      await setCardSize(page, 348, 610);
+      await pressIn(board);
+      expect(await titles(page)).toEqual(PLANNER_ROWS);
+      expect(await cutTitles(page)).toEqual([]);
+      await expect(rowSource(row(page, PLANNER.week))).toBeHidden();
+      await expect(rowSource(row(page, PLANNER.tablet))).toBeVisible();
+      await picture(page, "touch-phone");
+    });
+
     await test.step("on a small phone, where the card is shorter than what stands around its rows, a pressed row shows with its reason and its buttons, cut or not", async () => {
       const week = row(page, PLANNER.week);
       const inView = async () => {
@@ -994,6 +1012,14 @@ test("an empty tree shows only its field, the first idea typed is the World row,
       });
       await expect.poll(() => tokenColor(page, "--review-changed")).toBe(YELLOW_LIGHT);
       await picture(page, "light");
+    });
+
+    // docs/idea-tree.md, "On a phone": an Android phone's card is --bg-3 itself.
+    await test.step("in the light theme the selected row's fill and the meter's track show on an Android phone's card", async () => {
+      await pressIn(row(page, SECRET));
+      for (const part of [row(page, SECRET), meterTrack(page)]) {
+        expect(await fillOver(part, "--bg-3")).toBeGreaterThan(SEEN);
+      }
     });
 
     await test.step("in German the card's words are the catalog's German", async () => {

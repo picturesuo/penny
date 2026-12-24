@@ -22,7 +22,7 @@ Infinitary's own files name the idea tree only where a list has to: the built-in
 
 ## The tree
 
-A row is one line: a level, a title, and where it came from.
+A row is one line: a level, a title, and where it came from; a narrow card draws it by "On a phone".
 The levels run top down: World, Secret, Who, Need, Part and Piece.
 A row's own rows take the next level down, and a Piece breaks into Pieces.
 A tree has one World row.
@@ -56,8 +56,8 @@ From the top it shows:
    Automate opens once the four before it are done on that branch; undoing one of them undoes Automate; nothing else is locked.
 5. The add-back meter of the focused branch: rows added back over rows cut.
    Under 10% it turns ember and says to cut more; it never blocks anything.
-6. The rows under the focused row, one line each.
-7. The selected row's whole owner and source, wrapped, where its own line cuts them to fit; a cut row shows them too, and a need with no source says "why: missing".
+6. The rows under the focused row, one line each ("On a phone" says how a narrow card draws them).
+7. The selected row's whole owner and source, wrapped, where its own line cuts them to fit or leaves them out; a cut row shows them too, and a need with no source says "why: missing".
 8. The selected row's options, up to five, after its touch buttons on a touch screen ("Touch"); a cut row shows none.
 9. One field to type an idea.
 
@@ -98,6 +98,13 @@ They do what D and W do, so Cut is not there for the row at the top of the view.
 A computer with any touch screen has them, beside its keys and pointer (`any-pointer: coarse`); a window with none draws the card without them.
 There each row, the one at the top of the view included, its open mark and each press under the rows is at least 44 px high.
 However short the card, as on a small phone, two and a half such rows stay in view, a pressed row brings the first button under the rows with it, and the page scrolls for the rest.
+
+### On a phone
+
+On a card 480 px wide or less, as every phone's is upright, a row's title has the row's whole width and wraps to a second line, which fits the same 44 px.
+A row leaves its owner and source to the selected row's line under the rows.
+A short note (why: missing, you picked, you said) stands under its title.
+The selected row's fill and the meter's track are clear tints, so they show on any card: an Android phone's card has the color `--bg-3`, an iPhone's and a computer's `--bg-2`.
 
 ### Choice cards
 
