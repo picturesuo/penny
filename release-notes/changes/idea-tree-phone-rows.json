@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "idea-tree-phone-rows",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Read the idea tree's titles on a phone",
+      "body": "On your phone, a row in the idea tree now gives its title the whole width and a second line. Before, a row that named who asked for it showed only the first few letters of its title. Tap a row to read who asked for it and why, under the rows. The row you select is now tinted blue and the add-back meter shows its whole bar, on your phone and your computer; on an Android phone neither showed before.",
+      "picture": {
+        "dark": "idea-tree-phone-rows-dark.webp",
+        "light": "idea-tree-phone-rows-light.webp",
+        "alt": "TBD"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

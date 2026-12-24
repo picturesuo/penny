@@ -100,6 +100,9 @@ export function step(page: Page, index: number): Locator {
   return tree(page).locator(`[data-penny-step="${index}"]`);
 }
 
+/** The meter's whole bar, under the part it fills. */
+export const meterTrack = (page: Page) => meter(page).locator("[data-penny-track]");
+
 /** The add-back meter: its hook reads `<added back>/<cut>`, and `data-warn` is set under 10%. */
 export function meter(page: Page): Locator {
   return tree(page).locator("[data-penny-meter]");
@@ -280,6 +283,43 @@ export function tokenColor(page: Page, token: string): Promise<string> {
     probe.remove();
     return color;
   }, token);
+}
+
+/** The rows' titles the card cuts short: the ones whose words need more room than they are drawn in. */
+export function cutTitles(page: Page): Promise<string[]> {
+  return tree(page)
+    .locator("[data-penny-row] [data-penny-title]")
+    .evaluateAll((drawn) =>
+      drawn
+        .filter(
+          (title) =>
+            title.scrollWidth > title.clientWidth || title.scrollHeight > title.clientHeight,
+        )
+        .map((title) => title.textContent ?? ""),
+    );
+}
+
+/**
+ * How far `target`'s fill stands off a card of the color token `ground`, as the browser paints one
+ * over the other: the widest difference of red, green or blue, of 255.
+ */
+export function fillOver(target: Locator, ground: string): Promise<number> {
+  return target.evaluate((element, name) => {
+    const canvas = element.ownerDocument.createElement("canvas");
+    canvas.width = 1;
+    canvas.height = 1;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("No canvas to paint on");
+    const paint = (color: string) => {
+      context.fillStyle = color;
+      context.fillRect(0, 0, 1, 1);
+      return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    };
+    const style = getComputedStyle(element);
+    const card = paint(style.getPropertyValue(name).trim());
+    const filled = paint(style.backgroundColor);
+    return Math.max(...card.map((part, at) => Math.abs(part - (filled[at] ?? 0))));
+  }, ground);
 }
 
 /** The color and width of a row's review bar, at its start edge. */
