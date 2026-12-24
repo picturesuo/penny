@@ -114,6 +114,7 @@ export function SharingSectionView({
   onTerms,
 }: SharingSectionViewProps) {
   const place = useFirstMatePlace();
+  const privacyPolicy = PRIVACY_POLICY_PAGE;
   const pendingCount = preview
     ? preview.diagnostics.pending.length +
       (view?.termsPublished ? preview.contribution.pendingCount : 0)
@@ -168,14 +169,12 @@ export function SharingSectionView({
         >
           {m.settingsSharingUpdateCheck()}
         </p>
-        {PRIVACY_POLICY_PAGE ? (
+        {privacyPolicy ? (
           <div data-sharing-privacy>
             <Button
               variant="secondary"
               size="sm"
-              onClick={() =>
-                void window.infinitary.app.openExternal(PRIVACY_POLICY_PAGE ?? "").catch(() => {})
-              }
+              onClick={() => void window.infinitary.app.openExternal(privacyPolicy).catch(() => {})}
             >
               {m.settingsSharingPrivacyPolicy()}
             </Button>
