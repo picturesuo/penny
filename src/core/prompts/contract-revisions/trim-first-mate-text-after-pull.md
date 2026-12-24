@@ -1,7 +1,7 @@
 # Trim the first mate's text after the first pull from Infinitary
 
 The pull from Infinitary brought 34 contract revisions, and the first mate core read 22,455 tokens against its 21,820 budget: 635 over.
-This trim takes 655, so the core reads 21,800, 20 under the unchanged budget.
+This trim takes 636, so the core reads 21,819, 1 under the unchanged budget.
 The crewmate prompt and both budgets are unchanged.
 About 430 tokens move into guides, which are read only when their moment comes.
 
@@ -9,7 +9,7 @@ What moved, and its one home now:
 
 - The delivery guide: what a Not signed in answer asks, where an override's words may come from, and what a crewmate on an unsafe data reader's work can reach.
   This replaces the homes `reader-*` revisions named for that reach.
-- The outside-actions guide: how a rule hears sooner than a clock allows, what the event screen does, and `moment_tag`'s rules.
+- The outside-actions guide: how a rule hears sooner than a clock allows and `moment_tag`'s rules.
   This replaces the home `schedule-prompt-sooner.md` named; `schedule_prompt`'s refusal of a short interval still says the same words.
 - The questions guide: how a card shows a change to wording in force.
   A crewmate still reads it in its own card rules.
@@ -40,10 +40,10 @@ Served sentences removed or altered (`node scripts/served-sentences.ts`, from th
 6. tool emit_card · files
    - Before: Files to save, by absolute path in the evidence folder of a task in task_id or related, as body pictures
    - After: Files to save, each named as the composition guide says
-   - Mark: moved; the composition guide says "For you, a picture, demo, sound, font or data file is named by its absolute path in the evidence folder of a task the card names in task_id or related, never a working-copy path; emit_card's files saves one for the captain."
+   - Mark: dropped as a repeat; the composition guide already says "For you, a picture, demo, sound, font or data file is named by its absolute path in the evidence folder of a task the card names in task_id or related, never a working-copy path; emit_card's files saves one for the captain."
 7. tool spawn_crewmate · shape (delivery_ask and rigor_ask)
    - Before: Or when a standing direction says so, cited in direction.
-   - Mark: dropped as a repeat; the direction parameter still says "The standing direction served to this work that its rigor_ask, delivery_ask, runs_on_ask or autonomy_ask come from instead of the user's words".
+   - Mark: dropped as a repeat; the direction parameter still says "The standing direction served to this work that its rigor_ask, delivery_ask, runs_on_ask or autonomy_ask come from instead of the user's words". That parameter is now the only place the exception is said.
 8. tool spawn_crewmate · shape (unsafe_data_reader)
    - Before: Its crewmate gets no shell or browser and reads only its own project ...; every other call it makes waits for the captain's click.
    - After: What it can reach, read before setting it: the delivery guide.
@@ -77,7 +77,7 @@ Served sentences removed or altered (`node scripts/served-sentences.ts`, from th
 17. tool update_task · captain_part
     - Before: On standing work you were woken about: what only the captain gives, recorded after a decision card naming it in task_id asks them: your own, or its crewmate's you revised or steered.
     - After: On standing work you were woken about: what only the captain gives, recorded once the card its wake names asks them.
-    - Mark: moved; the standing-work wake says "put that question to them on your own card naming it in task_id, or on its crewmate's card when one about it is up (revise that card with emit_card and its id, or steer the crewmate to ask it there), and record which with update_task captain_part".
+    - Mark: dropped as a repeat; the standing-work wake already says "put that question to them on your own card naming it in task_id, or on its crewmate's card when one about it is up (revise that card with emit_card and its id, or steer the crewmate to ask it there), and record which with update_task captain_part".
 18. tool update_task · captain_part
     - Before: The app counts the wakes before that card closes as answered and raises no card of its own while it is up.
     - Mark: dropped; it describes what the app does by itself and asks nothing.
@@ -101,28 +101,25 @@ Served sentences removed or altered (`node scripts/served-sentences.ts`, from th
     - Mark: moved; the outside-actions guide says it word for word.
 24. tool schedule_prompt · event_waits_for
     - Before: With the event screen on, an event plainly not that skips your turn and is listed in the rule's history.
-    - Mark: moved; the outside-actions guide says "With the event screen on, an event plainly not what event_waits_for names skips your turn and is listed in the rule's history."
+    - Mark: dropped; it describes what the app does by itself and asks nothing, and the wake of each delivered run names its Only if condition. The outside-actions guide still says it, though the field no longer points there.
 25. tool open_work
     - Before: ...; search finds open and closed cards by words.
-    - Mark: dropped as a repeat; the search field still says "Words from the captain's ask; lists cards whose title or task's title holds every word, newest first".
+    - Mark: dropped as a repeat; the note beside open_cards still says "first run open_work search with a few distinctive words or word stems from their ask, unless they named a card_id: it lists open and closed cards".
 26. tool correction_case · reach
     - Before: On offer, where the instruction applies, named on the card's question and its default Keep: a project's id, "everywhere" or "captain" (First mate only).
     - After: A project's id, "everywhere" or "captain" (First mate only).
-    - Mark: moved; the flagged correction-review wake says "Propose the reach by what the rule is about", and what each of the three covers.
+    - Mark: dropped as a repeat; the flagged correction-review wake already says "Propose the reach by what the rule is about", and what each of the three covers.
 27. tool correction_case · expectedRevision
     - Before: On offer, that kept direction's current revision.
-    - Mark: moved; the same wake says "offer its whole new wording with that directionId and expectedRevision".
-28. tool correction_case · reply
-    - Before: On offer, answer a wording reply on the same ordinary card.
-    - Mark: moved; the same wake says "When the captain replies on the offer card asking for another reach, offer again with that reach, reply and answersMessage."
-29. tool app_state
+    - Mark: dropped as a repeat; the field's name says it, inspect's keptDirections list each kept direction's id and revision, and the same wake says "offer its whole new wording with that directionId and expectedRevision".
+28. tool app_state
     - Before: ... area answers them in full: schemas, current values, who may act (captainAllowed, firstmateAllowed); action answers one's schema, current value and who may act; ...
     - After: ... area answers them in full, action one: schemas, current values, who may act (captainAllowed, firstmateAllowed); ...
     - Mark: kept; the same three things for an area and for one action, said once.
-30. tool personalize · evidence
+29. tool personalize · evidence
     - Before: The captain's words that asked for this
     - Mark: dropped as a repeat; the tool still says "with evidence of their words".
-31. tool personalize · surface
+30. tool personalize · surface
     - Before: A surface id from your-surfaces
     - Mark: dropped as a repeat; the tool still says "Name a surface by id from your-surfaces."
 
