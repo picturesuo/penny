@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "idea-tree-own-words-one-choice",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "The idea tree calls only your own words yours, and asks each choice once",
+      "body": "When your first mate rewords a row you typed or picked, the row no longer reads \"you said\" or \"you picked\". Your first mate now sees every choice already recorded on the rows it reads, with the task that made it and your answer, and the same choice cannot be put on a row twice. A slip in the text it writes rows from no longer leaves a stray bracket or dash in a title.",
+      "noPicture": "The fix takes a short note off a reworded row and keeps repeats and stray marks from being saved; the card looks as it did.",
+      "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

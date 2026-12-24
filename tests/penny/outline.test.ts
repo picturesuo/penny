@@ -69,6 +69,45 @@ describe("the idea tree's outline", () => {
     });
   });
 
+  // PENN-37's smaller fault 1: each of these lines was saved with the bracket or the dash in its title.
+  it("refuses a line whose bracket or bullet would land in the title, naming the line", () => {
+    const bracket =
+      'Line 2 would keep a bracket in its title: end the line with two spaces and [owner · source], with no "[" or "]" inside it.';
+    for (const slip of [
+      "Need: Counting is quick [Marcus · Dec 9 call: five minutes]",
+      "Need: Counting is quick [Dec 9 call]",
+      "Need: Counting is quick  [Marcus · Dec 9 call: five [5] minutes]",
+      "Need: Counting is quick  [Marcus · Dec 9 call: five 5] minutes]",
+      "Need: Counting is quick  [Marcus · Dec 9 call",
+      "Need: Counting is quick [Marcus · Dec 9 call].",
+      `Need: Counting is quick [Marcus · ${"any longer and nobody will do it ".repeat(4)}]`,
+    ]) {
+      expect(parseOutline(`Need: Works offline\n${slip}`, "who")).toEqual({ error: bracket });
+    }
+    const bullet =
+      "Line 2 would keep a bullet in its title: indent it two spaces a level and start it with its level or its title.";
+    for (const slip of [
+      "- Need: Counting is quick  [Marcus · Dec 9 call]",
+      "* Counting is quick",
+      "Need: - Counting is quick",
+      "- x Need: Counting is quick",
+    ]) {
+      expect(parseOutline(`Need: Works offline\n${slip}`, "who")).toEqual({ error: bullet });
+    }
+  });
+
+  it("takes a dash or a bracket that is the title's own", () => {
+    const titles = [
+      "Sign-in - one page",
+      "-5 degrees reads as cold",
+      "Show [beta] beside new parts",
+      "Read items[0] first",
+    ];
+    const parsed = parseOutline(titles.map((title) => `Part: ${title}`).join("\n"), "need");
+    if ("error" in parsed) throw new Error(parsed.error);
+    expect(parsed.rows.map((row) => row.title)).toEqual(titles);
+  });
+
   it("lets a piece break into pieces", () => {
     expect(parseOutline("Piece: Smaller piece", "piece")).toEqual({
       rows: [{ depth: 0, level: "piece", title: "Smaller piece" }],

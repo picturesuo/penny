@@ -41,6 +41,7 @@ The 3 px bar at a row's start, the row at the top of the view included, says who
 
 No write of the first mate's marks a row reviewed.
 A change the first mate makes to what a reviewed row says turns it blue again.
+A row whose title the first mate changes no longer says "you said" or "you picked", since the words are no longer the captain's.
 A cut row stays in the tree, struck through and closed over its own rows.
 
 ## The trees
@@ -174,10 +175,10 @@ The first mate reaches the tree through one tool, `idea_tree`, with five actions
 
 | Action | Does |
 | --- | --- |
-| `read` | Answers a tree's outline, each row with its id: the one a card opens on, or `project`'s. Without a project or a row it adds a line for each other tree. Then what waits: the selected row without options, the count of choices to triage, each reversed choice with the task that made it, and each Piece the captain asked a task from. A row's marks name its ticked steps, the task it became and, with rows under it, its branch's add-back count and percent. A cut row's own rows are counted, not listed, until `read` names that row |
+| `read` | Answers a tree's outline, each row with its id: the one a card opens on, or `project`'s. Without a project or a row it adds a line for each other tree. Then what waits: the selected row without options, each choice recorded on the rows read, with the task that made it and the captain's answer, the count of choices to triage in every tree, each reversed choice still to undo in any tree, and each Piece the captain asked a task from. A row's marks name its ticked steps, the task it became and, with rows under it, its branch's add-back count and percent. A cut row's own rows are counted, not listed, until `read` names that row |
 | `add` | Adds an outline's rows under a row; with no row it starts a tree, `project`'s when it names one, from an outline whose first line is `World:` |
 | `set` | Edits one row: its title, owner, source, options, or cut and add back; on a World row also the `project` its tree belongs to, and on a Piece the `task` it became, by a key the task record has; an empty one takes it off |
-| `choice` | Records a choice the crew already made alone, and the task that made it |
+| `choice` | Records a choice the crew already made alone, and the task that made it; one the row already has, in the same words, is refused with the answer it got |
 | `undone` | Marks a reversed choice undone |
 
 `project` is a project's name as the captain says it, or its key; a name no project has is refused with the names there are, and so is a second tree for one project.
@@ -204,6 +205,8 @@ Two spaces indent a level.
 A row under another may leave its level out and takes the next one down; a level that is named has to be that one.
 Two spaces and a bracket give the owner and the source, `[owner · source]`, or the source alone.
 `x ` before a named level marks a cut row and `+ ` one that was cut and added back; a row with no level keeps them as part of its title.
+A line that would save a bullet, or a bracket meant for the owner and the source, as part of its title is refused: one that starts with `- `, one space before the bracket, a bracket left open, or a `[` or `]` inside it.
+So a title in an outline never ends in a bracket of its own, such as `Sync [beta]`; `set` can give a row that title.
 
 ## What the first mate is told
 
