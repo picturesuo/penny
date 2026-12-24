@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "idea-trees-survive-purge",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Purge task data keeps your idea trees",
+      "body": "Purge task data in Settings used to delete the idea trees of every project along with your tasks, without saying so. Your idea trees now stay, with their rows, reasons and choices. Reset still deletes everything.",
+      "noPicture": "Nothing on screen changes; the idea trees are simply still there after a purge.",
+      "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
