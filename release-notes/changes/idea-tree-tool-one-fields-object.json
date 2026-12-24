@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "idea-tree-tool-one-fields-object",
+      "reason": "Shortens the idea tree tool's always-served text to one action and one fields object, which the runbook's guide spells; nothing a person sees changes."
+    }
+  ]
+}

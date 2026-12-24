@@ -3,7 +3,7 @@ import { Type } from "typebox";
 import { z } from "zod";
 import { REACH, UNDO } from "../../resources/runbooks/penny-tree/panel/model";
 import type { StoreSlice } from "../../src/core/personal/personalStore";
-import { boundTool, stringEnum } from "../../src/core/session/tools";
+import { boundTool } from "../../src/core/session/tools";
 import { zodRefusal } from "../../src/shared/zodRefusal";
 import {
   addRows,
@@ -44,17 +44,15 @@ export function ideaTreeDelegate(
   };
 }
 
-const ACTIONS = ["read", "add", "set", "choice", "undone"] as const;
+type Params = { action?: string; fields?: unknown };
 
-type Params = {
-  action: (typeof ACTIONS)[number];
-  row?: string;
-  outline?: string;
-  fields?: unknown;
-  choice?: string;
-};
+/** What each action takes in `fields`, as the guide spells it. */
+const READ = z.strictObject({ row: z.string().optional() });
 
-const SET_FIELDS = z.strictObject({
+const ADD = z.strictObject({ row: z.string().optional(), outline: z.string() });
+
+const SET = z.strictObject({
+  row: z.string(),
   title: z.string().optional(),
   owner: z.string().optional(),
   source: z.string().optional(),
@@ -62,7 +60,8 @@ const SET_FIELDS = z.strictObject({
   cut: z.enum(["cut", "back"]).optional(),
 });
 
-const CHOICE_FIELDS = z.strictObject({
+const CHOICE = z.strictObject({
+  row: z.string(),
   what: z.string(),
   why: z.string(),
   undo: z.enum(UNDO),
@@ -71,25 +70,24 @@ const CHOICE_FIELDS = z.strictObject({
   task: z.string().optional(),
 });
 
+const UNDONE = z.strictObject({ choice: z.string() });
+
 export function createIdeaTreeTool(delegate: IdeaTreeDelegate | undefined) {
   return boundTool({
     name: "idea_tree",
     label: "Idea tree",
     description:
-      "The captain's idea tree; read its guide first. choice records a choice the crew already made alone, for the captain to keep or reverse; never a merge, payment, sign-in or public post.",
+      "Read its guide first. choice records a choice the crew already made alone, for the captain to keep or reverse; never a merge, payment, sign-in or public post.",
     // The first mate is served this text on every request, so the Idea tree runbook's guide
-    // spells what each action takes and what goes in fields, and `run` refuses what does not
-    // fit by name.
+    // spells the actions and what each takes in fields, and `run` refuses what does not fit
+    // by name.
     parameters: Type.Object({
-      action: stringEnum(ACTIONS),
-      row: Type.Optional(Type.String()),
-      outline: Type.Optional(Type.String()),
-      fields: Type.Optional(Type.Object({}, { additionalProperties: true })),
-      choice: Type.Optional(Type.String()),
+      action: Type.Optional(Type.String()),
+      fields: Type.Optional(Type.Unsafe<Record<string, unknown>>({ type: "object" })),
     }),
     run: (params) => {
-      const answer = run(delegate, params as Params);
-      if (answer.ok && (params as Params).action !== "read") delegate?.wrote?.();
+      const answer = run(delegate, params);
+      if (answer.ok && params.action !== "read") delegate?.wrote?.();
       return { text: answer.text };
     },
   });
@@ -113,39 +111,39 @@ function run(delegate: IdeaTreeDelegate | undefined, params: Params): TreeAnswer
   }
   const slice = delegate.slice();
   switch (params.action) {
-    case "read":
-      return readTree(slice, params.row);
-    case "add":
-      if (!params.outline?.trim()) {
-        return { ok: false, text: "add needs outline: the rows to add, one a line." };
-      }
-      return addRows(slice, params.row, params.outline, delegate.newId);
+    case "read": {
+      const fields = read(READ, params.fields);
+      if (typeof fields === "string") return { ok: false, text: fields };
+      return readTree(slice, fields.row);
+    }
+    case "add": {
+      const fields = read(ADD, params.fields);
+      if (typeof fields === "string") return { ok: false, text: fields };
+      return addRows(slice, fields.row, fields.outline, delegate.newId);
+    }
     case "set": {
-      if (!params.row) return { ok: false, text: "set needs row: the id of the row to edit." };
-      const patch = read(SET_FIELDS, params.fields);
-      if (typeof patch === "string") return { ok: false, text: patch };
+      const fields = read(SET, params.fields);
+      if (typeof fields === "string") return { ok: false, text: fields };
+      const { row, ...patch } = fields;
       if (Object.keys(patch).length === 0) {
         return {
           ok: false,
           text: "set needs something to change in fields: title, owner, source, options or cut.",
         };
       }
-      return setRow(slice, params.row, patch);
+      return setRow(slice, row, patch);
     }
     case "choice": {
-      if (!params.row) {
-        return { ok: false, text: "choice needs row: the id of the row the choice serves." };
-      }
-      const choice = read(CHOICE_FIELDS, params.fields);
-      if (typeof choice === "string") return { ok: false, text: choice };
-      return recordChoice(slice, { row: params.row, ...choice }, delegate.newId, delegate.now());
+      const fields = read(CHOICE, params.fields);
+      if (typeof fields === "string") return { ok: false, text: fields };
+      return recordChoice(slice, fields, delegate.newId, delegate.now());
     }
-    case "undone":
-      if (!params.choice) {
-        return { ok: false, text: "undone needs choice: the id of the reversed choice." };
-      }
-      return markUndone(slice, params.choice);
+    case "undone": {
+      const fields = read(UNDONE, params.fields);
+      if (typeof fields === "string") return { ok: false, text: fields };
+      return markUndone(slice, fields.choice);
+    }
     default:
-      return { ok: false, text: "Use read, add, set, choice or undone." };
+      return { ok: false, text: "action is one of read, add, set, choice or undone." };
   }
 }

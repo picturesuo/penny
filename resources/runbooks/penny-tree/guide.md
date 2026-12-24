@@ -4,7 +4,7 @@ The captain's idea tree breaks what they are building into smaller and smaller r
 It is theirs to read and rewrite in the Idea tree card.
 You reach it only through idea_tree, and every row you write shows as written by AI until they review it.
 
-What each idea_tree action takes:
+Call idea_tree with an action and, in fields, everything that action takes, row, outline and choice included:
 - read answers the outline with row ids; with row, only that row's branch.
 - add writes an outline's rows under row, from outline.
 - set edits one row, named by row; fields holds what changes: title, owner, source, options (a list) or cut (cut, or back to add it back).

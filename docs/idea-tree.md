@@ -126,7 +126,7 @@ The first mate reaches the tree through one tool, `idea_tree`, with five actions
 | `undone` | Marks a reversed choice undone |
 
 `choice` takes the kind of thing chosen and refuses a merge, a payment, a sign-in and a public post, in words that say what does pass (`recordChoice`).
-What `set` changes and what `choice` records go in one open `fields` object: the guide spells it and the tool alone checks it, so the first mate's fixed prompt, sent with every request, carries none of it (`docs/orchestrator-contract.md`, "The fixed-context budget").
+A call is an `action` and one open `fields` object holding everything that action takes, the row's id included: the guide spells both and the tool alone checks them, so the first mate's fixed prompt, sent with every request, carries none of it (`docs/orchestrator-contract.md`, "The fixed-context budget").
 A refusal names the line, the row or the field and what fits, with the limit a long one broke, so the first mate can correct the call.
 While the runbook is off the tool answers that it is off and writes nothing.
 
