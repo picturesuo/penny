@@ -200,11 +200,13 @@ export function lastPeakNeeds(
 }
 
 /**
- * Keeps the peak in the wrapper's end line (`peakLine`, src/core/axi/loadCommands.ts), the last on a run's error output.
+ * Keeps the peak in the wrapper's end line (`peakLine`, src/core/axi/loadCommands.ts). It is read by this run's own
+ * declaration, not as the last line, since macOS's sh can still say it ended `SUPERVISE`'s watch.
  * A run that did not pass may have ended before its widest round, so its peak only ever raises what the next run asks.
  */
-function keepLastPeak(file: string, askedMib: number, passed: boolean, errorOutput: string) {
-  const peakMib = Number(/peak memory (\d+) MiB measured [^\n]*\n$/.exec(errorOutput)?.[1]);
+export function keepLastPeak(file: string, askedMib: number, passed: boolean, errorOutput: string) {
+  const own = new RegExp(`peak memory (\\d+) MiB measured of ${askedMib} MiB declared`);
+  const peakMib = Number(own.exec(errorOutput)?.[1]);
   if (!(peakMib > 0) || (!passed && peakMib * LAST_PEAK_MARGIN <= askedMib)) return;
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, `${peakMib}\n`);

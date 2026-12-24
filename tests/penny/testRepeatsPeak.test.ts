@@ -3,6 +3,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { expect, it, vi } from "vitest";
+import { keepLastPeak, lastPeakNeeds, unitRepeatsNeeds } from "../../scripts/heavy-run-place";
 import { hostEnv } from "../../src/core/hostEnv";
 import { readProcesses } from "../../src/core/placed/processResources";
 import type { ResourceObservation } from "../../src/shared/resources";
@@ -119,4 +120,24 @@ setInterval(() => existsSync(go) && process.exit(Number(status)), 50);
   expect(await asks(other, 520, 1, 15_462)).toBe(11_127);
   // A failed run that needed more raises it, never past what the line gives one run, which it would refuse.
   expect(await asks(copy, 520, 0, 7418)).toBe(14_592);
+});
+
+// Two in ten runs on GitHub's Mac lost their peak to this line, which only macOS's sh prints and not every time.
+it("keeps the peak when macOS's sh prints its ended watch after it", () => {
+  const cwd = scratchDir("test-repeats-peak-");
+  execFileSync("git", ["init", "-q"], { cwd, env: hostEnv() });
+  const next = () => lastPeakNeeds(unitRepeatsNeeds(520, undefined, 14_592), 14_592, cwd);
+  const { needs, peakFile } = next();
+  keepLastPeak(
+    peakFile,
+    needs.memoryMib,
+    true,
+    `peak memory 7418 MiB measured of 14592 MiB declared (summed resident memory of the run's processes, highest of 602 readings, one every 2 seconds)
+sh: line 9:  7566 Terminated: 15          ( cat; for group in $(pgrep -P "$run");
+do
+    kill -HUP "-$group";
+done ) 0<&3 3>&- > /dev/null 2>&1
+`,
+  );
+  expect(next().needs.memoryMib).toBe(11_127);
 });
