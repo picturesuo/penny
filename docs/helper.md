@@ -365,6 +365,7 @@ A join, the window and the home's update over Remote Login each start the backgr
 A run updated by its home over the connection is the old agent's own run, so its move hands back what it does last: the old copy and agent go once that run let the folder go, and letting the agent go ends that run (below, "Updated by its home"); while the new agent runs, they are kept aside on trial until the new copy reaches the home ("A copy that does not start").
 A run that holds the folder takes away what a move that stopped partway left (`retireStrays`): an agent of this flavor under the other label whose file names this folder, or the folder the one-time move brought it from, and a copy in `app/` other than the one recorded; another folder's agent stays.
 
+Penny never makes the one-time move, so its work is always in its own data folder.
 Infinitary keeps its work in its own data folder, so its work follows the one-time move of that folder (`docs/saved-data-compatibility.md`, "The one-time move"), and a computer that only runs work makes that move from its work run, since no window opens there:
 
 - **Where the work is now** (`workFolderNow`, `src/core/helper/place.ts`): in this app's own folder once it is there, or nothing is anywhere else; otherwise in the newest older spelling's folder that holds a grant or a removal to finish and has not moved.

@@ -21,7 +21,11 @@ import { removeAll } from "@core/removeWhole";
 import type { CustodySlot, SecretCustody } from "@core/secrets/custody";
 import { appIdOf, runLabelOf, workLabels } from "@shared/codeNames";
 import { PHONE_KEY_COMMENT } from "@shared/phoneLink";
-import { type BuildFlavor, userDataFoldersNewestFirst } from "@shared/userDataFolders";
+import {
+  type BuildFlavor,
+  INFINITARY_USER_DATA_FOLDERS,
+  userDataFoldersNewestFirst,
+} from "@shared/userDataFolders";
 import {
   createDarwinSecretCustody,
   type DarwinCustodyApi,
@@ -118,22 +122,24 @@ export async function clearPasswordStore(
 }
 
 /**
- * True while another flavor's folder sits beside this one: what every flavor
- * shares outside its folder then still serves that flavor.
+ * True while another flavor's folder or Infinitary's sits beside this one:
+ * what they share outside their folders then still serves that app.
  */
-function anotherFlavorBeside(flavor: BuildFlavor, dataDir: string): boolean {
+function anotherAppBeside(flavor: BuildFlavor, dataDir: string): boolean {
   const other: BuildFlavor = flavor === "release" ? "dev" : "release";
   const parent = dirname(dataDir);
-  return userDataFoldersNewestFirst(other).some((name) => existsSync(join(parent, name)));
+  return [...userDataFoldersNewestFirst(other), ...INFINITARY_USER_DATA_FOLDERS].some((name) =>
+    existsSync(join(parent, name)),
+  );
 }
 
 /**
  * Removes the key lines phones placed in this account's `authorized_keys`
  * to reach this computer over Remote Login, each ending in the phone's own
  * comment; every other line stays as it was. Phones reach only a Mac or
- * Linux, and every flavor's phones place the same comment, so the lines are
- * left while another flavor's folder sits beside this one. True once none is
- * left.
+ * Linux, and every flavor's phones and Infinitary's place the same comment, so
+ * the lines are left while either's folder sits beside this one. True once
+ * none is left.
  */
 export function clearPhoneKeys(input: {
   platform: NodeJS.Platform;
@@ -141,7 +147,7 @@ export function clearPhoneKeys(input: {
   dataDir: string;
   homeDir: string;
 }): boolean {
-  if (input.platform === "win32" || anotherFlavorBeside(input.flavor, input.dataDir)) return true;
+  if (input.platform === "win32" || anotherAppBeside(input.flavor, input.dataDir)) return true;
   const named = join(input.homeDir, ".ssh", "authorized_keys"); // i18n-exempt: OpenSSH's own file name
   let file: string;
   let text: string;
@@ -193,7 +199,7 @@ export const COMMAND_LINK_DIR = "/usr/local/bin";
  * wrote. The link goes only while it still leads to this copy's own command,
  * so another flavor's link and anything else at that name stay; the skill
  * goes only while it still reads as the app wrote it and no other flavor's
- * folder sits beside this one, since every flavor writes the same skill.
+ * folder or Infinitary's sits beside this one, since each writes the same skill.
  * True once neither is left.
  */
 export function clearCommandLink(input: {
@@ -211,7 +217,7 @@ export function clearCommandLink(input: {
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") cleared = false;
   }
-  if (anotherFlavorBeside(input.flavor, input.dataDir)) return cleared;
+  if (anotherAppBeside(input.flavor, input.dataDir)) return cleared;
   // i18n-exempt: Claude's own folder names
   const skillDir = join(input.homeDir, ".claude", "skills", INFINITARY_COMMAND);
   const skill = join(skillDir, "SKILL.md");

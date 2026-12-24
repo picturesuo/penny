@@ -2,7 +2,8 @@ import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { workLabelOf } from "@shared/codeNames";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { withInfinitaryOlderFolders } from "../../../tests/helpers/infinitaryOlderFolders";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pauseInBackground, readInstalled, writeInstalled } from "../helper/background";
 import { handBackgroundOver, moveWork } from "../helper/moveWork";
@@ -17,6 +18,8 @@ import {
   type TakeOverDeps,
   takeOverOlderCopy,
 } from "./takeOver";
+
+vi.mock("@shared/userDataFolders", async (real) => withInfinitaryOlderFolders(await real()));
 
 /**
  * Taking over from the older copy that holds the saved work (INF-5468's

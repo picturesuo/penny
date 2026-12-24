@@ -105,7 +105,7 @@ Then, by the mark's stage:
 The mark goes last, so a start cut off at any step carries on at the next; each step can run twice, and a fresh folder is never wiped by an old mark.
 The outside kinds are cleared once, at the start that wipes the folder, and a kind that cannot be cleared then is left: a later start may already run the fresh install, whose own Secrets, start entries and preferences a retry would delete.
 A folder renamed aside that cannot be deleted keeps the mark at `moved` for up to three starts, which delete the renamed folders and the older copies again, never the fresh folder, then the mark goes anyway.
-The older copies are the person's own folder's of a flavor alone: an older name's folder (Firstmate 3000's), a folder a move set aside or was still building, the hand-over's throwaway profile and the move's lock files.
+The older copies are the person's own folder's of a flavor alone: a folder a move set aside or was still building, the hand-over's throwaway profile and the move's lock files.
 An isolated or chosen folder (`INFINITARY_USER_DATA_DIR`, `--user-data-dir`) is wiped alone, with no older copies and nothing outside it.
 The removal record beside the folder is neither, and stays for the fresh first mate.
 
@@ -154,5 +154,6 @@ Only a run on the person's own folder of a flavor reaches any of these, each by 
 
 Every flavor shares some of these: the window's saved-data key, phone keys and the agent skill.
 They are left while another flavor's folder sits beside this one, whose own would stop working.
+Infinitary shares the phone keys and the agent skill too, so those are also left while its folder, `infinitary` or `infinitary-dev`, sits there.
 
 What stays is what the person set up elsewhere themselves, or what the app keeps no record of: this computer's key on other computers, and a system job an administrator set up.

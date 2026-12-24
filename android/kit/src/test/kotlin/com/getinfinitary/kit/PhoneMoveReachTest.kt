@@ -110,10 +110,10 @@ class PhoneMoveReachTest {
 
     /** What a person types: a host alone takes the computer's port, `host:port` and `[v6]:port` stand, a bare v6 is bracketed. */
     @Test fun typedAddressesTakeThePortOrKeepTheirOwn() {
-        assertEquals("192.168.1.30:47623", PhoneMoveReach.typed("192.168.1.30"))
+        assertEquals("192.168.1.30:47625", PhoneMoveReach.typed("192.168.1.30"))
         assertEquals("mac.local:5000", PhoneMoveReach.typed("  mac.local:5000 "))
         assertEquals("[fe80::1]:5000", PhoneMoveReach.typed("[fe80::1]:5000"))
-        assertEquals("[fd7a:115c::1]:47623", PhoneMoveReach.typed("fd7a:115c::1"))
+        assertEquals("[fd7a:115c::1]:47625", PhoneMoveReach.typed("fd7a:115c::1"))
         assertNull(PhoneMoveReach.typed("not an address"))
         assertNull(PhoneMoveReach.typed("host:99999"))
         assertNull(PhoneMoveReach.typed(""))

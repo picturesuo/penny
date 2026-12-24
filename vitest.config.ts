@@ -56,6 +56,10 @@ const isolatedUnit = [
   // Shows a virtual machine's bridge address by mocking node:os, which a
   // shared worker may already hold through addresses.ts's other importers.
   "src/core/connection/connection.keepLinks.test.ts",
+  // Stand Infinitary's older folders in by mocking @shared/userDataFolders,
+  // which a shared worker may already hold through another file's import.
+  "src/core/helper/moveWork.test.ts",
+  "src/core/helper/place.test.ts",
   // Sets Node's process-wide TLS key exchange default.
   "src/main/hybridKeyExchange.test.ts",
   "src/core/selfSource/resolveAsync.test.ts",

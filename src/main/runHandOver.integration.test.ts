@@ -8,10 +8,13 @@ import { helperPlace } from "@core/helper/place";
 import { isProfileRetired } from "@core/storage/retiredProfile";
 import { workLabelOf } from "@shared/codeNames";
 import * as m from "@shared/i18n/messages.generated";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { withInfinitaryOlderFolders } from "../../tests/helpers/infinitaryOlderFolders";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { RUN_WORDS } from "./runCommand";
 import { type RunHandOverOptions, runHandOverInTerminal } from "./runHandOver";
+
+vi.mock("@shared/userDataFolders", async (real) => withInfinitaryOlderFolders(await real()));
 
 /**
  * The one-time move for a run a command started (docs/run.md, "Before it

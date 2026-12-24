@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { PAIRING_LINK_PREFIX } from "./devices";
+import { DEV_USER_DATA_FOLDER, RELEASE_USER_DATA_FOLDER } from "./userDataFolders";
 
 /**
  * Joining a home from the phone by its address (docs/ios.md, "Joining by its
@@ -79,21 +80,17 @@ export const PHONE_DOOR_FILES = { address: "address", key: "key" } as const;
 export const PHONE_DOOR_FOLDER = "phone-door";
 
 /**
- * Where an account's Infinitary keeps its data: the folder this app was told
+ * Where an account's Penny keeps its data: the folder this app was told
  * to use, then the release's and a development run's, on a Mac and on Linux.
- * Firstmate 3000's are only looked at for a running app that is too old.
+ * Never Infinitary's or Firstmate 3000's: either may be open beside Penny.
  */
 const DATA_FOLDERS = [
   '"$INFINITARY_USER_DATA_DIR"',
-  '"$HOME/Library/Application Support/infinitary"',
-  '"${XDG_CONFIG_HOME:-$HOME/.config}/infinitary"',
-  '"$HOME/.config/infinitary"',
-  '"$HOME/Library/Application Support/infinitary-dev"',
-  '"${XDG_CONFIG_HOME:-$HOME/.config}/infinitary-dev"',
-];
-const OLDER_FOLDERS = [
-  '"$HOME/Library/Application Support/firstmate-3000"',
-  '"$HOME/.config/firstmate-3000"',
+  `"$HOME/Library/Application Support/${RELEASE_USER_DATA_FOLDER}"`,
+  `"\${XDG_CONFIG_HOME:-$HOME/.config}/${RELEASE_USER_DATA_FOLDER}"`,
+  `"$HOME/.config/${RELEASE_USER_DATA_FOLDER}"`,
+  `"$HOME/Library/Application Support/${DEV_USER_DATA_FOLDER}"`,
+  `"\${XDG_CONFIG_HOME:-$HOME/.config}/${DEV_USER_DATA_FOLDER}"`,
 ];
 
 const say = (words: string) => `echo "$h ${PHONE_LINK_VERSION} ${words}"`;
@@ -110,7 +107,7 @@ const LINK_SCRIPT = [
   `set -- ${DATA_FOLDERS.join(" ")}`,
   "d=",
   `for c do if [ -n "$c" ] && [ -r "$c/${PHONE_DOOR_FOLDER}/${PHONE_DOOR_FILES.key}" ] && [ -r "$c/${PHONE_DOOR_FOLDER}/${PHONE_DOOR_FILES.address}" ]; then d=$c; break; fi; done`,
-  `if [ -z "$d" ]; then for c in "$@" ${OLDER_FOLDERS.join(" ")}; do l=$(readlink "$c/SingletonLock" 2>/dev/null) && [ -n "$c" ] && kill -0 "\${l##*-}" 2>/dev/null && { ${say(`none ${PHONE_LINK_NONE.tooOld}`)}; exit 0; }; done; ${say(`none ${PHONE_LINK_NONE.notOpen}`)}; exit 0; fi`,
+  `if [ -z "$d" ]; then for c do l=$(readlink "$c/SingletonLock" 2>/dev/null) && [ -n "$c" ] && kill -0 "\${l##*-}" 2>/dev/null && { ${say(`none ${PHONE_LINK_NONE.tooOld}`)}; exit 0; }; done; ${say(`none ${PHONE_LINK_NONE.notOpen}`)}; exit 0; fi`,
   `read -r a < "$d/${PHONE_DOOR_FOLDER}/${PHONE_DOOR_FILES.address}"`,
   `case $a in 127.0.0.1:*) ;; *) ${say(`none ${PHONE_LINK_NONE.notOpen}`)}; exit 0 ;; esac`,
   "u=/usr/bin/curl",
@@ -163,7 +160,7 @@ const COMPUTER_LINK_SCRIPT_TEXT = [
   `set -- ${DATA_FOLDERS.join(" ")}`,
   "d=",
   `for c do if [ -n "$c" ] && [ -r "$c/${PHONE_DOOR_FOLDER}/${PHONE_DOOR_FILES.key}" ] && [ -r "$c/${PHONE_DOOR_FOLDER}/${PHONE_DOOR_FILES.address}" ]; then d=$c; break; fi; done`,
-  `if [ -z "$d" ]; then for c in "$@" ${OLDER_FOLDERS.join(" ")}; do l=$(readlink "$c/SingletonLock" 2>/dev/null) && [ -n "$c" ] && kill -0 "\${l##*-}" 2>/dev/null && { [ -e "$c/joined/home.json" ] && { ${sayComputer(`none ${COMPUTER_LINK_NONE.controls}`)}; exit 0; }; ${sayComputer(`none ${COMPUTER_LINK_NONE.tooOld}`)}; exit 0; }; done; ${sayComputer(`none ${COMPUTER_LINK_NONE.notOpen}`)}; exit 0; fi`,
+  `if [ -z "$d" ]; then for c do l=$(readlink "$c/SingletonLock" 2>/dev/null) && [ -n "$c" ] && kill -0 "\${l##*-}" 2>/dev/null && { [ -e "$c/joined/home.json" ] && { ${sayComputer(`none ${COMPUTER_LINK_NONE.controls}`)}; exit 0; }; ${sayComputer(`none ${COMPUTER_LINK_NONE.tooOld}`)}; exit 0; }; done; ${sayComputer(`none ${COMPUTER_LINK_NONE.notOpen}`)}; exit 0; fi`,
   `read -r a < "$d/${PHONE_DOOR_FOLDER}/${PHONE_DOOR_FILES.address}"`,
   `case $a in 127.0.0.1:*) ;; *) ${sayComputer(`none ${COMPUTER_LINK_NONE.notOpen}`)}; exit 0 ;; esac`,
   "u=/usr/bin/curl",

@@ -7,27 +7,22 @@ import { isProfileRetired } from "../../src/core/storage/retiredProfile";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { RUN_WORDS } from "../../src/main/runCommand";
-import { APP_IDENTITIES } from "../../src/shared/codeNames";
-import * as m from "../../src/shared/i18n/messages.generated";
 import { userDataFolderOf } from "../../src/shared/userDataFolders";
 import { scratchDir } from "../helpers/scratchDirs";
 import { endCommands, run, runEnv } from "./commandRun";
 import { readSavedData } from "./savedData";
 
 /**
- * Infinitary started by a command at the one-time move (docs/run.md,
- * "Before it starts"; INF-5468's plan, piece 3: a new version "stops that
- * copy cleanly and carries on", and "The run command does the same"): the
- * built app as `<app> run` finds Firstmate 3000's folder held by an older
- * copy's run, asks it to save and stop, brings the saved work over, and
- * starts fully from its own folder with no window and no question. Data: a
+ * Penny started by a command beside Firstmate 3000 (docs/saved-data-compatibility.md,
+ * "The one-time move"; the maintainer's ask that Penny never acts on another
+ * app's work): the built app as `<app> run` starts from its own folder and
+ * leaves Firstmate 3000's folder, and the run holding it, as they were. Data: a
  * hermetic HOME (`runEnv`) whose Firstmate 3000 folder holds a
  * freshly made record with one task, and a stand-in older run - Node,
  * started under the older Linux program's name - that holds the folder by
  * Chromium's lock and saves and exits on the ordinary stop. The run has no
- * isolated folder, since the move wakes only for this build's own folder of
- * its flavor. Each step of the take-over, and the question and the stop
- * around it, is src/main/runHandOver.integration.test.ts.
+ * isolated folder, since only this build's own folder of its flavor could
+ * wake a move.
  */
 
 // A full start whose folder is not isolated reads a Mac's own Keychain, which
@@ -73,15 +68,12 @@ async function olderRun(from: string) {
     stdio: "ignore",
   });
   olderRuns.push(child);
-  const ended = new Promise<{ code: number | null; signal: NodeJS.Signals | null }>((resolve) =>
-    child.once("exit", (code, signal) => resolve({ code, signal })),
-  );
   const said = () => readFileSync(log, "utf8").split("\n").filter(Boolean);
   await expect.poll(said).toContain("holding");
-  return { ended, said };
+  return { child, said };
 }
 
-test("a run takes over from an older copy's run, brings the saved work over, and starts from its own folder", async () => {
+test("a run starts from its own folder and leaves Firstmate 3000's work and run alone", async () => {
   const env = await runEnv(scratchDir("infinitary-run-hand-over-"));
   delete env.INFINITARY_USER_DATA_DIR;
   // Electron's app data on Linux follows XDG_CONFIG_HOME, which runEnv points into its throwaway HOME.
@@ -101,29 +93,17 @@ test("a run takes over from an older copy's run, brings the saved work over, and
 
   const ran = run(env);
   await ran.started();
-  expect(await older.ended).toEqual({ code: 0, signal: null });
-  expect(older.said()).toEqual(["holding", "asked to stop", "saved"]);
   ran.child.kill("SIGTERM");
   expect(await ran.exited, ran.error()).toBe(0);
 
-  const names = { from: APP_IDENTITIES.fm.app.release, to: APP_IDENTITIES.inf.app.release };
-  const lines = ran.lines();
-  expect(lines.slice(0, 4)).toEqual([
-    m.handoverStoppingTitle({ from: names.from }),
-    m.handoverStoppingText(names),
-    m.handoverRunMoving(names),
-    m.handoverRunContinueLater({ to: names.to }),
-  ]);
-  expect(lines).toContain(m.handoverRunChecking());
-  // Once the work is in, the run goes on with no question and starts fully.
-  expect(lines.slice(-3)).toEqual([
-    m.handoverRunMoved(names),
-    RUN_WORDS.started,
-    RUN_WORDS.stopped,
-  ]);
-  expect(isProfileRetired(from)).toBe(true);
-  // The run opened the moved record from its own folder and closed it cleanly.
-  expect(readSavedData(to, (saved) => saved.prepare("SELECT id, title FROM tasks").all())).toEqual([
+  expect(ran.lines().slice(-2)).toEqual([RUN_WORDS.started, RUN_WORDS.stopped]);
+  // The older run was never asked to stop, and still holds its folder.
+  expect(older.said()).toEqual(["holding"]);
+  expect(older.child.exitCode).toBeNull();
+  expect(isProfileRetired(from)).toBe(false);
+  const titles = "SELECT id, title FROM tasks";
+  expect(readSavedData(from, (saved) => saved.prepare(titles).all())).toEqual([
     { id: "older-task", title: "Write the release notes" },
   ]);
+  expect(readSavedData(to, (saved) => saved.prepare(titles).all())).toEqual([]);
 });

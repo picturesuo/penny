@@ -96,7 +96,7 @@
     "connection"
   ],
   "connection": {
-    "port": 47623,
+    "port": 47625,
     "path": "/connection",
     "maxFrameBytes": 67108864,
     "close": {

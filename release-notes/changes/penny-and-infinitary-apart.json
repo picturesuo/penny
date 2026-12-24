@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "penny-and-infinitary-apart",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Penny and Infinitary can share one computer",
+      "body": "Penny Dev no longer offers Infinitary's update. Joining another computer by its address finds Penny there, not Infinitary. Penny listens on its own port, 47625, so both apps can have paired devices. It leaves a Firstmate 3000 folder alone, and resetting Penny keeps the phone keys and the agent skill Infinitary still uses.",
+      "noPicture": "Each fix stops Penny from reaching the other app; the only visible change is an update offer that no longer shows.",
+      "noDocsSite": "The docs site still describes Infinitary, whose port and folders stay as its pages say.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

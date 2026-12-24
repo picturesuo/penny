@@ -262,8 +262,11 @@ export const fetchAppRefusalSchema = z.strictObject({
   reason: z.string(),
 });
 
-/** The port a paired device dials, on loopback and on the chosen address alike. */
-export const CONNECTION_PORT = 47_623;
+/**
+ * The port a paired device dials, on loopback and on the chosen address alike.
+ * Penny's own: Infinitary listens at 47623, and only one app can hold a port.
+ */
+export const CONNECTION_PORT = 47_625;
 
 /**
  * The local door (docs/connection.md, "The local door"): how a client on the
