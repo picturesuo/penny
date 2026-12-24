@@ -315,7 +315,6 @@ function simulatedNext(currentVersion: string, channel: UpdateChannel): string {
 }
 
 export function createUpdateChecker(options: CreateUpdateCheckerOptions): UpdateChecker {
-  const tapNow = options.tap ?? (() => TAP);
   const targetsUrlFor = (tap: TapNames) => options.targetsUrl ?? targetsUrlOf(tap);
   const releasesUrlFor = (tap: TapNames) => options.releasesUrl ?? releasesUrlOf(tap);
   const intervalMs = options.intervalMs ?? DEFAULT_INTERVAL_MS;
@@ -334,6 +333,8 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   const windowsFollow = windows ? options.followWindows : undefined;
   // Both read Penny's own builds file, never a cask's.
   const readsBuilds = !!(linux || windows);
+  /** Whose releases this copy reads. An offer is kept and found by it, so every step asks here. */
+  const tapNow = readsBuilds ? () => PUBLIC_RELEASE_NAMES : (options.tap ?? (() => TAP));
   const buildsUrl = options.buildsUrl ?? publicBuildsUrl;
   // The download server counts a marked read by its path and query alone,
   // and Windows and Linux read the same file with the same User-Agent, so a
@@ -548,8 +549,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   async function getStatus(): Promise<UpdateStatus> {
     await options.policy?.ready;
     const channel = channelNow();
-    // Linux and Windows have no casks: an installation there always reads Penny's own releases.
-    const tap = readsBuilds ? PUBLIC_RELEASE_NAMES : tapNow();
+    const tap = tapNow();
     const fake = simulated(channel, tap);
     if (fake) return fake;
     const key = keyOf(channel, tap);
@@ -570,7 +570,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   async function checkNow(): Promise<UpdateStatus> {
     await options.policy?.ready;
     const channel = channelNow();
-    const tap = readsBuilds ? PUBLIC_RELEASE_NAMES : tapNow();
+    const tap = tapNow();
     const fake = simulated(channel, tap);
     if (fake) return fake;
     const good = lastGood.get(keyOf(channel, tap));
@@ -589,10 +589,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
 
   async function openReleasePage(): Promise<void> {
     const status = await getStatus();
-    await openExternal(
-      status.releaseUrl ??
-        releasesPageFor(status.channel, readsBuilds ? PUBLIC_RELEASE_NAMES : tapNow()),
-    );
+    await openExternal(status.releaseUrl ?? releasesPageFor(status.channel, tapNow()));
   }
 
   const saving = options.saving ?? createUpdateSaving(undefined);
@@ -604,7 +601,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   async function readBeforeInstall(): Promise<UpdateStatus> {
     await options.policy?.ready;
     const channel = channelNow();
-    const tap = readsBuilds ? PUBLIC_RELEASE_NAMES : tapNow();
+    const tap = tapNow();
     if (simulated(channel, tap) || !fetchImpl) return getStatus();
     try {
       return await read(channel, tap);
@@ -650,7 +647,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
         version: offer.version,
         channel,
         download,
-        page: offer.url ?? releasesPageFor(channel, TAP),
+        page: offer.url ?? releasesPageFor(channel, tapNow()),
       };
       return (beforeReplace) => installWindows(plan, beforeReplace);
     }
@@ -659,7 +656,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
 
   async function installOnce(asked?: UpdateInstallOptions): Promise<UpdateInstallResult> {
     const status = await readBeforeInstall();
-    const offer = lastOffer.get(keyOf(status.channel, TAP));
+    const offer = lastOffer.get(keyOf(status.channel, tapNow()));
     const installer = status.install
       ? installerFor(offer, status.channel, asked?.allowPasswordFree === true)
       : null;
@@ -790,7 +787,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
             version,
             channel: channelNow(),
             download: wanted.download,
-            page: releasesPageFor(channelNow(), TAP),
+            page: releasesPageFor(channelNow(), tapNow()),
           },
           async () => {
             await beforeReplace();
@@ -848,9 +845,10 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
     if (locked()) throw new PolicyLocked("updateChannel");
     await saveChannel(next);
     for (const channel of ["stable", "alpha"] as const) {
-      lastGood.delete(keyOf(channel, TAP));
-      attemptedAt.delete(keyOf(channel, TAP));
-      lastOffer.delete(keyOf(channel, TAP));
+      const key = keyOf(channel, tapNow());
+      lastGood.delete(key);
+      attemptedAt.delete(key);
+      lastOffer.delete(key);
     }
     return withUpdateWork(await getStatus(), saving);
   }
