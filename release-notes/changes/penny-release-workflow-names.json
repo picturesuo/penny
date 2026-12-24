@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "penny-release-workflow-names",
+      "reason": "Internal: the release workflow and its disk image check look for Penny's own app and data folder instead of Infinitary's. Penny publishes no release yet, and the installed app behaves as before."
+    }
+  ]
+}

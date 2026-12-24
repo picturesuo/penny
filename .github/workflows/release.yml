@@ -134,8 +134,7 @@ concurrency:
   cancel-in-progress: ${{ inputs.dry_run == true }}
 
 env:
-  BUNDLE_ID: com.getinfinitary.infinitary
-  APP_NAME: "Infinitary.app"
+  APP_NAME: "Penny for your thoughts.app"
   # The private alpha (roadmap 1.2, docs/alpha.md): the product repository
   # stays private through the beta gate, so the artifact the casks point at
   # is published as a release on the PUBLIC tap itself, where Homebrew
@@ -1379,12 +1378,12 @@ jobs:
           set -euo pipefail
           scripts/check-app-launch.sh "dist/mac-universal/$APP_NAME" "$VERSION" | tee "$RUNNER_TEMP/launch-gate.txt"
 
-      # The release opens its own data folder, infinitary; only a dev run
-      # opens infinitary-dev (src/shared/userDataFolders.ts). Booted under a
-      # throwaway macOS home, never this runner's real one.
+      # The release opens its own data folder, penny-for-your-thoughts; only a
+      # dev run opens penny-for-your-thoughts-dev (src/shared/userDataFolders.ts).
+      # Booted under a throwaway macOS home, never this runner's real one.
       - name: Check the signed app's data folder
         id: data-folder
-        run: scripts/check-user-data-dir.sh "dist/mac-universal/$APP_NAME" infinitary
+        run: scripts/check-user-data-dir.sh "dist/mac-universal/$APP_NAME" penny-for-your-thoughts
 
       # The signed app runs work for another Mac with no window
       # (docs/helper.md): started as `<app> work`, on Apple silicon and on

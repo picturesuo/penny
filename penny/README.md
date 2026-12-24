@@ -18,11 +18,12 @@ Penny leaves out the Infinitary workflows it has no use for:
 
 Infinitary's scripts, comments and pages in `docs/` still name them, so the weekly pull meets fewer conflicts; read those parts as Infinitary's.
 
-Three stay although they look unused:
+Four stay although they look unused:
 
 - `contributor-agreement.yml` records who accepted Penny's own `CLA.md`.
 - `feedback-labels.yml` labels the issues Penny's `/feedback` files.
 - `batch-pull-request.yml`, with `batch-checks.yml` and `unplaced-jobs.yml`: `main.yml`, the branch check and the alpha's proof ask GitHub for its runs.
+- `release.yml` cuts no release until Penny has its own signing, download storage and tap: nothing starts it here, but 24 of the project's test files read or run it. It names Penny's app and data folder; the installer check it calls (`mac-installer.yml`) and its tap, download and signing names are still Infinitary's.
 
 An outside pull request gets only the branch check (`ci.yml`) and the agreement check.
 After it merges, `main.yml` leaves it to a next batch that Penny never runs, so start `main.yml` by hand to run the full check on it.
