@@ -262,12 +262,11 @@ function seedPlanner(
     }
     if (dropped) {
       const tasks = new TaskService({ db });
-      const { id, key } = seedTask(tasks, {
+      const { key } = seedTask(tasks, {
         id: "task-dropped-piece",
         title: DROPPED_PIECE,
-        status: "open",
+        status: "cancelled",
       });
-      tasks.close(id, { status: "dropped", reason: "cancelled", actor: "host" });
       must(addRows(slice, idOf(PLANNER.print), `Piece: ${DROPPED_PIECE}`, newId));
       must(setRow(slice, idOf(DROPPED_PIECE), { task: key }));
     }

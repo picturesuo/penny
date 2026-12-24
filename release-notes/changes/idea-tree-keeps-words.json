@@ -9,7 +9,7 @@
       "picture": {
         "dark": "idea-tree-keeps-words-dark.webp",
         "light": "idea-tree-keeps-words-light.webp",
-        "alt": "PENDING"
+        "alt": "The idea tree of a week planner with the row Barcode check-in selected, and under the rows the line before: Scan the barcode instead, the words that were typed first"
       },
       "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
       "provenance": {

@@ -195,7 +195,7 @@ describe("the first mate's writes to the idea tree", () => {
     });
     expect(addRows(slice, undefined, "x World: Reading aloud", newId)).toEqual({
       ok: false,
-      text: "Line 1 is the World row, which is the tree: cut the rows under it.",
+      text: "Line 1 is the World row, which is the tree: cut the rows under it. To add to a tree there is, name the row to add under.",
     });
     expect(rowsOf(slice).filter((row) => row.parent === null && row.cut)).toEqual([]);
   });
