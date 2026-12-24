@@ -3319,7 +3319,9 @@
 "pennyPanelLevelSecret" = "Tajemství";
 "pennyPanelLevelWho" = "Kdo";
 "pennyPanelLevelWorld" = "Svět";
+"pennyPanelNewIdea" = "nový nápad";
 "pennyPanelNext" = "další";
+"pennyPanelNoProject" = "bez projektu";
 "pennyPanelNotSaved" = "neuloženo";
 "pennyPanelPercent" = "%1$@ %%";
 "pennyPanelReachContributors" = "přispěvatelé";
@@ -3333,6 +3335,7 @@
 "pennyPanelStepQuestion" = "Zpochybnit";
 "pennyPanelStepSimplify" = "Zjednodušit";
 "pennyPanelStepSpeedUp" = "Zrychlit";
+"pennyPanelSwitchTree" = "Přepnout strom, teď %1$@";
 "pennyPanelTell" = "Říct Penny nápad";
 "pennyPanelTitle" = "Strom nápadů";
 "pennyPanelUndoEasy" = "snadné";

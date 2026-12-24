@@ -4102,7 +4102,9 @@
     <string name="pennyPanelLevelSecret">Tajemství</string>
     <string name="pennyPanelLevelWho">Kdo</string>
     <string name="pennyPanelLevelWorld">Svět</string>
+    <string name="pennyPanelNewIdea">nový nápad</string>
     <string name="pennyPanelNext">další</string>
+    <string name="pennyPanelNoProject">bez projektu</string>
     <string name="pennyPanelNotSaved">neuloženo</string>
     <string name="pennyPanelPercent">%1$s %%</string>
     <string name="pennyPanelReachContributors">přispěvatelé</string>
@@ -4116,6 +4118,7 @@
     <string name="pennyPanelStepQuestion">Zpochybnit</string>
     <string name="pennyPanelStepSimplify">Zjednodušit</string>
     <string name="pennyPanelStepSpeedUp">Zrychlit</string>
+    <string name="pennyPanelSwitchTree">Přepnout strom, teď %1$s</string>
     <string name="pennyPanelTell">Říct Penny nápad</string>
     <string name="pennyPanelTitle">Strom nápadů</string>
     <plurals name="pennyPanelToTriage">

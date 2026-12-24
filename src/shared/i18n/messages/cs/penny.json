@@ -15,7 +15,9 @@
   "pennyPanelLevelSecret": "Tajemství",
   "pennyPanelLevelWho": "Kdo",
   "pennyPanelLevelWorld": "Svět",
+  "pennyPanelNewIdea": "nový nápad",
   "pennyPanelNext": "další",
+  "pennyPanelNoProject": "bez projektu",
   "pennyPanelNotSaved": "neuloženo",
   "pennyPanelPercent": "{percent} %",
   "pennyPanelReachContributors": "přispěvatelé",
@@ -29,6 +31,7 @@
   "pennyPanelStepQuestion": "Zpochybnit",
   "pennyPanelStepSimplify": "Zjednodušit",
   "pennyPanelStepSpeedUp": "Zrychlit",
+  "pennyPanelSwitchTree": "Přepnout strom, teď {name}",
   "pennyPanelTell": "Říct Penny nápad",
   "pennyPanelTitle": "Strom nápadů",
   "pennyPanelToTriage": {
