@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "idea-tree-world-row-review",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Review the World row of the idea tree",
+      "body": "The World row, at the top of the idea tree, can now be selected and marked reviewed. Press the up arrow on the first row, or press the World row itself, then press W, or Reviewed on a touch screen. Before, once the World row had rows under it, nothing could select it, so it stayed blue as not reviewed for good. The same works for any row you bring to the top.",
+      "picture": {
+        "dark": "idea-tree-world-row-review-dark.webp",
+        "light": "idea-tree-world-row-review-light.webp",
+        "alt": "The idea tree of a week planner: the World row at the top is selected and marked reviewed, above the five steps and the rows whose blue bars say nobody has reviewed them yet"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
