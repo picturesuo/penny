@@ -605,6 +605,12 @@
   margin-block: -12px 0;
 }
 
+@media (max-width: 480px) {
+  .fm-penny-tree[data-touch] .fm-penny-tree-top:has(> .fm-penny-tree-switch) {
+    margin-block-end: 8px;
+  }
+}
+
 .fm-penny-tree[data-touch] button.fm-penny-tree-switch {
   min-inline-size: 44px;
   min-block-size: 44px;
