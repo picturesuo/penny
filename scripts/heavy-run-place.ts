@@ -459,7 +459,7 @@ function runAsHold(
   });
   // A program the run left behind can hold this pipe open, and `close` waits for it.
   child.once("exit", () => setTimeout(() => child.stderr?.destroy(), 1_000).unref());
-  const end = () => child.stdin.destroy();
+  const end = () => child.stdin?.destroy();
   const signals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
   for (const signal of signals) process.on(signal, end);
   return new Promise((done, reject) => {
