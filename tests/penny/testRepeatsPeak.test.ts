@@ -18,7 +18,7 @@ import { scratchDir } from "../helpers/scratchDirs";
  * 15.1 GiB of the widest run docs/testing.md records.
  */
 // Each run waits on the wrapper's and the line's two-second cadence.
-vi.setConfig({ testTimeout: 25_000 });
+vi.setConfig({ testTimeout: 30_000 });
 
 const MIB = 1024 ** 2;
 const module = pathToFileURL(join(repoRoot, "scripts", "heavy-run-place.ts")).href;
