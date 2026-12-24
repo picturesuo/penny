@@ -1,9 +1,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { withInfinitaryOlderFolders } from "../../../tests/helpers/infinitaryOlderFolders";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { writeMoveRecord, writeRetiredMarker } from "../folderMove/record";
 import { helperPlace } from "./place";
+
+withInfinitaryOlderFolders();
 
 /**
  * Where the app keeps its data when it runs work for another Mac

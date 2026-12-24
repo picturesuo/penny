@@ -938,7 +938,7 @@ function keptAndSettled(follow: {
 export type InstalledUpdateCheckerOptions = {
   macDriver?: MacUpdateDriver;
   app: Pick<HostAppInfo, "version" | "packaged" | "userDataDir"> &
-    Partial<Pick<HostAppInfo, "platform" | "resourcesDir">>;
+    Partial<Pick<HostAppInfo, "platform" | "resourcesDir" | "flavor">>;
   openExternal: (url: string) => void | Promise<void>;
   /**
    * Quits and starts the app again, from `execPath` when an AppImage was
@@ -1053,7 +1053,8 @@ export function createInstalledUpdateChecker(
   const installation = options.macDriver?.installation;
   const cannotUpdate =
     installation?.kind === "unknown" ? UPDATE_PROBLEMS.unknownInstallation : null;
-  if (cannotUpdate) {
+  // Penny Dev has no releases: every source below would offer it Infinitary's.
+  if (cannotUpdate || (app.packaged && app.flavor === "dev")) {
     const status = async (): Promise<UpdateStatus> => {
       await policy?.ready;
       const lock = lockedChannel(policy?.current() ?? null);
@@ -1064,7 +1065,7 @@ export function createInstalledUpdateChecker(
         updateAvailable: false,
         releaseUrl: releaseSource.releasesUrl,
         upgradeCommand: "",
-        problem: cannotUpdate,
+        ...(cannotUpdate ? { problem: cannotUpdate } : { notice: UPDATE_NOTICES.none }),
         ...(lock ? { channelLock: lock.lock } : {}),
       };
     };
@@ -1074,9 +1075,9 @@ export function createInstalledUpdateChecker(
       openReleasePage: async () => {
         await options.openExternal(releaseSource.releasesUrl);
       },
-      install: async () => ({ ok: false, problem: cannotUpdate }),
+      install: async () => ({ ok: false, problem: cannotUpdate ?? UPDATE_NOTICES.none }),
       // A copy whose installation is unconfirmed does not replace itself; its own words say why.
-      follow: async () => cannotFollow("installation", cannotUpdate),
+      follow: async () => cannotFollow("installation", cannotUpdate ?? undefined),
     };
   }
   const saving = createUpdateSaving(options.work);

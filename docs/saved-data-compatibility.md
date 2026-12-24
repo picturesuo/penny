@@ -90,9 +90,12 @@ A window start also counts itself in `<folder>.start-attempts` beside the folder
 
 ## The one-time move
 
+Penny never makes this move: Firstmate 3000's folder is Infinitary's to bring over, so `olderUserDataFolders` (`src/shared/userDataFolders.ts`) names no older folder, and Penny neither opens, retires nor deletes one.
+The rest of this section describes the move as Infinitary makes it, whose code Penny keeps unchanged for the weekly pull.
+
 An app whose spelling has older spellings before it moves an older spelling's folder of its own flavor into its own once, before anything opens either (`src/core/folderMove/move.ts`; the Infinitary rename, FI3-1780 step 3).
 Infinitary's folders are `infinitary` and `infinitary-dev` (`USER_DATA_FOLDERS` in `src/shared/userDataFolders.ts`); release and development move apart, each into its own.
-This build is Infinitary (`OWN_IDENTITY` in `src/shared/codeNames.ts`, the rename's step 10), so the move is on: it wakes when this build finds Firstmate 3000's folder of its flavor holding saved work.
+Infinitary's move wakes when it finds Firstmate 3000's folder of its flavor holding saved work.
 Firstmate 3000's own folders have no older spelling, so a Firstmate 3000 build's move never wakes.
 It moves any older folder this build can read, so nobody has to pass through a particular Firstmate 3000 version first.
 

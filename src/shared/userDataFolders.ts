@@ -36,7 +36,10 @@ export const USER_DATA_FOLDERS: Readonly<Record<Spelling, Readonly<Record<BuildF
     inf: { release: RELEASE_USER_DATA_FOLDER, dev: DEV_USER_DATA_FOLDER },
   };
 
-/** The spellings in the order they were named: each one's app moves the folders before it. */
+/** Infinitary's own folders, which may sit beside this build's. */
+export const INFINITARY_USER_DATA_FOLDERS = ["infinitary", "infinitary-dev"] as const;
+
+/** The spellings in the order they were named. */
 const NAMED_IN_ORDER: readonly Spelling[] = ["fm", "inf"];
 
 /**
@@ -63,15 +66,12 @@ export function userDataFolderOf(spelling: Spelling, flavor: BuildFlavor): strin
 }
 
 /**
- * The folders an app of this spelling moves into its own, newest first:
- * those of the spellings named before it, of the same flavor. Firstmate
- * 3000's app has none, so its move never wakes.
+ * The folders an app of this spelling moves into its own, and a reset deletes
+ * with it. None: Firstmate 3000's folder is Infinitary's to move, never
+ * Penny's, so Infinitary's move (src/core/folderMove/) stays here unwoken.
  */
-export function olderUserDataFolders(spelling: Spelling, flavor: BuildFlavor): string[] {
-  const at = NAMED_IN_ORDER.indexOf(spelling);
-  return NAMED_IN_ORDER.slice(0, Math.max(0, at))
-    .reverse()
-    .map((older) => userDataFolderOf(older, flavor));
+export function olderUserDataFolders(_spelling: Spelling, _flavor: BuildFlavor): string[] {
+  return [];
 }
 
 /**

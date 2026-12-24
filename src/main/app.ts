@@ -327,10 +327,9 @@ export async function startApp(
   });
   // The one-time move (src/core/folderMove/move.ts): an app with a new
   // identity that finds an older app's folder of its flavor brings that work
-  // into its own before anything opens either: this build is Infinitary, so
-  // it moves Firstmate 3000's folder of its flavor. An isolated or switched
-  // folder never moves. While a move is due, Chromium runs on a
-  // throwaway profile beside the folders (./handOver.ts).
+  // into its own before anything opens either. Penny has no older app to move
+  // (`olderUserDataFolders`), so none is ever due. While a move is due,
+  // Chromium runs on a throwaway profile beside the folders (./handOver.ts).
   let move =
     userDataChoice.kind === "flavor"
       ? dueMove({

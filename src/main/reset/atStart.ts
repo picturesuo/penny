@@ -53,7 +53,7 @@ export async function finishResetAtStart(input: {
 
 /**
  * What else of this flavor's saved work sits beside the folder: an older
- * name's folder (Firstmate 3000's), a folder a move set aside or was still
+ * name's folder (`olderUserDataFolders`), a folder a move set aside or was still
  * building, the hand-over's throwaway profile and the move's lock files.
  */
 export function olderCopies(dataDir: string, flavor: BuildFlavor): string[] {

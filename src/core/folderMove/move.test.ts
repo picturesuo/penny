@@ -21,6 +21,7 @@ import { dirname, join } from "node:path";
 import Database from "better-sqlite3";
 import { describe, expect, it, vi } from "vitest";
 import { bundleForElectron } from "../../../tests/helpers/electronBundle";
+import { withInfinitaryOlderFolders } from "../../../tests/helpers/infinitaryOlderFolders";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
 import { DISPLAY_KEY_BYTES, xauthority } from "../displayKey";
@@ -36,6 +37,8 @@ import { copyTree } from "./copy";
 import { dueMove, type FolderMove, holdsSavedWork, stagedFolderFor, stagedFolders } from "./due";
 import { type MoveDeps, type MoveItem, runMove, stageMove } from "./move";
 import { readMoveRecord, writeMoveRecord } from "./record";
+
+withInfinitaryOlderFolders();
 
 // Integration budget (docs/test-cohorts.md): real git, the system's copier,
 // SQLite, a vite build and the Electron binary on scratch folders; the slowest

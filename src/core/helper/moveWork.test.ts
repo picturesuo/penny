@@ -10,6 +10,7 @@ import { uptime } from "node:os";
 import { join } from "node:path";
 import { workLabelOf } from "@shared/codeNames";
 import { describe, expect, it } from "vitest";
+import { withInfinitaryOlderFolders } from "../../../tests/helpers/infinitaryOlderFolders";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { createKeyIdentity } from "../devices/identity";
 import { JoinedHome } from "../devices/joinedHome";
@@ -19,6 +20,8 @@ import { isProfileRetired } from "../storage/retiredProfile";
 import { type BackgroundContext, readInstalled, servicePlist, writeInstalled } from "./background";
 import { moveWork } from "./moveWork";
 import { helperPlace } from "./place";
+
+withInfinitaryOlderFolders();
 
 /**
  * The work's own part in the one-time move of the Infinitary rename

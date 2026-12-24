@@ -111,8 +111,8 @@ import XCTest
     /// then holds that address first, every address kept before in its order, at most 25, and the same key.
     func testKeepsAnAddressOnlyWhereThePinnedKeyAnswered() async {
         let texts: [(typed: String, dials: String?)] = [
-            ("192.168.1.30", "192.168.1.30:47623"), (" mac-mini.local:5000 ", "mac-mini.local:5000"),
-            ("fd7a:115c:a1e0::9", "[fd7a:115c:a1e0::9]:47623"), ("100.64.0.9:47623", "100.64.0.9:47623"),
+            ("192.168.1.30", "192.168.1.30:47625"), (" mac-mini.local:5000 ", "mac-mini.local:5000"),
+            ("fd7a:115c:a1e0::9", "[fd7a:115c:a1e0::9]:47625"), ("100.64.0.9:47625", "100.64.0.9:47625"),
             ("", nil), ("http://192.168.1.30", nil), ("mac mini", nil), ("mac_mini.local", nil),
         ]
         let many = (1...25).map { "192.168.2.\($0):47623" }
@@ -157,10 +157,10 @@ import XCTest
 
     /// The typed text becomes a dial address as the computer's own Try it reads it (`typedDialAddress`).
     func testReadsTheTypedAddressAsTheComputerDoes() {
-        XCTAssertEqual(PhoneMoveReach.typed("192.168.1.30"), "192.168.1.30:47623")
-        XCTAssertEqual(PhoneMoveReach.typed(" mac-mini.local "), "mac-mini.local:47623")
+        XCTAssertEqual(PhoneMoveReach.typed("192.168.1.30"), "192.168.1.30:47625")
+        XCTAssertEqual(PhoneMoveReach.typed(" mac-mini.local "), "mac-mini.local:47625")
         XCTAssertEqual(PhoneMoveReach.typed("192.168.1.30:5000"), "192.168.1.30:5000")
-        XCTAssertEqual(PhoneMoveReach.typed("fd7a:115c:a1e0::9"), "[fd7a:115c:a1e0::9]:47623")
+        XCTAssertEqual(PhoneMoveReach.typed("fd7a:115c:a1e0::9"), "[fd7a:115c:a1e0::9]:47625")
         XCTAssertEqual(PhoneMoveReach.typed("[fd7a:115c:a1e0::9]:5000"), "[fd7a:115c:a1e0::9]:5000")
         XCTAssertNil(PhoneMoveReach.typed(""))
         XCTAssertNil(PhoneMoveReach.typed("http://192.168.1.30"))

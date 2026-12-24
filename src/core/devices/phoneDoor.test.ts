@@ -192,8 +192,8 @@ describe("the phone's link command", () => {
 
   it("finds the door in a Mac's and a Linux computer's own data folder", async () => {
     for (const folder of [
-      join("Library", "Application Support", "infinitary"),
-      join(".config", "infinitary"),
+      join("Library", "Application Support", "penny-for-your-thoughts"),
+      join(".config", "penny-for-your-thoughts"),
     ]) {
       const home = scratchDir("infinitary-phone-door-home-");
       await openHome(join(home, folder));
@@ -259,7 +259,7 @@ describe("the phone's link command", () => {
 
   it("says an open Infinitary with no door is too old", async () => {
     const home = scratchDir("infinitary-phone-door-home-");
-    const data = join(home, "Library", "Application Support", "infinitary");
+    const data = join(home, "Library", "Application Support", "penny-for-your-thoughts");
     mkdirSync(data, { recursive: true });
     // Chromium's single-instance lock names the running app's host and process.
     symlinkSync(`a-mac-${process.pid}`, join(data, "SingletonLock"));
@@ -323,7 +323,7 @@ describe("the computer link command", () => {
     expect(readComputerLinkAnswer(await run("/bin/sh", LINE, { HOME: home }))).toEqual({
       none: "not-open",
     });
-    const data = join(home, "Library", "Application Support", "infinitary");
+    const data = join(home, "Library", "Application Support", "penny-for-your-thoughts");
     mkdirSync(data, { recursive: true });
     // Chromium's single-instance lock names the running app's host and process.
     symlinkSync(`a-mac-${process.pid}`, join(data, "SingletonLock"));
@@ -380,6 +380,47 @@ describe("the computer link command", () => {
         await run("/bin/sh", LINE, { HOME: home, INFINITARY_USER_DATA_DIR: refusing }),
       ),
     ).toEqual({ none: "refused" });
+  });
+});
+
+/**
+ * The maintainer's ask: with both Penny and Infinitary on a computer, joining
+ * it by its address finds Penny, not Infinitary.
+ */
+describe("joining a computer that also has Infinitary", () => {
+  const COMPUTER_LINE = COMPUTER_LINK_COMMAND.map(shellWord).join(" ");
+
+  it.each([
+    ["infinitary", "penny-for-your-thoughts"],
+    ["infinitary-dev", "penny-for-your-thoughts-dev"],
+    ["infinitary", "penny-for-your-thoughts-dev"],
+  ])("asks Penny's door with %s and %s both open", async (infinitary, penny) => {
+    const home = scratchDir("penny-door-beside-");
+    const appData = join(home, "Library", "Application Support");
+    await openHome(join(appData, infinitary));
+    const { pairing } = await openHome(join(appData, penny));
+    const phone = answer(await run("/bin/sh", PHONE_LINK_COMMAND, { HOME: home }));
+    expect(parsePairingLink(phone[2] ?? "").key).toBe(pairing.identity().pin);
+    const computer = readComputerLinkAnswer(await run("/bin/sh", COMPUTER_LINE, { HOME: home }));
+    if (!("link" in computer)) throw new Error(`No link: ${JSON.stringify(computer)}`);
+    expect(parsePairingLink(computer.link).key).toBe(pairing.identity().pin);
+  });
+
+  it("says Penny is not open while only Infinitary and Firstmate 3000 are", async () => {
+    const home = scratchDir("penny-door-beside-");
+    const appData = join(home, "Library", "Application Support");
+    await openHome(join(appData, "infinitary"));
+    const older = join(appData, "firstmate-3000");
+    mkdirSync(older);
+    symlinkSync(`a-mac-${process.pid}`, join(older, "SingletonLock"));
+    expect(answer(await run("/bin/sh", PHONE_LINK_COMMAND, { HOME: home }))).toEqual([
+      "1",
+      "none",
+      "not-open",
+    ]);
+    expect(readComputerLinkAnswer(await run("/bin/sh", COMPUTER_LINE, { HOME: home }))).toEqual({
+      none: "not-open",
+    });
   });
 });
 

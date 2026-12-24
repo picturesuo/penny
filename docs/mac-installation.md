@@ -62,7 +62,7 @@ A person or crewmate on that computer reads the file to learn why a try failed, 
 No final Homebrew upgrade is required.
 An existing Infinitary or Firstmate 3000 user can download a disk image directly.
 Quit both applications before replacing the installed copy.
-The new app keeps Infinitary's saved work and uses the existing one-time Firstmate 3000 folder handover.
+The new app keeps Infinitary's saved work and uses the existing one-time Firstmate 3000 folder handover, which Penny never makes.
 It preserves an explicit channel choice and then uses the new download source rather than the old cask's source.
 
 Copying an app does not remove Homebrew's ownership record.
