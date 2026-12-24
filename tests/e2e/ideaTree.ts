@@ -224,7 +224,10 @@ export async function setTouchScreen(page: Page, enabled: boolean): Promise<void
   await (enabled ? touch : touch.not).toHaveAttribute("data-touch");
 }
 
-/** Gives the card's page the room a phone's card has, in CSS px. */
+/**
+ * Gives the card's page the room a phone's card has, in CSS px, and answers once the page has it: a
+ * frame's page hears its new size after the frame has it, and a press before then scrolls by the old one.
+ */
 export async function setCardSize(page: Page, width: number, height: number): Promise<void> {
   await drawnFrameIn(treeCard(page)).evaluate(
     (frame, size) => {
@@ -234,6 +237,9 @@ export async function setCardSize(page: Page, width: number, height: number): Pr
     },
     { width, height },
   );
+  await expect
+    .poll(() => tree(page).evaluate(() => [window.innerWidth, window.innerHeight]))
+    .toEqual([width, height]);
 }
 
 /**
