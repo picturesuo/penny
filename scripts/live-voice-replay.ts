@@ -2,27 +2,43 @@
  * The call replay (docs/live-voice.md, "The call replay"): holds the spoken
  * requests (`scripts/live-voice/calls.ts`) with real live voice models and
  * scores what each did. It runs the app's own list, test call, sessions,
- * call service and the voice's press on the card in front; only the first
- * mate's turn, the window's card stack and the home's side of the cards are
- * stood in for.
+ * call service, the voice's press on the card in front and the window's own
+ * go-to; only the first mate's turn, the window's card stack and the home's
+ * side of the cards are stood in for.
  *
- * It spends money at the provider, so it runs by hand with a key in the
- * environment and never in CI:
+ * It spends money at the provider, so it runs by hand and never in CI: with
+ * a key in the environment, or on a sign-in of the app's own the command line
+ * names (`./live-voice/signIns.ts`):
  *   OPENROUTER_API_KEY=… node scripts/live-voice-replay.ts --voice grok-openrouter --out <folder>
  *   OPENAI_API_KEY=… node scripts/live-voice-replay.ts --voice gpt-live,gpt-realtime --calls 1 --out <folder>
- *   GEMINI_API_KEY=… node scripts/live-voice-replay.ts --voice gemini-2.5-native-audio,gemini-3.1-live --out <folder>
+ *   GEMINI_API_KEY=… node scripts/live-voice-replay.ts --voice gemini-2.5-native-audio,gemini-3.1-live,gemini-3.8-live --out <folder>
+ *   node scripts/live-voice-replay.ts --voice grok --grok-account <id> --out <folder>
+ *   node scripts/live-voice-replay.ts --voice nova-2.5-sonic,nova-2-sonic --bedrock-account <id> --out <folder>
+ *
+ * `--accounts` lists the Grok subscription sign-ins and Amazon Bedrock
+ * accounts the app keeps, by id and label, and reads none of their sign-ins.
+ * `--user-data <folder>` names the app's data folder, the installed app's by
+ * default.
+ *
+ * A model judges the words the voices say (docs/live-voice.md, "The words
+ * judge"): `--judge-model <model>` names it, asked through OpenRouter when
+ * OPENROUTER_API_KEY is set and OpenAI otherwise. The run scores the judge on
+ * its labelled cases first and holds no call when it is under its floor.
  *
  * `--test-call` holds the pick's test call alone. `--only 7` holds Call 7
  * alone, and `--only 1,7` Calls 1 and 7. `--muted` mutes the caller between
  * requests, as Mute does. `--speech <folder>` keeps the spoken requests
- * between runs. `--url <ws://…>` sends every voice to a stand-in instead. The
+ * between runs. `--url <address>` sends every voice to a stand-in instead,
+ * with no key or sign-in: a WebSocket stand-in's `ws://…`, or for Nova a
+ * Nova stand-in's `http://…` (`NovaVoiceStandIn`). The
  * folder gets one score, one transcript and one protocol log for each voice,
  * none of which holds a key, and the run exits with a failure when a voice
  * does not pass.
  */
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import type { IncomingMessage } from "node:http";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import type { Calls } from "../src/core/call/calls.ts";
@@ -30,12 +46,20 @@ import type { LiveVoiceKeys, liveVoiceKeys } from "../src/core/call/liveVoiceKey
 import type { LiveVoiceModels, LiveVoiceModelsOptions } from "../src/core/call/liveVoiceModels.ts";
 import type { VoiceCardHost } from "../src/core/call/voiceCardActs.ts";
 import type { Socket, VoicePressArgs } from "../src/core/call/voiceSession.ts";
+import type { BedrockVoicePlace, ConnectNova, NovaEvent } from "../src/core/pi/bedrockVoice.ts";
 import type { OpenAiVoice } from "../src/core/pi/openAiVoiceSocket.ts";
+import type { CardPlaces, OwnCardPlace } from "../src/shared/cardPlace.ts";
 import type { SecretBroker } from "../src/core/secrets/brokers.ts";
 import type { CardDraft } from "../src/shared/cardDrafts.ts";
 import type { Card, cardSchema as CardSchema } from "../src/shared/cards.ts";
 import type { FmEvent } from "../src/shared/events.ts";
-import type { CallMoved, LiveVoicePick, LiveVoiceSettings } from "../src/shared/liveVoice.ts";
+import type {
+  CallMoved,
+  LiveVoicePick,
+  LiveVoiceSettings,
+  VoiceMovePlace,
+} from "../src/shared/liveVoice.ts";
+import type * as SignIns from "./live-voice/signIns.ts";
 import type { VOICE_MOVE_REFUSALS as MoveRefusals } from "../src/shared/voiceMoves.ts";
 import { Microphone, Speaker, speech } from "./live-voice/audio.ts";
 import {
@@ -45,7 +69,9 @@ import {
   type SpokenCall,
   type SpokenRequest,
 } from "./live-voice/calls.ts";
-import { type PressRecord, type RequestRecord, scoreReplay } from "./live-voice/score.ts";
+import { calibrate, chatJudge, type Judge } from "./live-voice/judge.ts";
+import { JUDGE_CASES } from "./live-voice/judgeCases.ts";
+import { type PressRecord, type RequestRecord, scoreReplay, Verdicts } from "./live-voice/score.ts";
 import { QUIET_MS, type Spoken, VoiceWords } from "./live-voice/words.ts";
 import { openModuleRunner } from "./moduleRunner.ts";
 
@@ -53,7 +79,10 @@ const OPENROUTER_URL = "wss://openrouter.ai/api/alpha/realtime";
 
 type Voice = {
   pick: LiveVoicePick;
-  key: "OPENROUTER_API_KEY" | "OPENAI_API_KEY" | "GEMINI_API_KEY";
+  /** The key from the environment it opens on, unless it opens on a named sign-in. */
+  key?: "OPENROUTER_API_KEY" | "OPENAI_API_KEY" | "GEMINI_API_KEY";
+  /** The kind of the app's own sign-in it opens on, named by `--grok-account` or `--bedrock-account`. */
+  signIn?: SignIns.SignInKind;
   /** Opens an OpenAI voice through OpenRouter, under OpenRouter's name for it. */
   relay?: string;
   /** What OpenRouter wants worded otherwise in the messages the app's adapter sends. */
@@ -68,6 +97,20 @@ type Voice = {
 };
 
 const VOICES: Record<string, Voice> = {
+  grok: {
+    pick: { source: "xai", model: "grok-voice-latest" },
+    signIn: "grok",
+  },
+  "nova-2.5-sonic": {
+    pick: { source: "bedrock", model: "amazon.nova-2-5-sonic" },
+    signIn: "bedrock",
+    turnless: true,
+  },
+  "nova-2-sonic": {
+    pick: { source: "bedrock", model: "amazon.nova-2-sonic-v1:0" },
+    signIn: "bedrock",
+    turnless: true,
+  },
   "grok-openrouter": {
     pick: { source: "openrouter", model: "x-ai/grok-voice" },
     key: "OPENROUTER_API_KEY",
@@ -89,6 +132,16 @@ const VOICES: Record<string, Voice> = {
   },
   "gemini-3.1-live": {
     pick: { source: "gemini", model: "gemini-3.1-flash-live-preview" },
+    key: "GEMINI_API_KEY",
+    turnless: true,
+  },
+  "gemini-3.8-live": {
+    pick: { source: "gemini", model: "gemini-3.8-live" },
+    key: "GEMINI_API_KEY",
+    turnless: true,
+  },
+  "gemini-4-live": {
+    pick: { source: "gemini", model: "gemini-4-live" },
     key: "GEMINI_API_KEY",
     turnless: true,
   },
@@ -118,17 +171,22 @@ const { values: args } = parseArgs({
     url: { type: "string" },
     "test-call": { type: "boolean" },
     muted: { type: "boolean" },
+    "grok-account": { type: "string" },
+    "bedrock-account": { type: "string" },
+    "user-data": { type: "string" },
+    accounts: { type: "boolean" },
+    "judge-model": { type: "string" },
   },
 });
 const names = (args.voice ?? "").split(",").filter(Boolean);
 const unknown = names.find((name) => !VOICES[name]);
-if (!args.out || names.length === 0 || unknown) {
+if (!args.accounts && (!args.out || names.length === 0 || unknown)) {
   console.error(
     `${unknown ? `No voice ${unknown}. ` : ""}Name --out <folder> and --voice from: ${Object.keys(VOICES).join(", ")}`,
   );
   process.exit(2);
 }
-const out = args.out;
+const out = args.out ?? "";
 const speechFolder = args.speech ?? join(out, "speech");
 const only = args.only?.split(",").map((number) => `Call ${number.trim()}`);
 const calls = CALLS.slice(0, args.calls ? Number(args.calls) : undefined).filter(
@@ -144,25 +202,68 @@ const keys = {
 delete process.env.OPENROUTER_API_KEY;
 delete process.env.OPENAI_API_KEY;
 delete process.env.GEMINI_API_KEY;
+/** Every key and sign-in token the run holds, so none is written out. */
+const secrets = new Set(Object.values(keys).filter((key): key is string => Boolean(key)));
+const judge: Judge | undefined = args["test-call"] || args.accounts
+  ? undefined
+  : chatJudge(keys, args["judge-model"]);
+if (!args["test-call"] && !args.accounts && !judge) {
+  console.error("Name --judge-model, with OPENROUTER_API_KEY or OPENAI_API_KEY set, for the words judge");
+  process.exit(2);
+}
 const withoutKeys = (text: string) =>
-  Object.values(keys).reduce<string>(
-    (clean, key) => (key ? clean.replaceAll(key, "<key>") : clean),
-    text,
-  );
+  [...secrets].reduce<string>((clean, key) => clean.replaceAll(key, "<key>"), text);
+
+/**
+ * The home's answer to the window's `inf:cards:places` for the go-to now
+ * running, which the desk sets. A card put aside comes back through the
+ * home's minus, whose answer never comes here: the desk moves it itself.
+ */
+let placesNow: CardPlaces = { places: [], rows: [] };
+(globalThis as { window?: unknown }).window = {
+  infinitary: {
+    cards: {
+      places: async () => placesNow,
+      minimize: () => new Promise(() => {}),
+      show: async () => ({}),
+      list: async () => [],
+    },
+  },
+};
 
 const runner = await openModuleRunner();
+const signIns = await runner.import<typeof SignIns>("/scripts/live-voice/signIns.ts");
+const { defaultUserDataDir } = await runner.import<
+  typeof import("./dispatch-corpus/userData.ts")
+>("/scripts/dispatch-corpus/userData.ts");
+const userData = args["user-data"] ?? defaultUserDataDir();
+if (args.accounts) {
+  try {
+    for (const choice of signIns.signInChoices(signIns.accountStore(userData)))
+      console.log(
+        `${signIns.SIGN_IN_FLAGS[choice.kind]} ${choice.id}  ${choice.label}${choice.enabled ? "" : " (off)"}`,
+      );
+  } finally {
+    await runner.close();
+  }
+  process.exit(0);
+}
 const { LiveVoiceModels: Models } = await runner.import<{
   LiveVoiceModels: typeof LiveVoiceModels;
 }>("/src/core/call/liveVoiceModels.ts");
 const { Calls: CallService } = await runner.import<{ Calls: typeof Calls }>(
   "/src/core/call/calls.ts",
 );
-const { openSocket } = await runner.import<typeof import("../src/core/call/voiceSession.ts")>(
-  "/src/core/call/voiceSession.ts",
-);
+const { openSocket, GEMINI_REPEATED_CALL } = await runner.import<
+  typeof import("../src/core/call/voiceSession.ts")
+>("/src/core/call/voiceSession.ts");
 const { openOpenAiVoiceSocket } = await runner.import<
   typeof import("../src/core/pi/openAiVoiceSocket.ts")
 >("/src/core/pi/openAiVoiceSocket.ts");
+
+const { connectNova } = await runner.import<typeof import("../src/core/pi/bedrockVoice.ts")>(
+  "/src/core/pi/bedrockVoice.ts",
+);
 
 const { liveVoiceKeys: keysWith, GEMINI_API_URL } = await runner.import<{
   liveVoiceKeys: typeof liveVoiceKeys;
@@ -178,6 +279,22 @@ const { cardSchema } = await runner.import<{ cardSchema: typeof CardSchema }>(
 const { VOICE_MOVE_REFUSALS } = await runner.import<{ VOICE_MOVE_REFUSALS: typeof MoveRefusals }>(
   "/src/shared/voiceMoves.ts",
 );
+// Window modules are named by their shapes here: the scripts' typecheck holds no window code.
+const { runVoiceMove } = await runner.import<{
+  runVoiceMove: (
+    move: "cards.go-to",
+    card: string,
+  ) => Promise<{ ran: false; refusal: string } | { ran: true; target?: string; from?: VoiceMovePlace }>;
+}>("/src/renderer/src/call/voiceMove.ts");
+const { useShellStore } = await runner.import<{
+  useShellStore: {
+    getInitialState: () => object;
+    setState: (state: object, replace?: boolean) => void;
+  };
+}>("/src/renderer/src/app/store.ts");
+
+/** The window's one store and stand-in home hold one go-to at a time, whichever voice asked. */
+let goTos: Promise<unknown> = Promise.resolve();
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
@@ -199,7 +316,7 @@ class ProtocolLog {
     const type = /"type":\s*"([^"]+)"/.exec(text)?.[1] ?? "";
     if (way === "sent" && /audio\.append|audio_buffer\.append/.test(type)) return;
     const short = text.replace(
-      /"(audio|delta)":\s*"([A-Za-z0-9+/=]{120,})"/g,
+      /"(audio|delta|content)":\s*"([A-Za-z0-9+/=]{120,})"/g,
       (_all, field: string, audio: string) => `"${field}":"<audio, peak ${peak(audio)}>"`,
     );
     this.lines.push(
@@ -234,6 +351,26 @@ class ProtocolLog {
     socket.on("error", (error: Error) => this.note("end", `failed ${error.message}`));
     return socket;
   }
+
+  /** Nova's stream, whose events carry no `type`: the speech sent is left out, as for the sockets. */
+  watchNova(connect: ConnectNova): ConnectNova {
+    const log = this;
+    return async (sent) => {
+      async function* noted(events: AsyncIterable<NovaEvent>, way: "sent" | "got") {
+        for await (const event of events) {
+          if (!(way === "sent" && "audioInput" in event)) log.note(way, JSON.stringify(event));
+          yield event;
+        }
+      }
+      try {
+        const answer = await connect(noted(sent, "sent"));
+        return noted(answer, "got");
+      } catch (error) {
+        log.note("end", `refused ${error instanceof Error ? error.message : String(error)}`);
+        throw error;
+      }
+    };
+  }
 }
 
 /**
@@ -265,9 +402,64 @@ function geminiKeys(key: string): LiveVoiceKeys {
   });
 }
 
+/**
+ * A Nova stand-in signs nothing it checks, but AWS's client still signs with
+ * a profile: a disposable one, so no AWS sign-in of this computer's is read.
+ */
+function standInProfile(): BedrockVoicePlace {
+  const folder = mkdtempSync(join(tmpdir(), "live-voice-replay-aws-"));
+  writeFileSync(
+    join(folder, "credentials"),
+    "[stand-in]\naws_access_key_id=STANDIN\naws_secret_access_key=stand-in\n",
+    { mode: 0o600 },
+  );
+  process.env.AWS_SHARED_CREDENTIALS_FILE = join(folder, "credentials");
+  process.env.AWS_CONFIG_FILE = join(folder, "config");
+  return { region: "us-east-1", profile: "stand-in" };
+}
+
+/** The Grok and Bedrock reach: the named sign-ins of the app's own, or a stand-in's. */
+function signInsFor(voice: Voice, log: ProtocolLog): ReturnType<typeof signIns.signInReach> {
+  const connect = (place: BedrockVoicePlace, model: string) =>
+    log.watchNova(connectNova(place, model, args.url));
+  if (args.url) {
+    const account = { id: "stand-in", enabled: true, kind: "subscription_oauth" };
+    const place = voice.signIn === "bedrock" ? standInProfile() : undefined;
+    return {
+      grokAccounts: () => (voice.signIn === "grok" ? [account] : []),
+      bindGrok: async () => ({
+        isUsingOAuth: () => true,
+        getAuth: async () => ({ auth: { apiKey: "stand-in" } }),
+      }),
+      bedrock: {
+        accounts: () => (place ? [account] : []),
+        place: async () => place,
+        connect,
+      },
+    };
+  }
+  const kind = voice.signIn;
+  // A voice on a key opens no account store at all.
+  if (!kind)
+    return {
+      grokAccounts: () => [],
+      bindGrok: () => Promise.reject(new Error("no sign-in here")),
+      bedrock: { accounts: () => [], place: async () => undefined, connect },
+    };
+  const named = kind === "grok" ? args["grok-account"] : args["bedrock-account"];
+  if (!named) throw new Error(`Name the sign-in with ${signIns.SIGN_IN_FLAGS[kind]} <id>; --accounts lists them`);
+  return signIns.signInReach(
+    signIns.accountStore(userData),
+    { [kind]: named },
+    connect,
+    (token) => secrets.add(token),
+  );
+}
+
 function modelsFor(voice: Voice, log: ProtocolLog, usage: unknown[]): LiveVoiceModels {
-  const key = keys[voice.key] ?? (args.url ? "stand-in" : undefined);
-  if (!key) throw new Error(`Set ${voice.key} first`);
+  const found = voice.key ? (keys[voice.key] ?? (args.url ? "stand-in" : undefined)) : "";
+  if (found === undefined) throw new Error(`Set ${voice.key} first`);
+  const key = found;
   let settings: LiveVoiceSettings = { version: 1, pick: null, approvals: {} };
   let refusals: string[] = [];
   const account = { id: "replay", enabled: true, kind: "api_key" };
@@ -288,13 +480,8 @@ function modelsFor(voice: Voice, log: ProtocolLog, usage: unknown[]): LiveVoiceM
         : voice.key === "GEMINI_API_KEY"
           ? ({ token: async () => ({ ok: true, value: "stand-in" }) } as LiveVoiceKeys)
           : ({ available: () => false } as LiveVoiceKeys),
-    grokAccounts: () => [],
-    bindGrok: () => Promise.reject(new Error("no sign-in here")),
-    bedrock: {
-      accounts: () => [],
-      place: async () => undefined,
-      connect: () => () => Promise.reject(new Error("no account here")),
-    },
+    ...signInsFor(voice, log),
+    ...(args.url ? { grokUrl: args.url } : {}),
     openAi: {
       accounts: () => (voice.pick.source === "openai" ? [account.id] : []),
       socket: async (_accountId: string, opened: OpenAiVoice) =>
@@ -342,18 +529,20 @@ function meant(records: readonly Spoken[], words: string): Spoken | undefined {
   return newest && shared(before) > shared(newest) ? before : newest;
 }
 
-const titleWords = (text: string) => new Set(text.toLowerCase().match(/[a-z0-9]{3,}/g) ?? []);
-
 /**
  * The window holding the call and the home's side of its cards, stood in
  * for: the open cards front first, those put aside, each card's draft and
  * what was pressed. A move runs at once, as the window's own command does; a
  * press or a note's button closes its card and the next comes forward, as
- * the stage draws it. It decides nothing about what the voice meant.
+ * the stage draws it. A go-to runs the window's own (`runVoiceMove`) over
+ * these cards, those waiting off the stack and the rows automation cards draw.
+ * It decides nothing about what the voice meant.
  */
 class Desk {
   private open: string[];
   private aside: string[];
+  private readonly waiting: Readonly<Record<string, "merge" | "answer">>;
+  private readonly rows: Readonly<Record<string, readonly string[]>>;
   private at = 0;
   private readonly drafts = new Map<string, CardDraft>();
   private readonly cards = new Map<string, Card>();
@@ -367,6 +556,8 @@ class Desk {
     this.script = script;
     this.open = [...script.stack];
     this.aside = [...(script.aside ?? [])];
+    this.waiting = script.waiting ?? {};
+    this.rows = script.rows ?? {};
   }
 
   get front(): string | undefined {
@@ -374,29 +565,107 @@ class Desk {
   }
 
   card(id: string): Card | undefined {
-    const shown = CARDS[id];
-    if (!shown || (!this.open.includes(id) && !this.aside.includes(id))) return undefined;
-    const made =
-      this.cards.get(id) ??
-      cardSchema.parse({
-        id,
-        title: shown.title,
-        body: shown.body,
-        author: "crewmate",
-        meta: shown.title,
-        priority: 1,
-        status: "ready",
-        createdAt: 1_000 + this.script.stack.indexOf(id),
-        offerId: `offer-${id}`,
-        lifecycleId: `life-${id}`,
-        actions: shown.actions,
-      });
-    this.cards.set(id, made);
+    if (!this.open.includes(id) && !this.aside.includes(id)) return undefined;
+    const made = this.cards.get(id) ?? this.made(id);
+    if (made) this.cards.set(id, made);
     return made;
   }
 
-  /** Runs one of the voice's moves, answering as the window's `inf:call:moved` does. */
-  move(move: string, words: string | undefined): CallMoved {
+  private made(id: string): Card | undefined {
+    const shown = CARDS[id];
+    if (!shown) return undefined;
+    const order = [...this.script.stack, ...(this.script.aside ?? []), ...Object.keys(this.waiting)];
+    return cardSchema.parse({
+      id,
+      title: shown.title,
+      body: shown.body,
+      author: "crewmate",
+      meta: shown.title,
+      priority: 1,
+      status: "ready",
+      createdAt: 1_000 + order.indexOf(id),
+      offerId: `offer-${id}`,
+      lifecycleId: `life-${id}`,
+      actions: shown.actions,
+    });
+  }
+
+  /**
+   * Runs the window's own go-to over the desk's cards, as the window's store
+   * and the home's places would hold them, and moves the desk to match: a card
+   * put aside comes back, and one waiting off the stack stays there and is named.
+   */
+  private async goTo(words: string): Promise<{ moved: CallMoved; found?: string }> {
+    const own = (id: string): OwnCardPlace =>
+      this.aside.includes(id)
+        ? { place: "aside" }
+        : this.waiting[id]
+          ? { place: "waiting", wait: { for: this.waiting[id] } }
+          : { place: "on_stack" };
+    const ids = [...this.open, ...this.aside, ...Object.keys(this.waiting)];
+    const cards = ids.flatMap((id) => {
+      const card = this.card(id) ?? this.made(id);
+      if (!card) return [];
+      const wait = this.waiting[id];
+      return [
+        {
+          ...card,
+          ...(this.aside.includes(id) ? { minimized: true as const } : {}),
+          ...(wait ? { awaiting: wait === "merge" ? ("close-out" as const) : ("answer" as const) } : {}),
+        },
+      ];
+    });
+    const rows = Object.entries(this.rows).flatMap(([holder, held]) =>
+      ids.includes(holder) ? held.flatMap((id) => (this.made(id) ? [{ id, holder }] : [])) : [],
+    );
+    placesNow = {
+      places: [
+        ...ids.map((id) => ({ id, place: own(id) })),
+        ...rows.map(({ id, holder }) => {
+          return { id, place: { place: "inside" as const, holder, holderPlace: own(holder) } };
+        }),
+      ],
+      rows: rows.flatMap(({ id }) => {
+        const row = this.made(id);
+        return row ? [row] : [];
+      }),
+    };
+    useShellStore.setState(useShellStore.getInitialState(), true);
+    useShellStore.setState({ cards, cardIndex: this.at });
+    const run = await runVoiceMove("cards.go-to", words);
+    if (!run.ran) {
+      const waiting = Object.keys(this.waiting).find((id) =>
+        run.refusal.includes(`"${CARDS[id]?.title}"`),
+      );
+      return { moved: { ran: false, refusal: run.refusal }, ...(waiting ? { found: waiting } : {}) };
+    }
+    const target = run.target;
+    if (target && this.aside.includes(target)) this.bringBack([target]);
+    if (target && this.open.includes(target)) this.at = this.open.indexOf(target);
+    return {
+      moved: { ran: true, cardId: this.front ?? null, ...(run.from ? { from: run.from } : {}) },
+      ...(target ? { found: target } : {}),
+    };
+  }
+
+  /**
+   * Runs one of the voice's moves, answering as the window's `inf:call:moved`
+   * does, with the card a move that brings one forward found.
+   */
+  async move(move: string, words: string | undefined, view?: "list" | "stack" | "conversation"): Promise<{ moved: CallMoved; found?: string }> {
+    if (move === "cards.go-to") {
+      const run = goTos.then(() => this.goTo(words ?? ""));
+      goTos = run.catch(() => undefined);
+      return run;
+    }
+    const moved = this.step(move, view);
+    return { moved, ...(moved.ran && moved.cardId ? { found: moved.cardId } : {}) };
+  }
+
+  private step(move: string, view?: "list" | "stack" | "conversation"): CallMoved {
+    if (move === "cards.view") {
+      return { ran: true, view, cardId: view === "conversation" ? null : this.front ?? null };
+    }
     const ran = (from?: "aside"): CallMoved => ({
       ran: true,
       cardId: this.front ?? null,
@@ -411,20 +680,6 @@ class Desk {
       if (this.at === 0) return { ran: false, refusal: "This is the first card" };
       this.at -= 1;
       return ran();
-    }
-    if (move === "cards.go-to") {
-      if (!words?.trim()) return { ran: false, refusal: VOICE_MOVE_REFUSALS.sayWhichCard };
-      const said = titleWords(words);
-      const shared = (id: string) =>
-        [...titleWords(CARDS[id]?.title ?? "")].filter((word) => said.has(word)).length;
-      const best = [...this.open, ...this.aside]
-        .filter((id) => shared(id) > 0)
-        .toSorted((a, b) => shared(b) - shared(a))[0];
-      if (!best) return { ran: false, refusal: VOICE_MOVE_REFUSALS.noTitleMatches(words) };
-      const fromAside = this.aside.includes(best);
-      if (fromAside) this.bringBack([best]);
-      this.at = this.open.indexOf(best);
-      return ran(fromAside ? "aside" : undefined);
     }
     if (move === "cards.minimize") {
       const front = this.front;
@@ -443,12 +698,14 @@ class Desk {
     return ran();
   }
 
-  /** The cards put aside come back in the stack's own order, the card in front staying in front. */
+  /** The cards put aside come back in the call's own order, the stack's then those first put aside, the card in front staying in front. */
   private bringBack(ids: readonly string[]): void {
     const front = this.front;
     const back = new Set(ids);
     this.aside = this.aside.filter((id) => !back.has(id));
-    this.open = this.script.stack.filter((id) => this.open.includes(id) || back.has(id));
+    this.open = [...this.script.stack, ...(this.script.aside ?? [])].filter(
+      (id) => this.open.includes(id) || back.has(id),
+    );
     this.at = front ? this.open.indexOf(front) : 0;
   }
 
@@ -529,6 +786,7 @@ async function holdCall(
   script: SpokenCall,
   transcript: string[],
   usage: unknown[],
+  judged: Verdicts,
 ): Promise<RequestRecord[]> {
   const records: Spoken[] = [];
   const said = new VoiceWords(records);
@@ -561,6 +819,7 @@ async function holdCall(
     const button = /^card\.(press|confirm)$/.test(press.move) ? buttonOf(desk, press.button) : undefined;
     const pressed: PressRecord & { at: number } = {
       act: press.move,
+      ...(press.move === "cards.view" && press.value ? { view: press.value } : {}),
       ...(desk.front ? { front: desk.front } : {}),
       ...(button ? { button: button.id } : {}),
       at: Date.now(),
@@ -585,6 +844,11 @@ async function holdCall(
         press: (press) => {
           notePress(press);
           events.press?.(press);
+        },
+        provider: (event) => {
+          if (event.type === GEMINI_REPEATED_CALL)
+            line("  answered again:", "the same call, with nothing said since; it did not run");
+          events.provider?.(event);
         },
       });
       const sendResult = opened.session.sendResult.bind(opened.session);
@@ -653,15 +917,19 @@ async function holdCall(
     {
       onGone: () => {},
       moves: true,
+      viewSwitch: true,
       held: true,
       hear: (live) => {
         if (live.kind === "move") {
-          const moved = desk.move(live.move, live.card);
           const press = presses.get(live.moveId);
-          setTimeout(() => {
-            if (press) press.landed = desk.front;
+          void desk.move(live.move, live.card, live.value).then(({ moved, found }) => {
+            if (press) {
+              press.landed = desk.front;
+              if (live.card !== undefined) press.words = live.card;
+              if (found !== undefined) press.found = found;
+            }
             service.moved(live.callId, live.moveId, moved);
-          }, 0);
+          });
           return;
         }
         if (live.kind === "armed") {
@@ -718,6 +986,7 @@ async function holdCall(
         ...(request.rest ? { rest: request.rest } : {}),
         route: routeFor(voice, request),
         ...(request.press && routeFor(voice, request) === "press" ? { press: request.press } : {}),
+        ...(request.lookup ? { lookup: request.lookup } : {}),
         recalls: request.recalls,
         saidAgain: request.saidAgain,
         spokenAt: 0,
@@ -759,6 +1028,10 @@ async function holdCall(
     service.end(call.callId);
     said.end();
   }
+  if (judge) {
+    await said.settle(judge);
+    await judged.ask(records, judge);
+  }
   return records;
 }
 
@@ -768,6 +1041,7 @@ async function replay(name: string): Promise<void> {
   const usage: unknown[] = [];
   const transcript: string[] = [];
   const records: RequestRecord[] = [];
+  const judged = new Verdicts();
   const problems: string[] = [];
   const models = modelsFor(voice, log, usage);
   let testCall: unknown;
@@ -778,7 +1052,7 @@ async function replay(name: string): Promise<void> {
       for (const script of calls) {
         transcript.push(`\n== ${script.name}`);
         try {
-          records.push(...(await holdCall(voice, models, script, transcript, usage)));
+          records.push(...(await holdCall(voice, models, script, transcript, usage, judged)));
         } catch (error) {
           problems.push(`${script.name}: ${error instanceof Error ? error.message : "failed"}`);
         }
@@ -786,7 +1060,7 @@ async function replay(name: string): Promise<void> {
   } catch (error) {
     problems.push(error instanceof Error ? error.message : "failed");
   }
-  const scored = scoreReplay(records);
+  const scored = scoreReplay(records, judged);
   const score = { voice: name, testCall, problems, ...scored, usage, records };
   const write = (kind: string, text: string) =>
     writeFileSync(join(out, `${name}.${kind}`), withoutKeys(text));
@@ -795,6 +1069,13 @@ async function replay(name: string): Promise<void> {
   write("protocol.log", `${log.lines.join("\n")}\n`);
   console.log(`${name}: test call ${JSON.stringify(testCall)}, ${records.length} requests held`);
   if (args["test-call"]) return;
+  const found = scored.lookups;
+  if (found.asks > 0) {
+    const share = (value: number | undefined) => value?.toFixed(2) ?? "none";
+    console.log(
+      `${name}: card lookups ${found.asks}, precision ${share(found.precision)}, recall ${share(found.recall)}, F1 ${share(found.f1)}, accuracy ${share(found.accuracy)}, wrong cards ${found.wrongCards}`,
+    );
+  }
   // A voice listed for calls must pass: every call held, and the score's bar met.
   const failed = [...problems, ...scored.failed];
   console.log(`${name}: ${failed.length === 0 ? "passes" : `does not pass: ${failed.join("; ")}`}`);
@@ -806,12 +1087,23 @@ for (const call of calls)
   for (const request of call.requests)
     for (const words of [request.say, request.rest]) if (words) speech(words, speechFolder);
 try {
-  const ran = await Promise.allSettled(names.map(replay));
-  for (const [index, result] of ran.entries())
-    if (result.status === "rejected") {
-      console.error(`${names[index]}: ${withoutKeys(String(result.reason))}`);
-      process.exitCode = 1;
-    }
+  // A voice is scored on the judge's words only once the judge meets its floor.
+  if (judge) {
+    const score = await calibrate(judge, JUDGE_CASES);
+    writeFileSync(join(out, "judge.score.json"), `${JSON.stringify(score, null, 2)}\n`);
+    console.log(
+      `judge: ${score.meetsFloor ? "meets its floor" : `under its floor: ${score.underFloor.join("; ")}`}`,
+    );
+    if (!score.meetsFloor) process.exitCode = 1;
+  }
+  if (!process.exitCode) {
+    const ran = await Promise.allSettled(names.map(replay));
+    for (const [index, result] of ran.entries())
+      if (result.status === "rejected") {
+        console.error(`${names[index]}: ${withoutKeys(String(result.reason))}`);
+        process.exitCode = 1;
+      }
+  }
 } finally {
   await runner.close();
 }

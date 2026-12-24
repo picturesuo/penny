@@ -23,7 +23,9 @@
  * line against a change: `--headroom --base <commit>` refuses a code file the
  * change grows past the warning line, or grows further past it, so two
  * changes that each add lines to a large file cannot together pass the
- * ceiling in a merge batch.
+ * ceiling in a merge batch. Lines a merge of Infinitary's `main` brought are
+ * not the change's own growth: Infinitary measured them where they landed,
+ * and splitting its files in Penny would clash at every weekly pull.
  *
  *   node scripts/file-sizes.ts          exits 1 naming each file out of step
  *   node scripts/file-sizes.ts --list   every code file over the ceiling, with its lines
@@ -145,18 +147,21 @@ export function sizeSplits(sizes: Record<string, number>, listed: readonly strin
  * their lines at the change's base, under the path they had there; a file
  * the base lacks starts at 0. A file the change shrinks or leaves the same
  * length passes, wherever it stands, so a split never has to finish in one
- * change.
+ * change. `pulled` holds the lines Infinitary's own `main` added to a file
+ * the change merged, which the change does not answer for.
  */
 export function sizeHeadroom(
   before: Record<string, number | undefined>,
   after: Record<string, number>,
+  pulled: Record<string, number> = {},
 ): string[] {
   return Object.entries(after)
-    .filter(([path, lines]) => lines > SIZE_WARNING_LINE && lines > (before[path] ?? 0))
+    .filter(([path, lines]) => lines > SIZE_WARNING_LINE && lines > (before[path] ?? 0) + (pulled[path] ?? 0))
     .sort(([pathA], [pathB]) => pathA.localeCompare(pathB))
     .map(([path, lines]) => {
       const was = before[path] ?? 0;
-      return `${path}: ${was} lines at the change's base, ${lines} now; a change may not grow a code file past the ${SIZE_WARNING_LINE}-line warning line, so split it along its owners first`;
+      const brought = pulled[path] ? `, ${pulled[path]} more pulled from Infinitary` : "";
+      return `${path}: ${was} lines at the change's base${brought}, ${lines} now; a change may not grow a code file past the ${SIZE_WARNING_LINE}-line warning line, so split it along its owners first`;
     });
 }
 
@@ -164,12 +169,14 @@ export function sizeHeadroom(
  * The lines of each code file that differs from `base` in the working copy,
  * now and at `base`: a renamed file is measured at the base under its old
  * path, so moving a large file is not read as growing it, and an untracked
- * file counts as new.
+ * file counts as new. `pulled` is read only for a file that would otherwise
+ * be refused.
  */
-function changeSizes(root: string, base: string) {
+export function changeSizes(root: string, base: string) {
   const git = (args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   const before: Record<string, number | undefined> = {};
   const after: Record<string, number> = {};
+  const pulled: Record<string, number> = {};
   const fields = git(["diff", "--name-status", "-z", "-M", "--diff-filter=ACMR", base]).split("\0").filter(Boolean);
   const pairs: [string, string | undefined][] = [];
   for (let at = 0; at < fields.length; ) {
@@ -188,8 +195,32 @@ function changeSizes(root: string, base: string) {
     if (!isCodeFile(path)) continue;
     after[path] = lineCount(readFileSync(resolve(root, path), "utf8"));
     before[path] = from === undefined ? undefined : lineCount(git(["show", `${base}:${from}`]));
+    if (after[path] > SIZE_WARNING_LINE && after[path] > (before[path] ?? 0))
+      pulled[path] = pulledLines(git, base, path, from ?? path);
   }
-  return { before, after };
+  return { before, after, pulled };
+}
+
+/**
+ * The lines Infinitary's `main` added to a file, over the merges of it since
+ * `base`. A merge's second parent is Infinitary's when it lacks Penny's own
+ * folder; Penny's `main` merged into a branch has it. A pull request's
+ * checkout holds two commits, too few to see the merges, so the history is
+ * fetched first, without file contents.
+ */
+function pulledLines(git: (args: string[]) => string, base: string, path: string, from: string): number {
+  if (git(["rev-parse", "--is-shallow-repository"]).trim() === "true")
+    git(["fetch", "--quiet", "--no-tags", "--unshallow", "--filter=blob:none", "origin", git(["rev-parse", "HEAD"]).trim()]);
+  const linesAt = (commit: string, file: string) =>
+    git(["ls-tree", commit, "--", file]) ? lineCount(git(["show", `${commit}:${file}`])) : 0;
+  let lines = 0;
+  for (const row of git(["rev-list", "--merges", "--parents", `${base}..HEAD`]).split("\n").filter(Boolean)) {
+    const [, ours, theirs] = row.split(" ") as [string, string, string];
+    if (git(["ls-tree", theirs, "--", "penny/README.md"])) continue;
+    const shared = git(["merge-base", ours, theirs]).trim();
+    lines += linesAt(theirs, path) - (linesAt(shared, path) || linesAt(shared, from));
+  }
+  return Math.max(0, lines);
 }
 
 /** The lines of each code file the working copy at `root` tracks. */
@@ -218,8 +249,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes("--headroom")) {
     const base = process.argv[process.argv.indexOf("--base") + 1];
     if (!process.argv.includes("--base") || !base) throw new Error("--headroom needs --base <commit>");
-    const { before, after } = changeSizes(root, base);
-    const refusals = sizeHeadroom(before, after);
+    const { before, after, pulled } = changeSizes(root, base);
+    const refusals = sizeHeadroom(before, after, pulled);
     if (refusals.length) {
       printErrors(refusals, { title: "Size headroom" });
       process.exitCode = 1;

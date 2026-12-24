@@ -39,10 +39,11 @@ import {
   useRef,
   useState,
 } from "react";
+import { useCommandKeys } from "../app/keyHints";
 import {
   openDecisionModels,
   openIntegrations,
-  openLiveVoiceModels,
+  openLiveVoiceKey,
   openUsageConnection,
   openWebSearchServices,
 } from "../app/shellCommands";
@@ -51,6 +52,7 @@ import { Badge, Button, Input, SecretField } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { isView } from "../devices/viewWords";
+import { ReadRound, windowReads } from "../plugins/reads/oneTime";
 import { ActionRule } from "./IntegrationRule";
 import { KeyringPasswordForm } from "./KeyringPasswordForm";
 import { PolicyLockedLine, useManagedPolicy } from "./policyLock";
@@ -171,6 +173,7 @@ function SecretsPage() {
   const [editing, setEditing] = useState<Entry | "new" | null>(null);
   const [busy, setBusy] = useState(false);
   const searchId = useId();
+  const moveKeys = useCommandKeys("secrets.move");
   const entryTrigger = useRef<HTMLButtonElement | null>(null);
   const returnEntryFocus = useRef(false);
   const root = useRef<HTMLElement>(null);
@@ -221,9 +224,9 @@ function SecretsPage() {
   }, [managing]);
   const live = useRef(true);
   // Every read clears the unavailable line a failed read left, so a page that recovers says so.
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (round = new ReadRound()) => {
     try {
-      const next = await window.infinitary.secrets.view();
+      const next = await round.ask("inf:secrets:view", [], () => window.infinitary.secrets.view());
       if (!live.current) return;
       setView(next);
       setReadError(null);
@@ -242,19 +245,20 @@ function SecretsPage() {
       off();
     };
   }, [refresh]);
-  // A change made while the link was down sends no push: each return of the link reads the page again.
-  const linkReturns = useShellStore((s) => s.linkReturns);
-  useEffect(() => {
-    if (linkReturns > 0) void refresh();
-  }, [linkReturns, refresh]);
-  // Back in the window from Windows Settings, the words about a missing password come down once there is one.
+  useEffect(() => windowReads.follow(refresh), [refresh]);
+  // Back in the window from Windows Settings, the words about a missing password come down once there is one;
+  // back from unlocking the store elsewhere, such as GNOME Keyring after an automatic login, its secrets come back.
   const noPassword = view?.noPassword === true;
+  const unopened =
+    view?.availability === "locked" ||
+    view?.availability === "lost" ||
+    view?.availability === "unavailable";
   useEffect(() => {
-    if (!noPassword) return;
+    if (!noPassword && !unopened) return;
     const back = () => void refresh();
     window.addEventListener("focus", back);
     return () => window.removeEventListener("focus", back);
-  }, [noPassword, refresh]);
+  }, [noPassword, unopened, refresh]);
   const act: Act = async (input) => {
     setActError(null);
     setPairedCopyMessage(null);
@@ -399,7 +403,6 @@ function SecretsPage() {
     !setup;
   const notEnabled = view?.availability === "not-enabled";
   const recoveryNeeded = view?.availability === "lost" || view?.availability === "tampered";
-  // Restore and Start over need the first mate's computer's own confirmation, which no window gives.
   const recoveryCannotConfirm = view ? secretsRecoveryCannotConfirm(view) : false;
   const problem = setup ? SETUP_PROBLEM[setup]() : view ? PROBLEM[view.availability] : undefined;
   const setupWords = setup ? SECRET_ASK_CARD_WORDS.setup(setup, false) : undefined;
@@ -474,9 +477,17 @@ function SecretsPage() {
                 <Button
                   variant="secondary"
                   pending={busy}
-                  off={there !== null || recoveryCannotConfirm}
+                  off={(there !== null && !view.signedRecoveryHere) || recoveryCannotConfirm}
                   aria-description={SECRETS_RECOVERY_WORDS.startOverNote}
-                  note={recoveryCannotConfirm ? cannotConfirmNote(there) : onlyThere(there)}
+                  note={
+                    view.signedRecoveryHere
+                      ? undefined
+                      : view.signedRecoveryHere === false
+                        ? m.secretsNeedApprover()
+                        : recoveryCannotConfirm
+                          ? cannotConfirmNote(there)
+                          : onlyThere(there)
+                  }
                   onClick={() => void act({ kind: "start-over" })}
                 >
                   {SECRETS_RECOVERY_WORDS.startOverButton}
@@ -644,6 +655,7 @@ function SecretsPage() {
                 data-secrets-move=""
                 off={!canWrite || crewOff}
                 note={!canWrite ? entryNote : crewOff ? cannotConfirmNote(there) : undefined}
+                {...moveKeys}
                 onClick={() => startSecretsMove()}
               >
                 {m.settingsSecretsMove()}
@@ -887,13 +899,13 @@ function SecretRow({
           <span>
             {kept.computer
               ? m.settingsSecretsAllowedForTaskRowOn({
-                  program: kept.program,
                   task: kept.task,
                   computer: kept.computer,
+                  secrets: formatList(kept.secrets.map((ref) => secretName(view.entries, ref))),
                 })
               : m.settingsSecretsAllowedForTaskRow({
-                  program: kept.program,
                   task: kept.task,
+                  secrets: formatList(kept.secrets.map((ref) => secretName(view.entries, ref))),
                 })}
           </span>
           <Button
@@ -985,8 +997,7 @@ function OwnSecret({
 
 /**
  * A secret's crew use (docs/secrets.md, "Always allowed"): Asks you, or Always
- * allowed with no card. Turning it on confirms you in the first mate's
- * computer's own window; turning it off asks on this row first and then
+ * allowed with no card. Turning it on confirms you in the approving window; turning it off asks on this row first and then
  * confirms, as Remove does.
  */
 function CrewUse({ entry, asking }: { entry: Entry; asking: Asking }) {
@@ -1001,7 +1012,9 @@ function CrewUse({ entry, asking }: { entry: Entry; asking: Asking }) {
       : on
         ? removalRefusal(view, there)
         : there !== null
-          ? m.settingsSecretsAlwaysOnlyThere({ mac: there })
+          ? view.signedSettingsHere
+            ? undefined
+            : m.settingsSecretsAlwaysOnlyThere({ mac: there })
           : (view.allows ?? "here") === "here"
             ? undefined
             : SECRETS_CREW_OFF_WORDS.note;
@@ -1065,7 +1078,7 @@ const KEPT_FOR: Record<SecretConsumer, { note: () => string; open: () => void }>
   "usage-report": { note: m.settingsSecretsKeptUsageReport, open: openUsageConnection },
   "web-search": { note: m.settingsSecretsKeptWebSearch, open: openWebSearchServices },
   "decision-models": { note: m.settingsSecretsKeptDecisionModels, open: openDecisionModels },
-  "live-voice": { note: m.settingsSecretsKeptLiveVoice, open: openLiveVoiceModels },
+  "live-voice": { note: m.settingsSecretsKeptLiveVoice, open: openLiveVoiceKey },
 };
 
 /**
@@ -1320,11 +1333,12 @@ function Decisions({ rules, at, asking }: { rules: readonly Rule[]; at: string; 
 
 /**
  * Why Add secret's crew-use choice cannot set Always allowed, or undefined
- * when it can: only the first mate's computer's own window confirms you.
+ * when it can confirm the change locally or sign the new key’s setting.
  */
 function alwaysAddRefusal(view: SecretsView, there: string | null): string | undefined {
   if (view.alwaysOff) return m.settingsSecretsAlwaysPolicyOff();
-  if (there !== null) return m.settingsSecretsAlwaysOnlyThere({ mac: there });
+  if (there !== null)
+    return view.signedSettingsHere ? undefined : m.settingsSecretsAlwaysOnlyThere({ mac: there });
   return (view.allows ?? "here") === "here" ? undefined : SECRETS_CREW_OFF_WORDS.note;
 }
 
@@ -1661,19 +1675,21 @@ function History({ asking, refresh }: { asking: Asking; refresh: () => Promise<v
 
 function Recovery({ view, act, busy }: { view: SecretsView; act: Act; busy: boolean }) {
   const there = useThere();
-  const ready = there === null && view.recoveryAvailable && view.availability === "available";
+  const available = there === null ? view.recoveryAvailable : !!view.signedRecoveryHere;
+  const elsewhere = there !== null && !available;
+  const why = view.signedRecoveryHere === false ? m.secretsNeedApprover() : onlyThere(there);
+  const ready = available && view.availability === "available";
   const cannotConfirm = secretsRecoveryCannotConfirm(view);
-  const restoreReady =
-    there === null && view.recoveryAvailable && view.availability !== "locked" && !cannotConfirm;
+  const restoreReady = available && view.availability !== "locked" && !cannotConfirm;
   const waiting = m.settingsSecretsFinishFormOrChange();
   return (
     <section className="fm-secrets-area" aria-label={SECRETS_RECOVERY_WORDS.region}>
-      {there !== null ? (
+      {elsewhere ? (
         <p role="status" data-secrets-only-there="">
-          {onlyThere(there)}
+          {why}
         </p>
       ) : (
-        !view.recoveryAvailable && <p role="status">{SECRETS_RECOVERY_WORDS.unavailable}</p>
+        !available && <p role="status">{SECRETS_RECOVERY_WORDS.unavailable}</p>
       )}
       <div className="fm-secrets-recovery-choice">
         <div>
@@ -1683,11 +1699,11 @@ function Recovery({ view, act, busy }: { view: SecretsView; act: Act; busy: bool
           variant="secondary"
           off={busy || !ready}
           note={
-            there !== null
-              ? onlyThere(there)
+            elsewhere
+              ? why
               : busy
                 ? waiting
-                : !view.recoveryAvailable
+                : !available
                   ? SECRETS_RECOVERY_WORDS.unavailable
                   : !ready
                     ? SECRETS_WORDS.unavailable
@@ -1708,11 +1724,11 @@ function Recovery({ view, act, busy }: { view: SecretsView; act: Act; busy: bool
           note={
             cannotConfirm
               ? cannotConfirmNote(there)
-              : there !== null
-                ? onlyThere(there)
+              : elsewhere
+                ? why
                 : busy
                   ? waiting
-                  : !view.recoveryAvailable
+                  : !available
                     ? SECRETS_RECOVERY_WORDS.unavailable
                     : !restoreReady
                       ? m.settingsSecretsUnlockBeforeRestore()

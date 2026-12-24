@@ -13,10 +13,12 @@ import { deliveryForRecord, opensPullRequest, type RepoView, reviewGateOn } from
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { branchWorkGoesInto } from "@shared/workingBranch";
 import { appTool } from "../axi/appToolWords";
+import { BatchTurnDropped } from "../batches/turns";
 import {
   AttachmentUploadError,
   CONTRIBUTION_DELIVERY_WORDS,
   changeTitle,
+  contributionCredit,
   type Forge,
   type ForgeChange,
   ForgeError,
@@ -26,12 +28,14 @@ import {
   isSignInForgeFailure,
   PresentationAroundError,
   presentationLines,
+  uncreditedCommitWords,
   whichIs,
 } from "../forge";
 import { currentChange, storyNeverSent } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
 import { earlyPublication, unresolvedPublication } from "../tasks/liveValidation";
 import { git, gitFailure, renamedFrom } from "../workspace/git";
+import { checkLocalMergeTree, LocalMergeConflict, landingBranch } from "../workspace/localLand";
 import { checkedOutRefFor } from "../workspace/workspaceService";
 import type { ChangeChecks } from "./changeChecks";
 import {
@@ -166,6 +170,7 @@ export class ChangePublication {
         if (!this.options.presentations) return said("Saved change stories are unavailable.");
         const elsewhere = await this.localBranchElsewhere(taskId);
         if (elsewhere) return said(LOCAL_BRANCH_WORDS.prepare(elsewhere.own, elsewhere.checkedOut));
+        await this.checkLocalMerge(taskId, await this.presentationHead(taskId));
         const revision = await this.options.presentations.prepare(taskId, staged, local, how);
         const fallback = await this.options.presentations.recordFallbackWords(taskId, revision);
         return {
@@ -398,6 +403,20 @@ export class ChangePublication {
     return checkedOut && checkedOut !== own ? { own, checkedOut } : undefined;
   }
 
+  async checkLocalMerge(taskId: string, head: string): Promise<void> {
+    const record = this.options.tasks.get(taskId);
+    if (!record?.branch) return;
+    const previous = record.delivery?.localConflict;
+    if (previous?.head === head) throw new LocalMergeConflict(previous);
+    const repo = record.repoId ? this.options.repos.get(record.repoId) : undefined;
+    // presentationHead brought a placed branch home before this read.
+    const dir = this.context.projectDir(record.repoId, record.repoDir);
+    const into = await landingBranch(dir, branchWorkGoesInto(record, repo));
+    if (!into) throw new Error("Check out the landing branch before showing the merge card.");
+    const target = await git(dir, ["rev-parse", `refs/heads/${into}^{commit}`]);
+    await checkLocalMergeTree(dir, into, target, head);
+  }
+
   /**
    * The local story's committed version, checked before its merge card shows
    * and again before the local merge. The version read is the working copy's
@@ -420,6 +439,7 @@ export class ChangePublication {
     if (this.localStoryDestination(taskId)) {
       if (!this.options.presentations) throw new Error("Saved change stories are unavailable.");
       const head = await this.validateLocalStory(taskId);
+      await this.checkLocalMerge(taskId, head);
       return {
         ...(await this.options.presentations.completion(taskId, revision, head)),
         revision,
@@ -827,7 +847,7 @@ export class ChangePublication {
       // The route determines which commit range this change carries:
       // a held batch's fix from its held version only where its batch carries it as its own
       // difference; any other route opens a pull request that merges the branch whole.
-      await this.context.validateRange(
+      const range = await this.context.checkRange(
         record,
         branch,
         forge,
@@ -837,8 +857,15 @@ export class ChangePublication {
         // goes onto, so its range starts there.
         onto.base,
       );
+      // A contribution opens whatever its commits credit, as the captain chose for this
+      // check ("warn"); its card and this answer say how many credit nobody.
+      const credit =
+        contributesUpstream(current.delivery?.contribution) && range.rangeBase
+          ? await contributionCredit(range.dir, range.rangeBase, read)
+          : undefined;
       if (batchRoute) {
         if (input.around) return BATCH_OPEN_WORDS.around;
+        const before = this.options.tasks.delivery.changePresentation(taskId, branch)?.completion;
         const confirmed = await presentations.confirmBranch(
           taskId,
           input.presentation as number,
@@ -858,16 +885,23 @@ export class ChangePublication {
         // A story revised under a kept approval: the change keeps its
         // place in line or in its batch, which takes the story's words.
         // A held batch's declared fix also starts the batch's own checks with it.
-        const revised = await this.context.batches?.revise(
-          batched.id,
-          {
-            taskId,
-            branch,
-            head: confirmed.headSha,
-            ...presentations.batchCommit(taskId, branch, confirmed.headSha),
-          },
-          sameFilesOf(this.options.tasks.get(taskId)?.delivery),
-        );
+        const revised = await this.context.batches
+          ?.revise(
+            batched.id,
+            {
+              taskId,
+              branch,
+              head: confirmed.headSha,
+              ...presentations.batchCommit(taskId, branch, confirmed.headSha),
+            },
+            sameFilesOf(this.options.tasks.get(taskId)?.delivery),
+          )
+          .catch(async (caught: unknown) => {
+            // The batch never took the story, so it is not confirmed: the line keeps its words.
+            if (caught instanceof BatchTurnDropped)
+              await presentations.unconfirmBranch(taskId, branch, before);
+            throw caught;
+          });
         return revised?.replacedPassedTrial
           ? `${BATCH_OPEN_WORDS.confirmed(branch)}\n\n${BATCH_OPEN_WORDS.replacesPassedTrial(revised.replacedPassedTrial.head, revised.replacedPassedTrial.cause, revised.replacedPassedTrial.version)}`
           : BATCH_OPEN_WORDS.confirmed(branch);
@@ -1016,7 +1050,10 @@ export class ChangePublication {
         });
       else if (!own) await this.selectOpened(record, forge, change, base);
       this.checks.noteChange(record.id, { change, forge });
+      if (credit)
+        this.options.tasks.delivery.recordChangeEvidence(taskId, { contributionCredit: credit });
       const next = [
+        credit?.uncredited ? uncreditedCommitWords(credit) : "",
         contributesUpstream(current.delivery?.contribution)
           ? CONTRIBUTION_DELIVERY_WORDS
           : `Read its checks with ${appTool("check_change")}. If the rest of your work needs this merged first, list it in the story's afterMerge and end this task with the merge card after the checks pass.`,
@@ -1306,6 +1343,9 @@ export class ChangePublication {
     if (caught instanceof AttachmentUploadError && caught.failure !== "permission") return message;
     // INF-497: nothing was sent, or what the host shows; the words carry the current text.
     if (caught instanceof PresentationAroundError) return message;
+    // A batch's write dropped unrun says what was not recorded and to send it again; no pull
+    // request was refused.
+    if (caught instanceof BatchTurnDropped) return message;
     const place = forge.place ?? "the project's host";
     const facts = caught instanceof ForgeWriteError ? caught.facts : undefined;
     // Ahead of the 403 words: a sign-in held at a limit needs no write access to contribute.

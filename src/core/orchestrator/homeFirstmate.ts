@@ -157,7 +157,7 @@ export function startHomeFirstmate({
   localSeat: FirstmateAgentOptions["localOrchestrator"];
   routing: Pick<HomeRouting, "availableModels" | "capabilityFor">;
   slots: Pick<ModelSlots, "listedOf" | "slotsOf" | "nameOf" | "view" | "routable">;
-  homeQuota: Pick<HomeQuota, "contextLine">;
+  homeQuota: Pick<HomeQuota, "contextLine" | "contextState">;
   repos: RepoRegistry;
   supervisor: CrewSupervisor;
   tasks: TaskService;
@@ -175,7 +175,7 @@ export function startHomeFirstmate({
   recordUsage: HomeUsage["recordUsage"];
   ledger: Pick<DecisionStore, "recent" | "flagMissedEscalation">;
   preferences: ShellPreferencesService;
-  personal: Pick<PersonalExtensions, "snapshot" | "remove">;
+  personal: Pick<PersonalExtensions, "snapshot" | "remove" | "forgetPressed">;
   pluginInstaller: Pick<PluginInstaller, "uninstallPanel" | "install">;
   panelMounts: HomePersonal["panelMounts"];
   projectSetups: Pick<ProjectSetups, "propose">;
@@ -200,6 +200,8 @@ export function startHomeFirstmate({
       }),
     runbooks,
     paths,
+    ...(host.mediaProbe ? { mediaProbe: host.mediaProbe } : {}),
+    ...(host.typefaceProbe ? { typefaceProbe: host.typefaceProbe } : {}),
     platform: host.app.platform,
     appToolCommands: (backend) =>
       appToolCommandsOn("firstmate", backend, { version: host.app.version, env: process.env }),
@@ -267,6 +269,7 @@ export function startHomeFirstmate({
     modelName: (ref) => slots.nameOf(ref),
     quotaModels: () => quota.latestModels(),
     quotaLine: homeQuota.contextLine,
+    quotaState: homeQuota.contextState,
     repos,
     supervisor,
     tasks,
@@ -306,6 +309,7 @@ export function startHomeFirstmate({
       personal: () => personal.snapshot(),
       removePersonal: (id) => personal.remove(id),
       uninstallPlugin: (id) => pluginInstaller.uninstallPanel(id),
+      forgetPress: (source, id) => personal.forgetPressed(source, id),
       runbookOwnsLayout: (id) => runbooks.ownsPanelLayout(id),
       personalWorkspaceDir: paths.personalWorkspaceDir,
       gates: () => appPanelGates({ knowledge, scheduler, keptJobs, runbooks }),

@@ -1,9 +1,23 @@
 import { randomUUID } from "node:crypto";
 import type { Card } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
-import type { CallEnd, CallLive, CallMoved, CallStarted } from "@shared/liveVoice";
-import { isVoiceCardAct, isVoiceMove, type VoiceCardAct, type VoiceMove } from "@shared/voiceMoves";
+import {
+  type CallEnd,
+  type CallLive,
+  type CallMoved,
+  type CallOutput,
+  type CallStarted,
+  voiceViewSchema,
+} from "@shared/liveVoice";
+import {
+  isVoiceCardAct,
+  isVoiceMove,
+  VOICE_MOVE_REFUSALS,
+  type VoiceCardAct,
+  type VoiceMove,
+} from "@shared/voiceMoves";
 import { asTheVoice } from "../askedFromTheCommand";
+import { contractChange, listsChange } from "../connection/contractChanges";
 import {
   CALL_SETUP,
   CARD_ACT_REFUSALS,
@@ -11,6 +25,7 @@ import {
   cardActRefusedResult,
   cardArmedResult,
   cardChangedResult,
+  cardPressAgainResult,
   cardPressedResult,
   MOVE_UNANSWERED_RESULT,
   MOVING_CALL_SETUP,
@@ -23,12 +38,19 @@ import { type CallTrace, type CallTraces, NO_TRACES } from "./callTrace";
 import { cardNoteOf, cardVersionOf } from "./cardNote";
 import { type LiveVoiceModels, NoVoice, type OpenedVoice } from "./liveVoiceModels";
 import {
+  unversionedPress,
   type VoiceCardActResult,
   type VoiceCardHost,
   voiceCardAct,
   voiceHoldOf,
 } from "./voiceCardActs";
-import type { VoiceEvents, VoicePressArgs, VoiceUsage } from "./voiceSession";
+import {
+  failureOf,
+  type VoiceClosedDetail,
+  type VoiceEvents,
+  type VoicePressArgs,
+  type VoiceUsage,
+} from "./voiceSession";
 
 /**
  * A call with the first mate (docs/live-voice.md): the live voice model the
@@ -54,11 +76,24 @@ export type CallListener = {
   onGone(listener: () => void): void;
   /** It runs the voice's moves on its card stack and answers them (`call-voice-moves`). */
   moves?: boolean;
+  viewSwitch?: boolean;
   /** It lights a held button while it waits for the captain's yes, and opens a hand-off's browser (`call-voice-held-presses`). */
   held?: boolean;
   /** It is a phone, whose own tap leaves some buttons to the computer, so its voice leaves them there too. */
   phone?: boolean;
 };
+
+const CALL_VOICE_MOVES = contractChange("call-voice-moves");
+const CALL_VOICE_VIEW = contractChange("call-voice-view");
+const CALL_VOICE_HELD_PRESSES = contractChange("call-voice-held-presses");
+
+export function callCapabilities(changes: readonly string[] | null | undefined) {
+  return {
+    moves: listsChange(changes, CALL_VOICE_MOVES),
+    viewSwitch: listsChange(changes, CALL_VOICE_VIEW),
+    held: listsChange(changes, CALL_VOICE_HELD_PRESSES),
+  };
+}
 
 /** What a call asks of the first mate. */
 export type CallFirstMate = {
@@ -172,6 +207,15 @@ function canArm(call: Call): boolean {
   return call.listener.held === true && call.opened?.namesTurns === true;
 }
 
+type Refusal = Extract<VoiceCardActResult, { refused: string }>;
+
+/** What the voice hears for an act that did not happen: one it mends by pressing again, or one it tells the captain. */
+function refusedWords(refusal: Refusal): string {
+  return refusal.pressAgain
+    ? cardPressAgainResult(refusal.refused)
+    : cardActRefusedResult(refusal.refused);
+}
+
 export class Calls {
   private call: Call | undefined;
 
@@ -209,7 +253,7 @@ export class Calls {
       );
     } catch (error) {
       const reason = error instanceof NoVoice ? endOf(error.why) : "failed";
-      this.finish(call, reason);
+      this.finish(call, reason, { error: failureOf(error) });
       return { started: false, reason };
     }
     if (call.ended) {
@@ -230,6 +274,11 @@ export class Calls {
     const piece = Buffer.from(pcm, "base64");
     call.trace.piece(piece);
     call.opened.session.sendAudio(piece);
+  }
+
+  /** Where the phone that started the call plays the voice now (`call-output`); only the trace keeps it. */
+  output(callId: string, output: CallOutput): void {
+    this.current(callId)?.trace.output(output);
   }
 
   /** The card in front changed, or none is. */
@@ -260,7 +309,11 @@ export class Calls {
     }
     this.show(call, moved.cardId ?? undefined);
     const title = call.cardId ? this.options.card(call.cardId)?.title : undefined;
-    call.opened?.session.sendResult(moveId, movedResult(pending.move, title, moved.from), true);
+    call.opened?.session.sendResult(
+      moveId,
+      movedResult(pending.move, title, moved.from, moved.view, moved.column),
+      true,
+    );
   }
 
   /**
@@ -288,7 +341,8 @@ export class Calls {
     return call && !call.ended && call.id === callId ? call : undefined;
   }
 
-  private finish(call: Call, reason: CallEnd): void {
+  /** Ends the call; `detail` is what its session's end said, which only the trace keeps. */
+  private finish(call: Call, reason: CallEnd, detail?: VoiceClosedDetail): void {
     if (call.ended) return;
     call.ended = true;
     delete call.arm;
@@ -298,7 +352,7 @@ export class Calls {
     for (const { timer } of call.moves.values()) clearTimeout(timer);
     call.moves.clear();
     call.opened?.session.close();
-    void call.trace.end(reason);
+    void call.trace.end(reason, detail);
     call.listener.hear({
       kind: "state",
       callId: call.id,
@@ -383,7 +437,8 @@ export class Calls {
           usage,
         });
       },
-      closed: (how) => this.finish(call, how === "failed" ? "failed" : "provider-closed"),
+      closed: (how, detail) =>
+        this.finish(call, how === "failed" ? "failed" : "provider-closed", detail),
       taken: (item) => {
         if (!item || call.taken.has(item)) return;
         call.taken.set(item, ++call.tick);
@@ -460,11 +515,20 @@ export class Calls {
       this.answer(call, press.id, press.move, press);
       return;
     }
+    if (press.move === "cards.view" && (!call.listener.viewSwitch || call.listener.phone)) {
+      session?.sendResult(press.id, moveRefusedResult(VOICE_MOVE_REFUSALS.noViewSwitch), true);
+      return;
+    }
     if (!call.listener.moves || !isVoiceMove(press.move)) {
       session?.sendResult(press.id, NOT_A_MOVE_RESULT, true);
       return;
     }
     const move = press.move;
+    const value = move === "cards.view" ? voiceViewSchema.safeParse(press.value).data : undefined;
+    if (move === "cards.view" && !value) {
+      session?.sendResult(press.id, moveRefusedResult(VOICE_MOVE_REFUSALS.sayWhichView), true);
+      return;
+    }
     call.moves.set(press.id, {
       move,
       timer: setTimeout(() => {
@@ -477,6 +541,7 @@ export class Calls {
       callId: call.id,
       moveId: press.id,
       move,
+      ...(value ? { value } : {}),
       ...(move === "cards.go-to" && press.card ? { card: press.card.slice(0, 200) } : {}),
     });
   }
@@ -530,7 +595,7 @@ export class Calls {
       call.listener.hear({ kind: "browser", callId: call.id, browser: result.effect.browser });
     const words =
       "refused" in result
-        ? cardActRefusedResult(result.refused)
+        ? refusedWords(result)
         : "changed" in result
           ? cardChangedResult(result.changed)
           : "pressed" in result
@@ -600,7 +665,7 @@ export class Calls {
     if (refusal || !acts || !arm) {
       call.opened?.session.sendResult(
         id,
-        cardActRefusedResult(refusal ?? CARD_ACT_REFUSALS.notArmed),
+        refusedWords(refusal ?? { refused: CARD_ACT_REFUSALS.notArmed }),
         true,
       );
       return;
@@ -629,23 +694,20 @@ export class Calls {
     call: Call,
     args: VoicePressArgs,
     arm: Arm | undefined,
-  ): string | undefined {
+  ): Refusal | undefined {
     const acts = this.options.cardActs;
-    if (!acts) return CARD_ACT_REFUSALS.noAnswering;
-    if (!arm) return CARD_ACT_REFUSALS.notArmed;
+    if (!acts) return { refused: CARD_ACT_REFUSALS.noAnswering };
+    if (!arm) return { refused: CARD_ACT_REFUSALS.notArmed };
     const card = acts.card(arm.cardId);
-    if (
-      call.cardId !== arm.cardId ||
-      (args.version ?? "") !== arm.version ||
-      !card ||
-      cardVersionOf(card) !== arm.version
-    )
-      return CARD_ACT_REFUSALS.changed;
+    if (call.cardId !== arm.cardId || !card || cardVersionOf(card) !== arm.version)
+      return { refused: CARD_ACT_REFUSALS.changed };
+    if (!args.version?.trim()) return unversionedPress(card);
+    if (args.version !== arm.version) return { refused: CARD_ACT_REFUSALS.changed };
     const asked = (args.button ?? "").trim();
     if (asked !== arm.button && asked.toLowerCase() !== arm.label.toLowerCase())
-      return CARD_ACT_REFUSALS.otherButton;
-    if (arm.readBack === undefined) return CARD_ACT_REFUSALS.noReadBack;
-    if (arm.heard === undefined) return CARD_ACT_REFUSALS.notHeard;
+      return { refused: CARD_ACT_REFUSALS.otherButton };
+    if (arm.readBack === undefined) return { refused: CARD_ACT_REFUSALS.noReadBack };
+    if (arm.heard === undefined) return { refused: CARD_ACT_REFUSALS.notHeard };
     return undefined;
   }
 

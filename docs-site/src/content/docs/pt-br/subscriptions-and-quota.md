@@ -1,13 +1,13 @@
 ---
 source:
   start:
-    "d12644a3b9a4eb38"
+    "5ffdeffef38e862c"
   "#add-a-subscription":
     "94df10e72b4de4bf"
   "#name-your-accounts":
-    "3efac4dd913976b8"
+    "891f52ee74c926b6"
   "#more-than-one-claude-subscription":
-    "038426480d37ea99"
+    "128b403c969dd821"
   "#your-google-ai-plan-through-antigravity":
     "a07c13bd659ada50"
   "#read-your-plans-allowance":
@@ -19,9 +19,11 @@ source:
   "#choose-which-account-does-what":
     "1a1ef5874691e74d"
   "#new-models":
-    "90a694ffbd954c35"
+    "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#decision-models":
+    "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -56,6 +58,8 @@ description: Como adicionar suas assinaturas de IA, ver quanto ainda resta da fr
 
 Seu imediato e sua tripulação trabalham com as assinaturas de IA que você já tem.
 Você as gerencia nos Ajustes, em **Inteligência**, na lista **Assinaturas de IA**.
+Com um computador que executa trabalho para você, a lista mostra um computador por vez: escolha o nome de um computador no topo da lista para ver as contas dele.
+Um ponto depois do nome de um computador quer dizer que uma conta lá precisa que você faça login, ou que esse computador está fora de alcance.
 
 ## Adicionar uma assinatura {#add-a-subscription}
 
@@ -91,12 +95,15 @@ Quando você move seu imediato para outro provedor a partir de um cartão de pau
 Se nenhuma conta que o projeto pode usar tiver cota, o trabalho espera a redefinição.
 Quando seu imediato oferece num cartão mover o trabalho do Claude em espera para outra conta, o cartão conta as tarefas paradas até a redefinição separadas das ociosas, que mudam com o mesmo clique.
 
+Ao desconectar uma conta do Claude, cada tarefa iniciada mantém a conversa se o projeto puder usar outra conta do Claude com cota disponível nesse computador.
+Se a desconexão interromper um turno, o Infinitary tentará de novo automaticamente na outra conta.
+
 ## Mais de uma assinatura do Claude {#more-than-one-claude-subscription}
 
 No computador onde seu imediato mora, adicione uma conta do Claude para cada assinatura do Claude que você tem: cada uma faz login em uma pasta própria, como explicado acima, e assim sua tripulação pode usá-las lado a lado.
 
 Um computador que roda trabalho para você guarda as contas do Claude dele do mesmo jeito.
-Abaixo desse computador em **Ajustes → Inteligência**, aperte **Claude** em **Adicionar conta**, abra o link, faça login no Claude no seu navegador e cole na caixa o código que o Claude mostra: ele vai para esse computador uma vez só.
+Na aba desse computador em **Ajustes → Inteligência**, aperte **Claude** em **Adicionar conta**, abra o link, faça login no Claude no seu navegador e cole na caixa o código que o Claude mostra: ele vai para esse computador uma vez só.
 Cada conta guarda o login dela em uma pasta própria ali, e assim o login do Claude que um terminal ali usa continua como está.
 Para adicionar outra assinatura do Claude ali, aperte **Adicionar outra conta do Claude** e faça login do mesmo jeito.
 O trabalho que roda nesse computador usa as contas do Claude dele: primeiro a conta marcada com **Preferir para o trabalho da tripulação**, depois a que tiver mais franquia para gastar.
@@ -229,8 +236,11 @@ Uma verificação não envia nenhum prompt, então não gasta nada da sua franqu
 Conexões do Amazon Bedrock e de API personalizada não são verificadas assim.
 Para verificar uma conta na hora, abra o menu **⋯** dela e escolha **Verificar novos modelos**.
 Isso não usa a franquia, e a linha mostra **Verificado agora mesmo** ou por que a verificação não pôde ser feita.
+A verificação acontece mesmo enquanto seu imediato ou sua tripulação trabalham nessa conta; ela só espera enquanto o login da conta está sendo atualizado, e depois verifica de novo sozinha.
 Em uma conta do Codex ou do Grok, a linha também dá a data da lista de modelos que o Infinitary pode usar.
 Em uma conta do Codex, ela diz a versão do Codex com que o Infinitary perguntou, qualquer modelo que sua conta oferece e que o Infinitary ainda não pode usar, e qualquer um que nunca funciona com uma conta do ChatGPT, como o GPT-5.5.
+Em uma conta do Claude, ela diz a versão do Claude Code que respondeu.
+Em qualquer conta, ela nomeia cada modelo novo no quadro de modelos e onde ele está, ou diz que não há modelos novos.
 
 ## Velocidade da tripulação {#crew-speed}
 
@@ -244,6 +254,14 @@ O trabalho da tripulação e os resumos das conversas dela usam essa escolha; se
 
 Cada resposta do Grok informa a velocidade com que foi atendida, e o painel do modelo mostra qual velocidade o Grok atendeu por último no último dia.
 Quando a velocidade escolhida não está disponível, a tarefa usa **Standard** no mesmo modelo e conta e explica o motivo na Atividade dela.
+
+## Modelos de decisão {#decision-models}
+
+Em Ajustes → **Inteligência** → **Modelos** → **Decisões** você escolhe o modelo que responde às perguntas de decisão do Infinitary, como que tipo de trabalho uma tarefa é.
+Ali cada opção aparece à vista: **Automático**, seu modelo posicionado mais barato; **Um modelo específico** dos seus modelos posicionados; **Jev** da TypeSafe e **Gemini Decision 1** do Google, cada um com sua própria chave; e os modelos de decisão do **OpenRouter** e do **OpenCode Go**, com quantos cada um oferece.
+Uma opção que você ainda não pode usar diz do que precisa, como uma chave ou um login, e o botão dela começa esse passo.
+Quando a opção que você salvou ainda não pode responder, a linha no topo do grupo diz isso e qual modelo responde até lá.
+Veja [O que sai do seu computador](/pt-br/what-leaves-your-computer/#decision-models-you-turn-on) para o que é enviado a um modelo que você ativa.
 
 ## Quando uma franquia acaba {#when-an-allowance-runs-out}
 

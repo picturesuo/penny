@@ -14,7 +14,7 @@ Penny leaves out the Infinitary workflows it has no use for:
 - `size-warning.yml` only starts Infinitary's file-split tasks; `pnpm check` still refuses a file over 2,000 lines.
 - `docs-site.yml` and `docs-site-publish.yml` check and publish Infinitary's docs site.
 - `release-announce.yml`, `republish-casks.yml` and `app-store-watch.yml` serve Infinitary's Discord, X, Homebrew tap and App Store listing.
-- `contributors.yml`, `contributor-stop.yml`, `careful-review-check.yml`, `check-file-flag.yml`, `failed-checks.yml`, `triage-mark.yml` and `waiting-on-author.yml` run Infinitary's intake of outside pull requests.
+- `contributors.yml`, `contributor-stop.yml`, `careful-review-check.yml`, `check-file-flag.yml`, `failed-checks.yml`, `intake-shadow.yml`, `triage-mark.yml` and `waiting-on-author.yml` run Infinitary's intake of outside pull requests.
 
 Infinitary's scripts, comments and pages in `docs/` still name them, so the weekly pull meets fewer conflicts; read those parts as Infinitary's.
 
@@ -40,7 +40,26 @@ git merge upstream/main
 ```
 
 Resolve each conflict in favor of Penny's rename where Infinitary changed the same line, then open a pull request for the merge.
-A workflow Penny leaves out stays deleted when Infinitary changes it.
+
+**Merge that pull request as a merge commit, never a squash or a rebase**: either one drops the shared history, and the next pull meets every old conflict again.
+Turn squash and rebase merging off in the repository's settings just before it merges and back on right after, since every other Penny pull request is squashed.
+When Penny's `main` moves while the pull request is open, merge `main` into the branch instead of rebasing it.
+
+Settle the conflicts in this order:
+
+1. **Workflows.** A workflow Penny leaves out stays deleted when Infinitary changes it.
+   Delete a new Infinitary workflow that only serves its outside intake, releases or docs site, delete the test that only reads it, and add it to the list above.
+2. **Words.** Penny's own words live in each language's `penny.json` under `src/shared/i18n/messages/`, so keep them out of Infinitary's catalogs.
+   Its only other words are two rows in each `settings.json`, the app's name in each `shell.json`, and the idea tree rows of the glossaries.
+   A language new to Infinitary needs all four, and an entry in `PLURAL_FORMS` in `scripts/generate-messages.ts`.
+3. **Generated files.** Never settle one by hand: take Infinitary's side of each file `.gitattributes` marks generated, then run the generators in `BATCH_GENERATORS` (`scripts/batch-regenerate.ts`) in their order.
+4. **Test timings.** Take Infinitary's `tests/helpers/reachTimings.json` and `shardTimings.json`, then drop the rows of tests Penny does not have.
+5. **The first mate's prompt.** Each pull brings new served text, so run `node scripts/prompt-budget.ts`.
+   Over the budget, trim it in a commit of its own (`docs/orchestrator-contract.md`, "How a trim works"); the budget stays as it is.
+6. **Tests that list every panel or runbook.** A new Infinitary test may not know the idea tree: add its row to the test, or its lines to `scripts/languageSites.json`, as `tests/browser/app-panel-titles.test.tsx` does.
+
+The size headroom leaves out the lines Infinitary itself added to a large file, so never split one of its files to get a pull through.
+
 The idea tree adds one line or entry to each list Infinitary keeps of its own panels, runbooks, first mate tools and journeys, so a conflict there keeps both sides: `src/shared/plugins/frameLib.ts`, `src/shared/surfaces.ts`, `src/shared/runbookWords.ts`, `src/shared/appPanelWords.ts`, `scripts/generate-messages.ts`, `scripts/affected-journeys.ts` (`FALLBACKS`), `src/core/runbooks/runbooks.ts` (`BUILTIN_RUNBOOK_ORDER`), `src/core/session/tools.ts` (`FIRSTMATE_TOOLS`), `src/core/orchestrator/firstmateTools.ts`, `src/core/orchestrator/noticeWakes.ts`, `src/core/orchestrator/firstmateLane.ts`, `src/core/axi/seatRegistry.ts`, `scripts/dispatch-corpus/dispatchTurns.ts` and `src/renderer/src/plugins/frames/frameStylesheet.ts`.
 The rename lives in a few places, so a conflict usually lands in one of them: `src/shared/pennyIdentity.json`, `src/shared/codeNames.ts` and `src/shared/userDataFolders.ts` (name, bundle id, data folders), `electron-builder.yml`, `package.json`, `packaging/release-source.json` and `packaging/release-identity.json` (update source), `src/core/telemetry.ts` (no diagnostics), and the Keychain names in `src/main/host/nativeSecrets.ts`.
 `pnpm test:repeats` asks for its last measured peak plus 50% (`docs/testing.md`), so a conflict in `scripts/heavy-run-place.ts` or `scripts/unit-repeats.ts` keeps `lastPeakNeeds`, `keepLastPeak` and the `peakFile` they pass along.

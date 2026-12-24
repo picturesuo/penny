@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "trim-first-mate-text-after-pull",
+      "reason": "Moves words the first mate needs on some turns into its guides and drops repeats, bringing the served prompt back under its budget after the pull from Infinitary; nothing a person sees changes."
+    }
+  ]
+}

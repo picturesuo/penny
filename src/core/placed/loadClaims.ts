@@ -60,6 +60,8 @@ export type LoadLarge = { cpu?: number; memoryBytes?: number };
  * `permitted` says whether the task still has its command once the wait ends.
  */
 export type ClaimHold = { signal?: AbortSignal; permitted?: () => boolean };
+/** A held claim told the line changed, with the snapshot every claim told in that round reads. */
+export type LoadListener = (read: () => LoadSnapshot) => void;
 
 /**
  * What a claim reads and changes of the line. State arrives by reference or
@@ -83,15 +85,18 @@ export type LoadClaimHost = {
   rowsFor: (pid: number) => Promise<ProcessReading[] | null>;
   most: () => number | undefined;
   empty: () => LoadDemand | undefined;
+  /** Whether this computer's System resource scheduler is on (`LoadLine` option `scheduler`). */
+  scheduled: () => boolean;
   jobs: () => LoadJobs | undefined;
   keptPlace: (
     taskId: string,
     demand: LoadDemand,
   ) => { joined?: number; since?: number } | undefined;
   priorityOf: (taskId: string) => number;
-  ranksBefore: (a: Held, b: Held) => boolean;
+  /** How many waiting runs in line start ahead of `run`. */
+  aheadOf: (run: Held) => number;
   leaveForMoves: () => void;
-  listeners: Set<() => void>;
+  listeners: Set<LoadListener>;
   left: Map<string, string>;
   used: Map<string, number>;
   granted: Set<string>;
@@ -148,9 +153,9 @@ export class LoadClaims {
    */
   private changeOf(id: string, seen: string, signal?: AbortSignal): Promise<void> {
     return new Promise((resolve) => {
-      const look = (): string => {
+      const look = (read: () => LoadSnapshot): string => {
         try {
-          const run = this.host.snapshot().runs.find((run) => run.id === id);
+          const run = read().runs.find((run) => run.id === id);
           return run ? shown(run) : "gone";
         } catch {
           return "closed";
@@ -162,15 +167,15 @@ export class LoadClaims {
         signal?.removeEventListener("abort", done);
         resolve();
       };
-      const listener = (): void => {
-        if (look() !== seen) done();
+      const listener: LoadListener = (read) => {
+        if (look(read) !== seen) done();
       };
       const timer = setTimeout(done, this.host.options.claimHoldMs ?? CLAIM_HOLD_MS);
       timer.unref?.();
       this.host.listeners.add(listener);
       signal?.addEventListener("abort", done);
       if (signal?.aborted) done();
-      else listener();
+      else listener(() => this.host.snapshot());
     });
   }
 
@@ -242,7 +247,8 @@ export class LoadClaims {
     }
     // Again with the group's birth stamp: the move may have been asked during the read.
     if (this.leavesForMove(taskId, row.pid, row.started)) throw this.moveRefusal();
-    const most = this.host.most();
+    // With the scheduler off the line compares nothing, so no declaration is too big for it.
+    const most = this.host.scheduled() ? this.host.most() : undefined;
     if (most !== undefined && demand.memoryBytes > most && !this.host.options.overridden?.(taskId))
       throw new Error(
         `This run declares ${Math.ceil(demand.memoryBytes / MIB)} MiB of memory, more than this computer can ever give one run. Declare at most ${Math.floor(most / MIB)} MiB, ${most === this.host.options.crewCeiling?.() ? "the memory ceiling every task's programs share here" : "its installed memory less the margin"}; nothing started.`,
@@ -326,14 +332,7 @@ export class LoadClaims {
         hold: held.id,
         demand,
         ...(priority === NORMAL_PRIORITY ? {} : { priority }),
-        ahead: this.host
-          .held()
-          .filter(
-            (other) =>
-              other.state === "waiting" &&
-              !this.host.uncollected.has(other.id) &&
-              this.host.ranksBefore(other, held),
-          ).length,
+        ahead: this.host.aheadOf(held),
         // i18n-exempt: a journal line for reading later, never shown in the window
         ...(place ? { why: "it took back the place its earlier wait kept" } : {}),
       });
@@ -376,7 +375,7 @@ export class LoadClaims {
 
   /** A waiting run's answer, with the empty computer's room when its ask is over half of it. */
   private told(answer: LoadClaimAnswer): LoadClaimAnswer {
-    const empty = this.host.empty();
+    const empty = this.host.scheduled() ? this.host.empty() : undefined;
     if (!answer.id || answer.state !== "waiting" || !empty) return answer;
     const large: LoadLarge = {
       ...(answer.demand.cpu > empty.cpu / 2 ? { cpu: round(empty.cpu) } : {}),

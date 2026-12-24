@@ -1,4 +1,8 @@
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { type Card, cardSchema } from "@shared/cards";
+import { callChannels } from "@shared/channels/call";
 import type { FmEvent } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import { KEYBOARD_COMMANDS } from "@shared/keyboardCommands";
@@ -16,13 +20,15 @@ import {
   cardPressedResult,
   coversEarlier,
   MOVE_UNANSWERED_RESULT,
+  moveRefusedResult,
   NOT_A_MOVE_RESULT,
   WORK_FAILED_RESULT,
 } from "../prompts/liveVoiceCall";
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
-import { type CallFirstMate, Calls, LIVE_VOICE_CALL_PURPOSE } from "./calls";
+import { type CallFirstMate, Calls, callCapabilities, LIVE_VOICE_CALL_PURPOSE } from "./calls";
+import { callTraces } from "./callTrace";
 import type { LiveVoiceKeys } from "./liveVoiceKeys";
 import {
   LIVE_VOICE_CHECK_PURPOSE,
@@ -543,6 +549,50 @@ describe("a call", () => {
     expect(heard.at(-1)).toMatchObject({ ended: "provider-closed" });
   });
 
+  // INF-16277's plan, part iphone-call-speaker: "the home's call-start trace records which output each phone app played
+  // the voice on", by its kind alone, never a device name.
+  it("keeps where the phone plays the voice in the call's trace, for this call alone", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "call-output-"));
+    try {
+      const traced = new Calls({
+        voices: models,
+        firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+        card: () => undefined,
+        onEvent: () => () => {},
+        recordUsage: () => {},
+        traces: callTraces(dir),
+      });
+      pickGrok();
+      const started = await traced.start({}, { ...listener, phone: true });
+      if (!started.started) throw new Error(`call did not start: ${started.reason}`);
+      traced.output(started.callId, "earpiece");
+      traced.output("another-call", "wired");
+      traced.output(started.callId, "loudspeaker");
+      traced.end(started.callId);
+      traced.output(started.callId, "bluetooth");
+      // The end line is written last, so once it is in the file every earlier line is too.
+      let lines: { event: string; kind?: string }[] = [];
+      for (let tries = 0; tries < 400 && lines.at(-1)?.event !== "end"; tries += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        const [name] = await readdir(dir);
+        const text = name ? await readFile(join(dir, name), "utf8") : "";
+        lines = text.trim()
+          ? text
+              .trim()
+              .split("\n")
+              .map((line) => JSON.parse(line))
+          : [];
+      }
+      expect(lines.at(-1)?.event).toBe("end");
+      const outputs = lines.filter((line) => line.event === "output").map((line) => line.kind);
+      expect(outputs).toEqual(["earpiece", "loudspeaker"]);
+      const request = callChannels["inf:call:output"].request;
+      expect(request.safeParse([started.callId, "AirPods Pro"]).success).toBe(false);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
   it("refuses a second call while one is on, and a call with no live voice model picked", async () => {
     expect(await calls.start({}, listener)).toEqual({ started: false, reason: "no-model" });
     const callId = await startCall();
@@ -618,6 +668,47 @@ describe("a call's moves on the card stack", () => {
     calls.end(callId);
   });
 
+  // The approved voice switch requires both desktop capabilities and excludes phones.
+  for (const phone of [false, true]) {
+    for (const moves of [false, true]) {
+      for (const viewSwitch of [false, true]) {
+        it(`routes a view press with phone=${phone}, moves=${moves}, viewSwitch=${viewSwitch}`, async () => {
+          pickGrok();
+          const changes = [
+            ...(moves ? ["call-voice-moves"] : []),
+            ...(viewSwitch ? ["call-voice-view"] : []),
+          ];
+          const started = await calls.start(
+            {},
+            { ...listener, phone, ...callCapabilities(changes) },
+          );
+          if (!started.started) throw new Error(started.reason);
+          const id = standIn.press("cards.view", undefined, { value: "list" });
+          if (!phone && moves && viewSwitch) {
+            const move = await until(() => movesHeard()[0], "the view switch");
+            expect(move).toMatchObject({ move: "cards.view", value: "list", moveId: id });
+            calls.moved(started.callId, id, {
+              ran: true,
+              cardId: null,
+              view: "stack",
+              column: "list",
+            });
+            const result = await until(() => resultOf(id), "the focused column");
+            expect(result).toContain("side by side");
+            expect(result).toContain("list column has the keyboard");
+          } else {
+            const result = await until(() => resultOf(id), "the screen refusal");
+            // A work-only session never offers press or routes it to the move handler.
+            if (moves) expect(result).toBe(moveRefusedResult("This screen has no view switch"));
+            expect(movesHeard()).toEqual([]);
+          }
+          expect(asked).toEqual([]);
+          calls.end(started.callId);
+        });
+      }
+    }
+  }
+
   // Formal verification, bounded check, from the plan's words "Limit direct operations to UI
   // state only": a press runs without a first mate turn only a move that changes what the window
   // shows, or puts the card in front aside or brings cards back as the minus does. Checked over
@@ -669,7 +760,12 @@ describe("a call's moves on the card stack", () => {
     expect(new Set(pushed)).toEqual(new Set(UI_ONLY_MOVES));
     expect(pushed).toHaveLength(UI_ONLY_MOVES.length);
     for (const [id, name] of pressed)
-      if (!UI_ONLY_MOVES.includes(name)) expect(resultOf(id), name).toBe(NOT_A_MOVE_RESULT);
+      if (!UI_ONLY_MOVES.includes(name))
+        expect(resultOf(id), name).toBe(
+          name === "cards.view"
+            ? moveRefusedResult("This screen has no view switch")
+            : NOT_A_MOVE_RESULT,
+        );
     expect(asked).toEqual([]);
     calls.end(callId);
   });
@@ -905,6 +1001,37 @@ describe("a call's voice answering the card in front", () => {
       { actionId: "hold", through: "voice", input: "voice", offerId: "offer-release-1" },
     ]);
     expect(asked).toEqual([]);
+    calls.end(callId);
+  });
+
+  // From the call replay: Gemini 2.5 native audio sent card.press with no
+  // version, or an empty one, on every press, naming the button by its words,
+  // and was told the card had changed, which left it nothing to press again with.
+  it("tells a voice whose press names no version the note's version and button ids, presses nothing, and presses once it names them", async () => {
+    const callId = await startMovingCall(RELEASE.id);
+    const unversioned = [
+      standIn.press("card.press", undefined, { button: "Ship" }),
+      standIn.press("card.press", undefined, { button: "ship", version: "" }),
+    ];
+    for (const press of unversioned) {
+      const told = await until(() => resultOf(press), "the press's result");
+      expect(told).toContain("named no card version");
+      expect(told).toContain("version offer-release-1/life-release-1");
+      expect(told).toContain('ship "Ship it"');
+      expect(told).toContain('hold "Hold the release"');
+      expect(told).not.toContain("changed");
+    }
+    expect(pressed).toEqual([]);
+
+    const again = standIn.press("card.press", undefined, {
+      button: "ship",
+      version: "offer-release-1/life-release-1",
+    });
+    await until(() => resultOf(again), "the press's result");
+    expect(resultOf(again)).toBe(cardPressedResult("Ship it"));
+    expect(pressed).toEqual([
+      { actionId: "ship", through: "voice", input: "voice", offerId: "offer-release-1" },
+    ]);
     calls.end(callId);
   });
 

@@ -62,5 +62,7 @@
   },
   "pennyPanelWhyMissing": "powód: brak",
   "pennyPanelYouPicked": "twój wybór",
-  "pennyPanelYouSaid": "twoje słowa"
+  "pennyPanelYouSaid": "twoje słowa",
+  "pennyTreeOpen": "Otwórz drzewo pomysłów",
+  "pennyTreeOpenWords": "pomysły, selekcja, przegląd, wybory, konspekt, sejf, penny"
 }

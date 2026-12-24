@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { formatTime } from "./i18n/format.ts";
+import { formatTime, servedDateTime } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
 
 /**
@@ -906,11 +906,18 @@ export type BatchDeclaration = z.infer<typeof batchDeclarationSchema>;
  */
 export type BatchStatus = {
   kind: "waiting" | "in-batch" | "paused" | "passed" | "failed";
+  /** Served to the crew, so in English with the next batch's time in the served locale. */
   words: string;
   /** The batch's pull request. */
   link?: string;
   /** Left out of its batch, rather than failed by its batch's checks; its words say why. */
   leftOut?: true;
+  /**
+   * When the next batch starts, epoch ms, while the change waits in line under
+   * the project's batch gap: a person's card words this time in their own form
+   * (`waitingUntilWords`).
+   */
+  startsAt?: number;
 };
 
 /**
@@ -944,6 +951,7 @@ export type BatchCheckFact = {
   words?: string;
   link?: string;
   leftOut?: true;
+  startsAt?: number;
   /**
    * Every time the task's change was sent back from its batch, at any
    * version, oldest first: a version not in line yet carries them too.
@@ -990,6 +998,20 @@ export const BATCH_STATUS_WORDS = {
   waitsFor: (task: string) =>
     `In a batch whose checks passed; it waits for ${task}, whose crewmate has not yet answered the captain's newer words`,
 } as const;
+
+const TIME_OF_DAY: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digit" };
+
+/**
+ * A change's batch check while it waits in line until the next batch starts
+ * at `startsAt`. The crew reads the time in the served locale whatever the
+ * captain's language (docs/i18n.md, "What stays English"); a person's card
+ * reads it in their own form, as the computer or their language writes it.
+ */
+export function waitingUntilWords(startsAt: number, reader: "served" | "shown"): string {
+  return BATCH_STATUS_WORDS.waitingUntil(
+    reader === "served" ? servedDateTime(startsAt, TIME_OF_DAY) : formatTime(startsAt, TIME_OF_DAY),
+  );
+}
 
 /**
  * Whether a project's allowed merges can keep one commit per change. A
@@ -1135,6 +1157,13 @@ export const batchChecksReadingSchema = z.object({
   failed: z.number().int().nonnegative(),
   /** Checks that are queued or running. */
   running: z.number().int().nonnegative(),
+  /**
+   * Of `running`, the checks its CI has not started, waiting in its own
+   * queue (`@shared/checkSnapshot`'s `queued`), and since when the first of
+   * them waited. Absent with none, and from an older home.
+   */
+  queued: z.number().int().nonnegative().optional(),
+  queuedSince: z.number().optional(),
   /** The failed checks' names, as the host reads them. */
   failedNames: z.array(z.string()),
 });
@@ -1364,8 +1393,9 @@ export type BatchHoldFacts = {
   /** The checks its repair's rerun declaration names at its version (`OpenBatch.passed`), or null. */
   passed: readonly string[] | null;
   /**
-   * A check still runs at its version or its declared fix's early run's
-   * commit, the one the app reads (`checksReading`), or the app has not read
+   * A check still runs at the commit the app reads (`checksReading`): its
+   * version, its declared fix's early run's commit, or, while it waits for
+   * its fix, whatever its pull request carries; or the app has not read
    * them yet, as after a restart, when it cannot say none runs.
    */
   checksRun: boolean;

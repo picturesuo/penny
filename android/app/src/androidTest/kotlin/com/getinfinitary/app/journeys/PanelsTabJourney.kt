@@ -101,10 +101,10 @@ class PanelsTabJourney : TalkJourney() {
         requireThat(abs(mark.visibleBounds.centerY() - titleRow.visibleBounds.centerY()) <= 2,
             "The dot sits on the title's line: ${mark.visibleBounds} beside ${titleRow.visibleBounds}")
         picture("panels-stopped")
-        mark.click()
+        mark.tapWhenStill()
         val retry = requireVisible(By.res("panel-status-phone-tally/retry"), "the details' Retry", 20_000)
         picture("panels-stopped-details")
-        retry.click()
+        retry.tapWhenStill()
         requireThat(waitForGone(By.res("panel-status-phone-tally"), 30_000), "Retry took the dot away")
         var retried = JSONObject()
         requireSoon("Retry lifted the stop on the computer: $retried") { retried = home("panel-state", method = "GET"); retried.isNull("stopped") }
@@ -371,23 +371,19 @@ class PanelsTabJourney : TalkJourney() {
     private fun pressPage(words: String) = pressPage(Regex("^" + Regex.escape(words) + "$"))
 
     private fun pressPage(words: Regex) {
-        var place: Rect? = null
-        requireSoon("Nothing on the page says $words", 30_000) {
-            place = pageParts().firstOrNull { words.matches(it.words) && it.place.height() > 0 }?.place
-            place != null
-        }
-        repeat(6) {
-            val at = place!!
-            if (at.top >= 0 && at.bottom <= device.displayHeight - BOTTOM_ROOM) {
-                device.click(at.centerX(), at.centerY())
-                device.waitForIdle()
+        for (attempt in 0..6) {
+            // Resume can first appear in Pause's old place, before the paused sentence pushes it down.
+            // Compare the named row itself half a second apart, even when the surrounding page is already still.
+            val at = stableTarget(interval = 500, timeout = 30_000) {
+                pageParts().firstOrNull { words.matches(it.words) && it.place.height() > 0 }?.place
+            }
+            if (attempt == 6 || (at.top >= 0 && at.bottom <= device.displayHeight - BOTTOM_ROOM)) {
+                device.tapWhenStill(at.centerX(), at.centerY())
+                CardNodes.awaitSettled()
                 return
             }
             runCatching { device.findObject(By.res("panels-list").scrollable(true))?.scroll(Direction.DOWN, 0.4f) }
-            place = pageParts().firstOrNull { words.matches(it.words) && it.place.height() > 0 }?.place ?: at
         }
-        device.click(place!!.centerX(), place!!.centerY())
-        device.waitForIdle()
     }
 
     companion object {

@@ -17,6 +17,7 @@ import { type KeptPullReview, reviewHolds, reviewWho } from "@shared/pullReview"
 import { opensPullRequest, ownsBatches, type RepoDelivery } from "@shared/repos";
 import { mergeQuestionDecides } from "@shared/taskPolicies";
 import { type AppToolWordsMode, appTool, seatTool } from "../axi/appToolWords";
+import { standing } from "../batches/line";
 import { type ForgeRepo, forgeLocationOf } from "../forge";
 import { approvalCovers, currentChange } from "../storage/changeProjection";
 import type {
@@ -1194,6 +1195,17 @@ export function declareMergeRepair(
       // i18n-exempt: a declaration refusal served to the crewmate
       text: `Repair declaration refused: the rebuild on ${step.newBase} is no longer needed. The approval still covers ${tip}, not the late push. Keep the approved version published; if the branch has moved, report it rather than replacing the approval.`,
     };
+  // A batch whose checks run carries the approved version: moving the approval now would take
+  // the change out of it and combine the rest again, so a passing run could not land (INF-16913:
+  // a rebuild declared a minute before its batch passed cost that run). changed-work, above,
+  // stays the way to stop a version that must not land.
+  const carried = batch ? standing(batch, taskId, tip) : undefined;
+  if (carried?.state === "waiting" && carried.place === "batch")
+    return {
+      read: false,
+      // i18n-exempt: a declaration refusal served to the crewmate
+      text: REPAIR_WHILE_BATCH_RUNS(tip, step.toHead),
+    };
   if (!facts.known) {
     return {
       read: false,
@@ -1253,6 +1265,10 @@ export function declareMergeRepair(
     text: `Repair accepted: ${approvalOwner(authorization.issuer)} kept merge approval now covers ${step.toHead}. Drive its checks green and end your turn; the host merges by itself, with no new merge card.`,
   };
 }
+
+/** Why a repair of a version the open batch carries while its checks run is refused. */
+export const REPAIR_WHILE_BATCH_RUNS = (carried: string, toHead: string): string =>
+  `Repair declaration refused: the open batch carries ${carried}, the version the approval covers, and its checks are running, so the approval stays on ${carried} until the batch lands or sends the change back. Keep ${toHead} pushed and end your turn. If the batch lands, ${carried} merged and this repair is not needed; if it sends ${carried} back, you are woken and declare this repair then. If ${carried} must not land, declare changed-work instead: that ends the approval and takes the change out of the batch.`;
 
 /** What the crewmate hears once its unknown repair is recorded (FI3-663). */
 function unknownRecorded(toHead: string, issuer: MergeAuthorization["issuer"]): string {
@@ -1657,68 +1673,35 @@ export function keptStopSentNote(head: string, issuer: MergeAuthorization["issue
   return `${KEPT_APPROVAL_WORDS[issuer]} The host sent this stop at ${head} to the task's own crewmate as a repair: when the builder's conversation has ended while the approval waited, the repair opens in a fresh conversation on the same task. Nothing is needed from you: steer nothing about it unless the crewmate asks.`;
 }
 
-/** Waits the tick reads again on its own, and how soon. */
-const TIMED_WAITS: Partial<Record<MergeWait, number>> = {
-  // An independent assessment that stopped without answering, or ran past
-  // its bound, wakes nothing either (FI3-663).
-  evidence: 10 * 60_000,
-  refused: 10 * 60_000,
-  // Nothing tells the kept merge that a wait was removed or a part closed, so it reads the close rules again.
-  "open-work": 10 * 60_000,
-  protected: 5 * 60_000,
-  review: 5 * 60_000,
-  computing: 60_000,
-  transient: 60_000,
-  outcome: 60_000,
-  "sign-in": 10 * 60_000,
-  draft: 10 * 60_000,
-  // A change in line is read again here: its place moves with the batch, not with a check of its own.
-  queue: 10 * 60_000,
-  // The host's own merge queue tells the app nothing: its place there is read again.
-  "host-queue": 60_000,
-  // The check watch stops at its bound, and a resting builder has no turn to
-  // read the checks again (INF-10951), so the kept merge reads them itself.
-  checks: 10 * 60_000,
-};
-
-const MAX_RETRY_MS = 30 * 60_000;
-
-/**
- * A wait only a read ends, since the host announces nothing: how far apart
- * its reads may grow, which is how late the app can learn the host merged
- * or now lets the merge go.
- */
-const READ_ONLY_WAITS: Partial<Record<MergeWait, number>> = {
-  "host-queue": 5 * 60_000,
-  // An approval where the project lives announces nothing to the app either.
-  review: 5 * 60_000,
-  // Nor do the branch's rules letting go, which can be moments after the
-  // checks pass: a longer back-off lands the merge long after the host allows it (#1170).
-  protected: 5 * 60_000,
+/** The check watch and assessment have bounds; the tick must still notice a late answer.
+ * Only polling can detect a released branch rule, review or queue, so cap those at five minutes. */
+const waits: Record<MergeWait, { minutes?: number; cap?: number; wake?: true }> = {
+  conflict: { wake: true },
+  repair: { wake: true },
+  evidence: { minutes: 10 },
+  checks: { minutes: 10 },
+  protected: { minutes: 5, cap: 5, wake: true },
+  review: { minutes: 5, cap: 5, wake: true },
+  computing: { minutes: 1 },
+  draft: { minutes: 10, wake: true },
+  "sign-in": { minutes: 10, wake: true },
+  transient: { minutes: 1 },
+  outcome: { minutes: 1 },
+  refused: { minutes: 10, wake: true },
+  "open-work": { minutes: 10, wake: true },
+  guidance: {},
+  queue: { minutes: 10 },
+  "host-queue": { minutes: 1, cap: 5 },
+  "host-removed": { wake: true },
+  questions: {},
 };
 
 export function retryAfter(wait: MergeWait, retries: number, now: number): number | undefined {
-  const base = TIMED_WAITS[wait];
-  if (base === undefined) return undefined;
-  return now + Math.min(base * 2 ** Math.min(retries, 5), READ_ONLY_WAITS[wait] ?? MAX_RETRY_MS);
+  const { minutes, cap = 30 } = waits[wait];
+  if (minutes === undefined) return undefined;
+  return now + 60_000 * Math.min(minutes * 2 ** Math.min(retries, 5), cap);
 }
 
-/**
- * Waits that need someone to move whom nothing else wakes, so the Firstmate
- * hears of each once per head: not the checks (the check watch wakes the
- * crewmate), not an unknown impact (the host's independent assessment
- * decides it), not a hiccup (the tick handles those).
- */
 export function wakesFirstmate(wait: MergeWait): boolean {
-  return (
-    wait === "conflict" ||
-    wait === "repair" ||
-    wait === "refused" ||
-    wait === "open-work" ||
-    wait === "sign-in" ||
-    wait === "protected" ||
-    wait === "review" ||
-    wait === "draft" ||
-    wait === "host-removed"
-  );
+  return waits[wait].wake === true;
 }

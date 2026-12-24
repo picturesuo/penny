@@ -56,5 +56,7 @@
   },
   "pennyPanelWhyMissing": "이유: 없음",
   "pennyPanelYouPicked": "내가 고른 것",
-  "pennyPanelYouSaid": "내가 한 말"
+  "pennyPanelYouSaid": "내가 한 말",
+  "pennyTreeOpen": "아이디어 트리 열기",
+  "pennyTreeOpenWords": "아이디어, 분류, 선택, 개요, 보관소, penny"
 }

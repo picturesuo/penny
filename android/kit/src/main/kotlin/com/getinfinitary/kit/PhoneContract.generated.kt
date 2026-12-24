@@ -48,6 +48,7 @@ object PhoneContract {
     const val liveVoiceSources = "live-voice-sources"
     const val callVoiceMoves = "call-voice-moves"
     const val callVoiceHeldPresses = "call-voice-held-presses"
+    const val callOutput = "call-output"
     const val callLive = "inf:call:live"
     const val callAudioInRate = 16000
     const val callAudioOutRate = 24000
@@ -65,6 +66,7 @@ object PhoneContract {
     const val crewmateTabFiles = "crewmate-tab-files"
     const val crewmateTranscriptHeld = "crewmate-transcript-held"
     const val crewmateTranscriptTails = "crewmate-transcript-tails"
+    const val cardLabelFacts = "card-label-facts"
     const val pastCardFiles = "past-card-files"
     const val planStepsInBody = "plan-steps-in-body"
     const val androidSystem = "android-system"
@@ -87,6 +89,7 @@ object PhoneContract {
     const val welcomeTitle = "How we work"
     const val cardWordsMark = "data-inf-card-words"
     const val saidList = "[list]"
+    const val saidTally = "[tally]"
     const val placeOn = "placeOn"
 }
 
@@ -106,6 +109,7 @@ enum class FeedChange(val raw: String) {
     `device_connection`("device_connection"),
     `device_left`("device_left"),
     `device_ability`("device_ability"),
+    `device_scheduler`("device_scheduler"),
     `device_reset_removal`("device_reset_removal"),
     `device_signed_in`("device_signed_in"),
     `device_signed_out`("device_signed_out"),
@@ -135,11 +139,12 @@ enum class PhoneCardRequest(val raw: String) {
     `drafts`("inf:cards:drafts"),
     `draft`("inf:cards:draft"),
     `file`("inf:cards:file"),
+    `show`("inf:cards:show"),
     ;
 
     val changes: Boolean
         get() = when (this) {
-            `act`, `close`, `seen`, `seenUpdate`, `reply`, `minimize`, `noteDone`, `draft` -> true
+            `act`, `close`, `seen`, `seenUpdate`, `reply`, `minimize`, `noteDone`, `draft`, `show` -> true
             else -> false
         }
 
@@ -213,6 +218,7 @@ enum class PhoneRequest(val raw: String) {
     `callCard`("inf:call:card"),
     `callEnd`("inf:call:end"),
     `callMoved`("inf:call:moved"),
+    `callOutput`("inf:call:output"),
     `crewGrouping`("inf:settings:crew-grouping:get"),
     `ownThemes`("inf:settings:own-themes:get"),
     `sentPicture`("inf:pictures:sent"),
@@ -235,7 +241,7 @@ enum class PhoneRequest(val raw: String) {
 
     val changes: Boolean
         get() = when (this) {
-            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `otherAccount`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `runbookApply`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `callStart`, `callAudio`, `callCard`, `callEnd`, `callMoved`, `viewAnswer`, `devicesAddedAddressAdd`, `report`, `cardLinkCreate`, `cardLinkUpdate`, `cardLinkEnd`, `cardLinkDecision`, `cardLinkRemove` -> true
+            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `otherAccount`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `runbookApply`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `callStart`, `callAudio`, `callCard`, `callEnd`, `callMoved`, `callOutput`, `viewAnswer`, `devicesAddedAddressAdd`, `report`, `cardLinkCreate`, `cardLinkUpdate`, `cardLinkEnd`, `cardLinkDecision`, `cardLinkRemove` -> true
             else -> false
         }
 
@@ -566,12 +572,7 @@ object PhoneRecordWords {
 object PhonePastEnding {
     /** A past card's ending in words: how it ended, who ended it and the action and label of the choice, as the Mac's pastEndingWords says it; the app's own button saved in English is worded in the phone's language. */
     fun words(ended: String?, endedBy: String?, label: String?, actionId: String?): String {
-        val shown = when {
-            actionId == "note-done" && label == "Got it" -> PhoneMessages.`cardGotIt`()
-            actionId == "note-done" && label == "Done" -> PhoneMessages.`cardAnswerDone`()
-            actionId == "signed-off" && label == "Done" -> PhoneMessages.`cardAnswerDone`()
-            else -> label ?: PhoneMessages.`pastEndingAnOption`()
-        }
+        val shown = label ?: PhoneMessages.`pastEndingAnOption`()
         val how = ended ?: "unknown"
         val by = endedBy ?: "captain"
         return when {

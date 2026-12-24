@@ -193,9 +193,11 @@ export type CrewStatusEntry = {
      * When its waiting heavy run joined its computer's line, on this computer's
      * clock. No place in line: the count moves with every run admitted ahead,
      * and each move would resend the whole crew row (INF-14700); crew_status's
-     * `line` words and the line-wait wake keep the count.
+     * `line` words keep the count.
      */
     line?: { since: number; computer: string };
+    /** The gate's words with the time it runs from in place of how long, where they name one. */
+    gate?: string;
   };
 };
 
@@ -226,6 +228,8 @@ export type CrewDelegate = {
     direction?: string;
     /** With `direction`: the numbered item of it that names this work's kind. */
     directionItem?: string;
+    /** The spawn left its merging to the project on purpose (`leave_merging_to_project`). */
+    leaveMergingToProject?: true;
     repoId?: string;
     /**
      * The facts the Firstmate alone can see (contract v3.3): the task whose
@@ -454,7 +458,7 @@ const SHAPE_FIELD_RULES = {
   runs_on_ask: "As update_task's runs_on.",
   internal_step: INTERNAL_STEP_DESCRIPTION,
   unsafe_data_reader:
-    "True only on a read-only task, given the read-only constraint, whose brief reads words strangers can write, such as its project's issues and pull requests. Its crewmate gets no shell or browser and reads only its own project (or with no repo_id an empty folder of its own), the integrations' reads the captain set to Always allow, and public web pages, each new address waiting for the captain's click once it holds something of theirs; every other call it makes waits for the captain's click. It has no folder for files, so it can never open an email's attachment or any other file an integration saves: a brief that needs one is not a reader's.",
+    "True only on a read-only task, given the read-only constraint, whose brief reads words strangers can write, such as its project's issues and pull requests. What it can reach, read before setting it: the delivery guide.",
   in_folder: "Operate in the project's folder; ships nothing.",
   skipped_plan_because:
     "For a direct build without a chosen basis, which sequences test parts passed. The host shows it unjudged.",
@@ -692,11 +696,17 @@ export function createCrewTools(delegate: CrewDelegate) {
       direction: Type.Optional(
         Type.String({
           description:
-            "The standing direction behind autonomy_ask; while the merge decision use is on, only as update_task's direction says, with direction_item.",
+            "The standing direction served to this work that its rigor_ask, delivery_ask, runs_on_ask or autonomy_ask come from instead of the user's words, as update_task's direction says for each; autonomy_ask with direction_item.",
         }),
       ),
       direction_item: Type.Optional(
         Type.String({ maxLength: 20, description: "As update_task's direction_item." }),
+      ),
+      leave_merging_to_project: Type.Optional(
+        Type.Boolean({
+          description:
+            "True when no heard direction lets this change's kind merge on its own, so its merging stays with its project and the merge offer. While the merge decision use is on and a direction heard from the captain is served to it, a change started now in a project that asks first, with neither this nor autonomy_ask, is refused: such a direction sets merging only as work starts.",
+        }),
       ),
       goal: Type.String({
         description:
@@ -859,6 +869,7 @@ export function createCrewTools(delegate: CrewDelegate) {
         intent,
         ...(params.direction?.trim() ? { direction: params.direction.trim() } : {}),
         ...(params.direction_item?.trim() ? { directionItem: params.direction_item.trim() } : {}),
+        ...(params.leave_merging_to_project ? { leaveMergingToProject: true as const } : {}),
         ...(params.repo_id ? { repoId: params.repo_id } : {}),
         ...(shape ? { shape } : {}),
         ...(startAfter ? { startAfter } : {}),
@@ -902,8 +913,8 @@ export function createCrewTools(delegate: CrewDelegate) {
       "Send guidance, feedback or a follow-up to a crewmate's running or idle task. " +
       "Messages expect a correlated response by default; guidance-only response_mode needs none. Responses wake you at once.",
     parameters: Type.Object({
-      task_id: Type.String({ description: "Task id or key from context or spawn" }),
-      message: Type.String({ description: "What the crewmate should know or do next" }),
+      task_id: Type.String(),
+      message: Type.String(),
       // Its default and guidance-only behavior are in the tool description.
       response_mode: Type.Optional(stringEnum(["expected", "guidance-only"])),
       response_context: Type.Optional(
@@ -1029,7 +1040,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       "a report, its pull request closed or merged, and its work merged or named elsewhere. " +
       "captain_words passes them all. Use crew_status to pick the task id; never guess among several matches.",
     parameters: Type.Object({
-      task_id: Type.String({ description: "Task id" }),
+      task_id: Type.String(),
       mode: stringEnum(["merge-pr", "land", "discard", "done"]),
       why: Type.Optional(stringEnum([...DONE_WHYS])),
       carried_by: Type.Optional(
@@ -1099,8 +1110,7 @@ export function createCrewTools(delegate: CrewDelegate) {
     description:
       "Moves started work to another work computer or this computer at a safe pause; what it waits for and keeps: the task-settings guide. " +
       "Only on the captain's ask, never to balance load. " +
-      "Off a computer out of reach it refuses, saying what stays behind; leave_behind, only once " +
-      "the captain heard that and said yes, continues from the commit this computer holds.",
+      "Off a computer out of reach, leave_behind only on the captain's yes, as that guide says.",
     parameters: Type.Object({
       task_id: Type.String(),
       computer: Type.Optional(
@@ -1177,7 +1187,7 @@ export function createCrewStatusTool(crewStatus: (taskId?: string) => CrewStatus
       "Fresh structured state of the crew - one task or all. Check here before steering " +
       "or re-escalating.",
     parameters: Type.Object({
-      task_id: Type.Optional(Type.String({ description: "One task id; omit for the whole crew" })),
+      task_id: Type.Optional(Type.String()),
     }),
     run: async (params) => {
       const entries = crewStatus(params.task_id);

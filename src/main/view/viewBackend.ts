@@ -25,8 +25,9 @@ import {
   pinnedReachThrough,
   type ReachDial,
 } from "@core/homeMove/reach";
-import type { HostNotifications } from "@core/host";
+import type { HostNotifications, HostSecretsRecovery } from "@core/host";
 import { hostPlatform } from "@core/platform";
+import type { Repeat } from "@core/restClock";
 import type { FreshAuthentication } from "@core/secrets/approvals";
 import { SIGN_IN_RETURN } from "@core/signInReturns";
 import type { ClientTailscaleDialer } from "@core/tailscale/clientDialer";
@@ -71,8 +72,14 @@ import { namedCards } from "@shared/namedCards";
 import { type OwnList, ownListJoinedSchema, ownListSchema } from "@shared/ownList";
 import { personalSnapshotSchema } from "@shared/personal/manifest";
 import { type ShellPreferences, shellPreferencesSchema } from "@shared/preferences";
+import { recoveryOperation } from "@shared/recoveryWindow";
 import type { SecretBringInput } from "@shared/secretBring";
-import { SECRET_COPY_WORDS, type SecretsView, secretActionSchema } from "@shared/secrets";
+import {
+  SECRET_COPY_WORDS,
+  type SecretsView,
+  secretActionSchema,
+  secretEntryInputSchema,
+} from "@shared/secrets";
 import { HOME_GOODBYE_LIVE } from "@shared/standby";
 import type { TailscaleStatus } from "@shared/tailscale";
 import {
@@ -105,8 +112,10 @@ import { MacApprover } from "./macApprover";
 import { namedHere, namedHereError } from "./namedHere";
 import { answerOwnApp, OWN_APP } from "./ownApp";
 import { PairedClipboard } from "./pairedClipboard";
+import { PairedRecovery } from "./pairedRecovery";
 import { panelReadArgsFor } from "./panelReadNames";
 import { projectsListedFrom } from "./projectsListed";
+import { taskUseReadArgsFor } from "./taskUseReadings";
 import { ViewLook } from "./viewLook";
 import { ViewNotices } from "./viewNotices";
 import { type TakeOverOutcome, ViewTakeOver, viewTakeOverWords } from "./viewTakeOver";
@@ -115,6 +124,7 @@ import { OWN_LOOK, settingsNowWithLook } from "./windowLook";
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
 const HOME_SETTINGS = contractChange("home-settings");
+const ADMIN_STEPS = contractChange("admin-steps");
 /** The first mate takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
 const PICTURE_SETS = contractChange("message-picture-sets");
 /** The first mate takes any attached file up to 25 MB together in one message (docs/composer.md, "Files"). */
@@ -132,7 +142,9 @@ const COMPUTER_SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 const MOVE_FROM_A_VIEW = contractChange("move-from-a-view");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
+const SIGNED_SECRET_UPKEEP = contractChange("signed-secret-upkeep");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
+const SIGNED_SECRET_SETTINGS = contractChange("signed-secret-settings");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
 const SECRET_APPROVER_FROM_CONTROLLER = contractChange("secret-approver-from-controller");
 /** One list of own styles and themes, kept there (docs/view.md, "Your own styles and themes"). */
@@ -301,11 +313,10 @@ export type ViewBackendOptions = {
    */
   approver?: () => MacApproverHost | undefined;
   secretClipboard?: SecretClipboard;
+  secretRecovery?: HostSecretsRecovery;
   /**
-   * This computer's own system confirmation on every system - Touch ID or a
-   * Mac's password, Windows Hello or a Windows password, polkit - with which
-   * it confirms setting up an approving device on a home that cannot confirm
-   * the person (docs/secrets.md, "Setting up from a computer that controls it").
+   * The controlling computer confirms the first device with Touch ID or a
+   * Mac's password, Windows Hello or a Windows password.
    * A Windows PC also confirms Take over with it, since a copy there approves no
    * other computer's uses (docs/devices.md, "Taking over"); elsewhere Take over
    * asks the approver's Touch ID or password.
@@ -342,6 +353,11 @@ export type ViewBackendOptions = {
    * addresses unless a test stands one in.
    */
   privateNetwork?: () => boolean;
+  /**
+   * What the look at `privateNetwork` repeats on: the rest clock where this
+   * computer's own core runs (`ShellTailscale.viewOptions`), else its own interval.
+   */
+  privateNetworkLook?: Repeat;
   /**
    * When this window carried on as the entry its Mac's work keeps, after the
    * entry it held was removed (`Shell`); the window says so.
@@ -443,6 +459,7 @@ export class ViewBackend {
   private readonly link: Link;
   private readonly notices: ViewNotices;
   private readonly approver: MacApprover;
+  private readonly recovery: PairedRecovery;
   private readonly pairedClipboard: PairedClipboard | undefined;
   private pairedCopyView: SecretsView | undefined;
   private readonly cardsHeard = new HeardCards((cards) => this.approver.shown(cards));
@@ -533,6 +550,7 @@ export class ViewBackend {
         options.broadcast("inf:secrets:changed", {});
       },
     });
+    this.recovery = new PairedRecovery(this.approver, () => this.homeName());
     this.browsers = new BrowserWatches(
       (channel, args) => this.link.invoke(channel, args),
       () => this.homeLacks(BROWSER_FROM_ANY_VIEW),
@@ -696,21 +714,23 @@ export class ViewBackend {
             (asked, args) =>
               isLocalTailscaleWindowChannel(asked)
                 ? answerLocalTailscale(options.localTailscale, asked, args)
-                : asked === "inf:devices:confirm-move"
-                  ? this.approver.confirmMove(
-                      parseInvokeRequest(asked, args)[0],
-                      options.record.grant.deviceId,
-                    )
-                  : asked === "inf:devices:reach"
-                    ? answerReachAsk(
-                        args,
-                        options.reachDial ?? pinnedReach,
-                        options.dialTailscale ? pinnedReachThrough(options.dialTailscale) : null,
-                        options.remoteAccessSignal,
+                : asked === "inf:devices:secret-recovery"
+                  ? this.recovery.answer(parseInvokeRequest(asked, args)[0])
+                  : asked === "inf:devices:confirm-move"
+                    ? this.approver.confirmMove(
+                        parseInvokeRequest(asked, args)[0],
+                        options.record.grant.deviceId,
                       )
-                    : WINDOW_ONLY_CHANNELS.has(asked)
-                      ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
-                      : this.dispatch(asked as CoreInvokeChannel, [...args]),
+                    : asked === "inf:devices:reach"
+                      ? answerReachAsk(
+                          args,
+                          options.reachDial ?? pinnedReach,
+                          options.dialTailscale ? pinnedReachThrough(options.dialTailscale) : null,
+                          options.remoteAccessSignal,
+                        )
+                      : WINDOW_ONLY_CHANNELS.has(asked)
+                        ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
+                        : this.dispatch(asked as CoreInvokeChannel, [...args]),
             (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
           );
         // A streamed reply piece or a tool's start or end, outside the numbering.
@@ -779,10 +799,14 @@ export class ViewBackend {
     });
     const localTailscale = options.localTailscale;
     this.unfollowNetwork = localTailscale
-      ? followPrivateNetwork(this.privateNetwork, () => {
-          if (!this.disposed && this.link.state().contact === "in-reach")
-            this.sayTailscale(localTailscale.status());
-        })
+      ? followPrivateNetwork(
+          this.privateNetwork,
+          () => {
+            if (!this.disposed && this.link.state().contact === "in-reach")
+              this.sayTailscale(localTailscale.status());
+          },
+          options.privateNetworkLook,
+        )
       : undefined;
     this.link.start(options.remoteAccessSignal);
   }
@@ -861,6 +885,7 @@ export class ViewBackend {
       ...(listsChange(state.homeChanges, MOVE_FROM_A_VIEW) ? { moveFromView: true as const } : {}),
       ...(listsChange(state.homeChanges, HOME_RESET) ? { homeResets: true as const } : {}),
       ...(listsChange(state.homeChanges, HOME_SETTINGS) ? { homeSettings: true as const } : {}),
+      ...(listsChange(state.homeChanges, ADMIN_STEPS) ? { adminSteps: true as const } : {}),
       ...(listsChange(state.homeChanges, PICTURE_SETS) ? { pictureSets: true as const } : {}),
       ...(listsChange(state.homeChanges, ANY_FILES) ? { anyFiles: true as const } : {}),
       ...(listsChange(state.homeChanges, PANEL_SETTINGS) ? { panelSettings: true as const } : {}),
@@ -972,6 +997,11 @@ export class ViewBackend {
       typeof rawArgs[1] === "string"
     ) {
       const answered = await this.approver.act(rawArgs[0], rawArgs[1], rawArgs[3]);
+      // A stale button can survive reconnecting to a home that no longer lists its format.
+      if (answered?.reason === "older") {
+        void this.approver.refresh();
+        return { refusal: answered.refusal } as InvokeResponse<C>;
+      }
       if (answered) return answered as InvokeResponse<C>;
     }
     // A bring that gives kept keys to its program goes with this Mac's own signed Allow.
@@ -1087,11 +1117,15 @@ export class ViewBackend {
         ) as InvokeResponse<C>;
       const args = panelReadArgsFor(
         channel,
-        crewTranscriptArgsFor(
+        taskUseReadArgsFor(
           channel,
-          skippedAnswersFor(
+          crewTranscriptArgsFor(
             channel,
-            pressInputFor(channel, previewArgsFor(channel, forwarded, homeChanges), homeChanges),
+            skippedAnswersFor(
+              channel,
+              pressInputFor(channel, previewArgsFor(channel, forwarded, homeChanges), homeChanges),
+              homeChanges,
+            ),
             homeChanges,
           ),
           homeChanges,
@@ -1103,23 +1137,25 @@ export class ViewBackend {
         ? this.pairedClipboard
         : undefined;
       const setUp = listsChange(homeChanges, SECRET_APPROVER_FROM_CONTROLLER);
+      const upkeep = listsChange(homeChanges, SIGNED_SECRET_UPKEEP);
       const paired = this.record.grant.deviceId;
       let answer: unknown;
-      if ((signedRemovals || pairedCopy) && channel === "inf:secrets:action") {
+      if ((signedRemovals || pairedCopy || upkeep) && channel === "inf:secrets:action") {
         const input = secretActionSchema.parse(args[0]);
+        const read = () => this.link.invoke("inf:secrets:view", []) as Promise<SecretsView>;
         if (signedRemovals && input.kind === "answer" && !input.proof)
           answer = await this.approver.answerRemoval(input);
-        if (pairedCopy && input.kind === "copy") {
-          const read = async () => (await this.link.invoke("inf:secrets:view", [])) as SecretsView;
-          const view = await read();
-          if (await this.approver.canCopy(view, paired)) {
-            const message = await this.approver.copy(input, view, paired, (value) =>
-              pairedCopy.write(input.ref, value),
-            );
-            // A failed refresh cannot change what the local clipboard already did.
-            answer = { ...(await read().catch(() => view)), message };
-          }
+        if (upkeep && this.options.secretRecovery && recoveryOperation(input.kind)) {
+          answer = await this.recovery.start(
+            input.kind,
+            await read(),
+            paired,
+            this.options.secretRecovery,
+            async () => (await this.link.invoke("inf:secrets:action", [input])) as SecretsView,
+          );
         }
+        if (pairedCopy && input.kind === "copy")
+          answer = await pairedCopy.copy(this.approver, input, paired, read);
       }
       if (answer === undefined) {
         const sent = await signInRequestForHome(
@@ -1139,22 +1175,53 @@ export class ViewBackend {
           answer = channel === "inf:call:start" ? await this.calls.start(ask, viewer) : await ask();
       }
       if (
-        (signedRemovals || pairedCopy || setUp) &&
+        (signedRemovals || pairedCopy || setUp || upkeep) &&
         (channel === "inf:secrets:action" ||
           channel === "inf:secrets:view" ||
           channel === "inf:secrets:entry")
       ) {
-        const view = answer as SecretsView;
+        let view = answer as SecretsView;
+        // Add secret already had the person pick the setting. Confirm only the question
+        // for that newly written key, not a question left on another row.
+        if (
+          channel === "inf:secrets:entry" &&
+          view.saved &&
+          view.question?.about.kind === "always" &&
+          view.question.about.ref === view.saved.ref &&
+          view.question.removal?.request.startsWith("always-on:") &&
+          listsChange(homeChanges, SIGNED_SECRET_SETTINGS) &&
+          secretEntryInputSchema.parse(args[0]).alwaysAllowed
+        ) {
+          const { saved, question } = view;
+          const input = { kind: "answer" as const, pass: question.confirm.pass };
+          const changed =
+            (await this.approver.answerRemoval(input)) ??
+            ((await this.link.invoke("inf:secrets:action", [input])) as SecretsView);
+          view = {
+            ...changed,
+            saved,
+            ...(!changed.alwaysAllowed?.includes(saved.ref)
+              ? { message: m.settingsSecretsSavedStillAsks() }
+              : {}),
+          };
+        }
         const here = pairedCopy && (await this.approver.canCopy(view, paired));
         const copied = pairedCopy?.copied;
-        // A home that cannot confirm the person lets this computer confirm setting up an approver there.
-        const setUpHere =
-          setUp && !!view.allows && view.allows !== "here" && (await this.approver.canSetUp());
+        const signs = signedRemovals && (await this.approver.canSignRemoval(view, paired));
         answer = {
           ...view,
-          ...(setUpHere ? { setUpHere: true } : {}),
+          ...(await this.approver.upkeepHere(
+            view,
+            paired,
+            setUp,
+            upkeep,
+            !!this.options.secretRecovery,
+          )),
           ...(signedRemovals
-            ? { signedRemovalsHere: await this.approver.canSignRemoval(view, paired) }
+            ? {
+                signedRemovalsHere: signs,
+                signedSettingsHere: signs && listsChange(homeChanges, SIGNED_SECRET_SETTINGS),
+              }
             : {}),
           ...(here ? { pairedCopyHere: true } : {}),
           ...(copied ? { copied } : {}),

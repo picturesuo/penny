@@ -56,5 +56,7 @@
   },
   "pennyPanelWhyMissing": "原因：缺失",
   "pennyPanelYouPicked": "你選的",
-  "pennyPanelYouSaid": "你說的"
+  "pennyPanelYouSaid": "你說的",
+  "pennyTreeOpen": "開啟想法樹",
+  "pennyTreeOpenWords": "想法, 分類, 過目, 選擇, 大綱, 儲存庫, penny"
 }

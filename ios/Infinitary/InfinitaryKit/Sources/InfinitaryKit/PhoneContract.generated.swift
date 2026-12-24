@@ -42,6 +42,7 @@ public enum PhoneContract {
     public static let liveVoiceSources = "live-voice-sources"
     public static let callVoiceMoves = "call-voice-moves"
     public static let callVoiceHeldPresses = "call-voice-held-presses"
+    public static let callOutput = "call-output"
     public static let callLive = "inf:call:live"
     public static let callAudioInRate = 16000
     public static let callAudioOutRate = 24000
@@ -59,6 +60,7 @@ public enum PhoneContract {
     public static let crewmateTabFiles = "crewmate-tab-files"
     public static let crewmateTranscriptHeld = "crewmate-transcript-held"
     public static let crewmateTranscriptTails = "crewmate-transcript-tails"
+    public static let cardLabelFacts = "card-label-facts"
     public static let pastCardFiles = "past-card-files"
     public static let homeMoveReachPhone = "home-move-reach-phone"
     public static let connectionPort = 47623
@@ -82,6 +84,7 @@ public enum PhoneContract {
     public static let welcomeTitle = "How we work"
     public static let cardWordsMark = "data-inf-card-words"
     public static let saidList = "[list]"
+    public static let saidTally = "[tally]"
     public static let placeOn = "placeOn"
 }
 
@@ -101,6 +104,7 @@ enum FeedChange: String {
     case `device_connection` = "device_connection"
     case `device_left` = "device_left"
     case `device_ability` = "device_ability"
+    case `device_scheduler` = "device_scheduler"
     case `device_reset_removal` = "device_reset_removal"
     case `device_signed_in` = "device_signed_in"
     case `device_signed_out` = "device_signed_out"
@@ -125,8 +129,9 @@ public enum PhoneCardRequest: String, Sendable {
     case `drafts` = "inf:cards:drafts"
     case `draft` = "inf:cards:draft"
     case `file` = "inf:cards:file"
+    case `show` = "inf:cards:show"
     public var changes: Bool {
-        switch self { case .act, .close, .seen, .seenUpdate, .reply, .minimize, .noteDone, .draft: true; default: false }
+        switch self { case .act, .close, .seen, .seenUpdate, .reply, .minimize, .noteDone, .draft, .show: true; default: false }
     }
 }
 
@@ -195,6 +200,7 @@ public enum PhoneRequest: String, Sendable {
     case callCard = "inf:call:card"
     case callEnd = "inf:call:end"
     case callMoved = "inf:call:moved"
+    case callOutput = "inf:call:output"
     case crewGrouping = "inf:settings:crew-grouping:get"
     case ownThemes = "inf:settings:own-themes:get"
     case sentPicture = "inf:pictures:sent"
@@ -214,7 +220,7 @@ public enum PhoneRequest: String, Sendable {
     case cardLinkInput = "inf:card-link-input:card"
     case cardLinkRemove = "inf:card-link-input:remove"
     public var changes: Bool {
-        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove: true; default: false }
+        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .callOutput, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove: true; default: false }
     }
 }
 
@@ -466,13 +472,7 @@ public enum PhoneRecordWords {
 
 public enum PhonePastEnding {
     public static func words(_ ending: PhoneJSON) -> String {
-        let label = switch (ending["actionId"].text, ending["label"].text) {
-        case ("note-done"?, "Got it"?): PhoneMessages.`cardGotIt`()
-        case ("note-done"?, "Done"?): PhoneMessages.`cardAnswerDone`()
-        case ("signed-off"?, "Done"?): PhoneMessages.`cardAnswerDone`()
-        case (_, let saved?): saved
-        default: PhoneMessages.`pastEndingAnOption`()
-        }
+        let label = ending["label"].text ?? PhoneMessages.`pastEndingAnOption`()
         return switch (ending["how"].text ?? "unknown", ending["by"].text ?? "captain") {
         case ("chose", _) where ending["actionId"].text == "settled-by-reply": PhoneMessages.`pastEndingSettledByReply`()
         case ("chose", "firstmate"): PhoneMessages.`pastEndingFirstmateChose`(label: label)
