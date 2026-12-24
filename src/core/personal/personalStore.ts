@@ -158,7 +158,7 @@ export class PersonalStore {
 
   /** The D-13 purge: every slice but the idea trees, which hold the person's own ideas, not task data. */
   clear(): void {
-    this.db.prepare("DELETE FROM plugin_kv WHERE extension_id <> ?").run(IDEA_TREE_PANEL);
+    for (const slice of this.slices()) if (slice !== IDEA_TREE_PANEL) this.clearExtension(slice);
   }
 
   subscribe(listener: PersonalStoreListener): () => void {
