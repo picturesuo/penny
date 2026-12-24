@@ -3287,10 +3287,12 @@
 "pennyPanelLevelSecret" = "비밀";
 "pennyPanelLevelWho" = "누구";
 "pennyPanelLevelWorld" = "세상";
+"pennyPanelMakeTask" = "작업 만들기";
 "pennyPanelNewIdea" = "새 아이디어";
 "pennyPanelNext" = "다음";
 "pennyPanelNoProject" = "프로젝트 없음";
 "pennyPanelNotSaved" = "저장 안 됨";
+"pennyPanelOpenTask" = "%1$@ 열기";
 "pennyPanelPercent" = "%1$@%%";
 "pennyPanelReachContributors" = "기여자";
 "pennyPanelReachEveryone" = "모두";
@@ -3304,6 +3306,11 @@
 "pennyPanelStepSimplify" = "단순화";
 "pennyPanelStepSpeedUp" = "가속";
 "pennyPanelSwitchTree" = "트리 바꾸기, 지금은 %1$@";
+"pennyPanelTaskAsked" = "작업 요청함";
+"pennyPanelTaskDone" = "완료";
+"pennyPanelTaskDropped" = "중단됨";
+"pennyPanelTaskRuns" = "진행 중";
+"pennyPanelTaskWaits" = "대기 중";
 "pennyPanelTell" = "Penny에게 아이디어를 알려 주세요";
 "pennyPanelTitle" = "아이디어 트리";
 "pennyPanelUndoEasy" = "쉬움";

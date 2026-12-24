@@ -3677,10 +3677,12 @@
     <string name="pennyPanelLevelSecret">비밀</string>
     <string name="pennyPanelLevelWho">누구</string>
     <string name="pennyPanelLevelWorld">세상</string>
+    <string name="pennyPanelMakeTask">작업 만들기</string>
     <string name="pennyPanelNewIdea">새 아이디어</string>
     <string name="pennyPanelNext">다음</string>
     <string name="pennyPanelNoProject">프로젝트 없음</string>
     <string name="pennyPanelNotSaved">저장 안 됨</string>
+    <string name="pennyPanelOpenTask">%1$s 열기</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">기여자</string>
     <string name="pennyPanelReachEveryone">모두</string>
@@ -3694,6 +3696,11 @@
     <string name="pennyPanelStepSimplify">단순화</string>
     <string name="pennyPanelStepSpeedUp">가속</string>
     <string name="pennyPanelSwitchTree">트리 바꾸기, 지금은 %1$s</string>
+    <string name="pennyPanelTaskAsked">작업 요청함</string>
+    <string name="pennyPanelTaskDone">완료</string>
+    <string name="pennyPanelTaskDropped">중단됨</string>
+    <string name="pennyPanelTaskRuns">진행 중</string>
+    <string name="pennyPanelTaskWaits">대기 중</string>
     <string name="pennyPanelTell">Penny에게 아이디어를 알려 주세요</string>
     <string name="pennyPanelTitle">아이디어 트리</string>
     <plurals name="pennyPanelToTriage">

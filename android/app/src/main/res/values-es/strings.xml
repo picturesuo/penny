@@ -3935,10 +3935,12 @@
     <string name="pennyPanelLevelSecret">Secreto</string>
     <string name="pennyPanelLevelWho">Quién</string>
     <string name="pennyPanelLevelWorld">Mundo</string>
+    <string name="pennyPanelMakeTask">Crear una tarea</string>
     <string name="pennyPanelNewIdea">idea nueva</string>
     <string name="pennyPanelNext">siguiente</string>
     <string name="pennyPanelNoProject">sin proyecto</string>
     <string name="pennyPanelNotSaved">no guardado</string>
+    <string name="pennyPanelOpenTask">Abrir %1$s</string>
     <string name="pennyPanelPercent">%1$s %%</string>
     <string name="pennyPanelReachContributors">colaboradores</string>
     <string name="pennyPanelReachEveryone">todos</string>
@@ -3952,6 +3954,11 @@
     <string name="pennyPanelStepSimplify">Simplificar</string>
     <string name="pennyPanelStepSpeedUp">Acelerar</string>
     <string name="pennyPanelSwitchTree">Cambiar de árbol, ahora %1$s</string>
+    <string name="pennyPanelTaskAsked">tarea pedida</string>
+    <string name="pennyPanelTaskDone">hecha</string>
+    <string name="pennyPanelTaskDropped">abandonada</string>
+    <string name="pennyPanelTaskRuns">en curso</string>
+    <string name="pennyPanelTaskWaits">en espera</string>
     <string name="pennyPanelTell">Cuéntale una idea a Penny</string>
     <string name="pennyPanelTitle">Árbol de ideas</string>
     <plurals name="pennyPanelToTriage">

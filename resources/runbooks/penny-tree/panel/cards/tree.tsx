@@ -13,6 +13,7 @@ import {
 import * as m from "../messages.generated";
 import {
   automateOpen,
+  canBecomeTask,
   CHOICE_PREFIX,
   type Choice,
   childLevel,
@@ -38,7 +39,9 @@ import {
   slotsOf,
   stepsAfterPress,
   stepsOf,
+  type TaskState,
   TOP_KEY,
+  taskStateOf,
   type Tree,
   TYPED_TITLE_MAX,
   treeOf,
@@ -52,6 +55,7 @@ import {
 } from "../model";
 import styles from "../panel.css";
 import { type Saved, useSaved, type Write } from "../saved";
+import { type LinkedTask, useLinkedTasks } from "../tasks";
 
 /**
  * The idea tree's card (docs/idea-tree.md, "The card"): the whole front end.
@@ -64,6 +68,9 @@ import { type Saved, useSaved, type Write } from "../saved";
  * opens under it.
  * On a touch screen the selected row's cut and review marks are buttons
  * before its options; anywhere else D and W alone do them.
+ * T, or the first button under a Piece, asks the first mate to file the Piece
+ * as a task; the row then says the task's key and whether it waits, runs or
+ * is done, and the same press opens it.
  *
  * Every press writes only the tree's own rows and choices. Keep and Reverse
  * answer nothing else: a merge, a payment, a sign-in or a public post is
@@ -106,6 +113,13 @@ const REACH_WORDS = {
   everyone: m.pennyPanelReachEveryone,
 };
 
+const TASK_WORDS: Record<TaskState, () => string> = {
+  waits: m.pennyPanelTaskWaits,
+  runs: m.pennyPanelTaskRuns,
+  done: m.pennyPanelTaskDone,
+  dropped: m.pennyPanelTaskDropped,
+};
+
 type Kept = { view: View; open: string | null; answered: number };
 
 function keptOf(value: unknown): Kept | null {
@@ -129,8 +143,19 @@ function newId(): string {
   return crypto.randomUUID().slice(0, 8);
 }
 
+/** What a Piece says of its task: that one was asked for, or its key and state, or its key alone while the state is not read. */
+function taskNote(row: Row, task: LinkedTask | undefined): string | null {
+  if (row.task) return task ? `${row.task} · ${TASK_WORDS[task.state]()}` : row.task;
+  return row.asked === undefined ? null : m.pennyPanelTaskAsked();
+}
+
 /** `reason` is the row's own owner and source, which the selected row's line shows whole; the rest are short notes. */
-function provenance(row: Row): { text: string; kind: "missing" | "note" | "reason" } | null {
+function provenance(
+  row: Row,
+  task: LinkedTask | undefined,
+): { text: string; kind: "missing" | "note" | "reason" } | null {
+  const note = taskNote(row, task);
+  if (note) return { text: note, kind: "note" };
   if (whyMissing(row)) return { text: m.pennyPanelWhyMissing(), kind: "missing" };
   if (row.mark === "picked") return { text: m.pennyPanelYouPicked(), kind: "note" };
   if (row.mark === "said") return { text: m.pennyPanelYouSaid(), kind: "note" };
@@ -205,6 +230,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     [reads],
   );
 
+  const tasks = useLinkedTasks(reads, saved?.rows);
   const tree = useMemo(() => treeOf(saved?.rows ?? [], saved?.top ?? null), [saved]);
   // A card born again starts from the place it kept; a card put up fresh
   // starts from the place last saved, which the first mate reads the selected
@@ -503,6 +529,12 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     void point.draft(m.pennyPanelAskOptions({ title: selRow.title })).catch(() => false);
   };
 
+  const linked = selRow?.task ? tasks.get(selRow.task) : undefined;
+  const toTask = () => {
+    if (linked) void point.openTask(linked.id).catch(() => false);
+    else if (selRow && canBecomeTask(selRow)) write([{ ...selRow, asked: Date.now() }], [], []);
+  };
+
   // The card's keys work wherever its focus is, as the tree's own, except
   // in the idea field, which keeps every key, and on a button, which keeps
   // Enter and Space for its own press. A held key acts once
@@ -544,6 +576,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       ["Backspace", up],
       ["d", cut],
       ["w", review],
+      ["t", toTask],
       ["k", () => shownChoice && resolve(shownChoice, "kept")],
       ["r", () => shownChoice && resolve(shownChoice, "reversed")],
     ];
@@ -639,6 +672,15 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   const owner = ownerOf(slot);
   const options = selRow && !selCut ? (selRow.options ?? []) : [];
   const reason = selRow ? wholeReason(selRow) : null;
+  // It keeps its place, dimmed, while a task is asked for: a strip that lost a line and got it
+  // back when the first mate set the key would push the row out of a phone's view.
+  const taskPress = selRow?.task
+    ? m.pennyPanelOpenTask({ key: selRow.task })
+    : selRow?.level === "piece" && !selCut
+      ? m.pennyPanelMakeTask()
+      : null;
+  const taskReady = linked !== undefined || (selRow !== undefined && canBecomeTask(selRow));
+  const headNote = focusRow ? taskNote(focusRow, tasks.get(focusRow.task ?? "")) : null;
 
   const topLine = (
     <div className="fm-penny-tree-top" data-penny-top="">
@@ -780,6 +822,11 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
           >
             <span className="fm-penny-tree-level">{LEVEL_WORDS[focusRow.level]()}</span>
             <span>{focusRow.title}</span>
+            {headNote ? (
+              <span className="fm-penny-tree-source" data-penny-source="" data-kind="note">
+                {headNote}
+              </span>
+            ) : null}
             {badgesOf(focusRow)}
           </div>
           {cardOf(focusRow)}
@@ -837,7 +884,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
             {lines.map(({ row, depth }) => {
               const kids = tree.kids(row.id).length > 0;
               const rowOpen = isOpen(row, flipped);
-              const from = provenance(row);
+              const from = provenance(row, tasks.get(row.task ?? ""));
               return (
                 <div key={row.id}>
                   {/* biome-ignore lint/a11y/useKeyWithClickEvents: the tree's own keys move and focus rows */}
@@ -894,7 +941,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
               );
             })}
           </div>
-          {selRow && (reason || !selCut || (touch && !onTop)) ? (
+          {selRow && (reason || taskPress || !selCut || (touch && !onTop)) ? (
             <div className="fm-penny-tree-options" data-penny-options="" ref={stripRef}>
               {reason ? (
                 <div className="fm-penny-tree-reason" data-penny-reason="">
@@ -902,6 +949,19 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
                   {reason.from && reason.missing ? " · " : null}
                   {reason.missing ? <span>{m.pennyPanelWhyMissing()}</span> : null}
                 </div>
+              ) : null}
+              {taskPress ? (
+                <button
+                  type="button"
+                  className={`fm-penny-tree-option${touch ? " fm-penny-tree-act" : ""}`}
+                  data-penny-task=""
+                  aria-keyshortcuts="T"
+                  aria-disabled={!taskReady || undefined}
+                  onClick={toTask}
+                >
+                  {touch ? null : <kbd>T</kbd>}
+                  <span>{taskPress}</span>
+                </button>
               ) : null}
               {touch && !onTop ? (
                 <button

@@ -13,12 +13,13 @@ While it is off, its panel, its card, its command and its guidance are gone, and
 | The tree's rules, shared by the card and the core | `resources/runbooks/penny-tree/panel/model.ts` |
 | The outline text and what the first mate may write | `penny/tree/outline.ts`, `penny/tree/ideaTree.ts` |
 | The first mate's `idea_tree` tool | `penny/tree/ideaTreeTool.ts` |
+| Telling the first mate a Piece was asked to become a task | `penny/tree/pieceTask.ts` |
 | The review colors | `src/renderer/src/design/review.css` |
 | Unit tests | `tests/penny/` |
 | The journey | `tests/e2e/idea-tree.spec.ts` |
 
 The panel is an ordinary built-in runbook panel (`docs/runbooks.md`, "Built-in panels"), so the phone draws it from the same code.
-Infinitary's own files name the idea tree only where a list has to: the built-in panel and runbook lists, the first mate's tool list, the message catalog and the frame stylesheet.
+Infinitary's own files name the idea tree only where a list has to: the built-in panel and runbook lists, the first mate's tool list, its wakes, the message catalog and the frame stylesheet.
 
 ## The tree
 
@@ -100,6 +101,7 @@ A card its key or command search put up takes the keyboard on its rows, or on th
 | 1 to 5 | Pick an option: it becomes a white row under the selected row |
 | D | Cut the selected row, or add a cut row back |
 | W | Mark the selected row reviewed |
+| T | On a Piece, ask for a task, or open the task it became |
 | P | List the trees, or go back to the one drawn; in the list ↑ ↓ move and ⏎ opens |
 | N | Open the next choice card |
 | K, R | Keep or reverse the open choice, while its card is drawn |
@@ -118,7 +120,8 @@ A row with no options shows one button that drafts a message asking the first ma
 Everything a key does, a finger can do.
 A tap selects a row, a second tap makes it the top, and a tap on its open mark closes or opens it.
 A tap on the project's name lists the trees, and one tap there opens a tree.
-On a touch screen two buttons sit under the rows, before the selected row's options: Cut, which reads Add back on a cut row, and Reviewed, which stays lit once the row is reviewed.
+On a touch screen two buttons sit under the rows, after a Piece's task button and before the selected row's options: Cut, which reads Add back on a cut row, and Reviewed, which stays lit once the row is reviewed.
+A Piece's task button stands before them.
 They do what D and W do, so Cut is not there for the row at the top of the view.
 A computer with any touch screen has them, beside its keys and pointer (`any-pointer: coarse`); a window with none draws the card without them.
 There each row, the one at the top of the view included, its open mark, the project's name and each press under the rows is at least 44 px high.
@@ -128,8 +131,28 @@ However short the card, as on a small phone, two and a half such rows stay in vi
 
 On a card 480 px wide or less, as every phone's is upright, a row's title has the row's whole width and wraps to a second line, which fits the same 44 px; in the list of trees it shares the width with the project's name.
 A row leaves its owner and source to the selected row's line under the rows.
-A short note (why: missing, you picked, you said) stands under its title.
+A short note (why: missing, you picked, you said, a Piece's task) stands under its title.
 The selected row's fill and the meter's track are clear tints, so they show on any card: an Android phone's card has the color `--bg-3`, an iPhone's and a computer's `--bg-2`.
+
+### From a Piece to a task
+
+A Piece is small enough to be one task, so T, or the first button under the rows on every screen, hands the selected Piece to the first mate.
+The press writes `asked` on the row, which then says "task asked for" while the button stays, dimmed; the home tells the first mate once (`penny/tree/pieceTask.ts`), whichever computer or phone the press came from.
+The first mate files one task on request in the tree's project, with the Need above the Piece, its owner and its reason, and sets the task's key on the row.
+The press starts no work, and a merge, a payment, a sign-in and a public post keep their own cards.
+
+The row then says the key and the task's state where another row says where it came from, and T or the button opens the task:
+
+| Says | When |
+| --- | --- |
+| waits | The task has not started, or its crewmate has stopped |
+| runs | A crewmate is starting or working on it |
+| done | It closed as done |
+| dropped | It was dropped |
+
+The state is read live from the task board; a task the board no longer lists is looked up once among closed work (`panel/tasks.ts`), and one that is in neither shows its key alone.
+A cut Piece with no task has no button.
+Until a key is set, `read` marks the Piece "task asked for" and says it waits, so an ask the first mate missed is not lost.
 
 ### Choice cards
 
@@ -151,9 +174,9 @@ The first mate reaches the tree through one tool, `idea_tree`, with five actions
 
 | Action | Does |
 | --- | --- |
-| `read` | Answers a tree's outline, each row with its id: the one a card opens on, or `project`'s. Without a project or a row it adds a line for each other tree. Then what waits: the selected row without options, the count of choices to triage, and each reversed choice with the task that made it. A cut row's own rows are counted, not listed, until `read` names that row |
+| `read` | Answers a tree's outline, each row with its id: the one a card opens on, or `project`'s. Without a project or a row it adds a line for each other tree. Then what waits: the selected row without options, the count of choices to triage, each reversed choice with the task that made it, and each Piece the captain asked a task from. A row's marks name its ticked steps, the task it became and, with rows under it, its branch's add-back count and percent. A cut row's own rows are counted, not listed, until `read` names that row |
 | `add` | Adds an outline's rows under a row; with no row it starts a tree, `project`'s when it names one, from an outline whose first line is `World:` |
-| `set` | Edits one row: its title, owner, source, options, or cut and add back; on a World row also the `project` its tree belongs to |
+| `set` | Edits one row: its title, owner, source, options, or cut and add back; on a World row also the `project` its tree belongs to, and on a Piece the `task` it became, by a key the task record has; an empty one takes it off |
 | `choice` | Records a choice the crew already made alone, and the task that made it |
 | `undone` | Marks a reversed choice undone |
 
@@ -185,7 +208,7 @@ Two spaces and a bracket give the owner and the source, `[owner · source]`, or 
 ## What the first mate is told
 
 The runbook's guide (`guide.md`) is served as one index line and read whole when the captain explains what they are building or a report names a choice made alone.
-It says what each `idea_tree` action takes, how to break an idea down, how long each part may be, to find the real reason for a need before asking and keep it in the person's own words, to write options, the order of the five steps, to propose more cuts under 10%, and how to record and undo choices.
+It says what each `idea_tree` action takes, how to break an idea down, how long each part may be, to find the real reason for a need before asking and keep it in the person's own words, to write options, the order of the five steps, to propose more cuts under 10%, how a Piece becomes a task, and how to record and undo choices.
 The crew's section (`crew.md`) asks each crewmate, whatever its work or project, to name the choices it made alone in its report.
 It says a merge, a payment, a sign-in and a public post are never such choices: each keeps the card and the consent it has.
 What a model does with that guidance is its own judgment; the code holds only the typed rules above.

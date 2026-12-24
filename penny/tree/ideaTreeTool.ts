@@ -32,6 +32,8 @@ export type IdeaTreeDelegate = {
   now: () => number;
   /** Every project of the captain's, for the one a call names. */
   projects: () => readonly KeyedProject[];
+  /** The key of the task that has this one, as the task record writes it. */
+  taskKey: (key: string) => string | undefined;
   /** Called after a write that changed the tree. */
   wrote?: () => void;
 };
@@ -41,15 +43,19 @@ type SavedProject = Omit<KeyedProject, "archived"> & { kind: string; archivedAt:
 export function ideaTreeDelegate(
   store: { forExtension(id: string): StoreSlice },
   runbooks: { isOn(id: string): boolean },
-  projects: { list(): readonly SavedProject[] },
+  tasks: {
+    projects: { list(): readonly SavedProject[] };
+    byKey(key: string): { key: string } | undefined;
+  },
 ): IdeaTreeDelegate {
   return {
     slice: () => store.forExtension(IDEA_TREE_PANEL),
     isOn: () => runbooks.isOn(IDEA_TREE_RUNBOOK),
     newId: () => randomUUID().slice(0, 8),
     now: Date.now,
+    taskKey: (key) => tasks.byKey(key)?.key,
     projects: () =>
-      projects
+      tasks.projects
         .list()
         .filter((project) => project.kind !== "scratch")
         .map(({ id, key, name, archivedAt }) => ({ id, key, name, archived: archivedAt !== null })),
@@ -75,6 +81,7 @@ const SET = z.strictObject({
   options: z.array(z.string()).optional(),
   cut: z.enum(["cut", "back"]).optional(),
   project: z.string().optional(),
+  task: z.string().optional(),
 });
 
 const CHOICE = z.strictObject({
@@ -154,16 +161,25 @@ function run(delegate: IdeaTreeDelegate | undefined, params: Params): TreeAnswer
     case "set": {
       const fields = read(SET, params.fields);
       if (typeof fields === "string") return { ok: false, text: fields };
-      const { row, project: name, ...patch } = fields;
-      if (name === undefined && Object.keys(patch).length === 0) {
+      const { row, project: name, task: taskKey, ...patch } = fields;
+      if (name === undefined && taskKey === undefined && Object.keys(patch).length === 0) {
         return {
           ok: false,
-          text: "set needs something to change in fields: title, owner, source, options, cut or project.",
+          text: "set needs something to change in fields: title, owner, source, options, cut, project or task.",
         };
       }
       const project = name?.trim() === "" ? null : named(name);
       if (project && "ok" in project) return project;
-      return setRow(slice, row, { ...patch, ...(project === undefined ? {} : { project }) });
+      const key = taskKey?.trim();
+      const task = key ? delegate.taskKey(key) : key;
+      if (key && !task) {
+        return { ok: false, text: `No task has the key ${key}. File the task first.` };
+      }
+      return setRow(slice, row, {
+        ...patch,
+        ...(project === undefined ? {} : { project }),
+        ...(task === undefined ? {} : { task }),
+      });
     }
     case "choice": {
       const fields = read(CHOICE, params.fields);

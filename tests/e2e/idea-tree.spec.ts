@@ -60,6 +60,7 @@ import {
   slotWords,
   step,
   switchButton,
+  taskButton,
   titles,
   tokenColor,
   tree,
@@ -78,6 +79,7 @@ import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { heroShot, regionShot } from "./pictures";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
+import { recordCard } from "./rails";
 import {
   BAKERY,
   BAKERY_PROMPT_MARKER,
@@ -88,8 +90,10 @@ import {
   ideaTree,
   MERGE_AS_CHOICE,
   MISSING_ROW,
+  PIECE_TASK_GOAL,
   PLANNER,
   PLANNER_OUTLINE,
+  pieceTask,
   WEEK_REASON,
 } from "./scenarios/ideaTree";
 import { shownEntry } from "./stack";
@@ -174,7 +178,8 @@ function mergeCard(): Card {
  * it: the outline, five options on the Week board row, and with `choices`
  * the three choices the crew made alone. `waitingMerge` adds a finished task
  * whose merge card waits for the captain, and `projects` adds a project of
- * each name, none with a tree of its own.
+ * each name, none with a tree of its own. `finished` puts a Piece under the
+ * Print view row whose task was done a month ago, past the task board's week.
  */
 function seedPlanner(
   userDataDir: string,
@@ -182,7 +187,13 @@ function seedPlanner(
     choices = false,
     waitingMerge = false,
     projects = [],
-  }: { choices?: boolean; waitingMerge?: boolean; projects?: readonly string[] } = {},
+    finished = false,
+  }: {
+    choices?: boolean;
+    waitingMerge?: boolean;
+    projects?: readonly string[];
+    finished?: boolean;
+  } = {},
 ): void {
   const db = openDatabase(userDataDir);
   try {
@@ -211,6 +222,18 @@ function seedPlanner(
       mkdirSync(path, { recursive: true });
       seedProject(db, { id: `repo-${name}`, name, path, addedAt: index + 1 });
     }
+    if (finished) {
+      const monthAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
+      const tasks = new TaskService({ db, now: () => monthAgo });
+      const { id, key } = seedTask(tasks, {
+        id: "task-one-page",
+        title: FINISHED_PIECE,
+        status: "completed",
+      });
+      tasks.close(id, { status: "done", reason: "finished", actor: "host" });
+      must(addRows(slice, idOf(PLANNER.print), `Piece: ${FINISHED_PIECE}`, newId));
+      must(setRow(slice, idOf(FINISHED_PIECE), { task: key }));
+    }
     if (waitingMerge) {
       const tasks = new TaskService({ db });
       const worktreeDir = join(userDataDir, "worktrees", MERGE_TASK);
@@ -234,6 +257,8 @@ function seedPlanner(
     db.close();
   }
 }
+
+const FINISHED_PIECE = "Fit a week on one page";
 
 const key = (page: Page, name: string) => pressKey(rows(page), name);
 
@@ -1112,6 +1137,128 @@ test("each project has its own tree beside one with no project, and the captain 
       expect(await titles(again)).toEqual(PLANNER_ROWS);
       await expectBar(row(again, PLANNER.secret), await tokenColor(again, "--fg-1"));
       await expectBar(row(again, PLANNER.board), await tokenColor(again, "--accent"));
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+/**
+ * The approved plan's part (docs/idea-tree.md, "From a Piece to a task"): one
+ * key or one touch hands a Piece to the first mate, who files it as a task
+ * with the row's need, and the row keeps the task's key and says whether it
+ * waits, runs or is done. Filing starts nothing.
+ */
+test("T or one touch hands a Piece to the first mate as a task that starts nothing, and its row says the task waits, runs or is done", async () => {
+  const userDataDir = scratchDir("infinitary-idea-tree-task-");
+  seedPlanner(userDataDir, { finished: true });
+  let launched = await launchApp({ userDataDir, withMockProvider: true, scenarios: [pieceTask] });
+  const waits = m.pennyPanelTaskWaits();
+  const taskOf = (title: string) =>
+    savedTree(userDataDir).rows.find((saved) => saved.title === title)?.task;
+  const onBoard = (page: Page) =>
+    page.evaluate(async () =>
+      (await window.infinitary.tasks.board()).tasks.map(({ id, key, title, status }) => ({
+        id,
+        key,
+        title,
+        status,
+      })),
+    );
+  try {
+    const { page } = launched;
+    await openTree(launched);
+    const drag = row(page, PLANNER.drag);
+    const colour = row(page, PLANNER.colour);
+
+    await test.step("only a Piece has the press, and one done past the board's week still says so", async () => {
+      await pressIn(row(page, PLANNER.board));
+      await expect(taskButton(page)).toHaveCount(0);
+      await key(page, "t");
+      expect(savedTree(userDataDir).rows.filter((saved) => saved.asked)).toEqual([]);
+      const done = row(page, FINISHED_PIECE);
+      await expect(rowSource(done)).toHaveText(
+        `${taskOf(FINISHED_PIECE)} · ${m.pennyPanelTaskDone()}`,
+      );
+      await pressIn(drag);
+      await expect(taskButton(page)).toContainText(m.pennyPanelMakeTask());
+      await picture(page, "piece-selected");
+    });
+
+    await test.step("T has the first mate file one task with the need, which waits and starts nothing", async () => {
+      await key(page, "t");
+      await expect(rowSource(drag)).toHaveText(new RegExp(` · ${waits}$`));
+      const task = taskOf(PLANNER.drag);
+      await expect(rowSource(drag)).toHaveText(`${task} · ${waits}`);
+      await expect(taskButton(page)).toContainText(m.pennyPanelOpenTask({ key: String(task) }));
+      const board = await onBoard(page);
+      expect(board).toEqual([
+        { id: expect.any(String), key: task, title: PLANNER.drag, status: "open" },
+      ]);
+      const filed = await page.evaluate(
+        (id) => window.infinitary.tasks.detail(id),
+        board[0]?.id ?? "",
+      );
+      expect(filed.goal).toBe(`${PIECE_TASK_GOAL}: ${PLANNER.drag}.`);
+      expect(filed.startPolicy).toBe("on-request");
+      expect(JSON.stringify(filed.intent)).toContain(PLANNER.week);
+      expect(filed.events.map((event) => event.kind)).not.toContain("dispatched");
+      await picture(page, "piece-waits");
+    });
+
+    await test.step("by touch, one press does the same for another Piece", async () => {
+      await setTouchScreen(page, true);
+      const [width = 0, height = 0] = await tree(page).evaluate(() => [
+        window.innerWidth,
+        window.innerHeight,
+      ]);
+      // What a 411 by 914 Android phone leaves the card's page.
+      await setCardSize(page, 348, 610);
+      await pressIn(colour);
+      await expect(colour).toBeInViewport({ ratio: 0.99 });
+      await pressIn(taskButton(page));
+      await expect(rowSource(colour)).toHaveText(new RegExp(` · ${waits}$`));
+      expect(taskOf(PLANNER.colour)).not.toBe(taskOf(PLANNER.drag));
+      expect(await onBoard(page)).toHaveLength(2);
+      await expect(taskButton(page)).not.toHaveAttribute("aria-disabled");
+      for (const part of [colour, taskButton(page)]) {
+        await expect(part).toBeInViewport({ ratio: 0.99 });
+      }
+      await picture(page, "piece-phone");
+      await setCardSize(page, width, height);
+      await picture(page, "piece-touch");
+    });
+
+    await launched.close();
+    launched = await launchApp({ userDataDir, withMockProvider: true, scenarios: [pieceTask] });
+
+    await test.step("after a restart the row keeps its key, and says the task runs once the captain starts it", async () => {
+      const again = launched.page;
+      await openTree(launched);
+      const kept = row(again, PLANNER.drag);
+      await expect(rowSource(kept)).toHaveText(`${taskOf(PLANNER.drag)} · ${waits}`);
+      const id = (await onBoard(again)).find((task) => task.title === PLANNER.drag)?.id ?? "";
+      const started = await again.evaluate(
+        (taskId) => window.infinitary.task.run(taskId, "start-task"),
+        id,
+      );
+      expect(started.ok).toBe(true);
+      await expect(rowSource(kept)).toHaveText(
+        `${taskOf(PLANNER.drag)} · ${m.pennyPanelTaskRuns()}`,
+      );
+      await pressIn(kept);
+      await picture(again, "piece-runs");
+      if (evidenceDir()) {
+        await heroShot(launched.app, again, {
+          region: shownEntry(again),
+          name: "idea-tree-piece-to-task",
+        });
+      }
+    });
+
+    await test.step("T on a Piece with a task opens the task", async () => {
+      await key(launched.page, "t");
+      await expect(recordCard(launched.page)).toContainText(String(taskOf(PLANNER.drag)));
     });
   } finally {
     await launched.close();

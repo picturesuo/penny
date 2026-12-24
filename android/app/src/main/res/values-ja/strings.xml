@@ -3677,10 +3677,12 @@
     <string name="pennyPanelLevelSecret">秘密</string>
     <string name="pennyPanelLevelWho">誰に</string>
     <string name="pennyPanelLevelWorld">世界</string>
+    <string name="pennyPanelMakeTask">タスクにする</string>
     <string name="pennyPanelNewIdea">新しいアイデア</string>
     <string name="pennyPanelNext">次へ</string>
     <string name="pennyPanelNoProject">プロジェクトなし</string>
     <string name="pennyPanelNotSaved">未保存</string>
+    <string name="pennyPanelOpenTask">%1$s を開く</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">コントリビューター</string>
     <string name="pennyPanelReachEveryone">全員</string>
@@ -3694,6 +3696,11 @@
     <string name="pennyPanelStepSimplify">簡素化</string>
     <string name="pennyPanelStepSpeedUp">高速化</string>
     <string name="pennyPanelSwitchTree">ツリーを切り替える（現在: %1$s）</string>
+    <string name="pennyPanelTaskAsked">タスク依頼済み</string>
+    <string name="pennyPanelTaskDone">完了</string>
+    <string name="pennyPanelTaskDropped">取りやめ</string>
+    <string name="pennyPanelTaskRuns">実行中</string>
+    <string name="pennyPanelTaskWaits">待機中</string>
     <string name="pennyPanelTell">Penny にアイデアを伝える</string>
     <string name="pennyPanelTitle">アイデアツリー</string>
     <plurals name="pennyPanelToTriage">

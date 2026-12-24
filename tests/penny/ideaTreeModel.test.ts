@@ -11,6 +11,7 @@ import {
   reversedRow,
   slotsOf,
   stepsAfterPress,
+  taskStateOf,
   treeOf,
   visible,
   whyMissing,
@@ -56,6 +57,19 @@ const choice = (id: string, undo: Choice["undo"], reach: Choice["reach"], at: nu
 });
 
 describe("the idea tree's rules", () => {
+  // The approved plan's part: a Piece's row says whether its task waits, runs or is done.
+  it.each([
+    ["open", null, "waits"],
+    ["active", "starting", "runs"],
+    ["active", "running", "runs"],
+    ["active", "idle", "waits"],
+    ["active", "interrupted", "waits"],
+    ["done", null, "done"],
+    ["dropped", null, "dropped"],
+  ] as const)("says a task that is %s with activity %s %s", (status, activity, says) => {
+    expect(taskStateOf({ status, activity })).toBe(says);
+  });
+
   // STRATEGY.md: work is triaged by what is hardest to undo and affects the most people first.
   it("ranks choices hardest to undo first, then by how many people they reach, then oldest", () => {
     const order = ranked([

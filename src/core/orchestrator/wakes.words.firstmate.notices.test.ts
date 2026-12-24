@@ -702,6 +702,41 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
         "[fm-op] the captain pressed Look for space to free on the sheet that moves the first mate, under its line for MacBook Pro (this computer): it has 512 MB free and needs about 3.0 GB to prepare the move, so it is short about 2.5 GB. The press is the captain's yes to one read-only look for disk space to free on that computer, on their plan's allowance; it permits deleting nothing. Follow Computer cleanup's procedure for this press.",
     },
   ],
+  // Penny's approved plan: one key or one touch hands a Piece to the first mate, who files it as a task with the row's need and reason, and filing starts nothing the captain did not ask for.
+  "idea-tree-piece": [
+    {
+      name: "a Piece in a project's tree, whose Need has an owner and a reason",
+      wake: {
+        facts: {
+          kind: "idea-tree-piece",
+          row: "p6",
+          title: "Drag a shift to another day",
+          project: { key: "SHOP", name: "Week planner" },
+          need: {
+            title: "See the whole week on one screen",
+            owner: "Dana",
+            source: "interview, Dec 3: I plan on paper",
+          },
+        },
+      },
+      words:
+        '[fm-op] the captain pressed Make a task on the Piece "Drag a shift to another day", row p6 in the idea tree of project Week planner (SHOP). It serves the Need "See the whole week on one screen" [Dana · interview, Dec 3: I plan on paper]. The press is their yes to filing one task and to nothing more: it starts no work. File it now with create_task, start_policy on-request and no card first, in that project; its goal is the Piece, and its constraints give that Need, who asked for it and their reason. Then call idea_tree with action set and fields row p6 and task, the key you filed, so the row shows it. If that row has a task already, file nothing.',
+    },
+    {
+      name: "a Piece in a tree with no project, whose Need has no reason yet",
+      wake: {
+        facts: {
+          kind: "idea-tree-piece",
+          row: "p9",
+          title: "Large buttons",
+          project: null,
+          need: { title: "Works on the shop tablet" },
+        },
+      },
+      words:
+        '[fm-op] the captain pressed Make a task on the Piece "Large buttons", row p9 in an idea tree with no project. It serves the Need "Works on the shop tablet". The press is their yes to filing one task and to nothing more: it starts no work. File it now with create_task, start_policy on-request and no card first, with no repo_id; its goal is the Piece, and its constraints say that no reason for it is on record yet. Then call idea_tree with action set and fields row p9 and task, the key you filed, so the row shows it. If that row has a task already, file nothing.',
+    },
+  ],
   // INF-13309's finding 4, the captain's pick: "A move that does not finish wakes your first
   // mate, which answers on the card or message that asked for it." INF-14952 part C: it asks
   // again only once what stopped the move changed.
