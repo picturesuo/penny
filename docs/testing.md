@@ -353,6 +353,7 @@ The warning line, `SIZE_WARNING_LINE` at 1,800 lines, gives that split room befo
   Two changes that each grew a file under the ceiling had together passed it in the batch seven times in two weeks, each time holding every change beside them.
   `node scripts/file-sizes.ts --headroom --base <commit>` compares each code file the change touches with its length at the change's base: it refuses one now over the warning line and longer than it was, a new file included, and passes one the change shrinks or leaves the same length, so a split can take more than one change.
   A renamed file is measured at the base under its old name, so moving a large file is not growth.
+  In Penny, the lines a merge of Infinitary's `main` added to a file are not the change's growth either: Infinitary measured them where they landed (`penny/README.md`, "The weekly pull from Infinitary").
   The branch check's code checks run it against the change's base ("A pushed branch"), and a local `pnpm check:changed` runs it against the same base, uncommitted edits included ("A push's proof"); `tests/release-workflows-pr-checks.test.ts` holds the step.
   The batch never reads it, since the ceiling already holds the combined version.
 - **The split tasks.**
