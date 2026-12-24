@@ -207,9 +207,10 @@ export async function pressIn(control: Locator): Promise<void> {
 
 /**
  * Gives the card's page a touch screen, or takes it away, as Chromium tells
- * a page which pointers its computer has. A card's frame can be a process of
- * its own, which has its own debugger session; one in the window's process
- * shares the window's.
+ * a page which pointers its computer has, and answers once the card has
+ * redrawn for it, since its rows change height. A card's frame can be a
+ * process of its own, which has its own debugger session; one in the
+ * window's process shares the window's.
  */
 export async function setTouchScreen(page: Page, enabled: boolean): Promise<void> {
   const element = await tree(page).elementHandle();
@@ -219,11 +220,8 @@ export async function setTouchScreen(page: Page, enabled: boolean): Promise<void
   const context = page.context();
   const session = await context.newCDPSession(frame).catch(() => context.newCDPSession(page));
   await session.send("Emulation.setTouchEmulationEnabled", { enabled });
-  await expect
-    .poll(() => frame.evaluate(() => matchMedia("(any-pointer: coarse)").matches), {
-      message: "the card's page hears which pointers the computer has",
-    })
-    .toBe(enabled);
+  const touch = expect(tree(page));
+  await (enabled ? touch : touch.not).toHaveAttribute("data-touch");
 }
 
 /**
