@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The app icon (docs/android.md, "The app icon"). Themed icons read only the monochrome layer's shape and tint it, so the
-     foreground serves as both while every part of it stays opaque: light such as the tile's glow belongs in the background. -->
+<!-- The app icon (docs/android.md, "The app icon"). The mark is a painting, so the layers in front are pictures
+     scripts/render-phone-icon.mjs writes. Themed icons read only the monochrome layer's shape and tint it, so that layer
+     is the mark's paint without its white bubble. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@drawable/ic_launcher_background" />
+    <background android:drawable="@drawable/ic_launcher_paper" />
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
-    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
 </adaptive-icon>

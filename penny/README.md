@@ -1,7 +1,8 @@
 # Penny's own folder
 
 Everything Penny adds on top of Infinitary lives here, so the weekly pull from Infinitary meets as few conflicts as possible.
-`assets/app-icon.svg` is the app icon; `pnpm exec electron scripts/render-app-icon.mjs` renders it into `packaging/build/`.
+`assets/app-icon.svg` is the app icon: Penny's painted thought bubble, a 248-pixel picture held inside the SVG, on a paper tile.
+After it changes, run `scripts/render-app-icon.mjs` (Mac, Windows and Linux), `scripts/render-tray-icon.mjs` (the top bar) and `scripts/render-phone-icon.mjs` (iPhone, Google Play and Android); each file's header says how.
 `tree/` is the idea tree's core: its outline text, what the first mate may write to it, the first mate's `idea_tree` tool and the notice that a Piece was asked to become a task.
 
 A part that Infinitary only loads from a folder of its own lives in that folder under Penny's name instead: the Idea tree runbook and its panel are `resources/runbooks/penny-tree/`, its unit tests `tests/penny/`, its journey `tests/e2e/idea-tree.spec.ts` and its review colors `src/renderer/src/design/review.css` (`docs/idea-tree.md`, "Where its parts live").
@@ -61,6 +62,7 @@ Settle the conflicts in this order:
 The size headroom leaves out the lines Infinitary itself added to a large file, so never split one of its files to get a pull through.
 
 The idea tree adds one line or entry to each list Infinitary keeps of its own panels, runbooks, first mate tools and journeys, so a conflict there keeps both sides: `src/shared/plugins/frameLib.ts`, `src/shared/surfaces.ts`, `src/shared/runbookWords.ts`, `src/shared/appPanelWords.ts`, `scripts/generate-messages.ts`, `scripts/affected-journeys.ts` (`FALLBACKS`), `src/core/runbooks/runbooks.ts` (`BUILTIN_RUNBOOK_ORDER`), `src/core/session/tools.ts` (`FIRSTMATE_TOOLS`), `src/core/orchestrator/firstmateTools.ts`, `src/core/orchestrator/noticeWakes.ts`, `src/core/orchestrator/firstmateLane.ts`, `src/core/axi/seatRegistry.ts`, `scripts/dispatch-corpus/dispatchTurns.ts` and `src/renderer/src/plugins/frames/frameStylesheet.ts`.
+The icon's pictures, `scripts/render-tray-icon.mjs`, `scripts/render-phone-icon.mjs`, `scripts/render-app-linux-icons.mjs` and Android's `ic_launcher.xml` are made for Penny's icon, so a conflict there keeps Penny's side; Android's `ic_launcher_foreground.xml` stays deleted.
 Purge task data keeps the idea trees through one line in `src/core/personal/personalStore.ts` (`clear`), so a conflict there keeps that line.
 The rename lives in a few places, so a conflict usually lands in one of them: `src/shared/pennyIdentity.json`, `src/shared/codeNames.ts` and `src/shared/userDataFolders.ts` (name, bundle id, data folders), `electron-builder.yml`, `package.json`, `packaging/release-source.json` and `packaging/release-identity.json` (update source), `src/core/telemetry.ts` (no diagnostics), and the Keychain names in `src/main/host/nativeSecrets.ts`.
 `pnpm test:repeats` asks for its last measured peak plus 50% (`docs/testing.md`), so a conflict in `scripts/heavy-run-place.ts` or `scripts/unit-repeats.ts` keeps `lastPeakNeeds`, `keepLastPeak` and the `peakFile` they pass along.

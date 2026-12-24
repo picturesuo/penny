@@ -23,6 +23,8 @@ import kotlin.math.abs
 /**
  * INF-13687: the app named no icon, so the home screen, the app list, recent apps and Android's settings drew Android's
  * default one. The icon is read as a launcher reads it, from the installed app's own window.
+ * PENN-52: the icon is the one Penny had before, a painted orange disc holding a white thought bubble with two dots
+ * under it, on a paper tile.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -35,10 +37,10 @@ class AppIconTest {
             return context.packageManager.getActivityIcon(ComponentName(context, MainActivity::class.java))
         }
 
-    @Test fun theLauncherDrawsInfinitarysIcon() {
+    @Test fun theLauncherDrawsPennysIcon() {
         val adaptive = icon as AdaptiveIconDrawable
         val drawn = unmasked(adaptive.background, adaptive.foreground)
-        // The iPhone's icon, the design skill's app-icon.svg drawn flat at 1024 pixels.
+        // The iPhone's icon, penny/assets/app-icon.svg drawn flat at 1024 pixels.
         val expected = requireNotNull(BitmapFactory.decodeFile(System.getProperty("infinitary.appIcon")))
         assertEquals(SIZE, expected.width)
         var difference = 0L
@@ -58,11 +60,11 @@ class AppIconTest {
         // A launcher tints the layer by its alpha, so anything of the tile in it would fill the whole icon with the tint.
         mark!!.setColorFilter(Color.GREEN, PorterDuff.Mode.SRC_IN)
         val drawn = unmasked(mark)
-        assertEquals("the centre dot", Color.GREEN, drawn.getPixel(512, 512))
-        assertEquals("the outer ring's top corner", Color.GREEN, drawn.getPixel(512, 130))
-        assertEquals("the inner ring's top side", Color.GREEN, drawn.getPixel(512, 335))
-        assertEquals("between the rings", Color.TRANSPARENT, drawn.getPixel(512, 240))
-        assertEquals("between the inner ring and the dot", Color.TRANSPARENT, drawn.getPixel(512, 410))
+        assertEquals("the paint above the bubble", Color.GREEN, drawn.getPixel(512, 200))
+        assertEquals("the paint under the bubble", Color.GREEN, drawn.getPixel(512, 810))
+        assertEquals("inside the thought bubble", Color.TRANSPARENT, drawn.getPixel(512, 460))
+        assertEquals("the larger dot under the bubble", Color.TRANSPARENT, drawn.getPixel(389, 706))
+        assertEquals("the smaller dot under it", Color.TRANSPARENT, drawn.getPixel(375, 787))
         assertEquals("the tile's corner", Color.TRANSPARENT, drawn.getPixel(20, 20))
     }
 

@@ -1,11 +1,9 @@
 // Renders the top-bar icon a desktop without a Dock shows while Firstmate
 // runs with its window closed (design skill readme, "Linux desktop
-// conventions"): the app icon's mark from the skill's app-icon.svg - the
-// outer ring with its corner dots, the inner ring turned 30 degrees and the
-// centre dot - at the icon's own line weights, without its background, glow
-// or rounded body. Writes src/main/assets/trayIcon.png (64x64), which the
-// main bundle carries (src/main/trayIcon.ts). Regenerate after any change
-// to the skill's icon:
+// conventions"): the app icon's mark from penny/assets/app-icon.svg - the
+// painted disc with its thought bubble - without the paper tile or rounded
+// body. Writes src/main/assets/trayIcon.png (64x64), which the main bundle
+// carries (src/main/trayIcon.ts). Regenerate after any change to that icon:
 //   pnpm exec electron scripts/render-tray-icon.mjs
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -14,20 +12,18 @@ import { app, BrowserWindow } from "electron";
 
 const SIZE = 64;
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const svgPath = join(root, ".claude", "skills", "infinitary-design", "assets", "app-icon.svg");
+const svgPath = join(root, "penny", "assets", "app-icon.svg");
 const outPath = join(root, "src", "main", "assets", "trayIcon.png");
 
 app.whenReady().then(async () => {
   const source = readFileSync(svgPath, "utf8");
-  // The mark alone: every shape except the background and glow, which are
-  // the only ones painted with a gradient.
-  const mark = [...source.matchAll(/<(polygon|line|circle|path)\b[^>]*?(?:\/>|>(?:<\/\1>)?)/g)]
-    .map(([element]) => element)
-    .filter((element) => !element.includes("url(#"))
-    .join("");
-  // Cropped just outside the outer ring's corner dots, which reach from 86
-  // to 938 of the icon's 1024, so the mark fills the top bar's square.
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" style="display:block" viewBox="80 80 864 864"><g stroke-linecap="round">${mark}</g></svg>`;
+  // The mark alone: the icon's one picture, which the paper tile sits behind.
+  const mark = source.match(/<image\b[^>]*\/>/)?.[0];
+  if (!mark) throw new Error(`${svgPath} holds no <image> to draw the top-bar icon from`);
+  // Cropped a pixel outside the painted disc, which reaches from 134 to 890 of
+  // the icon's 1024, so the mark fills the top bar's square with its soft
+  // edge whole.
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" style="display:block" viewBox="120 120 784 784">${mark}</svg>`;
   const win = new BrowserWindow({
     show: false,
     width: SIZE,
