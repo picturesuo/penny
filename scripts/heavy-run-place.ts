@@ -204,7 +204,7 @@ export function lastPeakNeeds(
  * A run that did not pass may have ended before its widest round, so its peak only ever raises what the next run asks.
  */
 function keepLastPeak(file: string, askedMib: number, passed: boolean, errorOutput: string) {
-  const peakMib = Number(/(?:^|\n)peak memory (\d+) MiB measured [^\n]*\n$/.exec(errorOutput)?.[1]);
+  const peakMib = Number(/peak memory (\d+) MiB measured [^\n]*\n$/.exec(errorOutput)?.[1]);
   if (!(peakMib > 0) || (!passed && peakMib * LAST_PEAK_MARGIN <= askedMib)) return;
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, `${peakMib}\n`);

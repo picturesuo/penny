@@ -11,7 +11,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 
 /**
  * Intent: `pnpm test:repeats` asks its last measured peak plus 50% instead of its fixed size (docs/testing.md,
- * "This computer's load line"), so other runs stop waiting behind memory it never uses.
+ * "A local heavy run's place"), so other runs stop waiting behind memory it never uses.
  * Fixture: the real wrapper, task channel and line; the peaks are the 5,373 MiB of a failed run and the 7,418 MiB of a
  * passed one, both 520 files wide, that a 16 GiB Mac measured, and the 4,323 MiB of INF-15404's one-file round.
  */
@@ -64,7 +64,7 @@ import { lastPeakNeeds, takeHeavyRunPlace, thisRun, unitRepeatsNeeds } from ${JS
 const [files, status, go] = process.argv.slice(2);
 const { needs, peakFile } = lastPeakNeeds(unitRepeatsNeeds(Number(files), undefined, 14592), 14592, process.cwd());
 await takeHeavyRunPlace("unit-repeats", { needs, rerun: thisRun(), peakFile });
-console.error("the rounds' own error output");
+process.stderr.write("the rounds' own error output, cut off mid-line");
 setInterval(() => existsSync(go) && process.exit(Number(status)), 50);
 `,
   );
