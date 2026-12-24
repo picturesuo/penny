@@ -1,0 +1,143 @@
+name: tmp Penny and Infinitary apart
+on:
+  push:
+    branches: ["tmp/check-apps-apart"]
+permissions:
+  contents: read
+concurrency:
+  group: tmp-apart
+  cancel-in-progress: true
+jobs:
+  desktop:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: code, os: ubuntu-24.04 }
+          - { name: reached-1, os: ubuntu-24.04, part: 1 }
+          - { name: reached-2, os: ubuntu-24.04, part: 2 }
+          - { name: reached-3, os: ubuntu-24.04, part: 3 }
+          - { name: reached-4, os: ubuntu-24.04, part: 4 }
+          - { name: repeats, os: ubuntu-24.04 }
+          - { name: journey, os: ubuntu-24.04 }
+          - { name: repeats-mac, os: macos-15 }
+          - { name: rejects, os: ubuntu-24.04 }
+    env:
+      EDITED: >-
+        tests/penny/besideInfinitary.test.ts src/core/devices/phoneDoor.test.ts
+        src/core/folderMove/move.test.ts src/core/folderMove/takeOver.integration.test.ts
+        src/core/helper/moveWork.test.ts src/core/helper/place.test.ts
+        src/main/runHandOver.integration.test.ts src/main/view/reachAnotherAddress.test.ts
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # The change itself, without this file.
+      - run: git checkout -q HEAD~1 && git log --oneline -1
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./.github/actions/node-headers
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      - if: matrix.name == 'code'
+        shell: bash --noprofile --norc {0}
+        run: |
+          pnpm typecheck; echo "RESULT typecheck exit code: $?"
+          pnpm check; echo "RESULT check exit code: $?"
+          pnpm lint:adherence; echo "RESULT adherence exit code: $?"
+          exit 0
+      - if: startsWith(matrix.name, 'reached')
+        uses: ./.github/actions/browser-chromium
+      - if: startsWith(matrix.name, 'reached') || matrix.name == 'repeats' || matrix.name == 'rejects'
+        uses: ./.github/actions/linux-test-tools
+      - if: startsWith(matrix.name, 'reached')
+        shell: bash --noprofile --norc {0}
+        run: |
+          node scripts/unit-repeats.ts --reach --base origin/main --part ${{ matrix.part }} --run > out.log 2>&1
+          code=$?
+          grep -aE "FAIL |Error:|Test Files  |Tests  |fills|part" out.log | cut -c1-300 | tail -80
+          [ $code = 0 ] || tail -c 6000 out.log
+          echo "RESULT reached part ${{ matrix.part }} exit code: $code"
+          exit 0
+      - if: startsWith(matrix.name, 'repeats')
+        shell: bash --noprofile --norc {0}
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            pnpm test $EDITED --retry=0 > out.log 2>&1; code=$?
+            grep -aE "FAIL |Error:|Test Files  |Tests  " out.log | cut -c1-300
+            echo "RESULT round $i exit code: $code"
+          done
+          exit 0
+      # Each edited test must fail once the behavior it guards is put back.
+      - if: matrix.name == 'rejects'
+        shell: bash --noprofile --norc {0}
+        run: |
+          git checkout -q origin/main -- src/core/update/updateChecker.ts src/shared/phoneLink.ts src/shared/connection.ts src/main/reset/outside.ts
+          node -e '
+            const fs=require("fs"),p="src/shared/userDataFolders.ts";
+            const s=fs.readFileSync(p,"utf8");
+            const at=s.indexOf("export function olderUserDataFolders");
+            const end=s.indexOf("\n}\n",at)+3;
+            fs.writeFileSync(p,s.slice(0,at)+"export function olderUserDataFolders(spelling: Spelling, flavor: BuildFlavor): string[] {\n  return spelling === \"inf\" ? [userDataFolderOf(\"fm\", flavor)] : [];\n}\n"+s.slice(end));'
+          pnpm test tests/penny/besideInfinitary.test.ts src/core/devices/phoneDoor.test.ts --retry=0
+          echo "RESULT with the old behavior exit code: $? (must not be 0)"
+          git checkout -q HEAD -- src
+          sed -i 's/spelling === "inf"/false/' tests/helpers/infinitaryOlderFolders.ts; git diff --stat
+          pnpm test src/core/folderMove/move.test.ts src/core/folderMove/takeOver.integration.test.ts src/core/helper/moveWork.test.ts src/core/helper/place.test.ts src/main/runHandOver.integration.test.ts --retry=0
+          echo "RESULT move tests with no older folder exit code: $? (must not be 0)"
+          exit 0
+      - if: matrix.name == 'journey'
+        uses: ./.github/actions/linux-desktop
+      - if: matrix.name == 'journey'
+        shell: bash --noprofile --norc {0}
+        env:
+          SCREEN: 2560x1600x24
+        run: |
+          pnpm build; echo "RESULT build exit code: $?"
+          for i in 1 2 3; do
+            timeout 10m scripts/on-screen.sh pnpm exec playwright test tests/e2e/run-hand-over.spec.ts --no-deps --retries=0 --reporter=list
+            echo "RESULT journey round $i exit code: $?"
+          done
+          exit 0
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - shell: bash --noprofile --norc {0}
+        run: |
+          xcodebuild -version
+          for i in 1 2 3; do
+            swift test --package-path ios/Infinitary/InfinitaryKit --filter 'PhoneMoveReachTests|SSHJoinTests'
+            echo "RESULT ios round $i exit code: $?"
+          done
+          exit 0
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: 21
+      - working-directory: android
+        shell: bash --noprofile --norc {0}
+        run: |
+          for i in 1 2 3; do
+            ./gradlew --stacktrace :kit:test --rerun --tests '*PhoneMoveReachTest' --tests '*SshJoinTest' --tests '*AddressJoinStepsTest'
+            echo "RESULT android round $i exit code: $?"
+          done
+          exit 0
