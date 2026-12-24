@@ -32,12 +32,11 @@ it("requests the idea tree journey for every code file of Penny's idea tree", ()
       "resources/runbooks/penny-tree/panel/panel.css",
     ]),
   );
-  const specs = filesIn("tests/e2e/", /^[\w-]+\.spec\.ts$/);
+  // Only the journey in question: weighing every journey takes seconds a file.
+  const journey = "tests/e2e/idea-tree.spec.ts";
   const missed = files.filter(
     (file) =>
-      !requested(select({ changed: [file], sourceDiff: "", specs, read })).has(
-        "tests/e2e/idea-tree.spec.ts",
-      ),
+      !requested(select({ changed: [file], sourceDiff: "", specs: [journey], read })).has(journey),
   );
   expect(missed).toEqual([]);
 });
