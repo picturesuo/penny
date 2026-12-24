@@ -129,6 +129,7 @@ function wholeReason(row: Row): { from: string; missing: boolean } | null {
 }
 
 const SAY_ID = "fm-penny-tree-say";
+const rowDomId = (id: string) => `fm-penny-row-${id}`;
 
 /** Any touch screen, so a laptop that has one beside its keys and pointer counts too. */
 const TOUCH = "(any-pointer: coarse)";
@@ -190,6 +191,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       ? place.sel
       : (lines[0]?.row.id ?? focusRow?.id ?? null);
   const selRow = selId ? tree.byId.get(selId) : undefined;
+  const onTop = selRow !== undefined && selRow.id === focusRow?.id;
   // A choice whose row is gone has nowhere to hang, so it is not counted.
   const order = useMemo(
     () => ranked((saved?.choices ?? []).filter((choice) => tree.byId.has(choice.row))),
@@ -240,7 +242,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   const focusId = focusRow?.id ?? null;
   // biome-ignore lint/correctness/useExhaustiveDependencies: follows the selection and the branch alone
   useLayoutEffect(() => {
-    const selected = rowsRef.current?.querySelector(`[data-penny-row="${selId}"]`);
+    const selected = selId ? document.getElementById(rowDomId(selId)) : null;
     if (!selected) return;
     selected.scrollIntoView({ block: "nearest" });
     stripRef.current?.querySelector("button")?.scrollIntoView({ block: "nearest" });
@@ -308,11 +310,11 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     show({ ...here(), focus: id, sel: below?.id ?? id });
   };
 
+  // The row at the top of the view stands before the first line, at -1.
   const move = (by: number) => {
-    if (lines.length === 0) return;
-    const at = selId === focusRow?.id ? -1 : lines.findIndex((line) => line.row.id === selId);
-    const next = lines[Math.max(0, Math.min(lines.length - 1, at + by))];
-    if (next) show({ ...here(), sel: next.row.id });
+    const at = lines.findIndex((line) => line.row.id === selId) + by;
+    const next = at < 0 ? focusRow : lines[Math.min(lines.length - 1, at)]?.row;
+    if (next) show({ ...here(), sel: next.id });
   };
 
   const pressStep = (index: number) => {
@@ -323,7 +325,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   };
 
   const cut = () => {
-    if (!selRow || selRow.id === focusRow?.id) return;
+    if (!selRow || onTop) return;
     write([cutToggled(selRow)], [], []);
   };
 
@@ -439,7 +441,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       [
         "ArrowLeft",
         () => {
-          if (selRow && tree.kids(selRow.id).length > 0 && isOpen(selRow, flipped)) {
+          if (selRow && !onTop && tree.kids(selRow.id).length > 0 && isOpen(selRow, flipped)) {
             show(setOpenRow(selRow, false));
           } else up();
         },
@@ -598,11 +600,22 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
               ))}
             </nav>
           ) : null}
+          {/* biome-ignore lint/a11y/useKeyWithClickEvents: the tree's own keys select it */}
           <div
+            id={rowDomId(focusRow.id)}
             className="fm-penny-tree-head"
+            role="treeitem"
+            tabIndex={-1}
+            aria-level={1}
+            aria-selected={onTop}
             data-penny-focus={focusRow.id}
             data-review={focusRow.review}
             data-cut={focusRow.cut === "cut" ? "" : undefined}
+            data-selected={onTop ? "" : undefined}
+            onClick={() => {
+              show({ ...here(), sel: focusRow.id });
+              rowsRef.current?.focus();
+            }}
           >
             <span className="fm-penny-tree-level">{LEVEL_WORDS[focusRow.level]()}</span>
             <span>{focusRow.title}</span>
@@ -657,7 +670,8 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
             role="tree"
             tabIndex={0}
             aria-label={m.pennyPanelTitle()}
-            aria-activedescendant={selId ? `fm-penny-row-${selId}` : undefined}
+            aria-owns={rowDomId(focusRow.id)}
+            aria-activedescendant={selId ? rowDomId(selId) : undefined}
           >
             {lines.map(({ row, depth }) => {
               const kids = tree.kids(row.id).length > 0;
@@ -667,11 +681,11 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
                 <div key={row.id}>
                   {/* biome-ignore lint/a11y/useKeyWithClickEvents: the tree's own keys move and focus rows */}
                   <div
-                    id={`fm-penny-row-${row.id}`}
+                    id={rowDomId(row.id)}
                     className="fm-penny-tree-row"
                     role="treeitem"
                     tabIndex={-1}
-                    aria-level={depth + 1}
+                    aria-level={depth + 2}
                     aria-selected={row.id === selId}
                     aria-expanded={kids ? rowOpen : undefined}
                     data-penny-row={row.id}
@@ -717,7 +731,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
               );
             })}
           </div>
-          {selRow && (touch || reason || !selCut) ? (
+          {selRow && (reason || !selCut || (touch && !onTop)) ? (
             <div className="fm-penny-tree-options" data-penny-options="" ref={stripRef}>
               {reason ? (
                 <div className="fm-penny-tree-reason" data-penny-reason="">
@@ -726,7 +740,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
                   {reason.missing ? <span>{m.pennyPanelWhyMissing()}</span> : null}
                 </div>
               ) : null}
-              {touch && selRow.id !== focusRow.id ? (
+              {touch && !onTop ? (
                 <button
                   type="button"
                   className="fm-penny-tree-option fm-penny-tree-act"

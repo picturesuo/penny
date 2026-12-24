@@ -94,13 +94,14 @@
   flex: none;
   align-items: baseline;
   gap: 8px;
-  margin-block-end: 8px;
+  margin-block-end: 5px;
   /* The row at the top of the view carries its review bar, as the rows under it do. */
-  padding-inline-start: 6px;
+  padding: 3px 6px;
   border-inline-start: 3px solid transparent;
   border-radius: var(--radius-s);
   font-size: var(--text-base);
   font-weight: 500;
+  cursor: pointer;
 }
 
 .fm-penny-tree-level {
@@ -242,18 +243,19 @@
 }
 
 @media (hover: hover) {
+  .fm-penny-tree-head:hover,
   .fm-penny-tree-row:hover {
     background: var(--bg-2);
   }
 }
 
-.fm-penny-tree-row[data-selected] {
+.fm-penny-tree [data-selected] {
   background: var(--bg-3);
   box-shadow: inset 0 0 0 1px var(--line-2);
 }
 
-/* The keyboard is in the tree: the selected row carries the ring. */
-.fm-penny-tree-rows:focus-visible .fm-penny-tree-row[data-selected] {
+/* The keyboard is in the tree: the selected row carries the ring, the one above the list included. */
+.fm-penny-tree:has(> .fm-penny-tree-rows:focus-visible) [data-selected] {
   box-shadow: var(--focus-ring-inset);
 }
 
@@ -495,6 +497,11 @@
 .fm-penny-tree[data-touch] .fm-penny-tree-row,
 .fm-penny-tree[data-touch] .fm-penny-tree-option {
   min-block-size: 44px;
+}
+
+/* Padded, not centered, so a title that wraps keeps its level word on its first line. */
+.fm-penny-tree[data-touch] .fm-penny-tree-head {
+  padding-block: calc((44px - 1lh) / 2);
 }
 
 .fm-penny-tree[data-touch] .fm-penny-tree-twisty[data-penny-mark]::before {
