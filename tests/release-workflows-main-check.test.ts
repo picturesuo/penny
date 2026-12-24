@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, posix } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { DEV_USER_DATA_FOLDER } from "../src/shared/userDataFolders";
 import { runJobNames } from "./helpers/ciJobNames";
 import {
   githubScript,
@@ -26,15 +27,18 @@ vi.setConfig({ testTimeout: 10_000 });
 
 describe("local packaging identity (electron-builder.dev.yml)", () => {
   // INF-2267: keep these smoke-workflow assertions separate from the native bundle checks.
+  // The package steps run on the app electron-builder names after the dev config, in the folder that app opens.
+  const devApp = `"dist/mac-universal/${(loadYamlFile("electron-builder.dev.yml") as { productName: string }).productName}.app"`;
+
   it("checks the dev bundle's git the way the release gate does", () => {
     expect(read(".github/workflows/verify.yml")).toContain(
-      'scripts/check-bundled-git.sh "dist/mac-universal/Infinitary Dev.app"',
+      `scripts/check-bundled-git.sh ${devApp}`,
     );
   });
 
   it("checks the dev bundle's separate data folder in the package smoke", () => {
     expect(read(".github/workflows/verify.yml")).toContain(
-      'scripts/check-user-data-dir.sh "dist/mac-universal/Infinitary Dev.app" infinitary-dev',
+      `scripts/check-user-data-dir.sh ${devApp} ${DEV_USER_DATA_FOLDER}`,
     );
   });
 
@@ -45,9 +49,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * how it went.
    */
   it("starts the built app to run work, on the dev bundle and on the signed app", () => {
-    expect(read(".github/workflows/verify.yml")).toContain(
-      'scripts/check-helper.sh "dist/mac-universal/Infinitary Dev.app"',
-    );
+    expect(read(".github/workflows/verify.yml")).toContain(`scripts/check-helper.sh ${devApp}`);
     // Each workflow's summary names the stage by its step id.
     expect(read(".github/workflows/verify.yml")).toContain(`helper=\${{ steps.helper.outcome }}`);
     const release = read(".github/workflows/release.yml");
