@@ -40,6 +40,7 @@ const computerLine = computerLines();
 
 it("asks the last peak of its size plus 50%, in every working copy, and no less after a failed run", async () => {
   const { line, shell, runs } = await computerLine();
+  line.observe(reading, null);
   const copy = scratchDir("test-repeats-peak-");
   const other = join(scratchDir("test-repeats-peak-other-"), "copy");
   const git = (...args: string[]) =>
@@ -85,8 +86,11 @@ setInterval(() => existsSync(go) && process.exit(Number(status)), 50);
       await expect
         .poll(
           async () => {
-            const rows = (await readProcesses()) ?? [];
+            // Read only once the run is in line: an earlier list can catch its wrapper before it leads its group,
+            // and the line checks the run in that list and refuses it.
             const group = line.forTask("repeats").groups()[0]?.pid;
+            if (!group) return run.output();
+            const rows = (await readProcesses()) ?? [];
             line.observe(
               reading,
               rows.map((row) =>
