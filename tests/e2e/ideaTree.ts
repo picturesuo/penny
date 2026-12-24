@@ -256,6 +256,19 @@ export async function pressIn(control: Locator): Promise<void> {
 }
 
 /**
+ * A mouse click on a button of the card: the press gives it the keyboard, as
+ * a real pointer's does in Chromium, before the click acts.
+ */
+export async function clickButton(button: Locator): Promise<void> {
+  await focusOn(button);
+  await pressIn(button);
+}
+
+/** Whether the keyboard is on the rows, asked in the card's own page. */
+export const rowsHoldKeys = (page: Page): Promise<boolean> =>
+  rows(page).evaluate((list) => list.ownerDocument.activeElement === list);
+
+/**
  * Gives the card's page a touch screen, or takes it away, as Chromium tells
  * a page which pointers its computer has, and answers once the card has
  * redrawn for it, since its rows change height. A card's frame can be a
@@ -332,19 +345,19 @@ export function tokenColor(page: Page, token: string): Promise<string> {
   }, token);
 }
 
-/** The rows' titles the card cuts short: the ones whose words need more room than they are drawn in. */
-export function cutTitles(page: Page): Promise<string[]> {
-  return tree(page)
-    .locator("[data-penny-row] [data-penny-title]")
-    .evaluateAll((drawn) =>
-      drawn
-        .filter(
-          (title) =>
-            title.scrollWidth > title.clientWidth || title.scrollHeight > title.clientHeight,
-        )
-        .map((title) => title.textContent ?? ""),
-    );
+/** The words of `drawn` that need more room than they are drawn in, so the card cuts them short. */
+function cutShort(drawn: Locator): Promise<string[]> {
+  return drawn.evaluateAll((all) =>
+    all
+      .filter((one) => one.scrollWidth > one.clientWidth || one.scrollHeight > one.clientHeight)
+      .map((one) => one.textContent ?? ""),
+  );
 }
+
+export const cutTitles = (page: Page) =>
+  cutShort(tree(page).locator("[data-penny-row] [data-penny-title]"));
+
+export const cutOptions = (page: Page) => cutShort(options(page).locator("span"));
 
 /**
  * How far `target`'s fill stands off a card of the color token `ground`, as the browser paints one

@@ -10,7 +10,11 @@ import {
 } from "../../penny/tree/ideaTree";
 import * as m from "../../resources/runbooks/penny-tree/panel/messages.generated";
 import { ROW_PREFIX, rowOf } from "../../resources/runbooks/penny-tree/panel/model";
-import { PersonalStore } from "../../src/core/personal/personalStore";
+import {
+  PersonalStore,
+  PersonalStoreError,
+  type StoreSlice,
+} from "../../src/core/personal/personalStore";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -23,8 +27,10 @@ import {
   askForOptions,
   badges,
   choiceCard,
+  clickButton,
   crumbs,
   cutButton,
+  cutOptions,
   cutTitles,
   everyRow,
   fillOver,
@@ -51,6 +57,7 @@ import {
   rowLevel,
   rowSource,
   rows,
+  rowsHoldKeys,
   rowTitle,
   savedTree,
   selectedRow,
@@ -180,6 +187,8 @@ function mergeCard(): Card {
  * whose merge card waits for the captain, and `projects` adds a project of
  * each name, none with a tree of its own. `finished` puts a Piece under the
  * Print view row whose task was done a month ago, past the task board's week.
+ * `longOptions` gives the tablet need options of the longest kind, and `full`
+ * leaves the store no room for one more row.
  */
 function seedPlanner(
   userDataDir: string,
@@ -188,11 +197,15 @@ function seedPlanner(
     waitingMerge = false,
     projects = [],
     finished = false,
+    longOptions = false,
+    full = false,
   }: {
     choices?: boolean;
     waitingMerge?: boolean;
     projects?: readonly string[];
     finished?: boolean;
+    longOptions?: boolean;
+    full?: boolean;
   } = {},
 ): void {
   const db = openDatabase(userDataDir);
@@ -210,6 +223,7 @@ function seedPlanner(
       return saved.id;
     };
     must(setRow(slice, idOf(PLANNER.board), { options: [...BOARD_OPTIONS] }));
+    if (longOptions) must(setRow(slice, idOf(PLANNER.tablet), { options: LONG_OPTIONS }));
     if (choices) {
       for (const { on, ...choice } of Object.values(CHOICES)) {
         must(
@@ -253,8 +267,26 @@ function seedPlanner(
       });
       new CardStore(db).upsert(mergeCard());
     }
+    if (full) fillStore(slice);
   } finally {
     db.close();
+  }
+}
+
+/**
+ * Fills the tree's store to its cap with rows whose parent is gone, which are
+ * kept and never drawn (docs/saved-data-compatibility.md, "The idea tree").
+ */
+function fillStore(slice: StoreSlice): void {
+  const value = (text: string) => ({ parent: "gone", level: "part", title: "Old part", text });
+  for (const size of [60_000, 1_000, 1]) {
+    try {
+      for (let at = 0; ; at++) {
+        slice.set(`${ROW_PREFIX}old-${size}-${at}`, value("-".repeat(size)));
+      }
+    } catch (caught) {
+      if (!(caught instanceof PersonalStoreError)) throw caught;
+    }
   }
 }
 
@@ -1260,6 +1292,249 @@ test("T or one touch hands a Piece to the first mate as a task that starts nothi
       await key(launched.page, "t");
       await expect(recordCard(launched.page)).toContainText(String(taskOf(PLANNER.drag)));
     });
+  } finally {
+    await launched.close();
+  }
+});
+
+/** Five options as long as an option may be, 80 characters, which a phone draws on two lines or more. */
+const LONG_OPTIONS = [
+  "Show the whole week in one column a day, with each shift as tall as it is long",
+  "Keep the last week the tablet loaded, so the shop can read it with no connection",
+  "Turn the screen with the tablet, and keep the day you were looking at in the middle",
+  "Make every shift big enough to press with a floury thumb, forty four pixels or more",
+  "Dim the screen after ten minutes on the counter and wake it when somebody walks up",
+].map((option) => option.slice(0, 80).trim());
+
+/**
+ * docs/idea-tree.md, "Keys", from the hunt for faults a person would hit: K
+ * kept choices nobody meant to keep, and a click could stop the keys. Vim's keys, which a new Penny
+ * starts with, are the ones that move with J and K.
+ */
+test("K moves up until the open choice's row is selected, and the keys go on after a click on Keep, Reverse and World", async () => {
+  const userDataDir = scratchDir("infinitary-idea-tree-keys-");
+  seedPlanner(userDataDir, { choices: true });
+  const launched = await launchApp({ userDataDir, withMockProvider: true, keys: "new-profile" });
+  try {
+    const { page } = launched;
+    await openTree(launched);
+    const triage = (count: number) =>
+      expect(triageCount(page)).toHaveAttribute("data-penny-triage", String(count));
+
+    await test.step("with a choice open two rows up, K moves up a row and answers nothing, and R answers nothing", async () => {
+      await key(page, "n");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.print);
+      await key(page, "j");
+      await key(page, "j");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.cut[1]);
+      await expect(choiceCard(page)).toContainText(CHOICES.print.what);
+      await picture(page, "choice-open-selection-elsewhere");
+      await key(page, "k");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.cut[0]);
+      await triage(3);
+      await key(page, "r");
+      await triage(3);
+      await expect(choiceCard(page)).toContainText(CHOICES.print.what);
+    });
+
+    await test.step("on the choice's own row K keeps it", async () => {
+      await key(page, "k");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.print);
+      await triage(3);
+      await key(page, "k");
+      await triage(2);
+      await expect(choiceCard(page)).toContainText(CHOICES.colours.what);
+    });
+
+    await test.step("after a click on Reverse, whose next choice hangs on another row, N still opens the next", async () => {
+      await clickButton(reverseButton(page));
+      await expect(choiceCard(page)).toContainText(CHOICES.storage.what);
+      await expect.poll(() => rowsHoldKeys(page)).toBe(true);
+      await page.keyboard.press("k");
+      await triage(0);
+      await page.keyboard.press("u");
+      await triage(1);
+    });
+
+    await test.step("after a click on Keep that leaves no choice, the arrows still walk the rows", async () => {
+      await clickButton(keepButton(page));
+      await triage(0);
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.board);
+      await page.keyboard.press("ArrowDown");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.drag);
+    });
+
+    await test.step("after a click on World in the path, which takes the path away, the arrows still walk the rows", async () => {
+      await pressIn(row(page, PLANNER.week));
+      await key(page, "Enter");
+      await expect(focusHead(page)).toContainText(PLANNER.week);
+      await clickButton(crumbs(page).first());
+      await expect(focusHead(page)).toContainText(PLANNER.world);
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.secret);
+      await page.keyboard.press("ArrowDown");
+      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.who);
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+test("a cut keeps a closed row closed and works at the top of the view, an idea typed after it lands in sight, and U takes back each press, newest first", async () => {
+  const userDataDir = scratchDir("infinitary-idea-tree-undo-");
+  seedPlanner(userDataDir, { longOptions: true });
+  let launched = await launchApp({ userDataDir, withMockProvider: true });
+  const IDEA = "Scan the barcode instead";
+  const parentOf = (title: string) => {
+    const { rows: saved } = savedTree(userDataDir);
+    const parent = saved.find((entry) => entry.title === title)?.parent;
+    return saved.find((entry) => entry.id === parent)?.title;
+  };
+  try {
+    const { page } = launched;
+    await openTree(launched);
+    const board = row(page, PLANNER.board);
+    const week = row(page, PLANNER.week);
+
+    await test.step("D on a closed row leaves it closed, and U adds it back still closed", async () => {
+      await pressIn(board);
+      await key(page, "ArrowLeft");
+      await expect(row(page, PLANNER.drag)).toHaveCount(0);
+      await key(page, "d");
+      await expect(board).toHaveAttribute("data-cut", "");
+      await expect(row(page, PLANNER.drag)).toHaveCount(0);
+      await key(page, "u");
+      await expect(board).not.toHaveAttribute("data-cut");
+      await expect(row(page, PLANNER.drag)).toHaveCount(0);
+      // Taken back, not added back: the add-back meter counts neither.
+      await expect(meter(page)).toHaveAttribute("data-penny-meter", "0/10");
+      await expect(undoLast(page)).toHaveCount(0);
+      await key(page, "ArrowRight");
+      await expect(row(page, PLANNER.drag)).toHaveCount(1);
+    });
+
+    await test.step("an idea typed after a cut goes under the nearest row above that is not cut, and shows", async () => {
+      await pressIn(row(page, PLANNER.drag));
+      await key(page, "d");
+      await pressIn(board);
+      await key(page, "d");
+      // A row that is not cut itself, inside the cut branch, once that is opened.
+      await key(page, "ArrowRight");
+      await pressIn(row(page, PLANNER.colour));
+      await focusOn(ideaField(page));
+      await typeInto(ideaField(page), IDEA);
+      await pressKey(ideaField(page), "Enter");
+      await expect(rowLevel(row(page, IDEA))).toHaveAttribute("data-penny-level", "part");
+      await expect(row(page, IDEA)).toBeInViewport({ ratio: 0.9 });
+      await expect.poll(() => parentOf(IDEA)).toBe(PLANNER.week);
+      await picture(page, "idea-after-a-cut");
+    });
+
+    await test.step("U takes back the idea, then each cut", async () => {
+      await key(page, "u");
+      await expect(row(page, IDEA)).toHaveCount(0);
+      await expect.poll(() => parentOf(IDEA)).toBeUndefined();
+      await key(page, "u");
+      await expect(board).not.toHaveAttribute("data-cut");
+      await expect(row(page, PLANNER.drag)).toHaveAttribute("data-cut", "");
+      await key(page, "u");
+      await expect(row(page, PLANNER.drag)).not.toHaveAttribute("data-cut");
+      await expect(undoLast(page)).toHaveCount(0);
+    });
+
+    await test.step("a picked option is added once however often it is picked, and U takes back it, a review and a step", async () => {
+      await pressIn(board);
+      await key(page, "1");
+      await key(page, "1");
+      await expect(row(page, BOARD_OPTIONS[0])).toHaveCount(1);
+      await key(page, "w");
+      await expect(board).toHaveAttribute("data-review", "reviewed");
+      await pressKey(step(page, 0), "Enter");
+      await expect(step(page, 0)).toHaveAttribute("aria-pressed", "true");
+      await key(page, "u");
+      await expect(step(page, 0)).toHaveAttribute("aria-pressed", "false");
+      await key(page, "u");
+      await expect(board).toHaveAttribute("data-review", "unreviewed");
+      await key(page, "u");
+      await expect(row(page, BOARD_OPTIONS[0])).toHaveCount(0);
+      await expect(undoLast(page)).toHaveCount(0);
+    });
+
+    await test.step("a cut row at the top of the view is struck through, and D adds it back and cuts it there", async () => {
+      await pressIn(week);
+      await key(page, "d");
+      await key(page, "Enter");
+      const head = focusHead(page);
+      await expect(head).toContainText(PLANNER.week);
+      const words = head.locator("[data-penny-title]");
+      await key(page, "ArrowUp");
+      await expect(head).toHaveAttribute("data-selected", "");
+      await picture(page, "cut-row-on-top");
+      if (evidenceDir()) {
+        await heroShot(launched.app, page, {
+          region: shownEntry(page),
+          name: "idea-tree-lost-presses",
+        });
+      }
+      await expect(words).toHaveCSS("text-decoration-line", "line-through");
+      await key(page, "d");
+      await expect(head).not.toHaveAttribute("data-cut");
+      await expect(words).toHaveCSS("text-decoration-line", "none");
+      await key(page, "d");
+      await expect(head).toHaveAttribute("data-cut", "");
+      await setTouchScreen(page, true);
+      await pressIn(cutButton(page));
+      await expect(head).not.toHaveAttribute("data-cut");
+      await setTouchScreen(page, false);
+      await key(page, "Backspace");
+    });
+
+    await test.step("on a phone an option of 80 characters shows whole", async () => {
+      await setTouchScreen(page, true);
+      // What a 411 by 914 Android phone leaves the card's page.
+      await setCardSize(page, 348, 610);
+      await pressIn(row(page, PLANNER.tablet));
+      await expect(options(page)).toHaveCount(LONG_OPTIONS.length);
+      await picture(page, "long-options-phone");
+      await expect(options(page).locator("span")).toHaveText(LONG_OPTIONS);
+      expect(await cutOptions(page)).toEqual([]);
+      await pressIn(reviewButton(page));
+      await expect
+        .poll(() => savedReview(userDataDir, PLANNER.tablet), { message: "saved before the quit" })
+        .toBe("reviewed");
+    });
+
+    await launched.close();
+    launched = await launchApp({ userDataDir, withMockProvider: true });
+
+    await test.step("after a restart U takes back the last press before it", async () => {
+      const again = launched.page;
+      await openTree(launched);
+      const tablet = row(again, PLANNER.tablet);
+      await expect(tablet).toHaveAttribute("data-review", "reviewed");
+      await key(again, "u");
+      await expect(tablet).toHaveAttribute("data-review", "unreviewed");
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+test("an idea the full store refuses is back in its field, with the card saying it is not saved", async () => {
+  const userDataDir = scratchDir("infinitary-idea-tree-full-");
+  seedPlanner(userDataDir, { full: true });
+  const launched = await launchApp({ userDataDir, withMockProvider: true });
+  const IDEA = "Swap shifts from the phone";
+  try {
+    const { page } = launched;
+    await openTree(launched);
+    await focusOn(ideaField(page));
+    await typeInto(ideaField(page), IDEA);
+    await pressKey(ideaField(page), "Enter");
+    await expect(tree(page).getByRole("status")).toHaveText(m.pennyPanelNotSaved());
+    await expect(row(page, IDEA)).toHaveCount(0);
+    await expect(ideaField(page)).toHaveValue(IDEA);
+    await picture(page, "idea-refused");
+    expect(savedTree(userDataDir).rows.map((saved) => saved.title)).not.toContain(IDEA);
   } finally {
     await launched.close();
   }
