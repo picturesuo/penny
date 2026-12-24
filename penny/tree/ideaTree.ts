@@ -52,6 +52,26 @@ export const IDEA_TREE_RUNBOOK = "penny-tree";
 /** The panel whose slice of the store holds the tree: the runbook's `panel` folder. */
 export const IDEA_TREE_PANEL = `${IDEA_TREE_RUNBOOK}-panel`;
 
+/**
+ * Whether a panel's saved data holds idea trees, so that Purge task data keeps it. A person's own
+ * copy of the runbook saves under a name of its own, and its folder may be edited, broken or gone
+ * by the time of a purge, so the saved rows say it, not the runbook. A level may be any word,
+ * since a copy can rename the levels.
+ */
+export function holdsIdeaTree(panel: string, slice: StoreSlice): boolean {
+  if (panel === IDEA_TREE_PANEL) return true;
+  return slice
+    .list(ROW_PREFIX)
+    .some(
+      ({ value }) =>
+        typeof value === "object" &&
+        value !== null &&
+        !Array.isArray(value) &&
+        typeof value.level === "string" &&
+        typeof value.title === "string",
+    );
+}
+
 /** What a recorded choice was. Only `ordinary` becomes a card. */
 export const CHOICE_KINDS = ["ordinary", "merge", "payment", "sign-in", "public-post"] as const;
 export type ChoiceKind = (typeof CHOICE_KINDS)[number];
