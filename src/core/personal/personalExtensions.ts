@@ -934,7 +934,7 @@ export class PersonalExtensions {
     return this.options.keptFiles.piece(entry.slice, fileId, offset);
   }
 
-  /** The D-13 purge: every store slice and every compiled module; the workspace itself stays. */
+  /** The D-13 purge: the store (`PersonalStore.clear`) and every compiled module; the workspace itself stays. */
   async purge(): Promise<void> {
     this.unloadAll();
     this.options.store.clear();
