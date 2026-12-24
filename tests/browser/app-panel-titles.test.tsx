@@ -25,7 +25,14 @@ import { openSize, openWindow } from "./window";
  * English.
  */
 
-const PANELS = ["activity", "now", "knowledge", "automation", "batches-panel"] as const;
+const PANELS = [
+  "activity",
+  "now",
+  "knowledge",
+  "automation",
+  "batches-panel",
+  "penny-tree-panel",
+] as const;
 type Panel = (typeof PANELS)[number];
 
 const TITLES: Record<"de" | "ja" | "en", Record<Panel, string>> = {
@@ -35,6 +42,7 @@ const TITLES: Record<"de" | "ja" | "en", Record<Panel, string>> = {
     knowledge: "Wissen",
     automation: "Automatisierung",
     "batches-panel": "Bündel",
+    "penny-tree-panel": "Ideenbaum",
   },
   ja: {
     activity: "アクティビティ",
@@ -42,6 +50,7 @@ const TITLES: Record<"de" | "ja" | "en", Record<Panel, string>> = {
     knowledge: "ナレッジ",
     automation: "自動化",
     "batches-panel": "一括プルリクエスト",
+    "penny-tree-panel": "アイデアツリー",
   },
   en: {
     activity: "Activity",
@@ -49,6 +58,7 @@ const TITLES: Record<"de" | "ja" | "en", Record<Panel, string>> = {
     knowledge: "Knowledge",
     automation: "Automation",
     "batches-panel": "Batches",
+    "penny-tree-panel": "Idea tree",
   },
 };
 

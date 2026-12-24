@@ -56,6 +56,9 @@ Settle the conflicts in this order:
 4. **Test timings.** Take Infinitary's `tests/helpers/reachTimings.json` and `shardTimings.json`, then drop the rows of tests Penny does not have.
 5. **The first mate's prompt.** Each pull brings new served text, so run `node scripts/prompt-budget.ts`.
    Over the budget, trim it in a commit of its own (`docs/orchestrator-contract.md`, "How a trim works"); the budget stays as it is.
+6. **Tests that list every panel or runbook.** A new Infinitary test may not know the idea tree: add its row to the test, or its lines to `scripts/languageSites.json`, as `tests/browser/app-panel-titles.test.tsx` does.
+
+The size headroom leaves out the lines Infinitary itself added to a large file, so never split one of its files to get a pull through.
 
 The idea tree adds one line or entry to each list Infinitary keeps of its own panels, runbooks and first mate tools, so a conflict there keeps both sides: `src/shared/plugins/frameLib.ts`, `src/shared/surfaces.ts`, `src/shared/runbookWords.ts`, `src/shared/appPanelWords.ts`, `scripts/generate-messages.ts`, `src/core/runbooks/runbooks.ts` (`BUILTIN_RUNBOOK_ORDER`), `src/core/session/tools.ts` (`FIRSTMATE_TOOLS`), `src/core/orchestrator/firstmateTools.ts`, `src/core/axi/seatRegistry.ts`, `scripts/dispatch-corpus/dispatchTurns.ts` and `src/renderer/src/plugins/frames/frameStylesheet.ts`.
 The rename lives in a few places, so a conflict usually lands in one of them: `src/shared/pennyIdentity.json`, `src/shared/codeNames.ts` and `src/shared/userDataFolders.ts` (name, bundle id, data folders), `electron-builder.yml`, `package.json`, `packaging/release-source.json` and `packaging/release-identity.json` (update source), `src/core/telemetry.ts` (no diagnostics), and the Keychain names in `src/main/host/nativeSecrets.ts`.
