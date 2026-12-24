@@ -4,8 +4,6 @@
   "conditions": {
     "workflow_path": {
       "include": [
-        ".github/workflows/careful-review-check.yml",
-        ".github/workflows/check-file-flag.yml",
         ".github/workflows/contributor-agreement.yml"
       ],
       "exclude": []
@@ -15,7 +13,7 @@
     {
       "type": "restrict_action_events",
       "parameters": {
-        "allowed_events": ["issue_comment", "pull_request_target", "workflow_dispatch"]
+        "allowed_events": ["issue_comment", "pull_request_target"]
       }
     }
   ]

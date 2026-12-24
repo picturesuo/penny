@@ -16,12 +16,7 @@ import {
 import { exportedPictures, storePictureSource } from "../scripts/app-store-pictures.ts";
 import { isPseudoLanguage } from "../src/shared/i18n/languages";
 import { CATALOG_LANGUAGES } from "../src/shared/i18n/messages.generated";
-import {
-  githubScript,
-  loadYamlFile,
-  workflowString,
-  workflowValue,
-} from "./helpers/releaseWorkflows";
+import { loadYamlFile, workflowString, workflowValue } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // INF-7401's approved plan, piece 3: the App Store listing in each of the app's languages, pictures from the phone check, review
@@ -612,7 +607,6 @@ describe("the App Store workflows", () => {
     return job;
   };
   const step = loadYamlFile(".github/workflows/app-store.yml") as Workflow;
-  const watch = loadYamlFile(".github/workflows/app-store-watch.yml") as Workflow;
   const preflight = loadYamlFile(".github/workflows/app-store-preflight.yml") as Workflow;
   // A missing condition runs on success.
   const holds = (expression: string | undefined, contexts: Record<string, unknown>) =>
@@ -629,10 +623,6 @@ describe("the App Store workflows", () => {
     "COMPANY_APP_STORE_CONNECT_API_KEY",
   ];
   const main = { repository: "infinitary-labs/infinitary-apps", ref: "refs/heads/main" };
-  const watchInputs = (version?: string) => ({
-    github: main,
-    needs: { "submitted-version": { outputs: version === undefined ? {} : { version } } },
-  });
 
   // Review finding on INF-7413: the Apple key reaches only the step that runs the tool with Apple.
   it.each(["verify", "create-version", "assemble", "submit"])(
@@ -677,22 +667,16 @@ describe("the App Store workflows", () => {
 
   // Only main of this project reaches the release environment.
   it("runs every job from this project's main alone", () => {
-    for (const [name, job] of [
-      ...Object.entries(step.jobs),
-      ...Object.entries(watch.jobs),
-      ...Object.entries(preflight.jobs),
-    ]) {
-      expect(holds(job.if, watchInputs("1.0.0")), name).toBe(true);
+    for (const [name, job] of [...Object.entries(step.jobs), ...Object.entries(preflight.jobs)]) {
+      expect(holds(job.if, { github: main }), name).toBe(true);
       expect(
         holds(job.if, {
-          ...watchInputs("1.0.0"),
           github: { ...main, ref: "refs/heads/inf/app-store" },
         }),
         name,
       ).toBe(false);
       expect(
         holds(job.if, {
-          ...watchInputs("1.0.0"),
           github: { ...main, repository: "someone/infinitary-apps" },
         }),
         name,
@@ -700,19 +684,19 @@ describe("the App Store workflows", () => {
     }
   });
 
-  // The step, its watch and its preflight check out the shared tool at the one commit app-store.yml pins, each read in its
+  // The step and its preflight check out the shared tool at the one commit app-store.yml pins, each read in its
   // own workflow, so the preflight proves the checkout the step makes.
   it("runs the shared tool at one pinned commit", () => {
     const pin = step.env?.APP_REVIEW_SUBMIT_COMMIT;
     expect(pin).toMatch(/^[0-9a-f]{40}$/);
-    const refs = [step, watch, preflight].flatMap((workflow) =>
+    const refs = [step, preflight].flatMap((workflow) =>
       Object.values(workflow.jobs).flatMap((job) =>
         job.steps
           .filter((each) => each.with?.repository === "kunchenguid/app-review-submit")
           .map((each) => workflowString(each.with?.ref ?? "", { env: workflow.env ?? {} })),
       ),
     );
-    expect(refs).toEqual([pin, pin, pin, pin]);
+    expect(refs).toEqual([pin, pin, pin]);
   });
 
   // INF-8006: every production checkout uses the same authentication as the preflight, without a personal token.
@@ -728,7 +712,7 @@ describe("the App Store workflows", () => {
       };
     };
     const expected = checkoutAuth(jobOf(preflight, "tool"));
-    for (const job of [jobOf(step, "prepare"), jobOf(step, "apple"), jobOf(watch, "watch")]) {
+    for (const job of [jobOf(step, "prepare"), jobOf(step, "apple")]) {
       expect(checkoutAuth(job)).toEqual(expected);
     }
   });
@@ -779,150 +763,5 @@ describe("the App Store workflows", () => {
     expect(workflowString(present, { secrets: { APP_REVIEW_SUBMIT_DEPLOY_KEY: "" } })).toBe(
       "false",
     );
-  });
-
-  // INF-8006: the unarmed watch skips the secret-bearing job, not the journal read.
-  it("watches only while a version is submitted", () => {
-    const discovery = jobOf(watch, "submitted-version");
-    const job = jobOf(watch, "watch");
-    expect(discovery.environment).toBeUndefined();
-    expect(discovery.permissions).toEqual({ issues: "read" });
-    expect(discovery.steps.flatMap(secrets)).toEqual([]);
-    expect(job.needs).toBe("submitted-version");
-    expect(job.environment).toBe("ios-release");
-    expect(holds(job.if, watchInputs())).toBe(false);
-    expect(holds(job.if, watchInputs(""))).toBe(false);
-    expect(holds(job.if, watchInputs("1.0.0"))).toBe(true);
-  });
-
-  // INF-8006: consume the pipeline's bot-authored v1 issue and event records, including older pages and closed issues.
-  describe("submission journal discovery", () => {
-    const marker = config.journal.recordMarkerPrefix;
-    const bot = { login: "github-actions[bot]", type: "Bot" };
-    const contributor = { login: "contributor", type: "User" };
-    const issue = (number: number, user = bot) => ({
-      number,
-      user,
-      body: `Durable nonsecret recovery record for one captain-approved Infinitary App Review submission.\n\n<!-- ${marker}:v1:${number.toString(16).padStart(64, "0")}:record -->`,
-    });
-    const event = (number: number, id: number, version: string, kind: string, user = bot) => ({
-      id,
-      user,
-      body: [
-        `<!-- ${marker}:v1:${number.toString(16).padStart(64, "0")}:event -->`,
-        "",
-        "```json",
-        JSON.stringify(
-          {
-            schemaVersion: 1,
-            kind,
-            version,
-            build: "51.1",
-            recordedUtc: "2026-12-01T13:00:00.000Z",
-          },
-          null,
-          2,
-        ),
-        "```",
-      ].join("\n"),
-    });
-    const discover = async (
-      issuePages: ReturnType<typeof issue>[][],
-      commentPages: Record<number, ReturnType<typeof event>[][]>,
-    ) => {
-      const discovery = jobOf(watch, "submitted-version");
-      const step = discovery.steps[0];
-      if (!step?.id || !step.with?.script) throw new Error("The discovery job has no journal step");
-      const listForRepo = Symbol("listForRepo");
-      const listComments = Symbol("listComments");
-      const [owner, repo] = config.github.repository.split("/");
-      const outputs: Record<string, string> = {};
-      const execute = githubScript(step.with.script, ["github", "context", "core"]);
-      await execute(
-        {
-          rest: { issues: { listForRepo, listComments } },
-          paginate: {
-            async *iterator(route: symbol, params: { issue_number: number }) {
-              if (route === listForRepo) {
-                expect(params).toMatchObject({ owner, repo, state: "all" });
-                for (const data of issuePages) yield { data };
-              } else if (route === listComments) {
-                expect(params).toMatchObject({ owner, repo });
-                const pages = commentPages[params.issue_number];
-                if (!pages)
-                  throw new Error(
-                    `GitHub refused the comments for issue ${params.issue_number} (403)`,
-                  );
-                for (const data of pages) yield { data };
-              } else throw new Error("Unexpected GitHub route");
-            },
-          },
-        },
-        { repo: { owner, repo } },
-        {
-          info() {},
-          setOutput(name: string, value: string) {
-            outputs[name] = value;
-          },
-        },
-      );
-      return workflowString(discovery.outputs?.version ?? "", {
-        steps: { [step.id]: { outputs } },
-      });
-    };
-
-    it("passes the newest completed version to the protected job", async () => {
-      const selected = await discover(
-        [
-          [issue(219), issue(218)],
-          [issue(216), issue(215)],
-        ],
-        {
-          219: [
-            [
-              event(219, 320, "1.11.0", "submission_completed"),
-              event(219, 321, "1.11.0", "submission_failed"),
-            ],
-          ],
-          218: [[event(218, 319, "1.9.0", "submission_completed")]],
-          216: [
-            [event(216, 315, "1.10.0", "submission_started")],
-            [
-              event(216, 316, "1.10.0", "submission_completed"),
-              event(216, 317, "1.10.0", "prepared"),
-            ],
-          ],
-          215: [[event(215, 312, "1.11.0", "submission_completed")]],
-        },
-      );
-      const job = jobOf(watch, "watch");
-      expect(holds(job.if, watchInputs(selected))).toBe(true);
-      const monitor = job.steps.at(-1);
-      expect(
-        workflowString(monitor?.env?.APP_STORE_REVIEW_VERSION ?? "", watchInputs(selected)),
-      ).toBe("1.10.0");
-    });
-
-    it("stays unarmed when there is only an unfinished submission or a lookalike", async () => {
-      const selected = await discover([[issue(219), issue(218, contributor)]], {
-        219: [
-          [
-            event(219, 320, "1.10.0", "submission_started"),
-            event(219, 321, "1.10.0", "submission_completed", contributor),
-            event(218, 322, "1.10.0", "submission_completed"),
-          ],
-        ],
-        218: [[event(218, 323, "1.11.0", "submission_completed")]],
-      });
-      expect(selected).toBe("");
-    });
-
-    it("fails rather than arming from incomplete journal reads", async () => {
-      await expect(
-        discover([[issue(219), issue(218)]], {
-          219: [[event(219, 320, "1.10.0", "submission_completed")]],
-        }),
-      ).rejects.toThrow("GitHub refused the comments for issue 218 (403)");
-    });
   });
 });

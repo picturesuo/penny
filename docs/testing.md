@@ -320,8 +320,7 @@ The warning line, `SIZE_WARNING_LINE` at 1,800 lines, gives that split room befo
 - **The warning line.**
   `node scripts/file-sizes.ts --warn` fails naming each code file within `SIZE_WARNING_LEAD`, 25 lines, of the warning line or past it, largest first, less the files on `OVER_CEILING`, whose splits the list already owns (INF-8949's fix 4, the captain's pick: "have the size warning file a split once a code file is within 25 lines of the line").
   The headroom below refuses every change that grows a file past the warning line, so a file that waited at the line for its split failed each change that touched it.
-  `size-warning.yml` runs it on each push to main that changes a code file, and by hand.
-  No pull request starts it, and the batch, main's release check, the alpha and every release never read it; `tests/size-warning-workflow.test.ts` holds that.
+  In Penny it runs by hand alone (`penny/README.md`, "GitHub workflows").
 - **The headroom.**
   A change may not grow a code file past the warning line, or further past it (INF-6259's weekly audit, the captain's pick: "refuse a change that grows a code file past, or further past, 1,800 lines").
   Two changes that each grew a file under the ceiling had together passed it in the batch seven times in two weeks, each time holding every change beside them.
@@ -564,7 +563,7 @@ On a miss it downloads the package from the registry through `scripts/fetch-with
 It puts `pnpm` and `pnpx` commands on the PATH that run the package's own entry on the job's Node, and points `PNPM_HOME` at a folder of its own outside the cached one, so a store pnpm keeps under its home is never saved with the package and stays the job's own, as before.
 A branch's jobs read the entry a run on `main` saved, so once `main` has run a version, no job reaches the registry for pnpm itself.
 `linux-packages.yml`'s jobs take the workflow's own copy of the action and of the fetch script, since a stable builds an older alpha's commit, and set up the pnpm that commit pins.
-The release path (`release.yml`, `ios-release.yml`, `mac-update.yml`, `republish-casks.yml`) and the Windows trial still run `pnpm/action-setup`.
+The release path (`release.yml`, `ios-release.yml`, `mac-update.yml`) and the Windows trial still run `pnpm/action-setup`.
 `pnpm install` still reaches the registry for a package the machine's store lacks.
 On a GitHub-hosted machine the action also gives pnpm's own downloads the waits the project's self-hosted job images give them: ten minutes a download and four more tries, as `pnpm_config_fetch_timeout` and `pnpm_config_fetch_retries` in the job's environment.
 By default pnpm gives a download 60 seconds, the whole file included, and two more tries.
@@ -974,7 +973,7 @@ A change is a task's pushed branch with no pull request of its own, and each pus
 The captain's merge click on its merge card puts the approved version in line.
 The app at the captain's home combines the line into one branch, `infinitary-batch/<id>`, one commit per change, and opens it as one pull request with the captain's sign-in ("A batch pull request").
 Once every check of that pull request passed, the app merges it with the same sign-in by a rebase merge, so `main` gains one commit per change, the one the app wrote with its credit (`docs/forge.md`, "Credit on a batch's commit"); a batch holding an outside pull request merges with a merge commit, which keeps its author's commits unchanged (`docs/forge.md`, "An outside pull request in a batch").
-That merge is a push to `main` like any other, so it starts `main.yml`, and `prompt-budget.yml` and `republish-casks.yml` where their paths select it.
+That merge is a push to `main` like any other, so it starts `main.yml`, and `prompt-budget.yml` where its paths select it.
 An outside contributor's pull request merged since the previous batch is on `main` already, so the batch's version holds it and the batch's checks and alpha carry it ("Main's desktop release check").
 The line and its batch are the home's own record, so a batch waits while the app there is closed.
 How the app forms, combines, holds and merges a batch is `docs/forge.md`'s.
@@ -1183,7 +1182,7 @@ The cost is GitHub's per-minute bill for those jobs.
 - `linux-packages.yml`, whose build and checks use hosted Ubuntu unless a publishing release passes `RELEASE_LINUX_PACKAGES_RUNNER`; the Ubuntu 26.04 host check appends `-2604` to that label.
   Rehearsals and an unset variable stay hosted.
 
-`linux-startup.yml`'s job and `alpha-wait.yml`'s jobs name `ubuntu-24.04`, since `main.yml` and, for the startup fixtures, `batch-checks.yml` and `contributors.yml` are their only callers; the alpha wait bills no minutes while its `wait` job is pending in an alpha's group ("Main's desktop release check").
+`linux-startup.yml`'s job and `alpha-wait.yml`'s jobs name `ubuntu-24.04`, since `main.yml` and, for the startup fixtures, `batch-checks.yml` are their only callers; the alpha wait bills no minutes while its `wait` job is pending in an alpha's group ("Main's desktop release check").
 `batch-checks.yml` passes `hosted: true` to its sweep and its critical path, and opts only the sweep's eight Linux test groups into `LINUX_RUNNER` with `fleet_tests: true`; its startup fixtures name hosted Ubuntu themselves, and its own jobs but the Mac side of its confirm, and `main.yml`'s `sort` and `covered` jobs, name `ubuntu-24.04` ("The swept batch").
 
 `ios-release.yml`'s four Linux jobs, `resolve`, `preflight`, `availability` and `external`, name `ubuntu-24.04` for every dispatch, since each one checks or releases a phone build.
@@ -1500,6 +1499,8 @@ A task's own branch keeps its `inf/` name and its branch check at each push, sin
 `tests/batch-pull.test.ts` holds that a `tmp/` push starts no branch check, and `tests/release-workflows-pr-checks.test.ts` holds that a request for the branch check runs what a push runs.
 
 ### An outside contributor's pull request
+
+Penny leaves out `contributors.yml` (`penny/README.md`, "GitHub workflows"), so an outside pull request there gets the branch check alone; the rest of this section describes Infinitary's own project.
 
 A pull request from another person's copy of the project runs on GitHub's own machines only, never on the project's (the captain's choice on INF-5002; `docs/public-ci.md`, "Outside contributors").
 It runs the same branch check on hosted `ubuntu-24.04`, and the docs site's check when it touches the site.
@@ -2273,7 +2274,7 @@ The fresh-start sweep runs alone only the later tests of a file that shares one 
 
 | Kind | Jobs | Its old label |
 | --- | --- | --- |
-| `light` | `verify.yml`'s `request`, `size-warning.yml`'s `size-warning`, `test-times.yml`'s `refresh`, `docs-site.yml`'s `build-and-check` (an outside pull request still takes hosted Ubuntu first), and `phone.yml`'s `part-times` on a request (the phone release's call names hosted `ubuntu-24.04`) | `LINUX_RUNNER` |
+| `light` | `verify.yml`'s `request`, `agent-memory.yml`'s `agent-memory`, and `phone.yml`'s `part-times` on a request (the phone release's call names hosted `ubuntu-24.04`) | `LINUX_RUNNER` |
 | `watch` | `batch-checks.yml`'s `watch`, which reads the run while a failure can still cancel batch work; only the project's own batch branches reach it, and the project's home sends it to `shell-pc-linux` (`docs/public-ci.md`, "The project's own Linux jobs") | `LINUX_RUNNER` |
 | `ci` | `ci.yml`'s `unit-tests`, `integration-tests` and `probe-tests`, `replay.yml`'s `replay-gate`, and `prompt-budget.yml`'s `prompt-budget` | `LINUX_RUNNER` |
 | `gate` | `journeys.yml`'s `choose-journeys`, and `phone.yml`'s `request` on a request (the phone release's call names hosted `ubuntu-24.04`), the two choosers a Mac job waits on (INF-5387's plan, piece 1) | `LINUX_RUNNER` with `-gate` |
@@ -2301,7 +2302,7 @@ Other jobs read `fromJSON(vars.MAC_QUEUES || '{}').<kind>` before their old labe
 | `testflight` | `ios-release.yml`'s `testflight`, which signs after the separate unsigned phone job succeeds | on the real Mac |
 | `build` | `mac-installer.yml`'s `build`, which also checks the copies it signed | in a virtual Mac only |
 | `sign` | `release.yml`'s signing job | on the real Mac |
-| `light` | `mac-installer.yml`'s check of reused copies, `mac-update.yml`'s update checks, `release.yml`'s `publish`, `republish-casks.yml` and `phone.yml`'s `scene-evidence` | in a virtual Mac only |
+| `light` | `mac-installer.yml`'s check of reused copies, `mac-update.yml`'s update checks, `release.yml`'s `publish` and `phone.yml`'s `scene-evidence` | in a virtual Mac only |
 | `release_build`, `release_sign`, `release_light` | the same jobs as `build`, `sign` and `light`, in a publishing release | as their ordinary kind |
 | `release_phone` | `phone.yml`'s `native-phone` in the phone release's call, which `ios-release.yml` makes with `release: true` | as `phone`, ahead of every other phone job |
 

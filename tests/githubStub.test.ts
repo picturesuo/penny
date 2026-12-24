@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { RISK_DIMENSIONS, type RiskDeclaration } from "@shared/risk";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -63,6 +63,22 @@ async function forgeOver(heads: Record<string, string>, host = "github.com") {
 }
 
 const mergeRequests = (stub: GitHubStub) => stub.mergeRequests();
+
+/** no-mistakes' own required check, as its project keeps it. */
+const NO_MISTAKES_REQUIRED = [
+  "name: Require no-mistakes",
+  "# Contributors must raise PRs through `git push no-mistakes`.",
+  "on:",
+  "  pull_request:",
+  "    types: [opened, edited, synchronize, reopened]",
+  "jobs:",
+  "  require-no-mistakes:",
+  "    name: PR must be raised via no-mistakes",
+  "    runs-on: ubuntu-latest",
+  "    steps:",
+  "      - uses: kunchenguid/no-mistakes/.github/actions/require-no-mistakes@f6441c96c352a18b9cadcaef6b6c7017e9ac3970 # v1.80.1",
+  "",
+].join("\n");
 
 describe("the GitHub stand-in, through the app's forge", () => {
   // Accepted contributor plan A: the fixture must preserve the fork source
@@ -650,18 +666,16 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
     ]);
   });
 
-  // INF-7476: the record goes only where the project's checks read it; this project's own
-  // Careful review check reads the description GitHub received, as it does on a pull request.
+  // INF-7476: the record goes only where the project's checks read it; the Careful review
+  // check's own reader (scripts/careful-review-check.mjs) reads the description GitHub received.
   it.each([true, false])(
     "writes a record the Careful review check accepts only where a workflow names it: %s",
     async (named) => {
       const at = await arrange();
       if (named)
+        // The forge keeps its answer by the files' content across tests, so this text is this test's own.
         at.github.setCheckFiles({
-          ".github/workflows/careful-review-check.yml": readFileSync(
-            new URL("../.github/workflows/careful-review-check.yml", import.meta.url),
-            "utf8",
-          ),
+          ".github/workflows/no-mistakes-required.yml": `${NO_MISTAKES_REQUIRED}# accepted record\n`,
         });
       seedDelivery(at.tasks, TASK, {
         reviewVerdict: "pass",
@@ -705,21 +719,6 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
 // INF-7476: the review record goes at the end of a story only where the project's checks read
 // it, which the app tells from the default branch's check files through the real forge.
 describe("whether a project's checks read the review record, through the real GitHub forge", () => {
-  /** no-mistakes' own required check, as its project keeps it. */
-  const NO_MISTAKES_REQUIRED = [
-    "name: Require no-mistakes",
-    "# Contributors must raise PRs through `git push no-mistakes`.",
-    "on:",
-    "  pull_request:",
-    "    types: [opened, edited, synchronize, reopened]",
-    "jobs:",
-    "  require-no-mistakes:",
-    "    name: PR must be raised via no-mistakes",
-    "    runs-on: ubuntu-latest",
-    "    steps:",
-    "      - uses: kunchenguid/no-mistakes/.github/actions/require-no-mistakes@f6441c96c352a18b9cadcaef6b6c7017e9ac3970 # v1.80.1",
-    "",
-  ].join("\n");
   const PLAIN_CI = [
     "name: ci",
     "on: [pull_request]",
@@ -796,17 +795,6 @@ describe("whether a project's checks read the review record, through the real Gi
     github.setCheckFileReadFailure(503);
     expect(await forge.checksReadRecord()).toBe(false);
     github.setCheckFileReadFailure(undefined);
-    expect(await forge.checksReadRecord()).toBe(true);
-  });
-
-  it("reads yes for this project's own Careful review check, so outside contributors keep their record", async () => {
-    const { github, forge } = await forgeOver({});
-    github.setCheckFiles({
-      ".github/workflows/careful-review-check.yml": readFileSync(
-        new URL("../.github/workflows/careful-review-check.yml", import.meta.url),
-        "utf8",
-      ),
-    });
     expect(await forge.checksReadRecord()).toBe(true);
   });
 });

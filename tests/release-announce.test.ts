@@ -20,7 +20,6 @@ import { type CardPicture, sinceLine } from "../scripts/release-card.ts";
 import { X_API } from "../scripts/x-announcement-auth.ts";
 import { fitXText, type XDraft } from "../scripts/x-announcement-draft.ts";
 import { connectX } from "../scripts/x-connect.ts";
-import { loadYamlFile, type WorkflowStep, workflowValue } from "./helpers/releaseWorkflows";
 
 /**
  * The Discord announcement of each stable (docs/alpha.md, "Announcing a
@@ -645,71 +644,3 @@ it.each(["getinfinitary", "another-account"])(
     ]);
   },
 );
-
-// INF-8001: automatic stables use both channels; replay and preview stay isolated.
-describe("the announcement workflow", () => {
-  const workflow = loadYamlFile(".github/workflows/release-announce.yml") as {
-    on: { workflow_dispatch: { inputs: { channel: { default: string } } } };
-    jobs: Record<string, { if: string; steps: WorkflowStep[] }>;
-  };
-  const trigger = (eventName: string, ref = "refs/heads/main", conclusion = "success") => ({
-    event_name: eventName,
-    repository: REPOSITORY,
-    actor: "kunchenguid",
-    ref,
-    event:
-      eventName === "workflow_run" ? { workflow_run: { head_branch: "main", conclusion } } : {},
-  });
-  const selected = (github: ReturnType<typeof trigger>, inputs: Record<string, string>) =>
-    Object.entries(workflow.jobs)
-      .filter(([, job]) => workflowValue(job.if, { github, inputs }) === true)
-      .map(([name]) => name);
-  const defaultChannel = workflow.on.workflow_dispatch.inputs.channel.default;
-  it("selects both jobs after a successful main release and neither after a failure or from another ref", () => {
-    expect(selected(trigger("workflow_run"), {})).toEqual(["announce", "announce-x"]);
-    expect(selected(trigger("workflow_run", "refs/heads/main", "failure"), {})).toEqual([]);
-    expect(selected(trigger("workflow_run", "refs/heads/other"), {})).toEqual([]);
-  });
-  it.each([
-    ["x", "announce-x"],
-    [defaultChannel, "announce"],
-  ])("routes replay for %s to %s only", (channel, job) => {
-    expect(
-      selected(trigger("workflow_dispatch"), { channel, mode: "replay", version: "0.8.13" }),
-    ).toEqual([job]);
-  });
-  // INF-16007's approved plan: the card reads pull requests, issues and their comments, and writes no issue.
-  it("reads issues and pull requests and writes only refs", () => {
-    const permissions = (
-      loadYamlFile(".github/workflows/release-announce.yml") as {
-        permissions: Record<string, string>;
-      }
-    ).permissions;
-    expect(permissions).toEqual({
-      contents: "write",
-      actions: "read",
-      issues: "read",
-      "pull-requests": "read",
-    });
-  });
-  it("runs X preview with all four X credential values withheld", () => {
-    const github = trigger("workflow_dispatch");
-    const inputs = { channel: "x", mode: "preview", version: "0.8.13" };
-    expect(selected(github, inputs)).toEqual(["announce-x"]);
-    const jobs = workflow.jobs["announce-x"]?.steps ?? [];
-    const step = jobs.find((candidate) => candidate.env?.MODE);
-    const expressions = Object.entries(step?.env ?? {}).filter(([name]) =>
-      name.startsWith("INFINITARY_X_"),
-    );
-    expect(expressions.map(([name]) => name).sort()).toEqual([
-      "INFINITARY_X_CLIENT_ID",
-      "INFINITARY_X_CLIENT_SECRET",
-      "INFINITARY_X_GRANT_WRITER",
-      "INFINITARY_X_REFRESH_TOKEN",
-    ]);
-    const secrets = Object.fromEntries(expressions.map(([name]) => [name, "disposable-secret"]));
-    expect(
-      expressions.map(([, value]) => workflowValue(value, { github, inputs, secrets })),
-    ).toEqual(["", "", "", ""]);
-  });
-});

@@ -38,9 +38,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     };
     // INF-2139 (captain: "let's pull journeys and phone checks off PRs now"):
     // a request starts it, and this project's own pull request never does.
-    // The calls are an outside contributor's pull request, which cannot
-    // request a run (INF-5002's choice; docs/public-ci.md, "Outside contributors"),
-    // and a task branch's own check, which runs the journeys its chooser lists
+    // The one call is a task branch's own check, which runs the journeys its chooser lists
     // beside its other jobs (docs/testing.md, "What a task branch requests").
     expect(Object.keys(journeys.on)).toEqual(["workflow_dispatch", "workflow_call"]);
     const callers = readdirSync(join(root, ".github/workflows"))
@@ -53,19 +51,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
           .filter(([, each]) => each.uses === "./.github/workflows/journeys.yml")
           .map(([id]) => `${file}:${id}`),
       );
-    expect(callers).toEqual(["ci.yml:journeys", "contributors.yml:journeys"]);
-    const contributors = loadYamlFile(".github/workflows/contributors.yml") as {
-      jobs: Record<string, { if?: string }>;
-    };
-    const outside = (headRepo: string) =>
-      workflowValue(contributors.jobs.paths?.if ?? "", {
-        github: {
-          repository: "infinitary-labs/infinitary",
-          event: { pull_request: { head: { repo: { full_name: headRepo } } } },
-        },
-      });
-    expect(outside("infinitary-labs/infinitary")).toBe(false);
-    expect(outside("someone/infinitary")).toBe(true);
+    expect(callers).toEqual(["ci.yml:journeys"]);
     const job = journeys.jobs["affected-journeys"];
     // INF-2259: queued Linux proof keeps the chooser's exact source, not a
     // mutable branch that may advance before the job receives a runner.

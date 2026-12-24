@@ -86,7 +86,7 @@ describe("local direct unit reach", () => {
     ).toEqual(["tests/release-workflows-resolve.test.ts"]);
     expect(
       directUnitReach(
-        [".github/workflows/republish-casks.yml"],
+        [".github/workflows/prompt-budget.yml"],
         ["tests/release-workflows-pr-checks.test.ts"],
         root,
       ),

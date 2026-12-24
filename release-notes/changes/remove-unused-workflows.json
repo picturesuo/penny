@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "remove-unused-workflows",
+      "reason": "Internal: Penny's repository drops the GitHub workflows that serve only Infinitary's own project; the app does not change."
+    }
+  ]
+}
