@@ -120,7 +120,7 @@ A row with no options shows one button that drafts a message asking the first ma
 Everything a key does, a finger can do.
 A tap selects a row, a second tap makes it the top, and a tap on its open mark closes or opens it.
 A tap on the project's name lists the trees, and one tap there opens a tree.
-On a touch screen two buttons sit under the rows, before the selected row's options: Cut, which reads Add back on a cut row, and Reviewed, which stays lit once the row is reviewed.
+On a touch screen two buttons sit under the rows, after a Piece's task button and before the selected row's options: Cut, which reads Add back on a cut row, and Reviewed, which stays lit once the row is reviewed.
 A Piece's task button stands before them.
 They do what D and W do, so Cut is not there for the row at the top of the view.
 A computer with any touch screen has them, beside its keys and pointer (`any-pointer: coarse`); a window with none draws the card without them.
@@ -137,7 +137,7 @@ The selected row's fill and the meter's track are clear tints, so they show on a
 ### From a Piece to a task
 
 A Piece is small enough to be one task, so T, or the first button under the rows on every screen, hands the selected Piece to the first mate.
-The press writes `asked` on the row and the row says "task asked for"; the home tells the first mate once (`penny/tree/pieceTask.ts`), whichever computer or phone the press came from.
+The press writes `asked` on the row, which then says "task asked for" while the button stays, dimmed; the home tells the first mate once (`penny/tree/pieceTask.ts`), whichever computer or phone the press came from.
 The first mate files one task on request in the tree's project, with the Need above the Piece, its owner and its reason, and sets the task's key on the row.
 The press starts no work, and a merge, a payment, a sign-in and a public post keep their own cards.
 

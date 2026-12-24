@@ -672,11 +672,14 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   const owner = ownerOf(slot);
   const options = selRow && !selCut ? (selRow.options ?? []) : [];
   const reason = selRow ? wholeReason(selRow) : null;
-  const taskPress = linked
-    ? m.pennyPanelOpenTask({ key: linked.key })
-    : selRow && canBecomeTask(selRow)
+  // It keeps its place, dimmed, while a task is asked for: a strip that lost a line and got it
+  // back when the first mate set the key would push the row out of a phone's view.
+  const taskPress = selRow?.task
+    ? m.pennyPanelOpenTask({ key: selRow.task })
+    : selRow?.level === "piece" && !selCut
       ? m.pennyPanelMakeTask()
       : null;
+  const taskReady = linked !== undefined || (selRow !== undefined && canBecomeTask(selRow));
   const headNote = focusRow ? taskNote(focusRow, tasks.get(focusRow.task ?? "")) : null;
 
   const topLine = (
@@ -950,12 +953,13 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
               {taskPress ? (
                 <button
                   type="button"
-                  className="fm-penny-tree-option"
+                  className={`fm-penny-tree-option${touch ? " fm-penny-tree-act" : ""}`}
                   data-penny-task=""
                   aria-keyshortcuts="T"
+                  aria-disabled={!taskReady || undefined}
                   onClick={toTask}
                 >
-                  <kbd>T</kbd>
+                  {touch ? null : <kbd>T</kbd>}
                   <span>{taskPress}</span>
                 </button>
               ) : null}

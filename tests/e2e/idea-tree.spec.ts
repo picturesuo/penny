@@ -1208,16 +1208,25 @@ test("T or one touch hands a Piece to the first mate as a task that starts nothi
 
     await test.step("by touch, one press does the same for another Piece", async () => {
       await setTouchScreen(page, true);
+      const [width = 0, height = 0] = await tree(page).evaluate(() => [
+        window.innerWidth,
+        window.innerHeight,
+      ]);
+      // What a 411 by 914 Android phone leaves the card's page.
+      await setCardSize(page, 348, 610);
       await pressIn(colour);
+      await expect(colour).toBeInViewport({ ratio: 0.99 });
       await pressIn(taskButton(page));
       await expect(rowSource(colour)).toHaveText(new RegExp(` · ${waits}$`));
       expect(taskOf(PLANNER.colour)).not.toBe(taskOf(PLANNER.drag));
       expect(await onBoard(page)).toHaveLength(2);
-      await picture(page, "piece-touch");
-      // What a 411 by 914 Android phone leaves the card's page.
-      await setCardSize(page, 348, 610);
-      await expect(rowSource(drag)).toBeVisible();
+      await expect(taskButton(page)).not.toHaveAttribute("aria-disabled");
+      for (const part of [colour, taskButton(page)]) {
+        await expect(part).toBeInViewport({ ratio: 0.99 });
+      }
       await picture(page, "piece-phone");
+      await setCardSize(page, width, height);
+      await picture(page, "piece-touch");
     });
 
     await launched.close();
