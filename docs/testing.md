@@ -906,6 +906,9 @@ Local repo checks ask for at most 4 processors (INF-9271 part 1, the captain's `
   `unit-repeats --run` asks once for all rounds, sized to its widest round, and passes its hold to each Vitest round (`unitRepeatsNeeds`): 4 GiB for Vitest's own process and the esbuild service its Vite servers share, and for each worker 1 GiB for one file and 1 GiB more for each doubling of the files it runs, at most 5.5 GiB, in whole 256 MiB steps.
   That follows what such runs measured on the Mac mini as the line counts it, leaning to the high end: 4.2 to 7.1 GiB for one file on one worker, 7.5 to 9.8 GiB for 7 to 19 files on two and 9.6 to 15.1 GiB for 30 to 323 files on two, one selection of 30 files 9.6 and 14 GiB on two runs; a fixed 3 GiB once let other runs start beside a run five times its declaration.
   On a computer whose line gives one run less, such as a 16 GiB one, it asks that most instead and says so (`oneRunMostMib`): installed memory less the line's margin, and on Linux no more than the lowest `memory.max` on the control groups above it, where the crew's memory ceiling holds every task program; the line refuses a larger declaration as one that could never start.
+  Those figures size a run until this computer has measured one of its size; from then on it asks that run's peak plus 50%, within the same most (`lastPeakNeeds`).
+  The peak is the one the wrapper's end line names, kept in `test-repeats-peaks/` in the git folder this computer's working copies share, one file for each 2 GiB step of the fixed figure, about a doubling of the files.
+  A run that did not pass may have ended before its widest round, so its peak only raises the next run's ask.
 - In CI, with `BORROWED_PLACE`, or in a shell with no line, lane and worker counts are unchanged.
   The run prints the line's facts while it waits and says when it is admitted.
   A run that ends or dies gives its hold back.
@@ -918,6 +921,7 @@ The shell has no line when the command is not on its PATH, the shell has no task
 
 `tests/heavy-run-place.test.ts` drives a journey run, `check:changed` scopes (`none`, `typecheck`, `full`), a local `vitest run`, a self-placing run whose work is its hold's program, a self-placing run and a direct `vitest run` holding none of their sizing's memory while they wait, `pnpm test` holding no Vitest while it waits, a run killed while it holds its place, a self-placed run cancelled through `infinitary-load-axi cancel` and one that lets its place go itself, nested runs riding a hold, a wrapped `check:changed` saying it takes its own place, and each way a shell has no line starting at once, through the real task channel and line (`tests/helpers/heavyRunLine.ts`, `tests/helpers/noLoadLine.ts`).
 `tests/heavy-run-place-phone.test.ts` drives the phone gate the same way; the gate needs a Mac, so that file is on the Mac lane's list ("Tests that need a Mac").
+`tests/penny/testRepeatsPeak.test.ts` drives runs of the peaks a 16 GiB Mac measured through the real wrapper and line, and checks what each next run asks.
 
 ## A main repair's priority label
 

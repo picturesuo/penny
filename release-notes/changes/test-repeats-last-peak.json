@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "test-repeats-last-peak",
+      "reason": "Internal test runs: pnpm test:repeats asks this computer's load line for its last measured memory peak plus 50% instead of a fixed figure. People using the app notice nothing."
+    }
+  ]
+}

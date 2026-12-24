@@ -5,6 +5,7 @@ import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { changedPaths, PROBE_FILES } from "./affected-probes.ts";
 import {
+  lastPeakNeeds,
   mayAskLine,
   oneRunMostMib,
   ownHoldPayload,
@@ -739,12 +740,14 @@ async function main(): Promise<void> {
   const requestedWorkers = workers !== undefined ? Number(workers) : undefined;
   if (requestedWorkers !== undefined && (!Number.isInteger(requestedWorkers) || requestedWorkers < 1))
     throw new Error(`Invalid worker count: ${workers}`);
-  const sized = localRunNeeds(selection, requestedWorkers, oneRunMostMib());
-  if (sized.measuredMib !== undefined && !ownHoldPayload() && mayAskLine())
+  const mostMib = oneRunMostMib();
+  const sized = localRunNeeds(selection, requestedWorkers, mostMib);
+  const { needs, peakFile } = lastPeakNeeds(sized, mostMib, ROOT);
+  if (sized.measuredMib !== undefined && needs === sized.needs && !ownHoldPayload() && mayAskLine())
     report([
       `This computer's load line gives one run at most ${sized.needs.memoryMib} MiB, so this run asks that, below the ${sized.measuredMib} MiB a round this wide asks where it fits; it may use more than it declares.`,
     ]);
-  const place = await takeHeavyRunPlace("unit-repeats", { needs: sized.needs, rerun: thisRun() });
+  const place = await takeHeavyRunPlace("unit-repeats", { needs, rerun: thisRun(), peakFile });
   try {
     const effectiveWorkers = place.needs || place.hold ? String(sized.workers) : workers;
     const childEnv = place.hold
