@@ -11,6 +11,7 @@ import {
   currentCheckStatus,
   type MainCheckEvidence,
   noCheckRan,
+  waitsInQueue,
   waitsToStart,
 } from "@shared/checkSnapshot";
 import { checksTimes } from "@shared/checksSpan";
@@ -38,7 +39,7 @@ import {
 } from "../forge";
 import { unstepped } from "../freeze/passSteps";
 import { noteStep } from "../session/requestLimit";
-import { appMergedAt, currentChange, MERGE_RESET } from "../storage/changeProjection";
+import { appMergedAt, currentChange } from "../storage/changeProjection";
 import type { CiWatch, TaskDelivery, TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
 import {
@@ -66,6 +67,7 @@ import type { MainBranchReading } from "./mainCheckWake";
 import { closingApprovalOn } from "./mergeAuthorization";
 import { type MergedStory, mergedStoryOf } from "./mergedStory";
 import { approvalOwner, type MergeIssuer } from "./mergeIssuerWords";
+import { ProjectRuns } from "./projectRuns";
 import { told as toldOfComments } from "./pullComments";
 import { observePullReview } from "./pullReviews";
 
@@ -120,6 +122,12 @@ export function hostChecks<T extends { items: ForgeCheck[] }>(reading: T): T {
 
 export class ChangeChecks {
   private readonly options: ChangeDeliveryOptions;
+  /** Whether another run of a task's project runs, for watches whose run waits in its CI's queue. */
+  private readonly projectRuns = new ProjectRuns((taskId) => {
+    const located = this.context.locate(taskId);
+    if ("said" in located) return undefined;
+    return { project: located.repo?.id ?? located.dir, forge: located.forge };
+  });
 
   constructor(
     private readonly context: ChangeContext,
@@ -166,6 +174,15 @@ export class ChangeChecks {
       ...(run.problem ? { problem: run.problem } : {}),
       ...(run.blockedUnread ? { blockedUnread: true as const } : {}),
     };
+  }
+
+  /** `CheckWatcherHost.othersRunning`, shared by the check watch and the run watch. */
+  othersRunning(
+    taskId: string,
+    own: { head?: string; run?: number },
+    now: number,
+  ): Promise<boolean> {
+    return this.projectRuns.othersRunning(taskId, own, now);
   }
 
   /**
@@ -286,6 +303,12 @@ export class ChangeChecks {
           change: words,
           pending: named(checks.items.filter((check) => check.state === "pending")),
           ...(noneStarted(checks) ? { noneStarted: true } : {}),
+          ...(checks.items.some(
+            (check) =>
+              check.name !== BATCH_CHECK && check.state !== "pending" && check.state !== "skipped",
+          )
+            ? { someFinished: true as const }
+            : {}),
           ...(change.number === undefined ? { branch: true as const } : {}),
           ...(failing.length > 0 ? { failing } : {}),
           ...(batch ? { batch } : {}),
@@ -522,6 +545,7 @@ export class ChangeChecks {
             words: status.words,
             ...(status.link ? { link: status.link } : {}),
             ...(status.leftOut ? { leftOut: true as const } : {}),
+            ...(status.startsAt !== undefined ? { startsAt: status.startsAt } : {}),
           }
         : {}),
       ...(sentBack.length ? { sentBack } : {}),
@@ -935,13 +959,17 @@ export class ChangeChecks {
       ? {
           headSha: checked.change.headSha,
           ...(checked.change.number !== undefined ? { prNumber: checked.change.number } : {}),
-          items: checks.map(({ name, state, manual, expected, failureAllowed }) => ({
-            name,
-            state,
-            ...(manual ? { manual } : {}),
-            ...(expected ? { expected } : {}),
-            ...(failureAllowed ? { failureAllowed } : {}),
-          })),
+          items: checks.map(
+            ({ name, state, manual, expected, failureAllowed, queued, queuedAt }) => ({
+              name,
+              state,
+              ...(manual ? { manual } : {}),
+              ...(expected ? { expected } : {}),
+              ...(failureAllowed ? { failureAllowed } : {}),
+              ...(queued && state === "pending" ? { queued } : {}),
+              ...(queued && state === "pending" && queuedAt !== undefined ? { queuedAt } : {}),
+            }),
+          ),
           absenceDeclared: this.absenceDeclared(task, checked),
           ...(complete !== undefined ? { complete } : {}),
           ...(problem ? { problem } : {}),
@@ -1018,7 +1046,7 @@ export class ChangeChecks {
       ciStartedAt: undefined,
       ciFinishedAt: undefined,
       mainChecks: undefined,
-      ...MERGE_RESET,
+      handedToQueue: undefined,
     };
     if (known === label && !replaced) {
       const headMoved = task.delivery?.headSha !== change.headSha;
@@ -1181,6 +1209,8 @@ function named(
     manual?: boolean;
     expected?: boolean;
     failureAllowed?: boolean;
+    queued?: true;
+    queuedAt?: number;
   }[],
 ): WatchedCheck[] {
   return items.map((item) =>
@@ -1190,7 +1220,14 @@ function named(
         ? { name: item.name, state: CHECK_WAITING_TO_START_WORDS, manual: true }
         : item.failureAllowed
           ? { name: item.name, state: CHECK_FAILURE_ALLOWED_WORDS }
-          : { name: item.name, state: item.state },
+          : waitsInQueue(item)
+            ? {
+                name: item.name,
+                state: item.state,
+                queued: true,
+                ...(item.queuedAt !== undefined ? { queuedAt: item.queuedAt } : {}),
+              }
+            : { name: item.name, state: item.state },
   );
 }
 

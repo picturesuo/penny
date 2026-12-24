@@ -3,11 +3,11 @@ source:
   start:
     "9d7e569be61670c2"
   "#the-stack":
-    "825662c3f206eb1f"
+    "82d05670c5b68780"
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
-    "67cce1561ba5ecb6"
+    "6996f6c16f6be832"
   "#side-by-side-on-a-wide-window":
     "2de24cc20d9b6468"
   "#notes-and-decisions":
@@ -23,7 +23,7 @@ source:
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
-    "141f9d556dcc6aad"
+    "3f369a46eb6e767b"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -39,9 +39,9 @@ source:
   "#merge-cards":
     "ca9b40f4c0f82ef9"
   "#critique-a-plan":
-    "b0dd380476e9a04a"
+    "077a735317ee534d"
   "#things-only-you-can-do":
-    "ad10259ea803e191"
+    "257cc73a6f13b1cc"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Karten und Entscheidungen
@@ -61,8 +61,10 @@ Unter Karten derselben Art kommen die zu dringenderen Aufgaben zuerst, danach di
 - **Nächste Karte anzeigen**: ⇧⌘] (Ctrl+Shift+] unter Linux und Windows).
 - **Vorherige Karte anzeigen**: ⇧⌘[ (Ctrl+Shift+[ unter Linux und Windows).
 
-Um eine Karte direkt zu finden, öffne die Befehlssuche mit ⌘K (Ctrl+K unter Linux und Windows) und tippe einen Teil ihres Titels, Projektnamens oder Aufgabenschlüssels ein.
+Um eine Karte direkt zu finden, öffne die Befehlssuche mit ⌘K (Ctrl+K unter Linux und Windows) und tippe ein paar Wörter aus ihrem Titel, dem Titel ihrer Aufgabe, ihrem Projektnamen oder ihrem Aufgabenschlüssel ein; sie müssen nicht genau passen, so findet „disconnecting“ eine Karte über „disconnect“.
+Karten, die die meisten deiner Wörter enthalten, stehen zuerst, danach die mit weniger.
 Wähle die Karte unter **Karten** aus und drücke Enter, um sie nach vorne zu holen, auch wenn du sie beiseitegelegt hast oder der Projektfokus sie zurückhält.
+Eine Frage in der Karte einer Automatisierung holt diese Karte nach vorne, und eine Karte, die außerhalb des Stapels wartet, sagt, wann sie zurückkommt.
 Wähle in der Befehlssuche **Zu einer Karte wechseln**, um alle offenen Karten ohne Filter aufzulisten.
 
 Eine Aufgabe mit einer Karte, die auf dich wartet, steht in „Aufgaben“ unter „Wartet auf dich“.
@@ -82,6 +84,7 @@ Zeig auf ein Projekt oder geh mit Tab zu ihm, um seine Zusammenfassung zu sehen;
 ## Die Liste {#the-list}
 
 Um alle wartenden Karten auf einmal zu sehen, drücke **Liste** im Ansichten-Umschalter links neben den Kartennummern oder ⇧⌘U (Ctrl+Shift+U unter Linux und Windows).
+Du kannst auch deinen ersten Offizier bitten, zwischen Liste und Stapel zu wechseln.
 Der Umschalter hat drei Teile, **Liste**, **Stapel** und **Unterhaltung**, und hebt die Ansicht hervor, die du siehst; ⌥⌘← und ⌥⌘→ zeigen die Ansicht links oder rechts davon.
 In Ruhe zeigt er nur die Ansicht, in der du bist; die anderen beiden erscheinen, sobald der Zeiger oder die Tastatur ihn erreicht.
 Jede Karte wird zu einer Zeile, in derselben Reihenfolge wie der Stapel, mit ihrer Art, ihrem Aufgabenschlüssel, ihrem Titel und wann sie ankam; ein blauer Punkt markiert eine Karte, die du noch nicht gelesen hast, und ein orangefarbener Punkt eine, an der gerade ein Crewmitglied arbeitet (er ersetzt den blauen Punkt, während der Titel hell und fett bleibt).
@@ -220,6 +223,7 @@ Bei einer Entscheidung bleibt die Arbeit, die auf diese Entscheidung wartet, ang
 
 Um eine Karte zurückzuholen, klick in „Aufgaben“ auf ihre Aufgabe.
 Dein erster Offizier legt eine Karte nur beiseite, wenn du ihn darum bittest, und kann eine Karte oder alle Karten zurückholen.
+Du kannst die Karte mit deinen eigenen Worten nennen, auch eine geschlossene, die dann nur zum Lesen zurückkommt; passen deine Worte zu mehr als einer Karte, fragt er, welche du meinst.
 Eine Karte, die in der Karte einer Automatisierung gezeigt wird, bewegt sich mit dieser Karte.
 
 ## Eine Karte maximieren {#maximizing-a-card}
@@ -322,8 +326,10 @@ Nennst du in einer Antwort eine Person für das Review, wird sie angefragt. Der 
 
 Eine Plankarte, die bereit zur Freigabe ist, hat links neben ihrem Hauptknopf einen Knopf **Kritik**.
 Drück ihn, damit ein unabhängiger Prüfer den Plan liest, bevor du ihn freigibst: Er liest die Karte, deine Worte und den Bericht des Planers, nie das Gespräch des Planers, und prüft, ob Richtung und Zuschnitt des Plans stimmen.
-Nichts wird freigegeben oder geschlossen, und die Karte bleibt mit einer Kritik-Zeile stehen, die sagt, welches Modell sie liest.
-Ist die Kritik fertig, zählt die Zeile ihre Befunde nach Ernst, und der Planer überarbeitet dieselbe Karte: Er ändert den Plan, wo er zustimmt, fragt dich, wo nur deine Wahl entscheidet, und nimmt die Befunde zusammengeklappt in die Karte auf.
+Nichts wird freigegeben oder geschlossen.
+Die Karte verlässt deinen Stapel sofort, und die nächste Karte kommt nach oben; ihr Verlauf und der Feed sagen, dass die Kritik begonnen hat, und die Zeile des Planers sagt, welches Modell den Plan liest.
+Die Karte kommt zurück, sobald die Kritik da ist und der Planer darauf geantwortet hat, oder sofort, wenn die Kritik nicht laufen konnte; du kannst sie trotzdem vorher öffnen, aus der Zeile oder dem Verlauf ihrer Aufgabe, aus der Befehlssuche, von einem Handy, in einem Anruf oder mit einer Bitte an deinen ersten Offizier, und freigeben.
+Eine Kritik-Zeile am Ende der Karte, direkt über ihren Knöpfen, sagt, wie es um die Kritik steht: Sie zählt die Befunde nach Ernst, und der Planer überarbeitet dieselbe Karte: Er ändert den Plan, wo er zustimmt, fragt dich, wo nur deine Wahl entscheidet, und nimmt die Befunde zusammengeklappt in die Karte auf.
 Nachdem sich der Plan geändert hat, heißt der Knopf **Erneut kritisieren**.
 Automatisch entscheiden und Wischen drücken ihn nie.
 
@@ -360,7 +366,12 @@ Ein Schritt, der Administratorrechte braucht, etwa das Neuerstellen des Systems 
 Im Infinitary-Fenster auf einem Computer, den der Schritt nennt, öffnet **Im Terminal ausführen** den Befehl dort in deinem eigenen Terminal.
 Dein Terminal zeigt den Befehl noch einmal und führt ihn erst aus, wenn du Return drückst; das Fenster zu schließen führt nichts aus.
 Wie er endete, kommt mit dem Ende seiner Ausgabe in den Verlauf der Karte zurück, und ein Schritt, der mit dem Erfolg seines Befehls erledigt ist, wird von selbst erledigt.
-In einem Fenster auf einem anderen Computer oder auf deinem Telefon sagt die Karte, wo du **Im Terminal ausführen** drückst.
+Nennt der Schritt den Mac oder Linux-Computer deines ersten Offiziers, kannst du auch in einem Fenster auf einem anderen Computer **Über SSH ausführen** wählen.
+Prüfe Computer, Konto und Befehl, gib bei Bedarf das Administratorpasswort ein und wähle **Befehl ausführen**.
+Nur sudo erhält das Passwort, weder der Befehl noch dein erster Offizier.
+Die Karte erfährt, ob der Befehl erfolgreich war, erhält aber nicht seine Ausgabe.
+Du brauchst einen SSH-Schlüssel, mit dem du dich von diesem Computer aus anmelden kannst, und auf dem Mac die „Entfernte Anmeldung“ oder unter Linux einen SSH-Server.
+Auf einem Windows-Zielcomputer, am Telefon oder ohne SSH wählst du **Kopieren** und führst den Befehl selbst aus.
 Hast du den Befehl selbst ausgeführt, wähle auf der Karte **Ich habe ihn selbst ausgeführt**, in jedem Fenster oder auf deinem Telefon, und der Schritt ist auf dein Wort hin erledigt.
 Braucht ein Crewmitglied einen solchen Schritt, bevor etwas freigegeben ist, etwa einen Bericht über die Festplatte, den nur ein Administrator ausführen kann, erscheint die eigene Karte des Schritts sofort, und die Karte des Crewmitglieds sagt, dass sie jetzt da ist.
 

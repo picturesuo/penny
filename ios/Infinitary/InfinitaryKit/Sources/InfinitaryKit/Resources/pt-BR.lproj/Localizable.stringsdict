@@ -867,6 +867,24 @@
       <string>%2$@, eventos %3$@.</string>
     </dict>
   </dict>
+  <key>cardContributionUncredited</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld commit não credita ninguém: o endereço do autor ou de quem fez o commit não pertence a nenhuma pessoa</string>
+      <key>many</key>
+      <string>%1$ld commits não creditam ninguém: o endereço do autor ou de quem fez o commit não pertence a nenhuma pessoa</string>
+      <key>other</key>
+      <string>%1$ld commits não creditam ninguém: o endereço do autor ou de quem fez o commit não pertence a nenhuma pessoa</string>
+    </dict>
+  </dict>
   <key>cardFilesAll</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3801,6 +3819,60 @@
       <string>%1$@ · %2$ld precisam de login</string>
     </dict>
   </dict>
+  <key>settingsAutomationCostDay</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Executa cerca de uma vez por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <key>many</key>
+      <string>Executa cerca de %1$ld vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <key>other</key>
+      <string>Executa cerca de %1$ld vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWatch</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Verifica a cada minuto sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo %2$@ por hora.</string>
+      <key>many</key>
+      <string>Verifica a cada %1$ld minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo %2$@ por hora.</string>
+      <key>other</key>
+      <string>Verifica a cada %1$ld minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo %2$@ por hora.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWeek</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Executa cerca de uma vez por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <key>many</key>
+      <string>Executa cerca de %1$ld vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <key>other</key>
+      <string>Executa cerca de %1$ld vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+    </dict>
+  </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3871,6 +3943,24 @@
       <string>%1$ld etiquetas se encaixam</string>
       <key>other</key>
       <string>%1$ld etiquetas se encaixam</string>
+    </dict>
+  </dict>
+  <key>settingsDecisionsModelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld modelo de decisão</string>
+      <key>many</key>
+      <string>%1$ld de modelos de decisão</string>
+      <key>other</key>
+      <string>%1$ld modelos de decisão</string>
     </dict>
   </dict>
   <key>settingsDevicesCarryAsk</key>
@@ -3961,6 +4051,24 @@
       <string>As %1$ld tarefas dele em %2$@ param. Depois, o Infinitary remove o que configurou lá, junto com os logins.</string>
       <key>other</key>
       <string>As %1$ld tarefas dele em %2$@ param. Depois, o Infinitary remove o que configurou lá, junto com os logins.</string>
+    </dict>
+  </dict>
+  <key>settingsDevicesSchedulerOffWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld execução esperando lá começa na hora.</string>
+      <key>many</key>
+      <string>%1$ld execuções esperando lá começam na hora.</string>
+      <key>other</key>
+      <string>%1$ld execuções esperando lá começam na hora.</string>
     </dict>
   </dict>
   <key>settingsDevicesStandbyCatchingUp</key>
@@ -4987,6 +5095,276 @@
       <string>Mais %1$ld projetos</string>
       <key>other</key>
       <string>Mais %1$ld projetos</string>
+    </dict>
+  </dict>
+  <key>taskChecksAllowedToFailCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld pode falhar</string>
+      <key>many</key>
+      <string>%1$ld podem falhar</string>
+      <key>other</key>
+      <string>%1$ld podem falhar</string>
+    </dict>
+  </dict>
+  <key>taskChecksCancelledCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld cancelada</string>
+      <key>many</key>
+      <string>%1$ld canceladas</string>
+      <key>other</key>
+      <string>%1$ld canceladas</string>
+    </dict>
+  </dict>
+  <key>taskChecksDidNotStartCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld não iniciou</string>
+      <key>many</key>
+      <string>%1$ld não iniciaram</string>
+      <key>other</key>
+      <string>%1$ld não iniciaram</string>
+    </dict>
+  </dict>
+  <key>taskChecksErrorCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld com erro</string>
+      <key>many</key>
+      <string>%1$ld com erro</string>
+      <key>other</key>
+      <string>%1$ld com erro</string>
+    </dict>
+  </dict>
+  <key>taskChecksFailedCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld com falha</string>
+      <key>many</key>
+      <string>%1$ld com falha</string>
+      <key>other</key>
+      <string>%1$ld com falha</string>
+    </dict>
+  </dict>
+  <key>taskChecksNeedsDecisionCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld precisa de uma decisão</string>
+      <key>many</key>
+      <string>%1$ld precisam de uma decisão</string>
+      <key>other</key>
+      <string>%1$ld precisam de uma decisão</string>
+    </dict>
+  </dict>
+  <key>taskChecksNeutralCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld neutra</string>
+      <key>many</key>
+      <string>%1$ld neutras</string>
+      <key>other</key>
+      <string>%1$ld neutras</string>
+    </dict>
+  </dict>
+  <key>taskChecksOutOfDateCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld desatualizada</string>
+      <key>many</key>
+      <string>%1$ld desatualizadas</string>
+      <key>other</key>
+      <string>%1$ld desatualizadas</string>
+    </dict>
+  </dict>
+  <key>taskChecksPassedCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld aprovada</string>
+      <key>many</key>
+      <string>%1$ld aprovadas</string>
+      <key>other</key>
+      <string>%1$ld aprovadas</string>
+    </dict>
+  </dict>
+  <key>taskChecksRequiredNotReportedCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld obrigatória, não relatada</string>
+      <key>many</key>
+      <string>%1$ld obrigatórias, não relatadas</string>
+      <key>other</key>
+      <string>%1$ld obrigatórias, não relatadas</string>
+    </dict>
+  </dict>
+  <key>taskChecksRunningCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld em execução</string>
+      <key>many</key>
+      <string>%1$ld em execução</string>
+      <key>other</key>
+      <string>%1$ld em execução</string>
+    </dict>
+  </dict>
+  <key>taskChecksSkippedCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld pulada</string>
+      <key>many</key>
+      <string>%1$ld puladas</string>
+      <key>other</key>
+      <string>%1$ld puladas</string>
+    </dict>
+  </dict>
+  <key>taskChecksTimedOutCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld com tempo esgotado</string>
+      <key>many</key>
+      <string>%1$ld com tempo esgotado</string>
+      <key>other</key>
+      <string>%1$ld com tempo esgotado</string>
+    </dict>
+  </dict>
+  <key>taskChecksWaitingInQueueCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld aguardando na fila do seu CI</string>
+      <key>many</key>
+      <string>%1$ld aguardando na fila do seu CI</string>
+      <key>other</key>
+      <string>%1$ld aguardando na fila do seu CI</string>
+    </dict>
+  </dict>
+  <key>taskChecksWaitingToStartCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld aguardando início</string>
+      <key>many</key>
+      <string>%1$ld aguardando início</string>
+      <key>other</key>
+      <string>%1$ld aguardando início</string>
     </dict>
   </dict>
   <key>taskLeftoversEvidenceAnd</key>

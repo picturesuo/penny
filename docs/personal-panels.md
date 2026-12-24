@@ -38,7 +38,7 @@ FI3-1014 piece 6 added what a panel that draws tasks draws them with, so its row
 | `useInPlaceReveal` | The drift a group's rows open with |
 | `foldForSearch` | A task's key or title folded the way the app's own search folds it |
 | `feedRelativeAge` | A feed line's age in the Activity panel's words |
-| `DROP_TASK_LABEL`, `dropConfirmLead`, `dropPartsRefusal`, `dropReviewKeys`, `dropUnderwayLine`, `dropWaitingLine` | Drop task's question, in the task record's own sentences |
+| `DROP_WORDS.task` (current language), `DROP_TASK_LABEL` (English), `dropConfirmLead`, `dropPartsRefusal`, `dropReviewKeys`, `dropUnderwayLine`, `dropWaitingLine` | Drop task's question, in the task record's own sentences |
 | `PanelExpandChevron` | The chevron a group or a strip opens with |
 
 ### Fields that send
@@ -113,10 +113,10 @@ These are read-time projections, not stored readiness or permission to start hel
 Each catalog line has a panel value or a ground from a closed set for having none (`PANEL_SETTINGS`, `src/shared/panelSettings.ts`), and a name without a value is refused before anything is read.
 It re-reads when the preferences are pushed or a catalog change leaves its `personalized` line.
 
-`computers.resources` reads current CPU and memory observations for the home and each paired work computer, including receiver-owned age or an explicit unavailable reason (`PanelComputerResources`, `docs/helper.md`, "Shared live readings").
+`computers.resources` reads current CPU, memory and disk space observations for the home and each paired work computer, including receiver-owned age or an explicit unavailable reason (`PanelComputerResources`, `docs/helper.md`, "Shared live readings").
 A panel declares it in `reads` and calls `reads.subscribe("computers.resources", listener)`; no server module or polling background task is needed.
 All subscribing screens and panels use the same core source and cache, not one sampler per panel.
-A fresh reading gives a panel installed memory, the one memory-used figure and, on a Mac, pressure.
+A fresh reading gives a panel installed memory, the one memory-used figure, pressure on a Mac and an optional `disks` list with names and free and total bytes.
 Show the figure as RAM used, and installed memory minus the figure as free.
 A missing figure is unknown, never zero and never a panel's own math.
 Render unknown as unavailable, never zero usage or spare capacity.
@@ -268,7 +268,7 @@ Every other settle mode is refused on a personal task with the reason, and a cre
 The first mate's context block lists "your surfaces" in the saved layout's order (id, title, rail, position, its place in its slot, and the window's own word on its state - drawn, collapsed, folded for room, in its rail's More row, loading, stopped, off, hidden or refused, with the reason, or "no word from the window"); a follow-up resolves to the surface's id, rides a second `personal_ui` spawn naming it, and produces a second commit on the same directory.
 "Remove it" is Tier A: Step 1's `personalize` tool (`src/core/pi/personalizeTool.ts`, action `remove`) has the host delete the directory and commit the removal (`PersonalExtensions.remove`), one feed line and no card.
 The captain removes a panel by hand too: its Remove button or ⌫ on its row in Settings → Panels, a drop on the remove zone above the message box while it is held, or ⌫ on its chevron on the rails, each after a question whose Cancel has focus (design skill `components/panel/Panel.prompt.md`, "Removing a panel", and `components/core/PanelsSettings.prompt.md`, "Removing a row").
-Every door runs the one removal, `removePanel` (`src/core/personal/panelRemoval.ts`), over `inf:plugins:remove` for the window: a panel of the captain's own leaves the workspace in one commit, an added one goes through its installer with its data, its place in the arrangement is forgotten, and the feed says which.
+Every door runs the one removal, `removePanel` (`src/core/personal/panelRemoval.ts`), over `inf:plugins:remove` for the window: a panel of the captain's own leaves the workspace in one commit, an added one goes through its installer with its data, its place in the arrangement and the captain's press in it are forgotten (so a new panel under its name starts no sound before a press of its own, `docs/live-prototype-security.md` "Sound"), and the feed says which.
 The app's own panels are only hidden and a runbook's panel goes with its runbook, so neither offers a Remove.
 A panel is not removed while a live turn is building it (`PersonalExtensions.buildingTask`): it has changes no turn committed yet and a live task's turn is underway, whose commit would take them; the answer names that task, and the window names it by its key.
 A task idle between turns, waiting on the captain, or done holds nothing, since every turn ends in a commit, so its panel removes at once; an edit no turn committed goes with the panel.
@@ -360,7 +360,7 @@ A `server.ts` keeps a file with `context.files.keep(path, { name })`, and the pa
 **Keeping.**
 `keep` answers `{ id, name, size, kind }` (`PanelKeptFile`, `src/shared/personal/contracts.ts`), or refuses in words that start `Not kept:` and say why.
 `PanelKeptFiles` (`src/core/personal/panelKeptFiles.ts`) is the one writer of every panel's kept files, in a folder of its own per panel under `panel-files/` in the app's data folder.
-It refuses a relative path, a link, a folder, an empty file, the app's own sign-ins and keys (`isProtectedFile`, `src/core/files/fileReach.ts`), a file over 1 GB, a file whose own first bytes say no kind the viewer shows, and a PDF over the viewer's 256 MB.
+It refuses a relative path, a link, a folder, an empty file, a file in a place closed to the files command (`isProtectedFile`, `docs/files.md`, "What is refused"), a file over 1 GB, a file whose own first bytes say no kind the viewer shows, and a PDF over the viewer's 256 MB.
 It copies the file it looked at as the files command sets a file aside (`setAsideFile`, `docs/files.md`), in a process of its own, because the core holds the app's databases and closing any handle to one of their files there would drop its locks; a link swapped in after the look is refused.
 It then judges the copy, never the file named: the kind, the limits and the hash all come from the bytes kept, so what it keeps is what it judged.
 Each copy is named by its SHA-256 and its id is that hash's first 32 hex characters, so keeping the same bytes again keeps one copy, under the newest name, and makes it the newest.

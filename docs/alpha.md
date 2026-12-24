@@ -399,6 +399,7 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
 - **No local full e2e run before a cut.**
   An alpha with exact-source proof from main's run runs every journey on Linux and the Mac in its own `verify.yml` call and reuses main's other checks.
   An alpha whose swept batch ran every journey on its files reuses every lane, and an alpha without reusable proof runs every lane.
+  An alpha that reuses either still runs the live pi.dev catalog probe itself, in its `live-catalog` job, since a batch runs it only as a warning (`docs/testing.md`, "The swept batch").
   Full e2e runs are CI-only, including release preparation; request an additional run for any branch on GitHub's Actions page, or through `github_write` for the ref the crewmate's task needs (`docs/forge.md`, "Verification workflow requests").
   Locally, run only affected spec files (with `--no-deps` for renderer/application specs).
 - **Failed alpha checks.**
@@ -418,6 +419,13 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   Only when the failing journey passes alone on the same commit may the failed checks be manually re-run once, keeping the alpha's version; if they still fail, diagnose rather than retry again.
   GitHub's Re-run failed jobs re-runs the failed watch and the jobs its stops cancelled beside the failed job, so the re-run is watched again.
   No urgent-alpha bypass.
+- **A run that publishes nothing fails.**
+  Every job after the phone check names the results of the jobs it needs in its own condition, with `!cancelled()` or `always()`.
+  A condition without a status function is read as `success()`, which needs every job above it, at any depth, to have passed, so the Play job every alpha skips would skip the Linux packages, the Windows installer, the desktop checks and the signed installer check, and with them the upload and the publication, with nothing failed (`tests/release-workflows-alpha-cut.test.ts` reads the whole workflow this way).
+  The last job, `<trigger> · Fail a release that skipped its publication`, starts when the gate did not skip the run, nobody cancelled it, no job failed and the publication did not pass, and fails naming the publication's result, so such a run shows as a failed release rather than a green one with no release.
+  It needs every other job of the run, the watch included, and reads their results itself rather than through `failure()`: in the alpha cut of main run 249 a Linux package check failed and the watch stopped the cut, yet `failure()` read false and the last job ran, saying no job failed.
+  A cut the watch stopped therefore never starts it, since the watch fails once it stops the cut, and the watch never stops the cut for the last job.
+  Otherwise the watch ends once a reading lists the upload by its name, or once two readings in a row find every other listed job ended, as when the upload skipped and GitHub lists it under its unrendered name, so waiting for the watch adds at most two of its half-minute readings.
 - **Published bytes never change** (`scripts/publish-release-asset.sh`).
   The source release is the record: its tag must name the source commit.
   When GitHub answers a release's create with a server error, the script reads the release again and creates it once more only while it is still missing; a second error, or any other refusal, fails the upload.
@@ -654,14 +662,19 @@ A phone build keeps changing things on a release when the release's view floor r
   Until Apple shows that a version of Infinitary was ever released in the App Store, a stable waits for no phone.
   Once one was, a stable always waits for such a build, also while a withdrawn version leaves none live.
 - **Android.**
-  The same job waits for the Android app too, from `android-release.yml`'s runs alone, so the release holds no Play credential (`docs/android.md`, "Releases on Google Play").
+  The same job waits for the Android app too (`docs/android.md`, "Releases on Google Play").
   An alpha waits for such a build that an upload run's internal track job confirmed, once any Android build ever reached the internal track; until then it waits for no Android build.
-  A stable waits for the build of the newest passed move to production, once any build was ever moved there; Play reviews a build after the move, so it may still be in review.
+  An alpha reads that from `android-release.yml`'s runs alone.
+  A stable waits until every build Play has published on its production track is such a build, whatever moved it there: `android-release.yml`'s move or Play Console.
+  A build in a staged or halted rollout counts, as Play still offers it; one in review or approved but not yet published does not; while Play publishes none, a stable waits for no Android build.
+  Each build's contract is the commit of the upload run its version code names, so a published build with no such run makes a stable wait.
+  Play's service account lives only in the main-only `android-release` environment, so the release's Play job, which runs only for a stable from main, lists the production track there without opening an edit and hands the phone job what Play listed; the phone job holds no Play credential.
   After a major that broke views, the release crewmate dispatches `android-release.yml` from main beside `ios-release.yml`, and dispatches the alpha once both builds are confirmed.
 
 The Linux packages and the desktop checks wait for the phone job too, so a failed phone job spends no hosted machine minutes on packages that can never publish (INF-3059).
-Only an answer about the phone builds fails the phone job: a server error (HTTP 5xx, 408 or 429) or a lost connection from GitHub says nothing about them, so each read waits it out, 30 seconds apart, for up to 30 minutes, naming each wait in the job's log, as the keyless downloads do (INF-4061: an alpha failed on one 502 while a build that fit was on TestFlight).
-Any other answer, such as a 404, or an answer that is not JSON, fails the job at once, and its time limit leaves room for one such wait.
+Only an answer about the phone builds fails the phone job or the Play job: a server error (HTTP 5xx, 408 or 429) or a lost connection from GitHub or Play says nothing about them, so each read waits it out, 30 seconds apart, for up to 30 minutes, naming each wait in the job's log, as the keyless downloads do (INF-4061: an alpha failed on one 502 while a build that fit was on TestFlight).
+Any other answer, such as a 404, or an answer that is not JSON, fails the job at once, and each job's time limit leaves room for one such wait.
+Play answers a track that lists no release with HTTP 204 and no body, which reads as no release.
 Without such a build the phone job fails, and the release job neither signs nor publishes anything; a rehearsal says what it would wait for and never fails on it.
 
 ## Promoting an alpha
@@ -675,7 +688,7 @@ A release crewmate sends `"return_run_details": true` with its GitHub dispatch; 
 It confirms the run's version through `github_read` and ends its turn when the answer says the watch stands.
 If the accepted answer supplies no run number, it finds the run through `github_read`, confirms its version, and calls `read_workflow` with `runId` alone.
 That short read saves the app's minute watch while the run goes on: end the turn, never sleep or loop on run reads.
-The app wakes the crewmate on the first failed job and when the run ends, up to three hours (`docs/forge.md`, "The run watch").
+The app wakes the crewmate on the first failed job and when the run ends, up to three hours not counting time held in its CI's queue, and never past 24 hours (`docs/forge.md`, "The run watch").
 Read the named job's log on a failure wake; a release run outcome is not a pull request green reading or permission to merge.
 
 1. **Pick the highlights.**

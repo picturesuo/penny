@@ -1,13 +1,13 @@
 ---
 source:
   start:
-    "d12644a3b9a4eb38"
+    "5ffdeffef38e862c"
   "#add-a-subscription":
     "94df10e72b4de4bf"
   "#name-your-accounts":
-    "3efac4dd913976b8"
+    "891f52ee74c926b6"
   "#more-than-one-claude-subscription":
-    "038426480d37ea99"
+    "128b403c969dd821"
   "#your-google-ai-plan-through-antigravity":
     "a07c13bd659ada50"
   "#read-your-plans-allowance":
@@ -19,9 +19,11 @@ source:
   "#choose-which-account-does-what":
     "1a1ef5874691e74d"
   "#new-models":
-    "90a694ffbd954c35"
+    "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#decision-models":
+    "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -56,6 +58,8 @@ description: Cómo agregar tus suscripciones de IA, leer cuánto queda de la asi
 
 Tu primer oficial y tu tripulación trabajan a través de las suscripciones de IA que ya tienes.
 Las gestionas en Configuración, en **Inteligencia**, en la lista **Suscripciones de IA**.
+Con una computadora que ejecuta trabajo para ti, la lista muestra una computadora a la vez: elige el nombre de una computadora arriba de la lista para ver sus propias cuentas.
+Un punto tras el nombre de una computadora significa que una cuenta allí necesita que inicies sesión, o que esa computadora está fuera de alcance.
 
 ## Agregar una suscripción {#add-a-subscription}
 
@@ -91,12 +95,15 @@ Si mueves a tu primer oficial a otro proveedor desde una tarjeta de pausa, una t
 Si ninguna cuenta que el proyecto puede usar tiene cuota, el trabajo espera al restablecimiento.
 Cuando tu primer oficial ofrece en una tarjeta mover el trabajo de Claude en espera a otra cuenta, la tarjeta cuenta las tareas detenidas hasta el restablecimiento aparte de las inactivas, que se mueven con el mismo clic.
 
+Cuando desconectas una cuenta de Claude, cada tarea iniciada conserva su conversación si hay otra cuenta de Claude en ese ordenador con cuota disponible que el proyecto pueda usar.
+Si la desconexión interrumpe un turno, Infinitary lo reintenta allí automáticamente.
+
 ## Más de una suscripción de Claude {#more-than-one-claude-subscription}
 
 En la computadora donde vive tu primer oficial, agrega una cuenta de Claude por cada suscripción de Claude que tengas: cada una inicia sesión en una carpeta propia, como se explica arriba, así tu tripulación puede usarlas a la vez.
 
 Una computadora que hace trabajo para ti guarda sus cuentas de Claude de la misma manera.
-Bajo esa computadora en **Configuración → Inteligencia**, pulsa **Claude** en **Agregar cuenta**, abre el enlace, inicia sesión en Claude en tu navegador y pega en el cuadro el código que muestra Claude: va a esa computadora una sola vez.
+En la pestaña de esa computadora en **Configuración → Inteligencia**, pulsa **Claude** en **Agregar cuenta**, abre el enlace, inicia sesión en Claude en tu navegador y pega en el cuadro el código que muestra Claude: va a esa computadora una sola vez.
 Cada cuenta guarda su inicio de sesión en una carpeta propia ahí, así el inicio de sesión de Claude que usa una terminal ahí se queda como está.
 Para agregar otra suscripción de Claude ahí, pulsa **Agregar otra cuenta de Claude** e inicia sesión de la misma manera.
 El trabajo que se ejecuta en esa computadora usa sus propias cuentas de Claude: primero la cuenta marcada con **Preferir para el trabajo de la tripulación**, luego la que tenga más asignación por gastar.
@@ -229,8 +236,11 @@ Una revisión no envía ningún prompt, así que no gasta nada de tu asignación
 Las conexiones de Amazon Bedrock y de API personalizada no se revisan así.
 Para comprobar una cuenta al momento, abre su menú **⋯** y elige **Buscar modelos nuevos**.
 No usa asignación, y la fila dice después **Comprobado ahora mismo** o por qué no se pudo comprobar.
+Comprueba incluso mientras tu primer oficial o tu tripulación trabajan con esa cuenta; solo espera mientras se actualiza el inicio de sesión de la cuenta, y después vuelve a comprobar por sí solo.
 En una cuenta de Codex o Grok, la fila también da la fecha de la lista de modelos que Infinitary puede usar.
 En una cuenta de Codex, dice la versión de Codex con la que preguntó Infinitary, cualquier modelo que tu cuenta ofrece y que Infinitary aún no puede usar, y cualquiera que nunca funciona con una cuenta de ChatGPT, como GPT-5.5.
+En una cuenta de Claude, dice la versión de Claude Code que respondió.
+En cualquier cuenta, nombra cada modelo nuevo en el tablero de modelos y dónde está, o dice que no hay modelos nuevos.
 
 ## Velocidad de la tripulación {#crew-speed}
 
@@ -244,6 +254,14 @@ El trabajo de la tripulación y los resúmenes de sus conversaciones usan esa el
 
 Cada respuesta de Grok indica la velocidad con la que se sirvió, y el panel del modelo dice qué velocidad sirvió Grok por última vez en el último día.
 Si la velocidad elegida no está disponible, la tarea usa **Standard** en el mismo modelo y cuenta, y explica el motivo en su Actividad.
+
+## Modelos de decisión {#decision-models}
+
+En Configuración → **Inteligencia** → **Modelos** → **Decisiones** eliges el modelo que responde las preguntas de decisión de Infinitary, como qué tipo de trabajo es una tarea.
+Ahí está cada opción a la vista: **Automático**, tu modelo colocado más barato; **Un modelo específico** de tus modelos colocados; **Jev** de TypeSafe y **Gemini Decision 1** de Google, cada uno con tu propia clave; y los modelos de decisión de **OpenRouter** y **OpenCode Go**, con cuántos ofrece cada uno.
+Una opción que aún no puedes usar dice lo que necesita, como una clave o un inicio de sesión, y su botón empieza ese paso.
+Cuando la opción que guardaste aún no puede responder, la línea de arriba del grupo lo dice y qué modelo responde hasta entonces.
+Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#decision-models-you-turn-on) para ver qué se envía a un modelo que activas.
 
 ## Cuando se agota una asignación {#when-an-allowance-runs-out}
 

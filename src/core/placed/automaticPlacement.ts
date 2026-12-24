@@ -18,7 +18,7 @@ import {
   placementFactsAnswerSchema,
   placementNamedModelWait,
   placementPickedWait,
-  placementReason,
+  placementReasonNote,
   placementWait,
   publishedSystems,
 } from "@shared/placement";
@@ -576,11 +576,12 @@ export class AutomaticPlacement {
           const away =
             !this.options.work.inReach(pick.computerId ?? "") && pick.computerId !== null;
           const direction = saved?.direction;
+          const waitingFor = pick.computerId === null ? null : nameOf(pick.computerId);
           wait = {
             wait:
               pick.mode === "hold"
-                ? placementDirectedHoldWait(nameOf(pick.computerId), direction)
-                : placementPickedWait(nameOf(pick.computerId), away, direction),
+                ? placementDirectedHoldWait(waitingFor, direction)
+                : placementPickedWait(waitingFor, away, direction),
             ...(leftOut.length ? { leftOut } : {}),
           };
           return undefined;
@@ -712,9 +713,14 @@ export class AutomaticPlacement {
         return snapshot;
       });
       if (onDefault && routed) {
-        this.options.tasks.note(record.id, placementReason({ computerName: onDefault.name }), {
+        const reason = placementReasonNote({
+          computerId: onDefault.computerId,
+          computerName: onDefault.name,
+        });
+        this.options.tasks.note(record.id, reason.text, {
           news: true,
           feed: true,
+          data: reason.data,
         });
         return {
           computerId: onDefault.computerId,
@@ -983,7 +989,14 @@ export class AutomaticPlacement {
   ): Promise<Facts | null> {
     if (id && !speaksSince(this.options.work.version(id)?.contract ?? "", PLACEMENT_FACTS_SINCE))
       return Promise.resolve(null);
-    const key = `${id ?? "home"}\n${JSON.stringify({ origin, tools, cwd: id === null ? cwd : undefined })}`;
+    // This computer's sign-ins are part of its read: a project's access read
+    // before a sign-in came back says it lacks that sign-in, and a waiting
+    // task that start resumes would be held again on it at once.
+    const signIns =
+      id === null
+        ? this.options.forgeSignIns?.()?.map((each) => [each.key ?? each.host, each.state])
+        : undefined;
+    const key = `${id ?? "home"}\n${JSON.stringify({ origin, tools, cwd: id === null ? cwd : undefined, signIns })}`;
     const previous = this.reads.get(key);
     if (previous && this.now() - previous.started < 2_000) return previous.result;
     const started = this.now();

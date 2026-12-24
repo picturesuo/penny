@@ -50,5 +50,7 @@
   },
   "pennyPanelWhyMissing": "motivo: falta",
   "pennyPanelYouPicked": "lo elegiste",
-  "pennyPanelYouSaid": "lo dijiste"
+  "pennyPanelYouSaid": "lo dijiste",
+  "pennyTreeOpen": "Abrir el árbol de ideas",
+  "pennyTreeOpenWords": "ideas, clasificar, triaje, elecciones, esquema, bóveda, penny"
 }

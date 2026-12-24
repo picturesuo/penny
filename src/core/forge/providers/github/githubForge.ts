@@ -23,7 +23,6 @@ import {
   type ForgeComment,
   ForgeError,
   type ForgeLocation,
-  ForgeMergeUnconfirmed,
   ForgeMovedError,
   type ForgeProject,
   type ForgePull,
@@ -38,6 +37,7 @@ import {
   type MergeAnswer,
   SEND_DRAFT_OPERATION,
   type TeamQueueLeftovers,
+  unconfirmedMerge,
   type WhichChange,
   whichOf,
 } from "../../forge";
@@ -48,7 +48,7 @@ import { CODEOWNERS_PATHS, codeOwnersFor, parseCodeOwners } from "./codeOwners";
 import { readCommitFiles, readOwnComments, readPullComments } from "./comments";
 import { GitHubContributions } from "./contributions";
 import { GitHubDownloads } from "./downloads";
-import { failureOf, retryAfterAt } from "./failures";
+import { failureOf, retryAfterSecondsOf } from "./failures";
 import { EXPLAINED_OPEN_REFUSALS, readOpenRefusalFacts } from "./openRefusal";
 import { checksReadRecord } from "./recordChecks";
 import { GitHubReleaseUploads, githubUploadOrigin } from "./releaseUploads";
@@ -167,6 +167,7 @@ type PullStateJson = PullJson & {
 };
 
 type AsyncMergeJson = {
+  unconfirmed?: MergeAnswer["unconfirmed"];
   status?: string;
   details?: { uuid?: string; message?: string; sha?: string };
 };
@@ -378,6 +379,7 @@ export class GitHubForge implements Forge {
         html_url?: string;
         updated_at?: string;
         private?: boolean;
+        permissions?: { push?: boolean };
       };
       return {
         fullName: repo.full_name,
@@ -385,6 +387,7 @@ export class GitHubForge implements Forge {
         url: repo.html_url ?? null,
         updatedAt: repo.updated_at ?? null,
         private: repo.private === true,
+        ...(typeof repo.permissions?.push === "boolean" ? { canPush: repo.permissions.push } : {}),
       };
     } catch (caught) {
       if (caught instanceof ForgeError && caught.failure === "not-found") return null;
@@ -463,6 +466,20 @@ export class GitHubForge implements Forge {
 
   checks(change: ForgeChange, movedPast?: string) {
     return this.checkReads(change).read(change, movedPast);
+  }
+
+  async runsRunning(): Promise<{ id: number; head: string }[]> {
+    const read = (await this.request(
+      "GET",
+      `${this.repoPath()}/actions/runs?status=in_progress&per_page=100`,
+    )) as { workflow_runs?: { id?: unknown; head_sha?: unknown }[] } | null;
+    if (!Array.isArray(read?.workflow_runs))
+      throw new ForgeError("transient", `${this.place} did not list the project's runs.`);
+    return read.workflow_runs.flatMap((run) =>
+      typeof run.id === "number" && typeof run.head_sha === "string"
+        ? [{ id: run.id, head: run.head_sha }]
+        : [],
+    );
   }
 
   async cancelChecks(change: ForgeChange): Promise<void> {
@@ -707,6 +724,7 @@ export class GitHubForge implements Forge {
             { ordinary: true },
           )
         : first;
+    if (reading?.unconfirmed) return { unconfirmed: reading.unconfirmed };
     if (reading?.status === "merged")
       return reading.details?.sha ? { sha: reading.details.sha } : {};
     if (reading?.status === "enqueued") return { queued: true };
@@ -721,7 +739,7 @@ export class GitHubForge implements Forge {
     // else and the merge is never sent again at this version. Its id is kept, so a later read
     // asks GitHub how it ended (`mergeTaskFailed`).
     const uuid = reading?.details?.uuid;
-    throw new ForgeMergeUnconfirmed(
+    return unconfirmedMerge(
       // i18n-exempt: served to the crewmate in the merge answer, stays English
       `${this.place} had not finished merging ${this.label(change)} when the app stopped reading`,
       uuid ? mergeTaskOf(number, uuid) : undefined,
@@ -730,7 +748,7 @@ export class GitHubForge implements Forge {
 
   /**
    * GitHub's word on a background merge it took and had not confirmed, read
-   * by the reference its unconfirmed merge kept (`ForgeMergeUnconfirmed.mergeTask`,
+   * by the reference its unconfirmed merge kept (`MergeAnswer.unconfirmed.mergeTask`,
    * `<N>/<id>`): its result's own words when it failed, as the merge would
    * have answered them had the result been read in time, so nothing went in.
    * Undefined while it runs and once it merged or went into the merge queue.
@@ -879,7 +897,7 @@ export class GitHubForge implements Forge {
           caught.failure === "transient" &&
           !(caught instanceof ForgeAllowanceSpent)
         )
-          throw new ForgeMergeUnconfirmed(
+          return unconfirmedMerge(
             // i18n-exempt: served to the crewmate in the merge answer, stays English
             `${this.place} took the merge and its result could not be read: ${caught.message}`,
             mergeTaskOf(number, uuid),
@@ -1283,6 +1301,7 @@ export class GitHubForge implements Forge {
       commit_title: change.squashSubject ?? change.title ?? "",
       commit_message: change.squashMessage ?? change.body ?? "",
     });
+    if (reading?.unconfirmed) return { status: "unknown", message: reading.unconfirmed.message };
     const message = reading?.details?.message ?? "";
     if (reading?.status === "merged") {
       return reading.details?.sha
@@ -1541,9 +1560,8 @@ export class GitHubForge implements Forge {
     }
     const remaining = response.headers.get("x-ratelimit-remaining");
     const reset = Number(response.headers.get("x-ratelimit-reset"));
-    const now = Date.now();
-    const retryAt = retryAfterAt(response.headers.get("retry-after"), now);
-    const retryAfter = retryAt === undefined ? 0 : Math.ceil((retryAt - now) / 1000);
+    const limit = Number(response.headers.get("x-ratelimit-limit"));
+    const poll = Number(response.headers.get("x-poll-interval"));
     const answerOf = (body: string): ForgeApiResponse => ({
       status: response.status,
       requestId: response.headers.get("x-github-request-id"),
@@ -1554,8 +1572,10 @@ export class GitHubForge implements Forge {
               remaining: Number(remaining),
               resetAt:
                 Number.isFinite(reset) && reset > 0 ? new Date(reset * 1000).toISOString() : null,
+              ...(Number.isFinite(limit) && limit > 0 ? { limit } : {}),
             },
-      retryAfterSeconds: retryAfter > 0 ? retryAfter : null,
+      retryAfterSeconds: retryAfterSecondsOf(response.headers.get("retry-after"), Date.now()),
+      ...(Number.isFinite(poll) && poll > 0 ? { pollIntervalSeconds: poll } : {}),
       link: response.headers.get("link"),
       body,
     });

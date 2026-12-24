@@ -5,7 +5,9 @@ source:
   "#add-a-project":
     "c5bba8ab6df7d818"
   "#your-github-gitlab-or-bitbucket-sign-in":
-    "8b807317fe0ac828"
+    "bb876d3cdfb6c2ce"
+  "#several-accounts-on-one-host":
+    "84ac770fc26786cb"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -93,8 +95,18 @@ Votre connexion reste sur l’ordinateur où vit votre second.
 Si une connexion cesse de fonctionner, une carte vous demande de vous reconnecter.
 Le travail qui en a besoin attend que vous le fassiez.
 
+### Plusieurs comptes sur un même hébergeur de code {#several-accounts-on-one-host}
+
+Vous pouvez vous connecter à GitHub, GitLab, GitHub Enterprise ou Bitbucket avec plus d’un compte, et chaque projet utilise exactement l’un d’eux pour tout : cloner, pousser, ses demandes de tirage et le nom que portent ses commits.
+Avec deux comptes ou plus sur un hébergeur, **Ajouter un projet** propose un choix **Compte** qui liste les projets de ce compte, et la page d’un projet dans **Réglages → Projets** a un réglage **Compte**.
+Un lien collé, un dossier ajouté ou une adresse modifiée utilise le compte qui peut l’ouvrir, ou parmi ceux-là celui qui peut pousser ; s’il en reste plus d’un, choisissez-en un dans **Compte**, puis ajoutez-le à nouveau.
+Les projets ajoutés avant le deuxième compte gardent le compte qu’ils utilisaient.
+Si le compte d’un projet est déconnecté ou perd son accès, ses tâches attendent sur une carte qui nomme le compte et l’ordinateur, et n’utilisent jamais un autre compte.
+
 Dans **Réglages → Intégrations**, appuyez sur **Modifier** à côté de **Commits au nom de**, sous une connexion dans le groupe d’un ordinateur, pour choisir le nom et l’adresse e-mail des nouveaux commits des tâches sur cet ordinateur.
 Choisissez **Utiliser les réglages de Git** pour conserver le comportement par défaut.
+Si aucun des deux ne donne de nom, les nouveaux commits portent l’adresse de commit privée que GitHub ou GitLab attribue à votre compte, qui vous les rattache sans montrer votre e-mail ; **Commits au nom de** l’affiche.
+Sur un GitHub Enterprise Server, cette adresse peut ne pas être rattachée à votre compte.
 Votre connexion et les commits précédents ne changent pas.
 
 ## Plusieurs dépôts dans un même projet {#several-repositories-in-one-project}

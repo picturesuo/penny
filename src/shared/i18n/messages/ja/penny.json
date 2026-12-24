@@ -46,5 +46,7 @@
   },
   "pennyPanelWhyMissing": "理由：なし",
   "pennyPanelYouPicked": "あなたの選択",
-  "pennyPanelYouSaid": "あなたの発言"
+  "pennyPanelYouSaid": "あなたの発言",
+  "pennyTreeOpen": "アイデアツリーを開く",
+  "pennyTreeOpenWords": "アイデア, 仕分け, トリアージ, 選択, アウトライン, 保管庫, penny"
 }

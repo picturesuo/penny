@@ -52,5 +52,7 @@
   },
   "pennyPanelWhyMissing": "причина: не указана",
   "pennyPanelYouPicked": "вы выбрали",
-  "pennyPanelYouSaid": "вы сказали"
+  "pennyPanelYouSaid": "вы сказали",
+  "pennyTreeOpen": "Открыть дерево идей",
+  "pennyTreeOpenWords": "идеи, разбор, сортировка, выбор, структура, хранилище, penny"
 }

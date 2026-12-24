@@ -524,7 +524,7 @@ An older build refuses the profile on its migration history ("Before services st
 `usage_events.question` names the decision question a recorded request answered, by its caller's purpose, such as `action-review` (`docs/usage.md`, "What the ledger records").
 Null on every existing row and on every row of a conversation's own requests, so an older question's row reads as the task's conversation, as before.
 `UsageStore.record` is its only writer; no published view reads it.
-Dropping the column reverses it: the quiet look then reads a question asked about the task as the conversation's own request again.
+Dropping the column reverses it: the quiet look and the possible-repetition wake then read a question asked about the task as the conversation's own request again.
 An older build refuses the profile on its migration history ("Before services start").
 
 ## Grouping the crew animation
@@ -851,6 +851,13 @@ The first start of a build that has the arrangement writes it in from where the 
 Nothing writes `placements` or `panelOrder` after that, and neither is removed: they place only a panel the arrangement does not list yet, and an older build reads them as before.
 A move made in a newer build is therefore not seen by an older one, which draws the panels as they last stood before the arrangement.
 A reset of the panels from Settings → Panels clears both, so an older build then draws every panel where it asks to be.
+No database migration or saved-data format revision is needed; the settings table takes a new key as it is.
+
+## The panels the captain has pressed in
+
+The panels whose pages may start sound with no press of their own, since the captain pressed in them once, are kept in a settings row of their own, `pressed-panels`, as a list of panel keys (`PanelPresses`, `docs/live-prototype-security.md` "Sound").
+A row that cannot be read holds no panel, so every panel's page then waits for a press.
+An older build ignores the row, so its panels' pages wait for a press on every load; a newer build reads the row as that older build left it.
 No database migration or saved-data format revision is needed; the settings table takes a new key as it is.
 
 ## The projects each panel shows in
@@ -1384,3 +1391,54 @@ A build without the idea tree never reads them, and a row or choice whose value 
 A row whose parent is gone is not drawn and is not deleted.
 A source holds 120 characters; a build from when it held 40 shows the first 40 of a longer one, and shortens the saved one only if it writes that row.
 The format revision therefore stays at 1.
+
+## Several accounts on one code host
+
+A migration adds `forge_account` to `repos`, null on every existing project, which keeps using its host's only account (`docs/forge.md`, "Several accounts on one host"); `RepoRegistry` is its only writer.
+The project view reads it as an optional `forgeAccount`, so an older build reads past it; undoing the migration drops the column.
+A further account's sign-in sits in its own folder, `forges/<host>+<id>/`, which an older build never lists, so it still reads the host's first account from `forges/<host>/` as before.
+The format revision stays at 1.
+
+## The next batch's time on a kept batch check
+
+A task's kept batch check (`queueStatus` on its delivery facts) may carry an optional `startsAt`, when the next batch starts while the change waits in line under the project's batch gap (`docs/forge.md`, "The batch gap"); `ChangeChecks` is its only writer.
+It is saved inside the delivery evidence's JSON, so no migration adds it, and a batch check saved before it reads its kept words as before.
+Its kept words now name that time in the served locale; an older build reads past `startsAt` and shows those words on the merge card's Batch check, so a person there reads the time in the served form until the next check reading.
+The format revision stays at 1.
+
+## A watch's yes to its read
+
+A migration adds the nullable `schedules.event_read_yes` column, empty on every row, which holds a hash of the read the captain turned a watch on for (`docs/automation.md`, "Watches").
+A rule saved before it carries none: a watch on a read that asks then looks only after the captain saves it in Settings once more, and every other rule reads as before.
+A watch's cursor lives in the existing `schedules.event_cursor` text, so no migration adds it.
+An older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
+Undoing the migration drops the column, which no published view reads, and removes its history row; each watch on a read that asks then waits for a new Turn on.
+
+## Saved button facts
+
+`CardEvidence` records the app's own button label as `labelSaid` beside its English on the action observation.
+The migration in `migrations.ts` adds the fact to closing note and sign-off presses in `card_observations.payload_json` only for the original action and label pairs, excluding actions the author offered.
+It never rewrites the label, a free note, or an offer.
+Views read no new column.
+The migration history guard refuses an older build.
+Undoing this change requires restoring the pre-upgrade copy, since new observations can also hold the fact.
+
+## The runbook a rule comes with
+
+A migration adds nullable `schedules.runbook_id` and `schedules.runbook_key`: the runbook a rule comes with, and the key of the rule file that brought it, left empty for a rule the first mate tied to the runbook (`docs/automation.md`, "Rules a runbook brings"; `src/core/storage/runbookRuleMigration.ts`).
+The same migration marks a saved `heartbeat` rule as the Heartbeat runbook's own, so it keeps its id, runs, notes and paused state; every other saved rule keeps null and is nobody's runbook rule.
+The Scheduler is the columns' only writer.
+An older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
+An older side reading the automation list still sees the heartbeat rule as brought through `brought`, and the new `runbook` field is optional, so it shows every other runbook rule as an ordinary rule whose edit the home refuses.
+A runbook folder on disk is read in a new way too: a `rules` folder in a personal runbook must now hold valid `<key>.json` and `<key>.md` pairs, or that runbook reads as unreadable until it is repaired, and an added or project runbook holding one reads as unreadable (`docs/runbooks.md`, "Rules a runbook brings"); no file is rewritten, and an older build ignores the folder.
+No published view reads the columns; undoing it drops both columns and removes the migration's history row.
+
+## A task's stay
+
+`task_execution` has `stay`, an integer that is never null and defaults to 0, and `stay_on`, the computer the stay is on, null for the first mate's computer (docs/helper.md, "A task's stay").
+Only `TaskExecutionStore` writes them, through `advanceStay`, and no published view reads them.
+The migration that adds them numbers every task already there as in its first stay, on the computer it runs on now (`addTaskStays`, `src/core/storage/taskStayMigration.ts`); a task a record import brings in has 0, no number, until its next start.
+The home's place in a computer's events keeps its stay in a `stay` file in the task's `placed` folder; one kept before has none and reads as the first stay.
+A computer keeps the stay in the task's `state.json` as an optional `stay`; one written before has none, and the computer takes the first stay its home names as its own.
+An older build ignores both columns and both keys, so it reads every record and folder as before; going back to it drops the numbering, which starts again at the next build that keeps it.
+Dropping both columns reverses the migration.

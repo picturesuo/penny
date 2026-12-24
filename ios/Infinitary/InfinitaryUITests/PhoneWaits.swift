@@ -28,6 +28,30 @@ enum phoneTestSession {
     }
 }
 
+// Unlike a tap, a test-home read is safe to repeat. Return its last value for the journey's failure message.
+@MainActor func readPhoneUntil<Value>(_ timeout: TimeInterval, interval: TimeInterval = 0.25,
+                                      read: @MainActor () async throws -> Value,
+                                      until: (Value) -> Bool) async throws -> Value {
+    var deadline = PhoneWaitDeadline(timeout)
+    var value = try await read()
+    while !until(value), !deadline.expired() {
+        try await Task.sleep(for: .seconds(interval))
+        value = try await read()
+    }
+    return value
+}
+
+// A negative assertion must observe the entire interval, including a last reading past the real hold's end.
+@MainActor func staysTrue(_ seconds: TimeInterval, _ why: String, holds: @MainActor () async throws -> Bool) async throws {
+    let end = ContinuousClock.now.advanced(by: .seconds(seconds))
+    while true {
+        let last = ContinuousClock.now >= end
+        guard try await holds() else { XCTFail(why); return }
+        if last { return }
+        try await Task.sleep(for: .seconds(PhoneWaitDeadline.tick))
+    }
+}
+
 @MainActor extension XCUIElement {
     func waitForPresence(timeout: TimeInterval) -> Bool {
         waitForPhonePredicate(NSPredicate { _, _ in self.exists }, object: self, timeout: timeout) == .completed
@@ -103,8 +127,9 @@ struct PhoneSteadyTarget {
 /// from the first read, while the screen inside it changed for half a second, and the tap that fell in that half second
 /// never focused the field. So the target holds still once its frame and the screen's pixels inside it read the same
 /// twice in a row, or its frame holds still while the screen's picture alternates (`PhoneSteadyTarget`, INF-4886).
-@MainActor func waitForSteadyTarget(_ element: XCUIElement, timeout: TimeInterval = 10) {
-    _ = waitForTarget(element, timeout: timeout) { _ in true }
+/// Returns the reading it settled on, or its last reading when it failed.
+@discardableResult @MainActor func waitForSteadyTarget(_ element: XCUIElement, timeout: TimeInterval = 10) -> PhoneTargetReading? {
+    waitForTarget(element, timeout: timeout) { _ in true }
 }
 
 /// INF-1477 / INF-1541 piece 1: XCTest no longer waits out a view's entrance either, and a control that has just appeared

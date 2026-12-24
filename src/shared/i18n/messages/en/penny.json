@@ -48,5 +48,7 @@
   },
   "pennyPanelWhyMissing": "why: missing",
   "pennyPanelYouPicked": "you picked",
-  "pennyPanelYouSaid": "you said"
+  "pennyPanelYouSaid": "you said",
+  "pennyTreeOpen": "Open idea tree",
+  "pennyTreeOpenWords": "ideas, triage, choices, outline, vault, penny"
 }

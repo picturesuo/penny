@@ -46,5 +46,7 @@
   },
   "pennyPanelWhyMissing": "原因：缺失",
   "pennyPanelYouPicked": "你选的",
-  "pennyPanelYouSaid": "你说的"
+  "pennyPanelYouSaid": "你说的",
+  "pennyTreeOpen": "打开想法树",
+  "pennyTreeOpenWords": "想法, 分类, 过目, 选择, 大纲, 笔记库, penny"
 }

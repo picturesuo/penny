@@ -50,5 +50,7 @@
   },
   "pennyPanelWhyMissing": "raison : manquante",
   "pennyPanelYouPicked": "vous avez choisi",
-  "pennyPanelYouSaid": "vous avez dit"
+  "pennyPanelYouSaid": "vous avez dit",
+  "pennyTreeOpen": "Ouvrir l’arbre d’idées",
+  "pennyTreeOpenWords": "idées, tri, triage, choix, plan, coffre, penny"
 }

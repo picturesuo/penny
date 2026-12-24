@@ -1,9 +1,10 @@
-import type Database from "better-sqlite3";
-import { expect, it } from "vitest";
+import Database from "better-sqlite3";
+import { expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { statementsDuring } from "../../../tests/helpers/statementRuns";
 import { automationRulesOf } from "../automationViews";
 import { Scheduler } from "../orchestrator/scheduler";
+import { TASK_CLOSED_EVENT, TASK_EVENTS_ID, withTaskEvents } from "../orchestrator/taskEvents";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { ScheduleStore } from "./scheduleStore";
@@ -180,6 +181,88 @@ it("checks for a captain stop through only the stop-line index", () => {
       data: { startPolicy: "on-request" },
     });
     expect(idleRead()).toEqual([false, at]);
+  } finally {
+    db.close();
+  }
+});
+
+// INF-16413: the idle pass reads every live task's start go each minute, so
+// it seeks the go lines alone, never every note and status line of the task.
+it("reads a task's start go through only the start-go index", () => {
+  const db = freshDatabase();
+  try {
+    const at = Date.parse("2026-12-01T12:00:00Z");
+    const tasks = new TaskService({ db, now: () => at });
+    const task = seedTask(tasks, {
+      id: "release-notes",
+      title: "Review the release notes",
+      status: "queued",
+      startPolicy: "on-request",
+    });
+    tasks.note(task.id, "Reviewed the release draft.", { actor: "crewmate", news: false });
+    const { result, plans } = seekPlans(db, "task_events", () => tasks.starts.goAt(task.id));
+    expect(result).toBeUndefined();
+    expect(plans.flat().filter((detail) => detail.includes("task_events"))).toEqual([
+      "SEARCH task_events USING INDEX task_events_start_go (task_id=?)",
+    ]);
+    tasks.starts.recordGo(task.id, "captain", { text: "You started it." }, true);
+    expect(tasks.starts.goAt(task.id)).toBe(at);
+  } finally {
+    db.close();
+  }
+});
+
+// INF-16759: the hold rules read each changed task's rules, and a presentation
+// pass changes every live task in one turn; compiling the read each time added
+// about 40 ms to the start's busiest turn on a record the captain's size
+// (tests/e2e/main-thread-freeze.spec.ts).
+it("reads each task's hold rules again with no statement compiled again", async () => {
+  const db = freshDatabase();
+  try {
+    const at = Date.parse("2026-12-01T12:00:00Z");
+    const tasks = new TaskService({ db, now: () => at });
+    const held = seedTask(tasks, {
+      id: "release-notes",
+      title: "Review the release notes",
+      status: "idle",
+    });
+    const run = seedTask(tasks, {
+      id: "windows-run",
+      title: "Run the alpha on Windows",
+      status: "running",
+    });
+    const scheduler = new Scheduler({
+      store: new ScheduleStore(db),
+      now: () => at,
+      notify: () => {},
+      broadcastEvent: () => {},
+      events: withTaskEvents(tasks),
+    });
+    const rule = scheduler.create(
+      {
+        kind: "event",
+        integration: TASK_EVENTS_ID,
+        event: TASK_CLOSED_EVENT,
+        filter: { task: run.key || run.id },
+      },
+      "The Windows run of the alpha finished.",
+      false,
+      undefined,
+      undefined,
+      { task: held.id },
+    );
+    await scheduler.settled();
+    const read = () =>
+      [scheduler.linked(held.id), scheduler.linked(run.id), scheduler.linked()].map((rules) =>
+        rules.map(({ id }) => id),
+      );
+    expect(read()).toEqual([[rule.id], [], [rule.id]]);
+    const prepare = vi.spyOn(Database.prototype, "prepare");
+    const again = read();
+    const compiled = prepare.mock.calls.map(([sql]) => sql);
+    prepare.mockRestore();
+    expect(compiled).toEqual([]);
+    expect(again).toEqual([[rule.id], [], [rule.id]]);
   } finally {
     db.close();
   }

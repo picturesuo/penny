@@ -4,6 +4,7 @@ import { importChosenFile, inspectPath } from "@core/attachments";
 import type { BrowserViewer } from "@core/browser/browserViews";
 import { CONTRACT_CHANGES } from "@core/connection/contractChanges";
 import { setUpHere, setUpStandIns } from "@core/devices/setUpHere";
+import { systemSsh } from "@core/devices/ssh";
 import {
   saveAllIntoDownloads,
   saveBytesIntoDownloads,
@@ -55,6 +56,7 @@ import { presenceWatch } from "../presence";
 import type { ResetAsk } from "../reset/inApp";
 import type { RendererSourceOptions } from "../security/rendererSource";
 import type { Shell } from "../shell";
+import { readAdminStep, runAdminStep } from "../view/adminSteps";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
 import { controlWindow, windowState } from "../windowControls";
 import { pushWindows } from "../windows";
@@ -209,7 +211,21 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:devices:reach-at", rendererSource, (_event, address) => shell.reachAt(address));
   // Set up from your first mate's computer, at the first launch (docs/view.md, "Joining").
   // A development or end-to-end run reads its own stand-ins; an installed app reads none.
-  const setUpRead = setUpStandIns(readStandIns(host.app.packaged, process.env));
+  const standIns = readStandIns(host.app.packaged, process.env);
+  const setUpRead = setUpStandIns(standIns);
+  handleInvoke("inf:admin-step:read", rendererSource, (_event, source) =>
+    readAdminStep(shell.adminConnection(), source).catch(() => null),
+  );
+  handleInvoke("inf:admin-step:run", rendererSource, async (_event, offer, password) => {
+    try {
+      const ssh = standIns.ssh ? { program: standIns.ssh, args: [] } : systemSsh();
+      return await runAdminStep(shell.adminConnection(), ssh, offer, password);
+    } catch {
+      return "unknown" as const;
+    } finally {
+      password.fill(0);
+    }
+  });
   handleInvoke("inf:devices:set-up-here", rendererSource, (_event, reads) =>
     setUpHere({ ...setUpRead, reads }),
   );
@@ -277,6 +293,11 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:composer:take-kept", rendererSource, (event) =>
     cardOverlay.panelOf(event.sender) ? null : cardOverlay.drafts.takeKept(),
   );
+  // A window's words go back to be kept (`DraftRelay.keep`); the overlay's own page hands back instead.
+  handleInvoke("inf:composer:keep", rendererSource, (event, draft) => {
+    if (!cardOverlay.panelOf(event.sender)) cardOverlay.drafts.keep(draft);
+    return { ok: true as const };
+  });
   // Taken only from the window the overlay asked (`DraftRelay.lent`).
   handleInvoke("inf:composer:lent", rendererSource, (event, lent) => {
     cardOverlay.drafts.lent(event.sender, lent);
