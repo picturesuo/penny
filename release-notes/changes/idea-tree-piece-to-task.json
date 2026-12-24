@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "idea-tree-piece-to-task",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "An idea tree Piece becomes a task",
+      "body": "Press T on a Piece in the idea tree, or tap Make a task, and the first mate files it as a task with the Need it serves and the reason behind it. Filing starts no work. The row then keeps the task's key and says whether the task waits, runs or is done, and the same press opens the task. The first mate also reads which of the five steps are done on each branch and how much of what was cut came back, so it proposes automating a branch only when its first four steps are done.",
+      "picture": {
+        "dark": "idea-tree-piece-to-task-dark.webp",
+        "light": "idea-tree-piece-to-task-light.webp",
+        "alt": "The idea tree card with a Piece selected: its row says its task's key and that the task runs, and the first button under the rows opens that task"
+      },
+      "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
