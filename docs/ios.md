@@ -1475,6 +1475,8 @@ It writes nothing to Apple, opens no journal and grants each job only `contents:
 
 ### The watch
 
+Penny leaves out this workflow (`penny/README.md`, "GitHub workflows"); this section describes Infinitary's own project.
+
 `.github/workflows/app-store-watch.yml` runs every four hours and on request.
 Its first job holds no release secrets and uses only the built-in GitHub token with `issues: read` to read the public submission journals, marked `infinitary-app-store-submission`.
 It trusts only issues and matching events written by the GitHub Actions bot, and picks the highest version number whose last submission event is `submission_completed`.

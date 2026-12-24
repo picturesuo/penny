@@ -20,7 +20,7 @@ The three unit groups are balanced by measured time, not by file name: `tests/he
 A file missing from the record weighs a typical file; a run with no measured file (integration, probe, browser) keeps vitest's own split.
 Each Linux test group uploads `vitest-timing-*` with its files' times (`INFINITARY_TEST_TIMING_FILE`); `node scripts/shard-timings.ts <report>...` rebuilds the record from the unit groups' reports, and a pull request that moves or adds many unit files refreshes it.
 `node scripts/shard-timings.ts --reach <report>...` rebuilds `tests/helpers/reachTimings.json` from the integration and browser groups' reports: the branch check weighs the parts of a wide change's tests by both records (`docs/testing.md`, "Notes"), and its three browser groups split the browser files by their times in it, since a split by path hash left one group with twice another's measured time; the integration and probe groups keep vitest's own split (INF-5493, INF-9365).
-Once a day `test-times.yml` rebuilds both records from the newest passed merge batch whose unit, integration and browser groups each kept their times; when they differ from main's, it keeps them as its `test-times` artifact and fails, and an Automation rule on GitHub's "A workflow run fails", filtered to workflow `test-times`, starts one task that commits them unless one is already open.
+Penny runs no merge batches, so nothing rebuilds either record on a schedule there (`penny/README.md`, "GitHub workflows").
 `tests/release-workflows-pr-checks.test.ts` holds both layouts to every project, each in one job or in shards of one count that cover it, and the alpha's proof requires every group's complete set (`scripts/main-alpha-proof.mjs`).
 
 | Project | Files | Rule |
@@ -552,7 +552,6 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/check-installed-packages.test.ts` | tar, and twice the project's own pnpm against a loopback stand-in for npm's registry, with the check as the project's `postinstall` | 20 s (Mac fastest 3.0 s) |
 | `tests/apply-skipped-patches.test.ts` | tar, git, and three times the project's own pnpm against a loopback stand-in for npm's registry, with the step as the project's `postinstall`, in each of two cases | 5 s default, 20 s on each case that installs (Mac fastest 1.1 s) |
 | `tests/checkout-patience.test.ts` | bash and curl against a loopback stand-in for GitHub's git address | 5 s default |
-| `tests/docs-site-publish-workflow.test.ts` | bash and real git, with a scratch bare repository as origin | 5 s default |
 | `tests/release-checkouts.test.ts` | bash and real git, with a scratch bare repository as origin | 5 s default |
 | `tests/typecheck.test.ts` | the pinned checker through its real command, a scratch copy of the settings words and incremental imports, missing/failed native executables | 20 s for the eleven-check incremental journey; 5 s default elsewhere |
 | `tests/install-clones.test.ts` | `cp -c`, tar, the installed ONNX runtime files, APFS's private size through koffi | 5 s default |

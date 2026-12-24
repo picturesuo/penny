@@ -6,7 +6,7 @@ import { coveringBatch, verifyMainEvidence } from "../scripts/main-alpha-proof.m
 import { runJobNames, type Scenario } from "./helpers/ciJobNames";
 import { loadYamlFile, workflowString } from "./helpers/releaseWorkflows";
 
-// The publishing workflows (App Store, docs site, casks, announcements) run
+// The App Store workflows run
 // only in Infinitary's own repository, which owns those channels; Penny's
 // release source (packaging/release-source.json) is another repository.
 const INFINITARY_PUBLISHER = "infinitary-labs/infinitary-apps";
@@ -46,11 +46,6 @@ const automaticAlpha = {
   main_run_number: "541",
 };
 const waitedForAlpha = { outputs: { alphas: "[204]", waited: "true" } };
-const docsPublisher = {
-  repository: INFINITARY_PUBLISHER,
-  ref: "refs/heads/main",
-  actor: "kunchenguid",
-};
 const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
   { file: "ci.yml", trigger: "Pull request", scenario: { github: { event_name: "pull_request" } } },
   {
@@ -155,31 +150,6 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
       needs: { prepare: pass },
     },
   })),
-  {
-    file: "app-store-watch.yml",
-    trigger: "Every four hours",
-    scenario: {
-      github: {
-        event_name: "schedule",
-        repository: INFINITARY_PUBLISHER,
-        ref: "refs/heads/main",
-      },
-      // The watch runs only while a submitted version arms it.
-      needs: { "submitted-version": { ...pass, outputs: { version: "1.0.0" } } },
-    },
-  },
-  {
-    file: "app-store-watch.yml",
-    trigger: "Manual request",
-    scenario: {
-      github: {
-        event_name: "workflow_dispatch",
-        repository: INFINITARY_PUBLISHER,
-        ref: "refs/heads/main",
-      },
-      needs: { "submitted-version": { ...pass, outputs: { version: "1.0.0" } } },
-    },
-  },
   // The App Store step's read-only preflight (app-store-preflight.yml, docs/ios.md "The preflight").
   {
     file: "app-store-preflight.yml",
@@ -355,16 +325,6 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: { github: { event_name: "workflow_dispatch" } },
   },
   {
-    file: "size-warning.yml",
-    trigger: "Main push",
-    scenario: { github: { event_name: "push" } },
-  },
-  {
-    file: "size-warning.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch" } },
-  },
-  {
     file: "appimage-relaunch.yml",
     trigger: "Manual request",
     scenario: { github: { event_name: "workflow_dispatch" } },
@@ -378,22 +338,6 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     file: "agent-memory.yml",
     trigger: "Manual request",
     scenario: { github: { event_name: "workflow_dispatch" } },
-  },
-  {
-    file: "republish-casks.yml",
-    trigger: "Main push",
-    scenario: {
-      github: {
-        event_name: "push",
-        ref: "refs/heads/main",
-        repository: INFINITARY_PUBLISHER,
-      },
-    },
-  },
-  {
-    file: "republish-casks.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch" }, inputs: { dry_run: true } },
   },
   {
     file: "verify.yml",
@@ -436,13 +380,6 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
   // INF-3759's plan, pieces 2 and 3: a pushed task branch runs a pull
   // request's one job, named for the push.
   { file: "ci.yml", trigger: "Branch push", scenario: { github: { event_name: "push" } } },
-  // The docs site's check (docs/docs-site.md, "The check").
-  {
-    file: "docs-site.yml",
-    trigger: "Pull request",
-    scenario: { github: { event_name: "pull_request" } },
-  },
-  { file: "docs-site.yml", trigger: "Branch push", scenario: { github: { event_name: "push" } } },
   // The shared card page's browser tests (docs/card-links.md, "Testing the page").
   {
     file: "share-page.yml",
@@ -450,90 +387,6 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: { github: { event_name: "pull_request" } },
   },
   { file: "share-page.yml", trigger: "Branch push", scenario: { github: { event_name: "push" } } },
-  // The docs site's publish run (docs/docs-site.md, "Publishing"), on main
-  // by the operator it is limited to.
-  {
-    file: "docs-site-publish.yml",
-    trigger: "Main push",
-    scenario: { github: { event_name: "push", ...docsPublisher } },
-  },
-  {
-    file: "docs-site-publish.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch", ...docsPublisher } },
-  },
-  {
-    file: "docs-site-publish.yml",
-    trigger: "Requested stable",
-    scenario: {
-      github: {
-        event_name: "workflow_run",
-        ...docsPublisher,
-        event: { workflow_run: { conclusion: "success", head_branch: "main" } },
-      },
-    },
-  },
-  // The Discord announcement of each stable (docs/alpha.md, "Announcing a
-  // stable"), on main by the same operator as the docs site's publish.
-  {
-    file: "release-announce.yml",
-    trigger: "Requested stable",
-    scenario: {
-      github: {
-        event_name: "workflow_run",
-        ...docsPublisher,
-        event: { workflow_run: { conclusion: "success", head_branch: "main" } },
-      },
-    },
-  },
-  {
-    file: "release-announce.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch", ...docsPublisher } },
-  },
-  // An outside contributor's pull request (contributors.yml, docs/public-ci.md
-  // "Outside contributors"), whose change edits a journey and reaches the
-  // Windows installer, so the batch's full check, the startup fixtures, the
-  // edited journey's rounds and the Windows build all run under its trigger.
-  {
-    file: "contributors.yml",
-    trigger: "Pull request",
-    scenario: {
-      github: {
-        event_name: "pull_request",
-        repository: "infinitary-labs/infinitary",
-        sha: "a".repeat(40),
-        event: { pull_request: { head: { repo: { full_name: "someone/infinitary" } } } },
-      },
-      needs: {
-        paths: {
-          ...pass,
-          outputs: {
-            base: "b".repeat(40),
-            journeys: "tests/e2e/critical-path.spec.ts",
-            windows: "true",
-          },
-        },
-        "choose-journeys": {
-          ...pass,
-          outputs: {
-            count: "1",
-            "linux-count": "1",
-            linux: JSON.stringify({
-              include: [
-                {
-                  lane: "desktop",
-                  files: "tests/e2e/critical-path.spec.ts",
-                  estimatedMs: 1,
-                  part: "1/1",
-                },
-              ],
-            }),
-          },
-        },
-      },
-    },
-  },
   // The contributor agreement check (contributor-agreement.yml, docs/public-ci.md
   // "Outside contributors"): an outside pull request, and a reply on one.
   {
@@ -547,60 +400,6 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: {
       github: { event_name: "issue_comment", event: { issue: { pull_request: { url: "u" } } } },
     },
-  },
-  // The check-file flag (check-file-flag.yml, docs/public-ci.md "Outside
-  // contributors"): an outside pull request, and a run started by hand.
-  {
-    file: "check-file-flag.yml",
-    trigger: "Pull request",
-    scenario: { github: { event_name: "pull_request_target" } },
-  },
-  {
-    file: "check-file-flag.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch" } },
-  },
-  {
-    file: "contributor-stop.yml",
-    trigger: "Pull request",
-    scenario: {
-      github: {
-        event_name: "workflow_run",
-        repository: "infinitary-labs/infinitary-apps",
-        event: {
-          workflow_run: {
-            path: ".github/workflows/contributors.yml",
-            event: "pull_request",
-            head_repository: { full_name: "contributor/infinitary-apps" },
-          },
-        },
-      },
-      needs: { watch: { outputs: { failed: "true" } } },
-    },
-  },
-  // The failed-check note (failed-checks.yml, docs/public-ci.md "Outside
-  // contributors"): a check workflow finishing for an outside pull request,
-  // and a dry run started by hand.
-  {
-    file: "failed-checks.yml",
-    trigger: "Pull request",
-    scenario: {
-      github: {
-        event_name: "workflow_run",
-        repository: "infinitary-labs/infinitary-apps",
-        event: {
-          workflow_run: {
-            event: "pull_request",
-            head_repository: { full_name: "octo-contributor/infinitary-apps" },
-          },
-        },
-      },
-    },
-  },
-  {
-    file: "failed-checks.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch" } },
   },
   // A batch's jobs GitHub never placed (unplaced-jobs.yml, docs/testing.md "A
   // job GitHub never placed"): a batch pull request's check that did not
@@ -646,51 +445,6 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
       github: { event_name: "push", ref: "refs/heads/tmp/mac-placement-probe" },
       needs: { read: { result: "success", outputs: { retry: "true" } } },
     },
-  },
-  // The Careful review check (careful-review-check.yml, docs/public-ci.md
-  // "The Careful review check"): an outside pull request, and a run started by hand.
-  {
-    file: "careful-review-check.yml",
-    trigger: "Pull request",
-    scenario: { github: { event_name: "pull_request_target" } },
-  },
-  {
-    file: "careful-review-check.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch" } },
-  },
-  // The triage mark (triage-mark.yml, docs/public-ci.md "Intake"): any new
-  // comment but the bot's own.
-  {
-    file: "triage-mark.yml",
-    trigger: "New comment",
-    scenario: {
-      github: { event_name: "issue_comment", event: { comment: { user: { login: "someone" } } } },
-    },
-  },
-  // The waiting-on-author timer (waiting-on-author.yml, docs/public-ci.md
-  // "Intake"): its daily run, and a run started by hand.
-  {
-    file: "waiting-on-author.yml",
-    trigger: "Daily",
-    scenario: { github: { event_name: "schedule" } },
-  },
-  {
-    file: "waiting-on-author.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch" } },
-  },
-  // The measured test times' refresh (test-times.yml, docs/test-cohorts.md
-  // "Balanced groups"): its daily run, and a run started by hand.
-  {
-    file: "test-times.yml",
-    trigger: "Daily",
-    scenario: { github: { event_name: "schedule" } },
-  },
-  {
-    file: "test-times.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch" } },
   },
   // The feedback labels (feedback-labels.yml, docs/feedback.md "Triage"): a
   // new issue whose body carries the app's feedback mark.
@@ -838,7 +592,6 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
     (_label, { file, trigger, scenario }) => {
       const names = runJobNames(file, scenario);
       expect(names.length).toBeGreaterThan(0);
-      if (file === "app-store-watch.yml") expect(names).toHaveLength(2);
       expect(TRIGGERS).toContain(trigger);
       for (const name of names) {
         for (const level of name.split(" / ")) {

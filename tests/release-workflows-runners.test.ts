@@ -1,5 +1,4 @@
-import { spawnSync } from "node:child_process";
-import { chmodSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { basename, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
@@ -28,7 +27,6 @@ import {
   workflowString,
   workflowValue,
 } from "./helpers/releaseWorkflows";
-import { scratchDir } from "./helpers/scratchDirs";
 
 // INF-2267: portable workflow contracts keep the integration cohort and its isolation;
 // native executable and bundle checks remain in the Mac-listed release-contract file.
@@ -268,7 +266,6 @@ describe("each Mac job's kind", () => {
     ["mac-installer.yml", "build", { inputs: {} }, "build", "mini-mac-virtual"],
     ["mac-installer.yml", "installed", {}, "light", "mini-mac-virtual"],
     ["mac-update.yml", "update", { inputs: {} }, "light", "mini-mac-virtual"],
-    ["republish-casks.yml", "republish", { inputs: {} }, "light", "mini-mac-any"],
     ["release.yml", "release", { needs: publishing(true) }, "sign", "mini-mac-real"],
     ["release.yml", "publish", { needs: publishing(true) }, "light", "mini-mac-virtual"],
   ] as const)(
@@ -639,12 +636,9 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "android-play-pictures.yml:build",
     "android-play-pictures.yml:capture",
     "android-play-pictures.yml:listing",
-    // The App Store step, its watch and its preflight hold the Apple key and the release settings, as the readiness job does.
+    // The App Store step and its preflight hold the Apple key and the release settings, as the readiness job does.
     "app-store.yml:prepare",
     "app-store.yml:apple",
-    "app-store-watch.yml:watch",
-    // The read-only watch cannot wait on a fleet runner before reaching its hosted job.
-    "app-store-watch.yml:submitted-version",
     "app-store-preflight.yml:tool",
     "app-store-preflight.yml:contact",
     // It writes the computer's own Chrome policy as root, so it runs only on a
@@ -717,35 +711,12 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     // The batch's push of its regenerated phone files, which holds a write
     // token, and its wait for the app to take that commit.
     "batch-checks.yml:push-regenerated",
-    // The docs site's publish, which holds its publishing key (docs/docs-site.md, "Publishing").
-    "docs-site-publish.yml:publish",
-    // Both announcement jobs hold channel credentials (docs/alpha.md, "Announcing a stable").
-    "release-announce.yml:announce",
-    "release-announce.yml:announce-x",
-    // An outside contributor's pull request reads what its change reaches
-    // on GitHub's machines alone (docs/public-ci.md, "Outside contributors").
-    "contributors.yml:paths",
-    "contributor-stop.yml:watch",
-    "contributor-stop.yml:stop",
     // The contributor agreement check, which holds a write token for an
     // outside pull request (docs/public-ci.md, "Outside contributors").
     "contributor-agreement.yml:check",
-    // The check-file flag, which holds a write token for an outside pull
-    // request (docs/public-ci.md, "Outside contributors").
-    "check-file-flag.yml:flag",
-    // The Careful review check, which holds a write token for an outside
-    // pull request (docs/public-ci.md, "The Careful review check").
-    "careful-review-check.yml:check",
     // The feedback labels, which hold a write token on any new issue
     // (docs/feedback.md, "Triage").
     "feedback-labels.yml:label",
-    // The triage mark and the waiting-on-author timer, which hold a write
-    // token on any issue or pull request (docs/public-ci.md, "Intake").
-    "triage-mark.yml:mark",
-    "waiting-on-author.yml:tick",
-    // The failed-check note, which holds a write token for an outside pull
-    // request (docs/public-ci.md, "Outside contributors").
-    "failed-checks.yml:note",
     // The rerun of a batch's jobs GitHub never placed, which holds an Actions
     // write token (docs/testing.md, "A job GitHub never placed").
     "unplaced-jobs.yml:rerun",
@@ -764,18 +735,12 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
   // DOP-251's plan: each kind is one stage of moving Linux jobs to the Mac
   // mini's Linux guests (docs/testing.md, "Each Linux job's kind").
   const queues: Record<string, string[]> = {
-    // INF-4496: the size warning line reads line counts with plain Node.
     light: [
       "verify.yml:request",
-      "size-warning.yml:size-warning",
       // The AGENTS.md warning line counts words with plain Node too.
       "agent-memory.yml:agent-memory",
-      // The docs site's check builds and browses the site, nothing that needs a desktop.
-      "docs-site.yml:build-and-check",
       // INF-7175: a dealt phone check's join of its jobs' part times reads small JSON files with plain Node.
       "phone.yml:part-times",
-      // The measured test times' daily refresh rebuilds two JSON records with plain Node.
-      "test-times.yml:refresh",
     ],
     light_gate: [
       "journeys.yml:replace-older-request",
@@ -1250,13 +1215,7 @@ describe("a release's hosted machines", () => {
       "batch-checks.yml:critical-path",
       "batch-checks.yml:mac-retry",
       "batch-checks.yml:sweep",
-      // An outside contributor's pull request (docs/public-ci.md, "Outside
-      // contributors"): the swept batch's full check, its edited journeys'
-      // rounds and its Windows build, and journeys.yml's Linux part on what
-      // its caller passed.
-      "contributors.yml:journeys",
-      "contributors.yml:sweep",
-      "contributors.yml:windows",
+      // journeys.yml's Linux part, on what its caller passed.
       "journeys.yml:linux-overflow",
       "main.yml:verify",
       "release.yml:linux",
@@ -1333,8 +1292,7 @@ describe("windows.yml's runners", () => {
       );
       // A rehearsal waits in the ordinary queue, as its Mac jobs do.
       expect(at(queue("release.yml", rehearsal))).toBe("shell-pc-win11");
-      // A request names no queue, and a contributor's call passes none.
-      expect(jobsOf("contributors.yml").windows?.with).not.toHaveProperty("queue");
+      // A request names no queue.
       expect(runner(id, {})).toBe("shell-pc-win11");
       // The variable still names the one place every queue's job goes.
       for (const passed of ["release", "batch"])

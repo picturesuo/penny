@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { check, PASSED_COMMENT, readRecord, STATUS } from "../scripts/careful-review-check.mjs";
 import {
@@ -6,7 +5,6 @@ import {
   pipelineAttestationSection,
 } from "../src/core/forge/pipelineAttestation";
 import { presentationRegionMarkers } from "../src/core/forge/presentation";
-import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 // INF-6302 builds piece 1 of INF-6297's approved plan (the captain: "for
 // infinitary-apps' repo, i want to enforce outside PRs must be raised with
@@ -393,53 +391,5 @@ describe("the Careful review check on the project's own pull requests", () => {
     expect(await check({ ...api, core, context: byHand, pullNumber: "" })).toBe("no pull request");
     expect(core.failed).toHaveLength(1);
     expect(api.statuses).toEqual([]);
-  });
-});
-
-// The workflow holds a write token for an outside pull request, so it never
-// runs the pull request's own code (docs/public-ci.md).
-describe("careful-review-check.yml", () => {
-  type Step = { uses?: string; with?: Record<string, unknown>; run?: string };
-  const workflow = loadYamlFile(".github/workflows/careful-review-check.yml") as {
-    on: Record<string, unknown>;
-    jobs: Record<string, { permissions?: Record<string, string>; steps: Step[] }>;
-  };
-  const text = readFileSync(
-    new URL("../.github/workflows/careful-review-check.yml", import.meta.url),
-    "utf8",
-  );
-
-  it("runs from the project's default branch, never from the pull request's files", () => {
-    expect(Object.keys(workflow.on).toSorted()).toEqual([
-      "pull_request_target",
-      "workflow_dispatch",
-    ]);
-    const steps = Object.values(workflow.jobs).flatMap((job) => job.steps);
-    const checkouts = steps.filter((step) => step.uses?.startsWith("actions/checkout@"));
-    expect(checkouts).toHaveLength(1);
-    for (const step of checkouts) {
-      // No ref or repository: the event's own commit, which is this project's default branch.
-      expect(Object.keys(step.with ?? {}).toSorted()).toEqual([
-        "persist-credentials",
-        "sparse-checkout",
-        "sparse-checkout-cone-mode",
-      ]);
-      expect(step.with?.["persist-credentials"]).toBe(false);
-      expect(String(step.with?.["sparse-checkout"]).trim().split("\n").toSorted()).toEqual([
-        "scripts/careful-review-check.mjs",
-        "scripts/intake-labels.mjs",
-      ]);
-    }
-    expect(steps.filter((step) => step.run)).toEqual([]);
-  });
-
-  it("holds only the writes it needs, and no secret", () => {
-    expect(Object.values(workflow.jobs).map((job) => job.permissions)).toEqual([
-      { contents: "read", issues: "write", "pull-requests": "write", statuses: "write" },
-    ]);
-    expect(text).not.toMatch(/secrets\./);
-    // No expression inside the script, so the description reaches it only as data.
-    for (const step of Object.values(workflow.jobs).flatMap((job) => job.steps))
-      expect(String(step.with?.script ?? ""), step.uses).not.toContain("${{");
   });
 });

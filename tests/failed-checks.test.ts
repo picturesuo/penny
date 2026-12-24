@@ -1,8 +1,6 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { checkOf, failedComment, noteFailedChecks, WORKFLOWS } from "../scripts/failed-checks.mjs";
+import { checkOf, failedComment, noteFailedChecks } from "../scripts/failed-checks.mjs";
 import { NEEDS_TRIAGE, REQUIRED, WAITING } from "../scripts/intake-labels.mjs";
-import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 // Piece H of INF-6057's approved plan (the captain's pick "A job on GitHub,
 // within minutes, naming each failed check"): an outside pull request whose
@@ -652,66 +650,5 @@ describe("the failed-check note", () => {
     const summary = reading.summary.text.join("");
     expect(summary).toContain("nothing was written");
     expect(summary).toContain(log(forkCiJobs[1] as Job));
-  });
-});
-
-// The workflow holds a write token on an outside pull request, so it never
-// runs the pull request's own code (docs/public-ci.md, "Outside contributors").
-describe("failed-checks.yml", () => {
-  type Step = { uses?: string; with?: Record<string, unknown>; run?: string };
-  const workflow = loadYamlFile(".github/workflows/failed-checks.yml") as {
-    on: { workflow_run: { workflows: string[]; types: string[] } } & Record<string, unknown>;
-    jobs: Record<
-      string,
-      { "runs-on"?: string; permissions?: Record<string, string>; steps: Step[] }
-    >;
-  };
-  const text = readFileSync(
-    new URL("../.github/workflows/failed-checks.yml", import.meta.url),
-    "utf8",
-  );
-  const steps = Object.values(workflow.jobs).flatMap((each) => each.steps);
-
-  it("starts when a check workflow the note reads finishes, or by hand", () => {
-    expect(Object.keys(workflow.on).toSorted()).toEqual(["workflow_dispatch", "workflow_run"]);
-    expect(workflow.on.workflow_run.workflows.toSorted()).toEqual([...WORKFLOWS].toSorted());
-    expect(workflow.on.workflow_run.types).toEqual(["completed"]);
-    // workflow_run matches a workflow by its name: line, not its file.
-    for (const [file, name] of [
-      ["ci.yml", "ci"],
-      ["contributors.yml", "contributors"],
-      ["docs-site.yml", "docs-site"],
-    ])
-      expect((loadYamlFile(`.github/workflows/${file}`) as { name: string }).name).toBe(name);
-  });
-
-  it("checks out only its scripts from the default branch, on GitHub's machines", () => {
-    expect(Object.values(workflow.jobs).map((each) => each["runs-on"])).toEqual(["ubuntu-24.04"]);
-    const checkouts = steps.filter((step) => step.uses?.startsWith("actions/checkout@"));
-    expect(checkouts).toHaveLength(1);
-    for (const step of checkouts) {
-      expect(Object.keys(step.with ?? {}).toSorted()).toEqual([
-        "persist-credentials",
-        "sparse-checkout",
-        "sparse-checkout-cone-mode",
-      ]);
-      expect(step.with?.["persist-credentials"]).toBe(false);
-      expect(String(step.with?.["sparse-checkout"]).trim().split("\n").toSorted()).toEqual([
-        "scripts/check-file-flag.mjs",
-        "scripts/ci-job-names.mjs",
-        "scripts/failed-checks.mjs",
-        "scripts/intake-labels.mjs",
-      ]);
-    }
-    expect(steps.filter((step) => step.run)).toEqual([]);
-  });
-
-  it("holds only action reads and issue and pull request writes, and no secret", () => {
-    expect(Object.values(workflow.jobs).map((each) => each.permissions)).toEqual([
-      { contents: "read", actions: "read", issues: "write", "pull-requests": "write" },
-    ]);
-    expect(text).not.toMatch(/secrets\./);
-    for (const step of steps)
-      expect(String(step.with?.script ?? ""), step.uses).not.toContain("${{");
   });
 });

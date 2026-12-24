@@ -199,11 +199,9 @@ fi
 
 // INF-8006: production uses only SSH, so an absent deploy key must stop before checkout can try HTTPS.
 describe("the production App Store tool checkout", () => {
-  const watch = loadYamlFile(".github/workflows/app-store-watch.yml") as Workflow;
   it.each([
     ["prepare", workflow.jobs.prepare],
     ["apple", workflow.jobs.apple],
-    ["watch", watch.jobs.watch],
   ] as const)("stops %s before checkout when the deploy key is missing", (_name, job) => {
     const steps = job?.steps ?? [];
     const checkout = steps.findIndex(

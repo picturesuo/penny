@@ -1,8 +1,6 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { asCode, checkFilesIn, flag, flagComment, LABEL } from "../scripts/check-file-flag.mjs";
 import { NEEDS_TRIAGE } from "../scripts/intake-labels.mjs";
-import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 // Part A of INF-3559's approved plan (the captain's pick "Check setup,
 // scripts, package and lock files, and packaging settings"): an outside pull
@@ -299,57 +297,5 @@ describe("the check-file flag", () => {
     );
     expect(core.failed).toHaveLength(1);
     expect(api.writes()).toBe(0);
-  });
-});
-
-// The workflow holds a write token on an outside pull request, so it never
-// runs the pull request's own code (docs/public-ci.md, "Outside contributors").
-describe("check-file-flag.yml", () => {
-  type Step = { uses?: string; with?: Record<string, unknown>; run?: string };
-  const workflow = loadYamlFile(".github/workflows/check-file-flag.yml") as {
-    on: Record<string, unknown>;
-    jobs: Record<
-      string,
-      { "runs-on"?: string; permissions?: Record<string, string>; steps: Step[] }
-    >;
-  };
-  const text = readFileSync(
-    new URL("../.github/workflows/check-file-flag.yml", import.meta.url),
-    "utf8",
-  );
-  const steps = Object.values(workflow.jobs).flatMap((job) => job.steps);
-
-  it("runs from the project's default branch on GitHub's machines, never from the pull request's files", () => {
-    expect(Object.keys(workflow.on).toSorted()).toEqual([
-      "pull_request_target",
-      "workflow_dispatch",
-    ]);
-    expect(Object.values(workflow.jobs).map((job) => job["runs-on"])).toEqual(["ubuntu-24.04"]);
-    const checkouts = steps.filter((step) => step.uses?.startsWith("actions/checkout@"));
-    expect(checkouts).toHaveLength(1);
-    for (const step of checkouts) {
-      // No ref or repository: the event's own commit, which for a pull
-      // request event is this project's base branch.
-      expect(Object.keys(step.with ?? {}).toSorted()).toEqual([
-        "persist-credentials",
-        "sparse-checkout",
-        "sparse-checkout-cone-mode",
-      ]);
-      expect(step.with?.["persist-credentials"]).toBe(false);
-      expect(String(step.with?.["sparse-checkout"]).trim().split("\n").toSorted()).toEqual([
-        "scripts/check-file-flag.mjs",
-        "scripts/intake-labels.mjs",
-      ]);
-    }
-    expect(steps.filter((step) => step.run)).toEqual([]);
-  });
-
-  it("holds only the writes it needs, and no secret", () => {
-    expect(Object.values(workflow.jobs).map((job) => job.permissions)).toEqual([
-      { contents: "read", issues: "write", "pull-requests": "write" },
-    ]);
-    expect(text).not.toMatch(/secrets\./);
-    for (const step of steps)
-      expect(String(step.with?.script ?? ""), step.uses).not.toContain("${{");
   });
 });

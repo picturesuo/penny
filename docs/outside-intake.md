@@ -1,5 +1,7 @@
 # Outside intake
 
+Penny runs no intake rounds and leaves out the workflows they read (`penny/README.md`, "GitHub workflows"); this page describes Infinitary's own project.
+
 This page is how the project answers issues and pull requests from people outside its maintainers, and the method each intake round follows.
 GitHub sorts every arrival with no model: forms, labels, the required checks and the triage mark (`docs/public-ci.md`, "Intake").
 Six times each day an Automation rule starts one intake round in steps: first an ordinary read-only crewmate ("Outside intake list") lists, from metadata alone, every outside item owed a look and splits them into batches of at most 20 ("The list"); then a fenced reader ("Outside intake read") reads each batch as text and returns one digest per item ("The read"); and for each digest an ordinary read-only crewmate ("Outside intake round") reads it and the task record and drafts the replies ("The proposals").

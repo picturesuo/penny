@@ -1,5 +1,7 @@
 # The docs site
 
+Penny neither checks nor publishes this site on GitHub (`penny/README.md`, "GitHub workflows"); the workflows this page names are Infinitary's own.
+
 The docs site is the public help for people who use Infinitary, published at `docs.getinfinitary.com`.
 Its pages live in this repository, in `docs-site/`, so a change to the app updates its page in the same pull request: a feature, improvement or removal's release note names the pages it edited or says why none needs to, and the release-note check holds it to that (`docs/release-notes.md`, "The docs site declaration").
 `docs/` and `primitives/` stay the project's own pages and are never published there.
