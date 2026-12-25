@@ -19,8 +19,8 @@ const FORK = 292;
 const FOOT = 600;
 /** The rim, which leaves room outside it for the branches' names. */
 const RIM = 215;
-/** Where a branch's name stands, past the rim. */
-const NAMES_AT = RIM + 34;
+/** Where a branch's name starts, clear of the largest dot on the rim. */
+const NAMES_AT = RIM + 14;
 /** How far out each step of an ordinary tree's inner rows stands, as a part of the rim. */
 const REACH = [0, 0.34, 0.61, 0.82, 0.9];
 const WIDTHS = [9, 5.5, 3, 1.8, 1.4];
@@ -43,8 +43,8 @@ export type Spot = {
 
 export type Twig = { id: string; path: string; width: number; depth: number };
 
-/** A branch off the fork, named outside the rim. */
-export type Name = { row: Row; x: number; y: number };
+/** A branch off the fork, named outside the rim: `x` and `y` are where its words touch, `out` which way they run from there. */
+export type Name = { row: Row; x: number; y: number; out: { x: number; y: number } };
 
 export type Layout = {
   /** Top down, each row before the rows under it. */
@@ -207,7 +207,10 @@ export function layoutOf(tree: Tree, focus: Row | null): Layout {
 
   const names = spots
     .filter((spot) => spot.depth === 1 && spot.count === 0)
-    .map(({ row }) => ({ row, ...point(at.get(row.id)?.turn ?? 0, NAMES_AT) }));
+    .map(({ row }) => {
+      const turn = at.get(row.id)?.turn ?? 0;
+      return { row, ...point(turn, NAMES_AT), out: { x: Math.cos(turn), y: Math.sin(turn) } };
+    });
   return { spots, twigs, names, leaves: all.length, folded };
 }
 

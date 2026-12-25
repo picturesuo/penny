@@ -115,7 +115,7 @@ export async function pressOn(page: Page, target: Locator): Promise<void> {
   await page.mouse.up();
 }
 
-/** Every pair of the window's words, dots left out, that covers one another. */
+/** Every pair of the window's words that covers one another, and every leaf a branch's name covers. */
 export async function overlaps(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     // What the reading column scrolls out of sight covers nothing.
@@ -150,6 +150,20 @@ export async function overlaps(page: Page): Promise<string[]> {
         const tall = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top);
         if (wide > 1 && tall > 1) found.push(`${a.textContent} / ${b.textContent}`);
       }
+    for (const name of drawn.filter((one) => one.matches("[data-penny-name]"))) {
+      const box = name.getBoundingClientRect();
+      for (const dot of root?.querySelectorAll("[data-penny-leaf]") ?? []) {
+        const at = dot.getBoundingClientRect();
+        const x = (at.left + at.right) / 2;
+        const y = (at.top + at.bottom) / 2;
+        const far = Math.hypot(
+          Math.max(box.left - x, 0, x - box.right),
+          Math.max(box.top - y, 0, y - box.bottom),
+        );
+        if (far < at.width / 2)
+          found.push(`${name.textContent} / leaf ${dot.getAttribute("data-title")}`);
+      }
+    }
     return found;
   });
 }

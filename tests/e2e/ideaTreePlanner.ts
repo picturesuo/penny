@@ -21,7 +21,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { seedDelivery } from "../helpers/taskDelivery";
 import { OPEN_IDEA_TREE, rows, tree, treeHoldsKeys } from "./ideaTree";
 import type { LaunchedApp } from "./launch";
-import { resizeWindow } from "./layout";
+import { atRest, resizeWindow } from "./layout";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { regionShot } from "./pictures";
 import { seedProject } from "./projectSeed";
@@ -242,7 +242,9 @@ export const evidenceDir = () =>
 /** A picture of the tree window for the change's story, taken only where a task keeps evidence. */
 export async function picture(page: Page, name: string): Promise<void> {
   const evidence = evidenceDir();
-  if (evidence) await regionShot(tree(page), join(evidence, `idea-tree-${name}.png`));
+  if (!evidence) return;
+  await atRest(tree(page));
+  await regionShot(tree(page), join(evidence, `idea-tree-${name}.png`));
 }
 
 /** Brings the tree up by its command, with the keyboard in its rows. */

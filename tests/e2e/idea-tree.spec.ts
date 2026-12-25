@@ -317,7 +317,12 @@ test("a tree of more than 150 leaves draws each part as one dot sized by its cou
     await pressOn(page, branchNames(page).first());
     await expect(leaves(page)).toHaveCount(parts * pieces);
     expect((await dots()).every(({ count }) => count === 1)).toBe(true);
+    await expect.poll(() => overlaps(page), { message: "a branch opened" }).toEqual([]);
     await picture(page, "large-branch");
+    for (const width of [1000, 960]) {
+      await resizeWindow(app, page, { width, height: 760 });
+      await expect.poll(() => overlaps(page), { message: `a branch, ${width} wide` }).toEqual([]);
+    }
   } finally {
     await launched.close();
   }

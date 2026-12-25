@@ -105,14 +105,21 @@ export function TreePicture({ idea, focusRows }: { idea: IdeaTree; focusRows: ()
           ))}
       </svg>
       <div ref={names} aria-hidden="true">
-        {layout.names.map(({ row, x, y }) => (
+        {layout.names.map(({ row, x, y, out }) => (
           <span
             key={row.id}
             className="penny-name"
             data-penny-name={row.id}
             data-title={row.title}
             data-on={on.has(row.id) ? "" : undefined}
-            style={{ left: `${(x / SIDE) * 100}%`, top: `${(y / SIDE) * 100}%` }}
+            style={
+              {
+                left: `${(x / SIDE) * 100}%`,
+                top: `${(y / SIDE) * 100}%`,
+                "--out-x": out.x,
+                "--out-y": out.y,
+              } as CSSProperties
+            }
           >
             {row.title}
           </span>
@@ -137,8 +144,9 @@ export function TreePicture({ idea, focusRows }: { idea: IdeaTree; focusRows: ()
 }
 
 /**
- * Hides each branch's name that would cover one before it, measured as the
- * font drew them: pointing at the branch still shows it.
+ * Hides each branch's name that would cover one before it or the words beside
+ * the tree, measured as the font drew them: pointing at the branch still
+ * shows it.
  */
 function useClearNames(names: { current: HTMLDivElement | null }, drawn: unknown): void {
   const [width, setWidth] = useState(0);
@@ -151,8 +159,10 @@ function useClearNames(names: { current: HTMLDivElement | null }, drawn: unknown
   }, [names]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: measured again for each drawing and each width
   useLayoutEffect(() => {
-    const kept: DOMRect[] = [];
-    const stage = names.current?.closest("[data-penny-tree]")?.getBoundingClientRect();
+    const tree = names.current?.closest("[data-penny-tree]");
+    const stage = tree?.getBoundingClientRect();
+    const beside = tree?.querySelector(".penny-column")?.getBoundingClientRect();
+    const kept: DOMRect[] = beside ? [beside] : [];
     for (const name of names.current?.querySelectorAll<HTMLElement>("[data-penny-name]") ?? []) {
       const box = name.getBoundingClientRect();
       const covered = kept.some(
