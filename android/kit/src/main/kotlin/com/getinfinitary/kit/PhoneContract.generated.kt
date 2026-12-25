@@ -38,7 +38,7 @@ object PhoneContract {
     const val messagesWhileReading = "messages-while-reading"
     const val homeUpdate = "home-update"
     const val homeUpdateChecks = "home-update-check"
-    val privacyPolicyPage: String? = null
+    val privacyPolicyPage: String? = "https://picturesuo.github.io/penny/privacy/"
     val appStorePage: String? = null
     val googlePlayPage: String? = null
     const val homeUpdateFolded = 17

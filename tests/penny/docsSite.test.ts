@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { pages } from "../../penny/docs-site/stage";
+import { PRIVACY_POLICY_PAGE } from "../../src/shared/sitePages";
+import { pageAt } from "../helpers/docsPages";
 
 // Penny's docs site describes Penny, not Infinitary, and stays true through each weekly pull (penny/README.md,
 // "The docs site"). It reads the project's real pages; an edit whose words Infinitary changed throws in `pages`.
@@ -70,5 +72,10 @@ describe("Penny's docs site", () => {
       line === "privacy: getinfinitary.com/privacy" ||
       line.startsWith("project-files: docs.getinfinitary.com/schemas/");
     expect(found.filter((line) => !kept(line))).toEqual([]);
+  });
+
+  // The ask of PENN-59's follow-up: the app's privacy link leads to Penny's own privacy page.
+  it("has the page the app's privacy link opens", () => {
+    expect(pageAt(new URL(PRIVACY_POLICY_PAGE ?? ""))).toContain("title: Privacy\n");
   });
 });

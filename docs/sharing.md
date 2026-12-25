@@ -4,8 +4,7 @@ Roadmap 1.4.
 Diagnostics was turned on by default by the captain's decision of 2026-09-22 ("on from the first cask ... opt-out, disclosed in the notice") and, the same day, widened from one anonymous daily count to the event set below with a random install ID (captain: "i need accurate accounting for user funnel and retention").
 This page is the one home for what may leave this machine for us, and the code that keeps the promise.
 Penny's privacy page is `penny/docs-site/pages/privacy.md`, and [Infinitary’s](https://getinfinitary.com/privacy/) does not cover Penny.
-The page is not online yet, so nothing in Penny links it (`PRIVACY_POLICY_PAGE` in `src/shared/sitePages.ts`).
-Once it is, Settings → General → Sharing on the computer and Settings → This phone → About on the phone link it.
+It is online at `https://picturesuo.github.io/penny/privacy/` (`PRIVACY_POLICY_PAGE` in `src/shared/sitePages.ts`), and Settings → General → Sharing on the computer and Settings → This phone → About on the phone link it.
 Contribution stays hidden and off until approved terms are published.
 Until then this page and the alpha notice (`packaging/alpha-notice.txt`) are what describe the build.
 

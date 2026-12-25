@@ -196,38 +196,40 @@ struct PhoneSettingsSheet: View {
                 Text("Penny").font(PhoneFont.headline)
                 Text(PhoneMessages.phoneSettingsVersion(version: Self.version)).font(PhoneFont.data).foregroundStyle(PhoneTheme.muted)
                     .accessibilityIdentifier("app-version")
-                if let privacy = PhoneContract.privacyPolicyPage.flatMap({ URL(string: $0) }),
-                   let store = PhoneContract.appStorePage.flatMap({ URL(string: $0) }) {
+                if let privacy = PhoneContract.privacyPolicyPage.flatMap({ URL(string: $0) }) {
+                    let store = PhoneContract.appStorePage.flatMap { URL(string: $0) }
                     Link(PhoneMessages.phoneSettingsPrivacy(), destination: privacy)
                         .font(PhoneFont.callout).foregroundStyle(PhoneTheme.accent).frame(minHeight: 44)
                         .padding(.top, PhoneTheme.space3).accessibilityIdentifier("privacy-policy")
                         .pressedByKeys { openURL(privacy) }
                         .phoneStop("privacy-policy", PhoneStopRing(at: aboutRing), outset: 4)
                         .accessibilityAddTraits(aboutRing == "privacy-policy" ? .isSelected : [])
-                    Link(PhoneMessages.phoneSettingsAppStore(), destination: store)
-                        .font(PhoneFont.callout).foregroundStyle(PhoneTheme.accent).frame(minHeight: 44)
-                        .accessibilityIdentifier("app-store")
-                        .pressedByKeys { openURL(store) }
-                        .phoneStop("app-store", PhoneStopRing(at: aboutRing), outset: 4)
-                        .accessibilityAddTraits(aboutRing == "app-store" ? .isSelected : [])
-                        // The two links are the page's only controls.
+                        // The links are the page's only controls.
                         // SwiftUI focus set as the page appears inside this sheet can fail to land, as it did on the
                         // sample's Your computer, and never takes Tab, so the scene's native keyboard owner walks them as
                         // a Settings page walks its stops: Return or Space with nothing ringed opens the privacy policy,
                         // Tab or the arrows ring a link and Return or Space opens the ringed one. Esc stays the sheet's.
                         .background {
                             PhoneBrowsingKeys(active: true, returnOpens: true, keys: [.up, .down, .next, .open]) { key in
-                                let stops = ["privacy-policy", "app-store"]
+                                let stops = store == nil ? ["privacy-policy"] : ["privacy-policy", "app-store"]
                                 let at = aboutRing.flatMap { stops.firstIndex(of: $0) }
                                 switch key {
                                 case .up: aboutRing = stops[max((at ?? 1) - 1, 0)]
                                 case .down: aboutRing = stops[at.map { min($0 + 1, stops.count - 1) } ?? 0]
                                 case .next: aboutRing = stops[at.map { ($0 + 1) % stops.count } ?? 0]
-                                case .open: openURL(aboutRing == "app-store" ? store : privacy)
+                                case .open: openURL(aboutRing == "app-store" ? store ?? privacy : privacy)
                                 case .left, .right, .stop: break
                                 }
                             }.frame(width: 0, height: 0).accessibilityHidden(true)
                         }
+                    if let store {
+                        Link(PhoneMessages.phoneSettingsAppStore(), destination: store)
+                            .font(PhoneFont.callout).foregroundStyle(PhoneTheme.accent).frame(minHeight: 44)
+                            .accessibilityIdentifier("app-store")
+                            .pressedByKeys { openURL(store) }
+                            .phoneStop("app-store", PhoneStopRing(at: aboutRing), outset: 4)
+                            .accessibilityAddTraits(aboutRing == "app-store" ? .isSelected : [])
+                    }
                 }
             }
             .onDisappear { aboutRing = nil }

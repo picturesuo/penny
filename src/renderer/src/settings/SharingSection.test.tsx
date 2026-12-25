@@ -11,7 +11,7 @@ import {
   sharingRowDescription,
 } from "./SharingSection";
 
-// Penny's own page, which it does not have yet, so a test stands one in.
+// Penny's own page, stood in for so a test can also take it away.
 const { privacyPage } = vi.hoisted(() => ({ privacyPage: { now: null as string | null } }));
 vi.mock("@shared/sitePages", async (original) => ({
   ...(await original<typeof import("@shared/sitePages")>()),
