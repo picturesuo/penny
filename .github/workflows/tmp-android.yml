@@ -1,0 +1,51 @@
+name: tmp android
+on:
+  push:
+    branches: ["tmp/penny-names-android"]
+permissions:
+  contents: read
+concurrency:
+  group: tmp-android
+  cancel-in-progress: true
+jobs:
+  android:
+    name: android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
+        with:
+          cache-read-only: true
+      - run: |
+          mkdir -p "$HOME/.gradle"
+          printf 'systemProp.org.gradle.internal.repository.%s\n' "max.tentatives=7" "initial.backoff=5000" >> "$HOME/.gradle/gradle.properties"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./.github/actions/android-tailscale
+        with:
+          save: false
+      - shell: bash --noprofile --norc {0}
+        working-directory: android
+        run: |
+          ./gradlew --stacktrace --continue :kit:build :app:assembleDebug :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin > ../out.log 2>&1; code=$?
+          grep -aE "FAILED|BUILD |tests completed|^e: " ../out.log | cut -c1-400 | tail -80
+          [ $code = 0 ] || grep -aE -A6 "FAILED$" ../out.log | cut -c1-400 | head -150
+          echo "RESULT android exit code: $code"
+          exit 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: android-pictures
+          path: |
+            android/app/build/outputs/roborazzi/
+            android/app/build/reports/tests/
+          retention-days: 3
+          if-no-files-found: ignore
