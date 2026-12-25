@@ -6,7 +6,8 @@ import { FirstRunGate } from "../app/FirstRunGate";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { focusWithRing } from "../design/focus";
-import { isView } from "../devices/viewWords";
+import { useFollowAdded } from "../devices/useFollowAdded";
+import { isView, leftLine } from "../devices/viewWords";
 import "./penny.css";
 
 /** Where the first open stands: the idea box, the ask to sign in, or Infinitary's gate opened at one of its choices. */
@@ -45,6 +46,9 @@ function PennyFirstOpen() {
   const [step, setStep] = useState<Step>(() => (runningAdd() ? "providers" : "idea"));
   const root = useRef<HTMLDivElement>(null);
   const words = idea.trim();
+  const left = useShellStore((s) => (s.thisMac?.role === "home" ? s.thisMac.left : null));
+  // A computer that added this one takes it over only while a step asks; the gate's own steps ask themselves.
+  useFollowAdded(step === "idea" || step === "sign-in", true);
 
   useEffect(
     () => () => {
@@ -187,14 +191,17 @@ function PennyFirstOpen() {
           </div>
         </div>
       )}
-      <button
-        type="button"
-        className="penny-elsewhere"
-        data-penny-elsewhere=""
-        onClick={() => setStep("elsewhere")}
-      >
-        {m.pennyOpenElsewhere()}
-      </button>
+      <div className="penny-foot">
+        {left && <p data-left-mac={left.reason}>{leftLine(left)}</p>}
+        <button
+          type="button"
+          className="penny-elsewhere"
+          data-penny-elsewhere=""
+          onClick={() => setStep("elsewhere")}
+        >
+          {m.pennyOpenElsewhere()}
+        </button>
+      </div>
     </div>
   );
 }

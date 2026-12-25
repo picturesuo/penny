@@ -629,10 +629,12 @@ export function hermeticEnv(input: {
     // the journeys expect (docs/i18n.md, "The language choice").
     INFINITARY_LANGUAGE: "en",
     INFINITARY_CONNECTION_LOOPBACK_PORT: loopbackPort,
+    // Here, so a command a journey starts beside its window opens in the same look.
+    ...(readsInfinitaryStage(launchingFile()) ? { PENNY_STAGE: "infinitary" } : {}),
   };
 }
 
-/** The journey file launching the app; empty for a launch no journey makes, where Playwright's `test.info()` throws. */
+/** The journey file starting the app; empty for a start no journey makes, where Playwright's `test.info()` throws. */
 function launchingFile(): string {
   try {
     return test.info().file;
@@ -782,7 +784,6 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
       ...(options.env?.INFINITARY_CODEX_CLI === undefined
         ? { INFINITARY_CODEX_CLI: join(userDataDir, "no-codex-cli") }
         : {}),
-      ...(readsInfinitaryStage(launchingFile()) ? { PENNY_STAGE: "infinitary" } : {}),
       ...screen?.env,
       ...options.env,
     },

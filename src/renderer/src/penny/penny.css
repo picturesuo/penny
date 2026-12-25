@@ -108,12 +108,27 @@ html:has([data-penny-first]) :is([data-rail], [data-prompt-dock]) {
   background: var(--accent-dim);
 }
 
-.penny-elsewhere {
+.penny-foot {
   position: absolute;
   inset: auto auto 24px 50%; /* physical: centred on the window */
+  width: min(90vw, 615px);
   transform: translateX(-50%);
-  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+/* Which computer this one left, over the link that joins another. */
+.penny-foot p {
+  margin: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.penny-elsewhere {
+  padding: 6px 8px;
   color: var(--fg-2);
   white-space: nowrap;
 }
