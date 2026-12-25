@@ -388,7 +388,7 @@ fun SettingsSheet(
                 }
                 SettingsPage.About -> {
                     Heading(PhoneMessages.`phoneSettingsAbout`())
-                    Text("Infinitary", style = PhoneFonts.headline, color = palette.text)
+                    Text("Penny", style = PhoneFonts.headline, color = palette.text)
                     Text(
                         PhoneMessages.`phoneSettingsVersion`(`version` = appVersion(LocalContext.current)),
                         style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("settings-version"),

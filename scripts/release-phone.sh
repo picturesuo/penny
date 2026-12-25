@@ -58,7 +58,7 @@ import plistlib, sys
 with open(sys.argv[1], 'rb') as source:
     info = plistlib.load(source)
 expected = {
-    'CFBundleDisplayName': 'Infinitary',
+    'CFBundleDisplayName': 'Penny',
     'CFBundleIdentifier': 'com.getinfinitary.app',
     'CFBundleShortVersionString': sys.argv[2],
     'CFBundleVersion': sys.argv[3],
@@ -87,7 +87,7 @@ for folder, identifier, label in [('InfinitaryNotifications', 'com.getinfinitary
                         'CFBundleShortVersionString': sys.argv[2], 'CFBundleVersion': sys.argv[3]}.items():
         if part.get(name) != value:
             raise SystemExit(label + ' part identity mismatch: ' + name)
-print('Archived Infinitary with the requested version, build and phone icon.')
+print('Archived Penny with the requested version, build and phone icon.')
 PY
 # Outside issue #1308: a required @rpath library only the bundle carries must be reachable on every iOS the app supports.
 node scripts/phone-bundle-loads.ts "$archive/Products/Applications/Infinitary.app"
@@ -113,7 +113,7 @@ if ! xcrun altool --upload-app --p8-file-path "$key_path" \
   exit 1
 fi
 node scripts/phone-release.ts receipt accepted
-printf 'Apple accepted Infinitary %s (%s) for processing. Internal TestFlight availability is checked separately.\n' "$VERSION" "$BUILD_NUMBER"
+printf 'Apple accepted Penny %s (%s) for processing. Internal TestFlight availability is checked separately.\n' "$VERSION" "$BUILD_NUMBER"
 
 # Keep this inside the release command, after confirmed upload.
 # A listing failure must not turn an accepted upload into a reason to upload again.

@@ -60,7 +60,7 @@ The app is native Kotlin with Jetpack Compose screens and Material 3 components 
   `res/mipmap-anydpi/ic_launcher.xml` is an adaptive icon made from `penny/assets/app-icon.svg`: a paper tile behind and the painted mark in front.
   Themed icons take a third layer, the mark's paint without its white bubble, since Android tints a layer by its shape alone.
   Every Android version the app supports draws adaptive icons in its own shape, so there is no separate round icon.
-  After the art changes, run `scripts/render-phone-icon.mjs` (`docs/ios.md`, "Generated and bundled assets"), which writes both front layers; `AppIconTest` reads the icon the installed app names, as a launcher does, and holds it to the iPhone's.
+  After the art changes, run `scripts/render-phone-icon.mjs` (`docs/ios.md`, "Generated and bundled assets"), which writes both front layers and the card alerts' small icon (`drawable-xxxhdpi/card_alert.png`, the mark's shape for the status bar to tint); `AppIconTest` reads the icon the installed app names, as a launcher does, and holds it to the iPhone's.
 - **The device system.**
   The desktop knows an Android phone as its own device system in the connection contract, through a named contract change that keeps older views reading a phone (`docs/contract.md`).
 
@@ -584,6 +584,7 @@ The launcher places the widget at its small size, so the journey opens the task 
 ### App shortcuts
 
 A press and hold on the app's icon offers three app shortcuts, the iPhone's Shortcuts in Android's form (`docs/ios.md`, "Shortcuts"): Message your first mate, Check what's waiting and Open a waiting card, declared in `res/xml/shortcuts.xml` with the same words.
+Each shortcut's icon is a mark in the accent of Penny's own theme on a tile in its background, and `AppIconTest` holds both to that theme.
 An app shortcut opens an activity, so Message and Check open `ShortcutActivity`, a small panel in the app's look over a dimmed screen, in a task of its own that stays out of Recents, so the app in use stays under it and comes back when it closes.
 A tap outside the panel, Back or Escape closes it, and Ctrl or Meta with Enter sends, as in the message box; a long answer scrolls inside it.
 The panel holds the connection only while it shows, so one left with Home, another app or the screen turning off lets it go as the app's own window does.

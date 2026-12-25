@@ -2,7 +2,7 @@
 
 Everything Penny adds on top of Infinitary lives here, so the weekly pull from Infinitary meets as few conflicts as possible.
 `assets/app-icon.svg` is the app icon: Penny's painted thought bubble, a 248-pixel picture held inside the SVG, on a paper tile.
-After it changes, run `scripts/render-app-icon.mjs` (Mac, Windows and Linux), `scripts/render-tray-icon.mjs` (the top bar) and `scripts/render-phone-icon.mjs` (iPhone, Google Play and Android); each file's header says how.
+After it changes, run `scripts/render-app-icon.mjs` (Mac, Windows and Linux), `scripts/render-tray-icon.mjs` (the top bar) and `scripts/render-phone-icon.mjs` (iPhone, Google Play's icon and banner, and Android's icon and alert icon); each file's header says how.
 `tree/` is the idea tree's core: its outline text, what the first mate may write to it, the first mate's `idea_tree` tool, the notice that a Piece was asked to become a task, and where a copy of the runbook keeps its trees.
 
 A part that Infinitary only loads from a folder of its own lives in that folder under Penny's name instead: the Idea tree runbook and its panel are `resources/runbooks/penny-tree/`, its unit tests `tests/penny/`, its journeys `tests/e2e/idea-tree.spec.ts` and `tests/e2e/idea-tree-kept.spec.ts`, and its review colors `src/renderer/src/design/review.css` (`docs/idea-tree.md`, "Where its parts live").
@@ -86,7 +86,10 @@ Settle the conflicts in this order:
 The size headroom leaves out the lines Infinitary itself added to a large file, so never split one of its files to get a pull through.
 
 The idea tree adds one line or entry to each list Infinitary keeps of its own panels, runbooks, first mate tools and journeys, so a conflict there keeps both sides: `src/shared/plugins/frameLib.ts`, `src/shared/surfaces.ts`, `src/shared/runbookWords.ts`, `src/shared/appPanelWords.ts`, `scripts/generate-messages.ts`, `scripts/affected-journeys.ts` (`FALLBACKS`), `src/core/runbooks/runbooks.ts` (`BUILTIN_RUNBOOK_ORDER`), `src/core/session/tools.ts` (`FIRSTMATE_TOOLS`), `src/core/orchestrator/firstmateTools.ts`, `src/core/orchestrator/noticeWakes.ts`, `src/core/orchestrator/firstmateLane.ts`, `src/core/axi/seatRegistry.ts`, `scripts/dispatch-corpus/dispatchTurns.ts` and `src/renderer/src/plugins/frames/frameStylesheet.ts`.
-The icon's pictures, `scripts/render-tray-icon.mjs`, `scripts/render-phone-icon.mjs`, `scripts/render-app-linux-icons.mjs` and Android's `ic_launcher.xml` are made for Penny's icon, so a conflict there keeps Penny's side; Android's `ic_launcher_foreground.xml` stays deleted.
+The icon's pictures, `scripts/render-tray-icon.mjs`, `scripts/render-phone-icon.mjs`, `scripts/render-app-linux-icons.mjs` and Android's `ic_launcher.xml` are made for Penny's icon, so a conflict there keeps Penny's side; Android's `ic_launcher_foreground.xml` and `card_alert.xml` stay deleted.
+The phone apps' name is typed in a few places, so a conflict there keeps Penny: the display names in `ios/Infinitary/*.plist` and Android's `AndroidManifest.xml`, the titles in `InfinitaryApp.swift`, `PhoneSettingsSheet.swift`, `InfinitaryWidget.swift` and `SettingsSheet.kt`, `PHONE` in `scripts/phone-release.ts`, and the store listings under `packaging/`.
+The listings still name Infinitary Labs' notification relay, since Infinitary Labs runs it.
+Android's shortcut tiles, `ic_launcher_background.xml` and the `shortcut_*_glyph.xml` marks, stay in the `penny` theme's colors.
 Penny's own home takes the place of Infinitary's at three points, so a conflict there keeps Penny's side: `PennyStage` in `src/renderer/src/app/App.tsx`, and `PennyGate` and `PennyGreeting` in `src/renderer/src/app/HomeScreen.tsx`.
 Purge task data keeps the idea trees through `holdsIdeaTree` in `src/core/personal/personalStore.ts` (`clear`), so a conflict there keeps that check.
 A person's own copy of the Idea tree runbook shares the built-in's trees through `panelSlice` in `src/core/runbooks/runbooks.ts` (`panels`), `startIdeaTree` in `src/core/services.ts` and `moveSlice` in `personalStore.ts`, so a conflict there keeps those three.
