@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "penny-first-mate-introduction",
+      "reason": "Internal: the first mate's context describes Penny's own first window, one idea box and one example, instead of Infinitary's four starters. No screen changes."
+    }
+  ]
+}

@@ -44,8 +44,8 @@ export const STAGE_GREETING_STARTERS_LEAD = english(() => m.welcomeGreetingStart
 export const STAGE_GREETING_STARTERS = english(stageGreetingStarters);
 
 /**
- * The stage greeting in English words, as the Firstmate's context carries it
- * so it knows what the new person saw on the empty stage.
+ * Infinitary's stage greeting in English words. Penny's first mate is served
+ * `PENNY_GREETING` (penny/greeting.ts) in its place.
  */
 export const STAGE_GREETING_ANSWER = `<p>${STAGE_GREETING_SUB}</p>
 <p>${STAGE_GREETING_STARTERS_LEAD} ${STAGE_GREETING_STARTERS.map((starter) =>

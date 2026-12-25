@@ -862,16 +862,17 @@ describe("FirstmateAgent", () => {
       body,
       already_created: true,
     });
-    // A stage-greeted profile (no welcomeCardId) carries the stage greeting's words in introduction.
+    // A stage-greeted profile (no welcomeCardId) carries what Penny's own home showed (PENN-64).
     f.settings.setFirstRun({
       welcomedAt: 1000,
       firstTurnAt: null,
       welcomeState: "consumed",
       greetingState: "stage",
     });
-    expect(decodeContext(f.agent.buildContextBlock()).introduction).toMatchObject({
+    expect(decodeContext(f.agent.buildContextBlock()).introduction).toEqual({
       surface: "stage",
-      title: "What should we work on first?",
+      title: "What do you want to make?",
+      body: "<p>One box asked this before sign-in, with one example under it: “a recipe box that learns what my family eats”. Pressing the example makes it the idea. After sign-in the idea waits unsent in the message box, and the question stays above the box until the first message is sent.</p>",
       already_created: true,
     });
     // Restore the welcome card record for the reply check below.
