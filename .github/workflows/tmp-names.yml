@@ -1,0 +1,63 @@
+name: tmp names
+on:
+  push:
+    branches: ["tmp/penny-names-pictures"]
+permissions:
+  contents: read
+concurrency:
+  group: tmp-names
+  cancel-in-progress: true
+jobs:
+  desktop:
+    name: ${{ matrix.part }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: before-commands, sha: af64a5ae114ae023365fdd00f1b5c06eb2d51956, languages: "" }
+          - { part: before-en-fr, sha: af64a5ae114ae023365fdd00f1b5c06eb2d51956, languages: "en fr" }
+          - { part: before-de-es, sha: af64a5ae114ae023365fdd00f1b5c06eb2d51956, languages: "de es" }
+          - { part: after-commands, sha: 54b262c8656ada04214aabdf77df940701d196e3, languages: "" }
+          - { part: after-en-fr, sha: 54b262c8656ada04214aabdf77df940701d196e3, languages: "en fr" }
+          - { part: after-de-es, sha: 54b262c8656ada04214aabdf77df940701d196e3, languages: "de es" }
+          - { part: after-ar-ja, sha: 54b262c8656ada04214aabdf77df940701d196e3, languages: "ar ja" }
+          - { part: after-ru-pt, sha: 54b262c8656ada04214aabdf77df940701d196e3, languages: "ru pt-BR" }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          cp tests/e2e/zz-penny-names.spec.ts "$RUNNER_TEMP/"
+          git checkout -q ${{ matrix.sha }}
+          cp "$RUNNER_TEMP/zz-penny-names.spec.ts" tests/e2e/
+          git log --oneline -1
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./.github/actions/node-headers
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      - uses: ./.github/actions/linux-desktop
+      - shell: bash --noprofile --norc {0}
+        env:
+          SCREEN: 2560x1600x24
+          TZ: Pacific/Auckland
+          PENN_LANGUAGES: ${{ matrix.languages }}
+          PENN_PICTURES: ${{ github.workspace }}/pictures
+        run: |
+          pnpm build > build.log 2>&1; echo "RESULT build exit code: $?"; tail -3 build.log
+          timeout 25m scripts/on-screen.sh pnpm exec playwright test tests/e2e/zz-penny-names.spec.ts --no-deps --retries=0 --reporter=list
+          echo "RESULT pictures exit code: $?"
+          exit 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ matrix.part }}
+          path: pictures
+          if-no-files-found: ignore
+          retention-days: 3
