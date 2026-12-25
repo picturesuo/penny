@@ -1349,11 +1349,7 @@ export async function createServices(
   firstmateForSeat = firstmate;
   notifyFirstmate = (wake, origin) => firstmate.notifyOp(wake, origin);
   homePersonal.attachFirstmate((wake) => firstmate.notifyOp(wake, "agent"));
-  watchPieceAsks({
-    ...ideaTree,
-    store: personalStore,
-    tell: (wake) => firstmate.notifyOp(wake, "agent"),
-  });
+  watchPieceAsks(personalStore, ideaTree, (wake) => firstmate.notifyOp(wake, "agent"));
   // A call with the first mate (docs/live-voice.md): its voice, its key and its bridge to the turn.
   const { liveVoice, calls } = openHomeCalls({
     build: host.app,

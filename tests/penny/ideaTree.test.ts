@@ -461,12 +461,9 @@ describe("a Piece that becomes a task", () => {
     const made = tree();
     setRow(made.slice, "r1", { project: PENNY });
     const told: PieceTaskWake[] = [];
-    watchPieceAsks({
-      store: made.store,
-      isOn: () => on,
-      projects: () => [PENNY],
-      tell: (wake) => told.push(wake),
-    });
+    watchPieceAsks(made.store, { isOn: () => on, projects: () => [PENNY] }, (wake) =>
+      told.push(wake),
+    );
     return { ...made, told };
   }
 
