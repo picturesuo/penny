@@ -241,6 +241,7 @@ Once Infinitary is listed on Google Play too, Get the app says "Scan a code with
 Join is the link panel as it was: the phone's words, a locally encoded scan code of the one-use link, a Copy link alternative, the clock and Stop it.
 The panel opens at Get the app, and at Join when the computer's list already holds a phone, whose person has the app; the first mate's Connect your phone card opens it by the same rule.
 Join makes the link, so its clock starts there; going back to Get the app stops that link, and the next Join makes a fresh one.
+While no store lists the phone app (`phoneAppStores`), there is no step row and no Get the app: + A phone and the card make the link at once, in the same panel every other link uses.
 Each code has a white quiet margin in both themes because the phone's camera must read it.
 
 ## Talk and tasks
