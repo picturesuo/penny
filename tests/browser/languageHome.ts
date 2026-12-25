@@ -5,6 +5,7 @@ import {
   type AutomationRule,
   automationRuleSchema,
 } from "@shared/automation";
+import { BUILT_IN_THEMES } from "@shared/colorThemes";
 import type { CustomApiView } from "@shared/customApi";
 import type { DeviceSignIns } from "@shared/signIns";
 import type { Answers } from "./bridge";
@@ -125,6 +126,7 @@ const COMPUTERS: DeviceSignIns[] = NAMES.map((name, index) => ({
 
 export const authored = new Set([
   ...NAMES,
+  BUILT_IN_THEMES.penny.name,
   SAVED.label,
   `${ADDRESSES.current} · studio.local`,
   ...RULES.flatMap((r) => [r.name ?? "", r.prompt]),

@@ -61,6 +61,8 @@ const INFINITARY_STAGE_FILES: ReadonlySet<string> = new Set([
   "character-warp.test.tsx",
   "crew-galaxy-hover.test.tsx",
   "crew-link-back.test.tsx",
+  "crew-orbit-cancel.test.ts",
+  "crew-orbit-still.test.ts",
   "crew-planes.test.tsx",
   "crew-summary-tags.test.tsx",
   "crew-under-rail.test.tsx",

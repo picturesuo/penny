@@ -1,3 +1,4 @@
+import { markStage, stageArguments } from "@shared/pennyStage";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { vi } from "vitest";
 import { seededFirstScreen } from "../../scripts/languageDebt";
@@ -19,6 +20,9 @@ export async function firstScreen(home: Answers, name: string) {
     const doc = frame.contentDocument;
     if (!view || !doc) throw new Error("Missing language frame");
     doc.documentElement.lang = "en-XA";
+    // The findings each screen may list are those of Infinitary's home (penny/README.md);
+    // penny-first-open.test.tsx sweeps Penny's own, which may list none.
+    markStage(doc.documentElement, stageArguments({ PENNY_STAGE: "infinitary" }, false));
     doc.body.innerHTML = '<div id="root"></div>';
     // Vitest rewrites dynamic imports (including catalog loads) in every module served by Vite.
     // This frame has no test runner or mocks, just like the browser project's worker realms.
