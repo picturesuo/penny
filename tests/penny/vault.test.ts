@@ -311,7 +311,7 @@ describe("the vault", () => {
   });
 });
 
-/** Every tie and word an index file holds, by the leaf's row. */
+/** Every tie and word an index file holds, by the leaf's row, and any left behind by a leaf that is gone. */
 function held(file: string) {
   const db = new Database(file);
   try {
@@ -320,10 +320,10 @@ function held(file: string) {
     return {
       leaves: all("SELECT row FROM leaf ORDER BY row"),
       ties: all(
-        "SELECT row, kind, key FROM tie JOIN leaf ON leaf.id = tie.leaf ORDER BY row, kind, key",
+        "SELECT row, kind, key FROM tie LEFT JOIN leaf ON leaf.id = tie.leaf ORDER BY row, kind, key",
       ),
       words: all(
-        `SELECT row, col, term, "offset" FROM temp.held JOIN leaf ON leaf.id = doc ORDER BY row, col, "offset", term`,
+        `SELECT row, col, term, "offset" FROM temp.held LEFT JOIN leaf ON leaf.id = doc ORDER BY row, col, "offset", term`,
       ),
     };
   } finally {
