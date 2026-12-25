@@ -35,13 +35,12 @@ export function panelSlice(
 export function gatherCopiedTrees(
   store: PersonalStore,
   runbooks: {
-    list(options: { kept: true }): readonly RunbookView[];
+    copiesOf(id: string): readonly string[];
     subscribe(listener: () => void): unknown;
   },
 ): void {
   const gather = () => {
-    for (const { id, source } of runbooks.list({ kept: true })) {
-      if (source !== "personal") continue;
+    for (const id of runbooks.copiesOf(IDEA_TREE_RUNBOOK)) {
       const from = runbookPanelSlice(id, PANEL_FOLDER);
       if (holdsIdeaTree(from, store.forExtension(from))) gatherTrees(store, from);
     }

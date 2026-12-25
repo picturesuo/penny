@@ -53,7 +53,7 @@ type SavedProject = Omit<KeyedProject, "archived"> & { kind: string; archivedAt:
 
 export function ideaTreeDelegate(
   store: { forExtension(id: string): StoreSlice },
-  runbooks: { isOn(id: string): boolean; copyIsOn(id: string): boolean },
+  runbooks: { isOn(id: string): boolean; copiesOf(id: string): readonly string[] },
   tasks: {
     projects: { list(): readonly SavedProject[] };
     byKey(key: string): { key: string } | undefined;
@@ -63,7 +63,8 @@ export function ideaTreeDelegate(
   return {
     ...search,
     slice: () => store.forExtension(IDEA_TREE_PANEL),
-    isOn: () => runbooks.isOn(IDEA_TREE_RUNBOOK) || runbooks.copyIsOn(IDEA_TREE_RUNBOOK),
+    isOn: () =>
+      [IDEA_TREE_RUNBOOK, ...runbooks.copiesOf(IDEA_TREE_RUNBOOK)].some((id) => runbooks.isOn(id)),
     newId: () => randomUUID().slice(0, 8),
     now: Date.now,
     taskKey: (key) => tasks.byKey(key)?.key,

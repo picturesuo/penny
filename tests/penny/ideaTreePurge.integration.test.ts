@@ -143,6 +143,19 @@ it("keeps the trees each copy of the Idea tree runbook saved, on or deleted, whi
   expect(await (await open("batches", "my-batches")).saved()).toEqual({});
 }, 60_000);
 
+/** The bug: rows another runbook of the person's own saved were taken into the idea tree when they read like a tree's. */
+it("leaves the rows of a runbook that is no copy of the Idea tree in their own place", async () => {
+  const chores = { "row:d4e5f6a7": row("daily", "Sweep the shop floor") };
+  await copy("batches", "my-batches", "My batches");
+  const batches = await open("batches", "my-batches");
+  await batches.save(chores);
+
+  await copy(IDEA_TREE_RUNBOOK, "my-tree", "My tree");
+
+  expect(await batches.saved()).toEqual(chores);
+  expect(firstmateTree().personalStore.list(IDEA_TREE_PANEL, "row:")).toEqual([]);
+}, 60_000);
+
 /**
  * The bug (docs/idea-tree.md, "Saved data"): a person who made the Idea tree
  * runbook their own opened it on no trees, the first mate was told the runbook

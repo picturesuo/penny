@@ -618,11 +618,11 @@ export class Runbooks {
   isOn(id: string): boolean {
     return this.enabled().some(({ manifest }) => manifest.id === id);
   }
-  /** Whether a person's own copy that replaces runbook `id` is on. */
-  copyIsOn(id: string): boolean {
-    return this.enabled().some(
-      ({ manifest, source }) => source === "personal" && manifest.replaces === id,
-    );
+  /** The person's own copies that replace runbook `id`, on or off. */
+  copiesOf(id: string): string[] {
+    return this.entries
+      .filter(({ manifest, source }) => source === "personal" && manifest.replaces === id)
+      .map(({ manifest }) => manifest.id);
   }
   /** Whether the policy locks this runbook, so its switch refuses a change. */
   locked(id: string): boolean {
