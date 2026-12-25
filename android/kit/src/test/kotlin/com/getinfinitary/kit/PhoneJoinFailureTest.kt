@@ -65,7 +65,7 @@ class PhoneJoinFailureTest {
     @Test fun aRouteNothingAnswersStillReadsAsOutOfReach() {
         val closed = ServerSocket(0).use { it.localPort }
         assertEquals(
-            "Your computer is out of reach. Check that Infinitary is open and both devices share a network.",
+            "Your computer is out of reach. Check that Penny is open and both devices share a network.",
             joinWords(link(closed), Phone(held, keyFails = false)),
         )
     }

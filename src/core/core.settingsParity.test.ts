@@ -774,7 +774,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     }
   });
 
-  it("makes the Infinitary command's link while it is offered", async () => {
+  it("makes the Penny command's link while it is offered", async () => {
     let state: "offered" | "linked" = "offered";
     const real = core.services.integrations.view();
     const view = vi.spyOn(core.services.integrations, "view").mockImplementation(
@@ -807,7 +807,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     try {
       const made = await asked("inbox-link", {});
       expect(link).toHaveBeenCalledTimes(1);
-      expect(made.lines).toEqual(["Infinitary command link linked"]);
+      expect(made.lines).toEqual(["Penny command link linked"]);
     } finally {
       view.mockRestore();
       link.mockRestore();
@@ -984,7 +984,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   });
 
   // Restart Infinitary, run by the first mate as the captain asks (INF-7554).
-  it("restarts Infinitary on a computer when asked, reads how each one restarts, and leaves no line for a refusal", async () => {
+  it("restarts Penny on a computer when asked, reads how each one restarts, and leaves no line for a refusal", async () => {
     const list = vi
       .spyOn(core.services.computers, "list")
       .mockImplementation(() => [
@@ -1000,7 +1000,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(restart).toHaveBeenCalledWith("mini");
       expect(done.reply.answer).toEqual({ restarted: true, back: true });
       // The restart notes its own started-again line in Activity; the act's trail never repeats it.
-      expect(done.lines).toEqual(["restarted Infinitary on Mac mini"]);
+      expect(done.lines).toEqual(["restarted Penny on Mac mini"]);
       expect(done.reply.current).toEqual({
         devices: [
           { id: "mini", name: "Mac mini", restartBy: "ssh" },

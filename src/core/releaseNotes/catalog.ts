@@ -1,3 +1,4 @@
+import { noteSaysPenny } from "../../../penny/names.ts";
 import {
   compareSemver,
   isAlphaVersion,
@@ -907,6 +908,18 @@ export type CatalogInput = {
   pictures?: Record<string, CatalogPicture>;
 };
 
+/** The entry as this app's readers see it: Infinitary's own notes ship with Penny and say its name (penny/names.ts). */
+function pennysNote(entry: NoteEntry): NoteEntry {
+  return {
+    ...entry,
+    title: noteSaysPenny(entry.title),
+    body: noteSaysPenny(entry.body),
+    ...(entry.picture
+      ? { picture: { ...entry.picture, alt: noteSaysPenny(entry.picture.alt) } }
+      : {}),
+  };
+}
+
 /** The catalog one packaged release carries; every refusal is a returned problem. */
 export function buildCatalog(input: CatalogInput): { catalog: Catalog | null; problems: string[] } {
   const problems: string[] = [];
@@ -925,7 +938,8 @@ export function buildCatalog(input: CatalogInput): { catalog: Catalog | null; pr
   // The docs site declaration is for the change's review; the app never reads it.
   const entries = input.entries
     .filter((entry) => wanted.has(entry.id))
-    .map(({ docsSite: _pages, noDocsSite: _reason, ...entry }) => entry);
+    .map(({ docsSite: _pages, noDocsSite: _reason, ...entry }) => entry)
+    .map(pennysNote);
   if (entries.length !== wanted.size) problems.push("the release lists an entry the ledger lacks");
   const pictures: Record<string, CatalogPicture> = {};
   for (const file of heroFiles(entries)) {

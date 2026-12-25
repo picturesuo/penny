@@ -236,7 +236,7 @@ describe("Subscriptions rowView: which login a Claude row uses", () => {
   it("names an own folder's login and the Terminal's after the plan and email", () => {
     const own = { ...account, plan: "Max", identity: "alex@example.com" };
     expect(rowView({ ...own, claudeLogin: "own-folder" }, undefined, 0).sub).toBe(
-      "Max · alex@example.com · signed in for Infinitary only",
+      "Max · alex@example.com · signed in for Penny only",
     );
     expect(rowView({ ...own, claudeLogin: "terminal" }, undefined, 0).sub).toBe(
       "Max · alex@example.com · the Claude sign-in your terminal uses",
@@ -254,9 +254,9 @@ describe("Subscriptions rowView: which login a Claude row uses", () => {
       plan: "Max",
       claudeLogin: "own-folder",
     };
-    expect(rowView(claude, undefined, 0).sub).toBe("Max · signed in for Infinitary only");
+    expect(rowView(claude, undefined, 0).sub).toBe("Max · signed in for Penny only");
     expect(rowView({ ...claude, label: "Work" }, undefined, 0).sub).toBe(
-      "Max · alex@example.com · signed in for Infinitary only",
+      "Max · alex@example.com · signed in for Penny only",
     );
   });
 });
@@ -286,7 +286,7 @@ describe("Subscriptions rowView: Claude first-run", () => {
 });
 
 describe("Subscriptions rowView: pending first read vs no reader", () => {
-  const NO_READER = "API key set · Infinitary doesn't read the allowance for this provider.";
+  const NO_READER = "API key set · Penny doesn't read the allowance for this provider.";
 
   it("a sensed provider with no snapshot row yet is reading, never the no-reader sentence", () => {
     for (const providerId of ["openai-codex", "xai", "anthropic-claude"] as const) {

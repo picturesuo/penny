@@ -310,7 +310,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
 
   it("reads crewmate line, alpha sentence and templates directly from docs/outside-intake.md", () => {
     expect(templates.crewmateLine).toBe(
-      "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+      "_Written by a Penny crewmate, an AI agent working for this project's maintainer._",
     );
     expect(templates.alphaSentence).toBe(
       "That is an alpha release; an alpha release is usually promoted to stable within a day.",

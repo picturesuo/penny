@@ -470,7 +470,7 @@ export class CrewSteer {
       !this.core.options.machines?.takesResponses?.(record.deviceId)
     )
       throw new Error(
-        "Update Infinitary on the work computer before requesting a tracked response. Nothing was sent.",
+        "Update Penny on the work computer before requesting a tracked response. Nothing was sent.",
       );
     for (const id of source.response?.cancel ?? []) {
       const request = this.core.options.inbox.responseRequest(id);

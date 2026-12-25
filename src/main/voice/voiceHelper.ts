@@ -34,7 +34,7 @@ export type VoiceHelperOptions = {
 const forkUtility = (entryPath: string, args: string[]): VoiceHelperProcess =>
   stopsWithoutWaiting(
     utilityProcess.fork(entryPath, args, {
-      serviceName: "Infinitary Voice",
+      serviceName: "Penny Voice",
       stdio: "inherit",
     }),
   );

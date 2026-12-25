@@ -257,8 +257,7 @@ async function call(host: Host, name: string, args: Record<string, unknown>): Pr
   return typeof out === "string" ? out : (out.text ?? "");
 }
 
-const CREW =
-  "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._";
+const CREW = "_Written by a Penny crewmate, an AI agent working for this project's maintainer._";
 
 /** The JSON a script printed after its `exit N` line. */
 function printed(answer: string): { exit: string; json: Record<string, unknown> } {
@@ -333,7 +332,7 @@ describe("outside intake replay seats' tools", () => {
         await call(host, "intake_script", {
           script: "draft-check.mjs",
           args,
-          stdin: reply("Infinitary works on the person's own computer with no account of ours."),
+          stdin: reply("Penny works on the person's own computer with no account of ours."),
         }),
       );
       expect(quoted.exit).toBe("exit 0");

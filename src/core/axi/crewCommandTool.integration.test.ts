@@ -165,11 +165,11 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
     const line = "infinitary-task-axi tasks";
     // The grant's key file went with the channel: no channel at all.
     const ran = await shell(granted, [], {}, line);
-    expect(ran.stdout).toMatch(/^error: this shell has no channel to an Infinitary task/);
+    expect(ran.stdout).toMatch(/^error: this shell has no channel to a Penny task/);
     expect(await viaTool(granted, folder, line)).toEqual({ ok: false, text: ran.stdout });
     // A key with nothing listening at its address: a channel that cannot be reached.
     const keyed: TaskShell = { ...granted, env: { ...granted.env, [AXI_KEY_ENV]: keyFile } };
-    const words = /^error: infinitary-task-axi could not reach Infinitary: .+\ncode: NO_CHANNEL\n$/;
+    const words = /^error: infinitary-task-axi could not reach Penny: .+\ncode: NO_CHANNEL\n$/;
     expect((await shell(keyed, [], {}, line)).stdout).toMatch(words);
     expect(await viaTool(keyed, folder, line)).toEqual({
       ok: false,

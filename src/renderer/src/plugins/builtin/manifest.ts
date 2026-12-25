@@ -135,7 +135,7 @@ export const builtinManifest: PluginManifest = wordAppPanels(
   wordSectionLabels(
     parsePluginManifest({
       id: BUILTIN_PLUGIN_ID,
-      name: "Infinitary",
+      name: "Penny",
       // Versions with the app; the field earns its keep on installed plugins,
       // where a capability diff between versions re-runs consent.
       version: "1.0.0",
@@ -207,7 +207,7 @@ export function gatedManifest(gate: AppPanelGate): PluginManifest | null {
   return wordAppPanels(
     parsePluginManifest({
       id: gatedPluginId(gate),
-      name: "Infinitary",
+      name: "Penny",
       version: "1.0.0",
       contributes: { cardKinds: [], settingsSections: [], sidePanels: sidePanelsOf(folders) },
       capabilities: { reads: readsOf(folders) },

@@ -74,7 +74,7 @@ export function startHomeSavedOutsideData({
     runs: { rewrite: (scrub) => scheduleStore.rewriteRuns(scrub) },
     inbox: { rewrite: (scrub) => inbox.rewritePending(scrub) },
     now: ticker.now,
-    log: (line) => console.warn(`[infinitary] ${line}`),
+    log: (line) => console.warn(`[penny] ${line}`),
   });
   ticker.register("outside-data", TICK_PERIOD_MS, () => savedOutsideData.sweep());
   return savedOutsideData;

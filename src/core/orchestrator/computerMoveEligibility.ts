@@ -219,7 +219,7 @@ export class ComputerMoveEligibility {
       return () =>
         machines?.ready(from, record.id) !== true
           ? moveOutOfReach(this.computerName(from))
-          : `Infinitary on ${this.computerName(from)} cannot move a started task yet. Update it first.`;
+          : `Penny on ${this.computerName(from)} cannot move a started task yet. Update it first.`;
     return undefined;
   }
 
@@ -264,7 +264,7 @@ export class ComputerMoveEligibility {
     if (machines.takesMoves?.(to) !== true || !machines.moveIn)
       return {
         kind: "build",
-        text: `Infinitary on ${name} cannot take a started task yet. Update it first.`,
+        text: `Penny on ${name} cannot take a started task yet. Update it first.`,
       };
     const model = this.modelOfTask(record);
     if (model) {

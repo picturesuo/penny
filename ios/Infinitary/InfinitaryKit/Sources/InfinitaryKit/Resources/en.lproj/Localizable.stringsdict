@@ -126,9 +126,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Infinitary used a saved reset on %1$@ so waiting work could continue. It has %2$ld left.</string>
+      <string>Penny used a saved reset on %1$@ so waiting work could continue. It has %2$ld left.</string>
       <key>other</key>
-      <string>Infinitary used a saved reset on %1$@ so waiting work could continue. It has %2$ld left.</string>
+      <string>Penny used a saved reset on %1$@ so waiting work could continue. It has %2$ld left.</string>
     </dict>
   </dict>
   <key>automationPanelActiveCount</key>
@@ -1518,9 +1518,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Google has not switched it on yet. This can take a few minutes after Enable. Infinitary keeps checking.</string>
+      <string>Google has not switched it on yet. This can take a few minutes after Enable. Penny keeps checking.</string>
       <key>other</key>
-      <string>Google has not switched them on yet. This can take a few minutes after Enable. Infinitary keeps checking.</string>
+      <string>Google has not switched them on yet. This can take a few minutes after Enable. Penny keeps checking.</string>
     </dict>
   </dict>
   <key>integrationsGoogleServiceOffDetail</key>
@@ -3326,9 +3326,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Allow the %1$ld Secrets use shown in Infinitary now, and set its secrets to Always allowed for any program.</string>
+      <string>Allow the %1$ld Secrets use shown in Penny now, and set its secrets to Always allowed for any program.</string>
       <key>other</key>
-      <string>Allow the %1$ld Secrets uses shown in Infinitary now, and set their secrets to Always allowed for any program.</string>
+      <string>Allow the %1$ld Secrets uses shown in Penny now, and set their secrets to Always allowed for any program.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>
@@ -3342,9 +3342,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Allow the %1$ld exact Secrets use shown in Infinitary once.</string>
+      <string>Allow the %1$ld exact Secrets use shown in Penny once.</string>
       <key>other</key>
-      <string>Allow the %1$ld exact Secrets uses shown in Infinitary once.</string>
+      <string>Allow the %1$ld exact Secrets uses shown in Penny once.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmTask</key>
@@ -3358,9 +3358,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Allow the %1$ld program shown in Infinitary to use its secrets for the rest of its task.</string>
+      <string>Allow the %1$ld program shown in Penny to use its secrets for the rest of its task.</string>
       <key>other</key>
-      <string>Allow the %1$ld programs shown in Infinitary to use their secrets for the rest of their tasks.</string>
+      <string>Allow the %1$ld programs shown in Penny to use their secrets for the rest of their tasks.</string>
     </dict>
   </dict>
   <key>secretsRowsTitle</key>
@@ -3502,9 +3502,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Each time new events arrive. Infinitary looks every minute.</string>
+      <string>Each time new events arrive. Penny looks every minute.</string>
       <key>other</key>
-      <string>Each time new events arrive. Infinitary looks every %1$ld minutes.</string>
+      <string>Each time new events arrive. Penny looks every %1$ld minutes.</string>
     </dict>
   </dict>
   <key>settingsDecisionsAnswerTagsFit</key>
@@ -3598,9 +3598,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Its task stops. Infinitary then removes what it set up there, with its sign-ins.</string>
+      <string>Its task stops. Penny then removes what it set up there, with its sign-ins.</string>
       <key>other</key>
-      <string>Its %1$ld tasks stop. Infinitary then removes what it set up there, with its sign-ins.</string>
+      <string>Its %1$ld tasks stop. Penny then removes what it set up there, with its sign-ins.</string>
     </dict>
   </dict>
   <key>settingsDevicesRemoveTasksStopOn</key>
@@ -3614,9 +3614,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Its task on %2$@ stops. Infinitary then removes what it set up there, with its sign-ins.</string>
+      <string>Its task on %2$@ stops. Penny then removes what it set up there, with its sign-ins.</string>
       <key>other</key>
-      <string>Its %1$ld tasks on %2$@ stop. Infinitary then removes what it set up there, with its sign-ins.</string>
+      <string>Its %1$ld tasks on %2$@ stop. Penny then removes what it set up there, with its sign-ins.</string>
     </dict>
   </dict>
   <key>settingsDevicesSchedulerOffWaiting</key>

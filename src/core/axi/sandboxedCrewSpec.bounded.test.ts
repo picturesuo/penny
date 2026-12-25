@@ -66,7 +66,7 @@ function served(spec: { tools: readonly BoundTool[] }, name: string): BoundTool 
 }
 
 const PROGRAM_REFUSED =
-  "A Claude Code policy on this computer requires every command to run in its sandbox, and Infinitary runs a program's script outside it, so infinitary-task-axi program takes nothing here: do its parts in turn yourself.";
+  "A Claude Code policy on this computer requires every command to run in its sandbox, and Penny runs a program's script outside it, so infinitary-task-axi program takes nothing here: do its parts in turn yourself.";
 
 describe("a Claude crewmate with no task channel under a sandbox policy", () => {
   it("is refused a program through its command tool in the channel's tool's words, and nothing starts", async () => {
@@ -208,7 +208,7 @@ describe("a Claude crewmate's typed tools under a sandbox policy", () => {
       for (const params of programCalls) {
         expect(await answered(served(spec, "start_program"), params)).toEqual({
           ok: false,
-          text: "A Claude Code policy on this computer requires every command to run in its sandbox, and Infinitary runs a program's script outside it, so start_program takes nothing here: do its parts in turn yourself.",
+          text: "A Claude Code policy on this computer requires every command to run in its sandbox, and Penny runs a program's script outside it, so start_program takes nothing here: do its parts in turn yourself.",
         });
       }
       expect(calls).toEqual([]);

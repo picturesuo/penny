@@ -51,7 +51,7 @@ struct PhoneHomeUpdateTests {
     /// A computer too old to answer a check says where the version came from and that checking from here waits for it.
     @Test func anOlderComputerSaysItChecksByItself() {
         #expect(offered.status(name: "Mac mini", checks: false, now: 0)
-            == "Version 0.7.2-alpha.590 is available, from Mac mini's own check every 4 hours. Checking from here works once Mac mini runs a newer Infinitary.")
+            == "Version 0.7.2-alpha.590 is available, from Mac mini's own check every 4 hours. Checking from here works once Mac mini runs a newer Penny.")
     }
 
     @Test func offersOnlyWhatTheComputerInstallsFromAfar() {

@@ -32,7 +32,7 @@ describe("the hand-over window's page", () => {
     expect(page.heading).toBe("Infinitary found saved work in two places");
     expect(page.buttons).toEqual([
       { label: "Bring Firstmate 3000's work", asks: "bring" },
-      { label: "Keep Infinitary's work", asks: "keep" },
+      { label: "Keep Penny's work", asks: "keep" },
       { label: "Decide later", asks: "later" },
     ]);
     expect(page.action).toBe(HAND_OVER_ADDRESS);

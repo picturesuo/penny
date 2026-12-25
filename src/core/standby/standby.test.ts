@@ -1218,7 +1218,7 @@ describe("taking over from a copy", () => {
       "refused for the first mate here",
     );
     expect(readTakeOverAnswer(one.workDir)?.text).toBe(
-      "A first mate of its own already runs on this computer, so nothing is taken over. Quit Infinitary here first, then take over again.",
+      "A first mate of its own already runs on this computer, so nothing is taken over. Quit Penny here first, then take over again.",
     );
     expect(arrived).toEqual([]);
 

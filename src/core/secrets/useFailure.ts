@@ -20,7 +20,7 @@ export const FAILURE_TAIL_BYTES = 64 * 1024;
  */
 // i18n-exempt: the launcher's own lines, matched in a run's output, never shown
 export const NO_CHANNEL_LEADS = [
-  "error: this shell has no channel to an Infinitary task, so ",
+  "error: this shell has no channel to a Penny task, so ",
   "error: this shell has no Git Bash configured, so ",
 ] as const;
 // i18n-exempt: the launcher's own line, matched in a run's output, never shown

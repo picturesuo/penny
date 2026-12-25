@@ -65,7 +65,7 @@ describe("a terminal step's card", () => {
     );
     expect(body).not.toContain("<button");
     expect(body).not.toContain("<script");
-    expect(body).toContain("Press Run in Terminal in Infinitary's window on Studio, Build box.");
+    expect(body).toContain("Press Run in Terminal in Penny's window on Studio, Build box.");
     expect(body).toContain("In the folder /Users/sam/nix-config");
     expect(body).toContain(`At version ${VERSION}, with nothing uncommitted`);
     expect(body).toContain(
@@ -116,7 +116,7 @@ describe("a terminal step's card as each window and phone reads it", () => {
   // open, I ran it myself everywhere, so a step run by hand finishes from any of them.
   const WHERE: [string, TerminalStepReads, string[]][] = [
     [
-      "Infinitary's window on a named computer",
+      "Penny's window on a named computer",
       { reads: true, here: ["this-mac"] },
       ["confirm", REQUIRED_ACTION_TERMINAL],
     ],

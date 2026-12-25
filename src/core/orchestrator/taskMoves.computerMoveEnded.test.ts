@@ -181,7 +181,7 @@ describe("a move's end wakes its crewmate once with the places its runs kept (IN
     await fresh.watch.sweepGates(Date.now());
     await vi.waitFor(() => expect(told(reopened)).toBe(1), REAL_GIT_WAIT);
     expect(reopened.promptCalls.find((words) => words.includes(kept))).toContain(
-      "Your task's move to Kun's Mac mini did not finish: Infinitary stopped while its work moved.",
+      "Your task's move to Kun's Mac mini did not finish: Penny stopped while its work moved.",
     );
     await fresh.watch.sweepGates(Date.now());
     expect(told(h.crewmate, ...h.boots, reopened)).toBe(1);
