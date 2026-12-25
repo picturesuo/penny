@@ -40,7 +40,7 @@ function throwawayKey(): { parent: string; key: string; location: string } {
   root = `SOFTWARE\\InfinitaryPolicyCheck-${randomUUID()}`;
   const parent = `${root}\\Policies`;
   execFileSync(REG, ["add", `HKCU\\${parent}`, "/f", "/reg:64"]);
-  const key = `${parent}\\Penny`;
+  const key = `${parent}\\Infinitary`;
   return { parent, key, location: `HKEY_CURRENT_USER\\${key}` };
 }
 
@@ -48,7 +48,7 @@ function throwawayKey(): { parent: string; key: string; location: string } {
 function noPoliciesKey(): string {
   root = `SOFTWARE\\InfinitaryPolicyCheck-${randomUUID()}`;
   execFileSync(REG, ["add", `HKCU\\${root}`, "/f", "/reg:64"]);
-  return `${root}\\Policies\\Penny`;
+  return `${root}\\Policies\\Infinitary`;
 }
 
 function setValue(key: string, name: string, type: string, data: string): void {
@@ -225,7 +225,7 @@ describe.runIf(process.platform === "win32")("a Windows policy key", () => {
   // second to over five, past a test's own limit, so the reader's script runs
   // once here, against a key that is not there, under a limit of its own.
   beforeAll(async () => {
-    const missing = `SOFTWARE\\InfinitaryPolicyCheck-${randomUUID()}\\Policies\\Penny`;
+    const missing = `SOFTWARE\\InfinitaryPolicyCheck-${randomUUID()}\\Policies\\Infinitary`;
     await readPolicySources(placesFor(missing), regRefusedIo("FullLanguage"));
   }, 60_000);
 

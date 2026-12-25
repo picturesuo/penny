@@ -221,9 +221,12 @@ describe("the phone's own messages", () => {
     const { phone, problems } = compileCatalogs(catalogs, infoPlist);
     expect(problems).toEqual([]);
     expect(phone["ios/Infinitary/InfinitaryApp/en.lproj/InfoPlist.strings"]).toContain(
-      `"NSCameraUsageDescription" = ${JSON.stringify(catalog.phonePromptCamera)};`,
+      '"NSCameraUsageDescription" = "Penny scans the code you open in Devices on your computer so this phone can join it, and takes the photos you add to a reply.";',
     );
-    const drifted = infoPlist.replace(String(catalog.phonePromptFaceId), "Penny uses Face ID.");
+    const drifted = infoPlist.replace(
+      "Penny asks for Face ID before each use of your secrets you allow from this device.",
+      "Penny uses Face ID.",
+    );
     expect(compileCatalogs(catalogs, drifted).problems).toEqual([
       expect.stringContaining("NSFaceIDUsageDescription must read as"),
     ]);

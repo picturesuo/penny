@@ -104,7 +104,7 @@ describe("RepoRegistry.setup initial history", () => {
     expect(contributorDisclosureLine(reload())).toBeUndefined();
     registry.configure(repo.id, { contributorDisclosure: null });
     expect(reload()?.contributorDisclosure).toBeUndefined();
-    expect(contributorDisclosureLine(reload())).toContain("Infinitary crewmate");
+    expect(contributorDisclosureLine(reload())).toContain("Penny crewmate");
   });
 
   it("adopts an unborn repo without committing or changing its staged files", async () => {
