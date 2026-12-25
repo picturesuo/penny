@@ -15,6 +15,7 @@ import {
 } from "./mockProvider";
 import { windowShot } from "./pictures";
 import { promptInput } from "./prompt";
+import { settingRow } from "./settings";
 import { cardLeave, shownCard, shownCardFrame, stageAtRest } from "./stack";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
@@ -39,6 +40,10 @@ const signIn = (page: Page) => page.locator('[data-gate-choice="here"]');
 const chip = (page: Page) => page.locator(`[data-connect-provider="${MOCK_KEY_PROVIDER_ID}"]`);
 const accent = (page: Page) =>
   page.evaluate(() => getComputedStyle(document.body).getPropertyValue("--accent").trim());
+const cardAccent = (page: Page) =>
+  shownCardFrame(page)
+    .locator("body")
+    .evaluate((body) => getComputedStyle(body).getPropertyValue("--accent").trim());
 
 let launched: LaunchedApp;
 let provider: MockProviderServer | undefined;
@@ -163,7 +168,7 @@ test("the idea is kept through sign-in and waits unsent in the message box", asy
   // A draft the app starts later goes in front of the idea, never over it.
   await page.getByRole("button", { name: "Settings", exact: true }).click();
   await page.getByRole("tab", { name: "Appearance", exact: true }).click();
-  await page
+  await settingRow(page, "theme")
     .getByRole("button", { name: m.settingsAppearanceThemeOwnDescribe(), exact: true })
     .click();
   await expect(promptInput(page)).toHaveValue(
@@ -236,7 +241,7 @@ test("the home draws Penny's icon, which names the state and steps behind a card
   await expect(shownCard(page, MOCK_ANSWER_TITLE)).toBeVisible();
   await expect(mark(page)).toBeHidden();
   // A card is drawn in Penny's colors, in its own frame.
-  await expect(shownCardFrame(page).locator("body")).toHaveAttribute("data-color-theme", "penny");
+  await expect.poll(() => cardAccent(page)).toBe(PENNY_ACCENT);
   await stageAtRest(page);
   await windowShot(page, picture("home-card"));
   await cardLeave(page).click();

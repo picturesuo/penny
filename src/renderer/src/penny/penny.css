@@ -76,8 +76,10 @@ html:has([data-penny-first]) :is([data-rail], [data-prompt-dock]) {
   opacity: 1;
 }
 
+/* The line under the box turning blue is its focus mark, as the drawing has it. */
 .penny-ask input:focus {
   border-block-end-color: var(--accent);
+  box-shadow: none;
 }
 
 .penny-link,
@@ -205,6 +207,7 @@ html:has([data-penny-first]) :is([data-rail], [data-prompt-dock]) {
 .penny-first :focus-visible:not(input) {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
+  box-shadow: none;
 }
 
 .penny-greeting {

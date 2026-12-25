@@ -21,7 +21,7 @@ export async function firstScreen(home: Answers, name: string) {
     if (!view || !doc) throw new Error("Missing language frame");
     doc.documentElement.lang = "en-XA";
     // The findings each screen may list are those of Infinitary's home (penny/README.md);
-    // penny-first-open.test.tsx sweeps Penny's own, which may list none.
+    // penny-first-open-words.test.tsx sweeps Penny's own, which may list none.
     markStage(doc.documentElement, stageArguments({ PENNY_STAGE: "infinitary" }, false));
     doc.body.innerHTML = '<div id="root"></div>';
     // Vitest rewrites dynamic imports (including catalog loads) in every module served by Vite.
