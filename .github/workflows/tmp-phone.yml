@@ -1,0 +1,101 @@
+name: tmp phone
+on:
+  push:
+    branches: ["tmp/penny-names-phone"]
+permissions:
+  contents: read
+concurrency:
+  group: tmp-phone
+  cancel-in-progress: true
+jobs:
+  kit:
+    name: iphone-kit
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - shell: bash --noprofile --norc {0}
+        run: |
+          xcodebuild -version; swift --version
+          swift test --package-path ios/Infinitary/InfinitaryKit --skip PhoneWeakLinkTests > out.log 2>&1; code=$?
+          grep -aE "error:|✘|failed|Executed|Test run with" out.log | cut -c1-400 | tail -60
+          [ $code = 0 ] || tail -80 out.log | cut -c1-400
+          echo "RESULT iphone-kit exit code: $code"
+          exit 0
+  parts:
+    name: iphone-parts-${{ matrix.name }}
+    runs-on: xcode-27
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: sample-call
+            plan: '[{"device":"iphone","part":"sample","round":1},{"device":"iphone","part":"call","round":1},{"device":"iphone","part":"sample","round":2},{"device":"iphone","part":"call","round":2},{"device":"iphone","part":"sample","round":3},{"device":"iphone","part":"call","round":3}]'
+          - name: join-drafts
+            plan: '[{"device":"iphone","part":"join-read","round":1},{"device":"iphone","part":"talk-drafts","round":1},{"device":"iphone","part":"join-read","round":2},{"device":"iphone","part":"talk-drafts","round":2},{"device":"iphone","part":"join-read","round":3},{"device":"iphone","part":"talk-drafts","round":3}]'
+    defaults:
+      run:
+        working-directory: Application Support/firstmate
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          path: Application Support/firstmate
+      - run: git checkout -q HEAD~1 && git log --oneline -1
+      - uses: ./Application Support/firstmate/.github/actions/keep-mac-awake
+      - uses: ./Application Support/firstmate/.github/actions/pnpm
+        with:
+          working-directory: Application Support/firstmate
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./Application Support/firstmate/.github/actions/node-headers
+      - uses: ./Application Support/firstmate/.github/actions/electron-download
+        with:
+          working-directory: Application Support/firstmate
+      - run: pnpm install --frozen-lockfile
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      - name: Name this machine's own Xcode and simulator in the pin
+        shell: bash --noprofile --norc {0}
+        run: |
+          ls -d /Applications/Xcode*.app; xcodebuild -version; sysctl -n hw.ncpu hw.memsize
+          xcrun simctl list runtimes available; xcrun simctl list devicetypes | grep -E "iPhone 1[6-9]"
+          python3 - <<'PY'
+          import json, subprocess
+          pin = json.load(open("scripts/phone-pin.json"))
+          pin["xcode"] = subprocess.check_output(["xcodebuild", "-version"], text=True).split()[1]
+          found = [r for r in json.loads(subprocess.check_output(["xcrun", "simctl", "list", "runtimes", "-j"]))["runtimes"] if r["isAvailable"] and ".iOS-" in r["identifier"]]
+          phone = pin["devices"]["iphone"]
+          same = [r for r in found if r["buildversion"] == phone["iosBuild"]]
+          use = (same or found)[-1]
+          phone["ios"], phone["iosBuild"] = use["version"], use["buildversion"]
+          names = [d["name"] for d in use["supportedDeviceTypes"]]
+          if phone["name"] not in names: phone["name"] = [n for n in names if n.startswith("iPhone 1")][-1]
+          json.dump(pin, open("scripts/phone-pin.json", "w"), indent=2)
+          print("PIN", pin)
+          PY
+      - shell: bash --noprofile --norc {0}
+        env:
+          PLAN: ${{ matrix.plan }}
+          INFINITARY_PHONE_STOP_EARLY: "0"
+          INFINITARY_PHONE_PACKAGE_CACHE: ${{ runner.temp }}/swift-packages
+        run: |
+          node scripts/test-phone.ts --plan "$PLAN" --skip-package-tests --evidence "$RUNNER_TEMP/phone" > out.log 2>&1; code=$?
+          grep -aE "::error|error:|passed|failed|minutes|XCTAssert" out.log | cut -c1-400 | tail -100
+          [ $code = 0 ] || tail -c 15000 out.log
+          echo "RESULT iphone-parts exit code: $code"
+          mkdir -p "$RUNNER_TEMP/keep"; cp out.log "$RUNNER_TEMP/keep/"
+          find "$RUNNER_TEMP/phone" -name "*.png" -size -4M | head -120 | while read -r f; do cp "$f" "$RUNNER_TEMP/keep/$(echo "${f#$RUNNER_TEMP/phone/}" | tr '/ ' '__')"; done
+          exit 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: iphone-${{ matrix.name }}
+          path: ${{ runner.temp }}/keep
+          retention-days: 3
+          if-no-files-found: ignore
