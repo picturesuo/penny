@@ -9,6 +9,7 @@ import android.graphics.Color
 import android.graphics.PorterDuff
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
+import androidx.compose.ui.graphics.toArgb
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -25,6 +26,8 @@ import kotlin.math.abs
  * default one. The icon is read as a launcher reads it, from the installed app's own window.
  * PENN-52: the icon is the one Penny had before, a painted orange disc holding a white thought bubble with two dots
  * under it, on a paper tile.
+ * PENN-57: the shortcuts under a held icon and an alert's small icon showed Infinitary's navy tile, light blue marks and
+ * hexagons.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -66,6 +69,46 @@ class AppIconTest {
         assertEquals("the larger dot under the bubble", Color.TRANSPARENT, drawn.getPixel(389, 706))
         assertEquals("the smaller dot under it", Color.TRANSPARENT, drawn.getPixel(375, 787))
         assertEquals("the tile's corner", Color.TRANSPARENT, drawn.getPixel(20, 20))
+    }
+
+    @Test fun eachShortcutsTileIsInPennysColors() {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        for ((name, id) in mapOf("message" to R.drawable.shortcut_message, "check" to R.drawable.shortcut_check, "card" to R.drawable.shortcut_card)) {
+            val icon = requireNotNull(context.getDrawable(id)) as AdaptiveIconDrawable
+            assertEquals("$name: the whole tile is the theme's background", setOf(PhonePalette.Penny.background.toArgb()), solid(unmasked(icon.background)))
+            assertEquals("$name: the mark is the theme's accent", setOf(PhonePalette.Penny.accent.toArgb()), solid(unmasked(icon.foreground)))
+        }
+    }
+
+    // The density the picture is drawn for: at the default one its 96 pixels shrink to 24, and the mark's edges blur into its middle.
+    @Config(qualifiers = "xxxhdpi")
+    @Test fun anAlertsSmallIconIsPennysMark() {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val icon = requireNotNull(context.getDrawable(R.drawable.card_alert))
+        assertEquals("Android's 24dp for a small icon", (24 * context.resources.displayMetrics.density).toInt(), icon.intrinsicWidth)
+        // The status bar tints the icon by its alpha, like a themed icon.
+        icon.setColorFilter(Color.GREEN, PorterDuff.Mode.SRC_IN)
+        val drawn = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888)
+        icon.setBounds(0, 0, SIZE, SIZE)
+        icon.draw(Canvas(drawn))
+        // Where scripts/render-phone-icon.mjs frames the mark: 848 of the app icon's own units across, from (88, 86).
+        fun at(x: Int, y: Int) = Color.alpha(drawn.getPixel((x - 88) * SIZE / 848, (y - 86) * SIZE / 848))
+        assertEquals("the paint above the bubble", 255, at(512, 200))
+        assertEquals("the paint under the bubble", 255, at(512, 810))
+        // Infinitary's two hexagons match this mark at the other points: they left the disc's sides empty and crossed the bubble's top.
+        assertEquals("the disc's left side", 255, at(165, 512))
+        assertEquals("the disc's right side", 255, at(860, 512))
+        assertEquals("the top of the thought bubble's inside", 0, at(512, 363))
+        assertEquals("inside the thought bubble", 0, at(512, 460))
+        assertEquals("the larger dot under the bubble", 0, at(389, 706))
+        assertEquals("the icon's corner", 0, at(100, 100))
+    }
+
+    /** The colors a picture's fully opaque pixels hold; a mark's soft edges are left out. */
+    private fun solid(picture: Bitmap): Set<Int> {
+        val pixels = IntArray(picture.width * picture.height)
+        picture.getPixels(pixels, 0, picture.width, 0, 0, picture.width, picture.height)
+        return pixels.filter { Color.alpha(it) == 255 }.toSet()
     }
 
     /** The layers' middle 72 of 108 dp, which is what every mask cuts from, at the app icon's own 1024 pixels. */

@@ -193,7 +193,7 @@ struct PhoneSettingsSheet: View {
             if !session.isSample { PhoneTailscaleSection(tailscale: model.tailscale) }
         case .about:
             VStack(alignment: .leading, spacing: PhoneTheme.space2) {
-                Text("Infinitary").font(PhoneFont.headline)
+                Text("Penny").font(PhoneFont.headline)
                 Text(PhoneMessages.phoneSettingsVersion(version: Self.version)).font(PhoneFont.data).foregroundStyle(PhoneTheme.muted)
                     .accessibilityIdentifier("app-version")
                 if let privacy = PhoneContract.privacyPolicyPage.flatMap({ URL(string: $0) }),

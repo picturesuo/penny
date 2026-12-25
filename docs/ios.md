@@ -1,7 +1,7 @@
 # Infinitary on iPhone and iPad
 
 The native SwiftUI app lives in `ios/Infinitary/`, supports iPhone and iPad from iOS 18, and reads a Mac through the published connection contract.
-Its name is Infinitary, its bundle identifier is `com.getinfinitary.app`, and its Xcode development team is Infinitary Labs, Inc. (`Y44V95NP6K`).
+Its name is Penny, its bundle identifier is `com.getinfinitary.app`, and its Xcode development team is Infinitary Labs, Inc. (`Y44V95NP6K`).
 Apple moves an app to another team only after an App Store release, so the app left the personal team's `com.getinfinitary.infinitary` for a new identifier and App Store Connect record: a tester installs it from TestFlight as a new app and pairs it again, and the old app's builds expire on their own.
 The phone is a view of the Mac, not a separate first mate or a place that runs work.
 It shows interactive cards on Home, with Tasks and Activity on their own tabs, sends the captain's messages and photos, and lets the captain start, continue, steer and interrupt work on the Mac.
@@ -685,7 +685,7 @@ Typing in the message box itself, the message box rides over the keyboard, growi
 Wherever the window has a fold, open on its side, half folded or like a book, a card's reply or a text box in a panel's own card steps the pager, the message box and its last turn aside, as on every other device (INF-3468, INF-4350), so the card keeps the room above the keyboard.
 While a panel's own field holds the keyboard there, Tasks' search (Shift-Command-F included), the steer box of a record in the panel's place or a text box in one of the captain's panels (`PhoneTypingWebView`), the pages swap: the panel takes the page above the fold, and Home's card and message box wait hidden under the keyboard, draft kept and keys at rest, until it closes (`PhoneLayout.Pages.panelTyping`, `phonePanelField`).
 With a record in the panel's place, Command-Return sends the steer only while its box holds focus, and the message box gives up the key while a panel's field holds focus, so the key never sends the other box's words.
-From iOS 27.1 a foldable puts the bar in a vertical rail beside the content; each tab, each sheet's page through `phoneTitle` and each record page asks for the one-row bar instead (`PhoneOneRowBar`), so Settings, the strip or "Infinitary" and the computer stay in one row above the content.
+From iOS 27.1 a foldable puts the bar in a vertical rail beside the content; each tab, each sheet's page through `phoneTitle` and each record page asks for the one-row bar instead (`PhoneOneRowBar`), so Settings, the strip or "Penny" and the computer stay in one row above the content.
 A window narrow and tall keeps the system's bar, since a Duo's closed screen held upright puts the status bar in that row and leaves too little room for Settings, the strip and the computer.
 A rotation moves the sidebar and the stage with its animation, and nothing else enters or leaves the window inside it (INF-1590): views that did at times left one of its animations started and never stopped, and XCTest's wait for the app to settle then never ended.
 So a turn into landscape brings Home in just before its animation starts, laid out at once and unanimated, because Home put back after that animation came back short by a keyboard inset it took while out of the window.
@@ -2064,7 +2064,7 @@ App Review and export compliance notes:
 
 The phone's `Assets.xcassets/AppIcon.appiconset` contains a flat, opaque 1024-pixel render of `penny/assets/app-icon.svg`.
 Unlike the desktop package icon, it has no inset or baked-in corner mask; iOS supplies its own shape.
-`scripts/render-phone-icon.mjs` renders that source through a hidden Electron window and writes an RGB PNG with no alpha channel, as Apple requires, beside Google Play's icon and Android's launcher layers.
+`scripts/render-phone-icon.mjs` renders that source through a hidden Electron window and writes an RGB PNG with no alpha channel, as Apple requires, beside Google Play's icon and banner, Android's launcher layers and the small icon of Android's card alerts.
 To regenerate it, create an empty temporary folder outside the project, set `HOME`, `CFFIXED_USER_HOME` and `INFINITARY_ICON_HOME` to that folder, set `INFINITARY_LOCAL_CODESIGN_DIR` to an empty child of it, then run `node_modules/.bin/electron scripts/render-phone-icon.mjs`.
 The renderer never launches the product or reads its saved data.
 The app bundles BoringSSL as a dependency of `swift-certificates`, which builds the phone's self-signed sign-in certificate using a CryptoKit P-256 key.

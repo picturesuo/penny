@@ -1,10 +1,10 @@
-# Infinitary v App Storu
+# Penny v App Storu
 
 Schválený český popis, který říká totéž co anglický `en-US.md`.
 
 ## App name
 
-Infinitary
+Penny
 
 ## Subtitle
 
@@ -20,7 +20,7 @@ ai,agenti,kódování,asistent,úkoly,vývojář,automatizace,posádka,vzdálen�
 
 ## Description
 
-Infinitary pro iPhone a iPad vás udržuje ve spojení s aplikací Infinitary na vašem počítači, kde první důstojník a posádka agentů AI pracují na vašich projektech s vašimi vlastními předplatnými modelů.
+Penny pro iPhone a iPad vás udržuje ve spojení s aplikací Penny na vašem počítači, kde první důstojník a posádka agentů AI pracují na vašich projektech s vašimi vlastními předplatnými modelů.
 
 Z telefonu můžete:
 - Odpovídat na karty, které vám první důstojník předloží: volbu, plán ke schválení, změnu ke sloučení.
@@ -28,9 +28,9 @@ Z telefonu můžete:
 - Vidět každý úkol a to, na čem pracuje každý člen posádky, a sledovat aktivitu svého počítače v reálném čase.
 - Mít několik počítačů, třeba jeden doma a jeden v práci, a přepínat mezi nimi.
 
-Vaše práce zůstává vaše. Vaše zprávy a odpovědi jdou jen do vašeho vlastního počítače, přes šifrované spojení, které důvěřuje jen klíči vašeho počítače. Aby k vám karty z počítače docházely i při zavřené aplikaci, telefon se také zaregistruje u přenosové služby Infinitary pro upozornění, která předává zapečetěné karty, aniž by je mohla přečíst. Aplikace nic neposílá poskytovatelům AI, nepotřebuje žádný účet a nezobrazuje reklamy.
+Vaše práce zůstává vaše. Vaše zprávy a odpovědi jdou jen do vašeho vlastního počítače, přes šifrované spojení, které důvěřuje jen klíči vašeho počítače. Aby k vám karty z počítače docházely i při zavřené aplikaci, telefon se také zaregistruje u přenosové služby Infinitary Labs pro upozornění, která předává zapečetěné karty, aniž by je mohla přečíst. Aplikace nic neposílá poskytovatelům AI, nepotřebuje žádný účet a nezobrazuje reklamy.
 
-Jak začít: nainstalujte Infinitary z webu getinfinitary.com na svůj počítač Mac, s Windows nebo s Linuxem, pak otevřete Nastavení, Zařízení, „Telefon“ a naskenujte kód touto aplikací.
+Jak začít: nainstalujte Penny z webu github.com/picturesuo/penny na svůj počítač Mac, s Windows nebo s Linuxem, pak otevřete Nastavení, Zařízení, „Telefon“ a naskenujte kód touto aplikací.
 
 Ještě nemáte počítač? Klepněte na „Prohlédnout si ukázku“ a vyzkoušejte aplikaci na smyšlené práci.
 
@@ -44,7 +44,7 @@ Ještě nemáte počítač? Klepněte na „Prohlédnout si ukázku“ a vyzkou�
 - Vaše posádka teď umí vytvářet obrázky, například ikony a ilustrace, s vaším placeným tarifem Codex nebo předplatným Grok.
 - Přejetí přes karty teď kartu otočí, i když je telefon zaneprázdněný.
 
-Některé z těchto změn vyžadují nejnovější verzi Infinitary na vašem počítači.
+Některé z těchto změn vyžadují nejnovější verzi Penny na vašem počítači.
 
 ## URLs
 

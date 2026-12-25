@@ -3,10 +3,10 @@
 <plist version="1.0"><dict>
 <!-- INF-7417: the widget part that draws the Home Screen widget (docs/ios.md, "The Home Screen widget"). -->
 <key>CFBundleDevelopmentRegion</key><string>en</string>
-<key>CFBundleDisplayName</key><string>Infinitary</string>
+<key>CFBundleDisplayName</key><string>Penny</string>
 <key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
-<key>CFBundleName</key><string>$(PRODUCT_NAME)</string>
+<key>CFBundleName</key><string>Penny</string>
 <key>CFBundlePackageType</key><string>XPC!</string>
 <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
 <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>

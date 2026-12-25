@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "penny-phone-name",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "The iPhone and Android apps are now called Penny",
+      "body": "They say Penny under their icon and in Settings, About. On Android, the shortcuts under the icon are blue on paper white instead of light blue on navy, and an alert's small icon is Penny's thought bubble.",
+      "picture": {
+        "dark": "penny-phone-name-dark.png",
+        "light": "penny-phone-name-light.png",
+        "alt": "An Android home screen with Penny's icon held down and its three shortcuts open, each a blue mark on a paper-white circle"
+      },
+      "noDocsSite": "The docs site still describes Infinitary's phone apps; Penny has no pages of its own there yet.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

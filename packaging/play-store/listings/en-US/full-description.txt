@@ -1,4 +1,4 @@
-Infinitary for Android keeps you in touch with Infinitary on your computer, where a first mate and a crew of AI agents work on your projects with your own model subscriptions.
+Penny for Android keeps you in touch with Penny on your computer, where a first mate and a crew of AI agents work on your projects with your own model subscriptions.
 
 From your phone you can:
 - Answer the cards your first mate puts in front of you: a choice, a plan to approve, a change to merge.
@@ -8,8 +8,8 @@ From your phone you can:
 
 See what’s waiting on your home screen with the widget. Press and hold the app icon to send a message, check what’s waiting, or open a card. On tablets and foldables, keep your tasks and Home side by side when there’s room. On supported foldables, the layout can split at the fold.
 
-Your work stays yours. Your messages and answers go only to your own computer, over an encrypted connection that trusts only your computer's key. So your computer's cards reach you while the app is closed, the phone also registers with Infinitary's notification relay, which passes on sealed cards it cannot read. It sends nothing to AI providers, needs no account and shows no ads.
+Your work stays yours. Your messages and answers go only to your own computer, over an encrypted connection that trusts only your computer's key. So your computer's cards reach you while the app is closed, the phone also registers with Infinitary Labs' notification relay, which passes on sealed cards it cannot read. It sends nothing to AI providers, needs no account and shows no ads.
 
-Getting started: install Infinitary on your Mac, Windows or Linux computer from getinfinitary.com, then open Settings, Devices, A phone, and scan the code with this app.
+Getting started: install Penny on your Mac, Windows or Linux computer from github.com/picturesuo/penny, then open Settings, Devices, A phone, and scan the code with this app.
 
 No computer yet? Tap Look around a sample to try the app with made-up work.

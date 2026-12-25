@@ -112,8 +112,8 @@ if (args[0] === 'archive') {
   for (const name of ['PRODUCT_BUNDLE_IDENTIFIER', 'MARKETING_VERSION', 'CURRENT_PROJECT_VERSION']) {
     info = info.replaceAll('$(' + name + ')', setting(name));
   }
-  info = info.replaceAll('$(PRODUCT_NAME)', 'Infinitary').replaceAll('$(EXECUTABLE_NAME)', 'Infinitary');
-  if (fail === 'identity') info = info.replace('<key>CFBundleDisplayName</key><string>Infinitary</string>', '<key>CFBundleDisplayName</key><string>Wrong name</string>');
+  info = info.replaceAll('$(EXECUTABLE_NAME)', 'Infinitary');
+  if (fail === 'identity') info = info.replace('<key>CFBundleDisplayName</key><string>Penny</string>', '<key>CFBundleDisplayName</key><string>Wrong name</string>');
   if (fail === 'ipad-missing') {
     const start = info.indexOf('<key>UISupportedInterfaceOrientations~ipad</key>');
     if (start >= 0) info = info.slice(0, start) + info.slice(info.indexOf('</array>', start) + '</array>'.length);
@@ -299,7 +299,7 @@ describe("the TestFlight release command", () => {
       version: "0.1.0",
       build_number: "42.1",
       upload: "accepted",
-      app: "Infinitary",
+      app: "Penny",
     });
     const archiveCall = result.trace.find(
       (entry) => entry.tool === "xcodebuild" && entry.args[0] === "archive",

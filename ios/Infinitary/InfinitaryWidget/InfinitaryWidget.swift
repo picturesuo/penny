@@ -18,7 +18,7 @@ struct GlanceWidget: Widget {
             GlanceView(glance: entry.glance, now: entry.date)
         }
         // i18n-exempt: the product's name
-        .configurationDisplayName("Infinitary")
+        .configurationDisplayName("Penny")
         .description(PhoneMessages.phoneWidgetDescription())
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }

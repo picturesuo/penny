@@ -276,15 +276,17 @@ class PanelsTabJourney : TalkJourney() {
     private fun verifyFullCard() {
         pressCtrl(KeyEvent.KEYCODE_4)
         pressPage("Raise a full card")
-        val card = requireVisible(By.res("panel-card-phone-tally-room"), "the full card on Home", 20_000)
+        val room = By.res("panel-card-phone-tally-room")
+        val card = requireVisible(room, "the full card on Home", 20_000)
         requireWordsOnPage("Foot of the room", "The full card's page draws", 60_000)
         val margin = (48 * instrumentation.targetContext.resources.displayMetrics.density).toInt()
         requireSoon("The full card's last line never stood at its foot, ${card.visibleBounds.bottom}") {
             pageParts().any { it.words == "Foot of the room" && it.place.bottom > card.visibleBounds.bottom - margin }
         }
         picture("panel-card-full")
-        tap(By.res("panel-card-hide"))
-        requireThat(waitForGone(By.res("panel-card-phone-tally-room")), "Hide takes the full card away")
+        // The panel's own note stands beside it with a Hide too, which Android lists first though it lies outside the row.
+        tap(By.res("panel-card-hide").hasAncestor(room))
+        requireThat(waitForGone(room), "Hide takes the full card away")
     }
 
     /**
