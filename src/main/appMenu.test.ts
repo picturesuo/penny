@@ -62,7 +62,7 @@ describe("the Help menu", () => {
     expect(submenu(help)).toEqual([
       expect.objectContaining({
         id: "whats-new",
-        label: "What’s New in Infinitary",
+        label: "What’s New in Penny",
         enabled: false,
         accelerator: undefined,
       }),

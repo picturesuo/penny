@@ -52,7 +52,7 @@ export function filesRefusal(core: CrewCore, taskId: string): Error | undefined 
   return machines?.sourceFile && machines.takesHandover?.(machine)
     ? undefined
     : new Error(
-        "Update Infinitary on the work computer before it can receive this message’s attachments.",
+        "Update Penny on the work computer before it can receive this message’s attachments.",
       );
 }
 

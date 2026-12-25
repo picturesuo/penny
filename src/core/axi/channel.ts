@@ -528,7 +528,7 @@ export class AxiChannel {
     };
     if (this.closed) {
       request.resume();
-      answer(failed("Infinitary is quitting.", "NO_CHANNEL"));
+      answer(failed("Penny is quitting.", "NO_CHANNEL"));
       return;
     }
     if (request.headers[KEY_HEADER] !== undefined) {

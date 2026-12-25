@@ -140,11 +140,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Infinitary a utilisé une réinitialisation enregistrée de %1$@ pour que le travail en attente continue. Il en reste %2$ld.</string>
+      <string>Penny a utilisé une réinitialisation enregistrée de %1$@ pour que le travail en attente continue. Il en reste %2$ld.</string>
       <key>many</key>
-      <string>Infinitary a utilisé une réinitialisation enregistrée de %1$@ pour que le travail en attente continue. Il en reste %2$ld.</string>
+      <string>Penny a utilisé une réinitialisation enregistrée de %1$@ pour que le travail en attente continue. Il en reste %2$ld.</string>
       <key>other</key>
-      <string>Infinitary a utilisé une réinitialisation enregistrée de %1$@ pour que le travail en attente continue. Il en reste %2$ld.</string>
+      <string>Penny a utilisé une réinitialisation enregistrée de %1$@ pour que le travail en attente continue. Il en reste %2$ld.</string>
     </dict>
   </dict>
   <key>automationPanelActiveCount</key>
@@ -1706,11 +1706,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Google ne l’a pas encore activé. Cela peut prendre quelques minutes après Enable. Infinitary continue de vérifier.</string>
+      <string>Google ne l’a pas encore activé. Cela peut prendre quelques minutes après Enable. Penny continue de vérifier.</string>
       <key>many</key>
-      <string>Google ne les a pas encore activés. Cela peut prendre quelques minutes après Enable. Infinitary continue de vérifier.</string>
+      <string>Google ne les a pas encore activés. Cela peut prendre quelques minutes après Enable. Penny continue de vérifier.</string>
       <key>other</key>
-      <string>Google ne les a pas encore activés. Cela peut prendre quelques minutes après Enable. Infinitary continue de vérifier.</string>
+      <string>Google ne les a pas encore activés. Cela peut prendre quelques minutes après Enable. Penny continue de vérifier.</string>
     </dict>
   </dict>
   <key>integrationsGoogleServiceOffDetail</key>
@@ -3812,11 +3812,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Autoriser maintenant l’utilisation des Secrets affichée dans Infinitary (%1$ld), et régler ses secrets sur « Toujours autorisée » pour n’importe quel programme.</string>
+      <string>Autoriser maintenant l’utilisation des Secrets affichée dans Penny (%1$ld), et régler ses secrets sur « Toujours autorisée » pour n’importe quel programme.</string>
       <key>many</key>
-      <string>Autoriser maintenant les %1$ld utilisations des Secrets affichées dans Infinitary, et régler leurs secrets sur « Toujours autorisée » pour n’importe quel programme.</string>
+      <string>Autoriser maintenant les %1$ld utilisations des Secrets affichées dans Penny, et régler leurs secrets sur « Toujours autorisée » pour n’importe quel programme.</string>
       <key>other</key>
-      <string>Autoriser maintenant les %1$ld utilisations des Secrets affichées dans Infinitary, et régler leurs secrets sur « Toujours autorisée » pour n’importe quel programme.</string>
+      <string>Autoriser maintenant les %1$ld utilisations des Secrets affichées dans Penny, et régler leurs secrets sur « Toujours autorisée » pour n’importe quel programme.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>
@@ -3830,11 +3830,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Autoriser une fois l’utilisation exacte des Secrets affichée dans Infinitary (%1$ld).</string>
+      <string>Autoriser une fois l’utilisation exacte des Secrets affichée dans Penny (%1$ld).</string>
       <key>many</key>
-      <string>Autoriser une fois les %1$ld utilisations exactes des Secrets affichées dans Infinitary.</string>
+      <string>Autoriser une fois les %1$ld utilisations exactes des Secrets affichées dans Penny.</string>
       <key>other</key>
-      <string>Autoriser une fois les %1$ld utilisations exactes des Secrets affichées dans Infinitary.</string>
+      <string>Autoriser une fois les %1$ld utilisations exactes des Secrets affichées dans Penny.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmTask</key>
@@ -3848,11 +3848,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Autoriser le programme affiché dans Infinitary (%1$ld) à utiliser ses secrets jusqu’à la fin de sa tâche.</string>
+      <string>Autoriser le programme affiché dans Penny (%1$ld) à utiliser ses secrets jusqu’à la fin de sa tâche.</string>
       <key>many</key>
-      <string>Autoriser les %1$ld programmes affichés dans Infinitary à utiliser leurs secrets jusqu’à la fin de leurs tâches.</string>
+      <string>Autoriser les %1$ld programmes affichés dans Penny à utiliser leurs secrets jusqu’à la fin de leurs tâches.</string>
       <key>other</key>
-      <string>Autoriser les %1$ld programmes affichés dans Infinitary à utiliser leurs secrets jusqu’à la fin de leurs tâches.</string>
+      <string>Autoriser les %1$ld programmes affichés dans Penny à utiliser leurs secrets jusqu’à la fin de leurs tâches.</string>
     </dict>
   </dict>
   <key>secretsRowsTitle</key>
@@ -4010,11 +4010,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Chaque fois que de nouveaux événements arrivent. Infinitary vérifie chaque minute.</string>
+      <string>Chaque fois que de nouveaux événements arrivent. Penny vérifie chaque minute.</string>
       <key>many</key>
-      <string>Chaque fois que de nouveaux événements arrivent. Infinitary vérifie toutes les %1$ld minutes.</string>
+      <string>Chaque fois que de nouveaux événements arrivent. Penny vérifie toutes les %1$ld minutes.</string>
       <key>other</key>
-      <string>Chaque fois que de nouveaux événements arrivent. Infinitary vérifie toutes les %1$ld minutes.</string>
+      <string>Chaque fois que de nouveaux événements arrivent. Penny vérifie toutes les %1$ld minutes.</string>
     </dict>
   </dict>
   <key>settingsDecisionsAnswerTagsFit</key>
@@ -4118,11 +4118,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Sa tâche s’arrête. Infinitary retire ensuite ce qu’il y a installé, avec ses connexions.</string>
+      <string>Sa tâche s’arrête. Penny retire ensuite ce qu’il y a installé, avec ses connexions.</string>
       <key>many</key>
-      <string>Ses %1$ld tâches s’arrêtent. Infinitary retire ensuite ce qu’il y a installé, avec ses connexions.</string>
+      <string>Ses %1$ld tâches s’arrêtent. Penny retire ensuite ce qu’il y a installé, avec ses connexions.</string>
       <key>other</key>
-      <string>Ses %1$ld tâches s’arrêtent. Infinitary retire ensuite ce qu’il y a installé, avec ses connexions.</string>
+      <string>Ses %1$ld tâches s’arrêtent. Penny retire ensuite ce qu’il y a installé, avec ses connexions.</string>
     </dict>
   </dict>
   <key>settingsDevicesRemoveTasksStopOn</key>
@@ -4136,11 +4136,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Sa tâche sur %2$@ s’arrête. Infinitary retire ensuite ce qu’il y a installé, avec ses connexions.</string>
+      <string>Sa tâche sur %2$@ s’arrête. Penny retire ensuite ce qu’il y a installé, avec ses connexions.</string>
       <key>many</key>
-      <string>Ses %1$ld tâches sur %2$@ s’arrêtent. Infinitary retire ensuite ce qu’il y a installé, avec ses connexions.</string>
+      <string>Ses %1$ld tâches sur %2$@ s’arrêtent. Penny retire ensuite ce qu’il y a installé, avec ses connexions.</string>
       <key>other</key>
-      <string>Ses %1$ld tâches sur %2$@ s’arrêtent. Infinitary retire ensuite ce qu’il y a installé, avec ses connexions.</string>
+      <string>Ses %1$ld tâches sur %2$@ s’arrêtent. Penny retire ensuite ce qu’il y a installé, avec ses connexions.</string>
     </dict>
   </dict>
   <key>settingsDevicesSchedulerOffWaiting</key>

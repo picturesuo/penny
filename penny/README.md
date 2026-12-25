@@ -77,6 +77,23 @@ Four stay although they look unused:
 An outside pull request gets only the branch check (`ci.yml`) and the agreement check.
 After it merges, `main.yml` leaves it to a next batch that Penny never runs, so start `main.yml` by hand to run the full check on it.
 
+## The app's name in its words
+
+What a person reads in the windows, in a terminal and on the phone says Penny, and so does what a model is told.
+Infinitary's language files, release notes, comments and pages in `docs/` keep its name, so the weekly pull meets no conflict over it.
+
+- **The language files.** `scripts/generate-messages.ts` puts Penny's name into every message as it compiles them, for the desktop and both phone apps.
+  The name takes its sentence's grammar with it: an Infinitary becomes a Penny, d’Infinitary becomes de Penny, and Infinitarys becomes Pennys.
+  `names.ts` holds that rule for each language, and the two messages that keep Infinitary's name because they are about its share page.
+- **Words typed in code** say Penny where they stand.
+  `node penny/nameCheck.ts`, a step of `pnpm check`, refuses a line that calls the app Infinitary, or that tells a person to type `infinitary run` where Penny's command is `penny-for-your-thoughts`.
+  A name another program reads, such as a published file's, stays Infinitary's through `KEPT` there, with its reason.
+  The check does not read the words typed by hand in the two phone apps.
+- **What's New** shows Infinitary's release notes under Penny's name as a release packs them (`buildCatalog` in `src/core/releaseNotes/catalog.ts`); the files in `release-notes/changes/` stay as written.
+- **The company** is always Infinitary Labs, in the license, the credits and every line about it.
+
+A commit the app makes for itself is by `Penny <penny@localhost>` (`src/core/workspace/git.ts`).
+
 ## The weekly pull from Infinitary
 
 Penny keeps Infinitary's full history, so Infinitary's `main` merges in as an ordinary merge:
@@ -102,6 +119,7 @@ Settle the conflicts in this order:
    Its only other words are the idea tree's two rows in each `settings.json`, the app's name in each `shell.json`, the idea tree rows of the glossaries, and the lines that name who gets a person's data: `settingsSharingUpdateCheck` and `settingsRunbookFeedbackDescription` in `settings.json`, `composerHintFeedback` in `composer.json`, `feedbackTaskTitle` in `feedback.json`, and `phoneReportLead`, `phoneReportOff` and `phoneReportSent` in `phone.json`.
    A language new to Infinitary needs all of them, and an entry in `PLURAL_FORMS` in `scripts/generate-messages.ts`.
    Infinitary's `follow.json`, its line about following it on X, stays deleted in every language.
+   Where only the app's name differs on a conflicting line in code, take Infinitary's side, then run `node penny/nameCheck.ts --write`, and again with the names of the test files that quote those lines.
 3. **Generated files.** Never settle one by hand: take Infinitary's side of each file `.gitattributes` marks generated, then run the generators in `BATCH_GENERATORS` (`scripts/batch-regenerate.ts`) in their order.
 4. **Test timings.** Take Infinitary's `tests/helpers/reachTimings.json` and `shardTimings.json`, then drop the rows of tests Penny does not have.
 5. **The first mate's prompt.** Each pull brings new served text, so run `node scripts/prompt-budget.ts`.
@@ -122,7 +140,7 @@ The first open stays up until someone signs in through `beforeSignIn` in `src/co
 The search of what feels off is the use `whats-off` in `src/shared/decisionUses.ts`, `decisionAnswerWords.ts` and `src/renderer/src/settings/DecisionsGroup.tsx`, `pennyDir` in `src/core/paths.ts`, and `services.ideaTree.forget()` in the purge of `src/core/dispatcher.ts`, so a conflict there keeps those.
 Purge task data keeps the idea trees through `holdsIdeaTree` in `src/core/personal/personalStore.ts` (`clear`), so a conflict there keeps that check.
 A person's own copy of the Idea tree runbook shares the built-in's trees through `panelSlice` and `copiesOf` in `src/core/runbooks/runbooks.ts`, `startIdeaTree` in `src/core/services.ts` and `moveSlice` in `personalStore.ts`, so a conflict there keeps those three.
-The rename lives in a few places, so a conflict usually lands in one of them: `src/shared/pennyIdentity.json`, `src/shared/codeNames.ts` and `src/shared/userDataFolders.ts` (name, bundle id, data folders), `electron-builder.yml`, `package.json`, `packaging/release-source.json` and `packaging/release-identity.json` (update source), `src/core/telemetry.ts` (no diagnostics), and the Keychain names in `src/main/host/nativeSecrets.ts`.
+Beyond the app's name in its words, the rename lives in a few places, so a conflict usually lands in one of them: `src/shared/pennyIdentity.json`, `src/shared/codeNames.ts` and `src/shared/userDataFolders.ts` (name, bundle id, data folders), `electron-builder.yml`, `package.json`, `packaging/release-source.json` and `packaging/release-identity.json` (update source), `src/core/telemetry.ts` (no diagnostics), and the Keychain names in `src/main/host/nativeSecrets.ts`.
 Four more names keep one app from acting on the other, so a conflict there keeps Penny's:
 
 - **Updates, builds and starting models** come from Penny's feed alone (`src/core/update/updateChecker.ts`, `src/core/devices/publishedBuilds.ts` and `STARTERS_URL` in `src/core/update/releaseSource.ts`): never bring back a fallback to Infinitary's Homebrew tap.

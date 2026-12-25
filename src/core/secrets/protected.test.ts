@@ -671,7 +671,7 @@ describe("protected Secrets owner", () => {
   // Intent: INF-7917's approved plan, part 1: check and inject refuse
   // Infinitary's own task commands, such as the load wrapper, with the typed
   // problem `task-command`, and inject raises no card for one.
-  it("refuses a run naming Infinitary's own task commands, in check and inject alike", async () => {
+  it("refuses a run naming Penny's own task commands, in check and inject alike", async () => {
     const cwd = project();
     const axiBin = join(realpathSync(scratchDir("secrets-app-")), "axi-bin");
     mkdirSync(axiBin);

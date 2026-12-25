@@ -50,5 +50,5 @@ export function deferCoreDisposal(
 }
 
 function defaultDisposeLog(message: string, error: unknown): void {
-  console.error(`[infinitary] ${message}:`, error);
+  console.error(`[penny] ${message}:`, error);
 }

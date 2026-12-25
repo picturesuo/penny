@@ -263,15 +263,15 @@ describe("what it prints", () => {
       phoneAppStores(play, appStore),
     ).out.split("\n");
     expect(said.slice(LINK_SAY.phone.length, LINK_SAY.phone.length + 3)).toEqual([
-      `Get Infinitary for iPhone and iPad on the App Store. ${appStore}`,
-      `Get Infinitary for Android phones on Google Play. ${play}`,
+      `Get Penny for iPhone and iPad on the App Store. ${appStore}`,
+      `Get Penny for Android phones on Google Play. ${play}`,
       "",
     ]);
     expect(
       linkOutput({ for: "phone", json: false }, invite, now, null, phoneAppStores(null, appStore))
         .out.split("\n")
-        .filter((line) => line.startsWith("Get Infinitary")),
-    ).toEqual([`Get Infinitary for iPhone and iPad on the App Store. ${appStore}`]);
+        .filter((line) => line.startsWith("Get Penny")),
+    ).toEqual([`Get Penny for iPhone and iPad on the App Store. ${appStore}`]);
   });
 
   it("prints a computer's words and link, or one JSON object for a script", () => {

@@ -355,7 +355,7 @@ describe("follows the hours and conditions in standing directions", () => {
    */
   describe("counts a computer whose heavy-run line has runs waiting as busy", () => {
     const NIGHT =
-      "Run Infinitary work on the Mac mini. From 2 AM to 8 AM the MacBook Pro may also take work while the Mac mini is busy.";
+      "Run Penny work on the Mac mini. From 2 AM to 8 AM the MacBook Pro may also take work while the Mac mini is busy.";
     const GIB = 1024 ** 3;
     // A test suite running on the Mac mini and two more waiting behind it for
     // processors, as its line answers them.

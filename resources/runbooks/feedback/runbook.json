@@ -3,6 +3,6 @@
   "name": "Feedback",
   "description": "Turns /feedback into an issue for Penny's maker that you review before it is published.",
   "firstmate": "guide.md",
-  "firstmateWhen": "a [feedback request] message, or someone describing a problem with Infinitary itself.",
+  "firstmateWhen": "a [feedback request] message, or someone describing a problem with Penny itself.",
   "skills": "skills"
 }

@@ -154,13 +154,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Aplikace Infinitary uplatnila uložený reset u účtu %1$@, aby čekající práce mohla pokračovat. Zbývá mu %2$ld.</string>
+      <string>Aplikace Penny uplatnila uložený reset u účtu %1$@, aby čekající práce mohla pokračovat. Zbývá mu %2$ld.</string>
       <key>few</key>
-      <string>Aplikace Infinitary uplatnila uložený reset u účtu %1$@, aby čekající práce mohla pokračovat. Zbývají mu %2$ld.</string>
+      <string>Aplikace Penny uplatnila uložený reset u účtu %1$@, aby čekající práce mohla pokračovat. Zbývají mu %2$ld.</string>
       <key>many</key>
-      <string>Aplikace Infinitary uplatnila uložený reset u účtu %1$@, aby čekající práce mohla pokračovat. Zbývá mu %2$ld.</string>
+      <string>Aplikace Penny uplatnila uložený reset u účtu %1$@, aby čekající práce mohla pokračovat. Zbývá mu %2$ld.</string>
       <key>other</key>
-      <string>Aplikace Infinitary uplatnila uložený reset u účtu %1$@, aby čekající práce mohla pokračovat. Zbývá mu %2$ld.</string>
+      <string>Aplikace Penny uplatnila uložený reset u účtu %1$@, aby čekající práce mohla pokračovat. Zbývá mu %2$ld.</string>
     </dict>
   </dict>
   <key>automationPanelActiveCount</key>
@@ -1894,13 +1894,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Google ji zatím nezapnul. Po „Enable“ to může trvat několik minut. Aplikace Infinitary to průběžně kontroluje.</string>
+      <string>Google ji zatím nezapnul. Po „Enable“ to může trvat několik minut. Aplikace Penny to průběžně kontroluje.</string>
       <key>few</key>
-      <string>Google je zatím nezapnul. Po „Enable“ to může trvat několik minut. Aplikace Infinitary to průběžně kontroluje.</string>
+      <string>Google je zatím nezapnul. Po „Enable“ to může trvat několik minut. Aplikace Penny to průběžně kontroluje.</string>
       <key>many</key>
-      <string>Google je zatím nezapnul. Po „Enable“ to může trvat několik minut. Aplikace Infinitary to průběžně kontroluje.</string>
+      <string>Google je zatím nezapnul. Po „Enable“ to může trvat několik minut. Aplikace Penny to průběžně kontroluje.</string>
       <key>other</key>
-      <string>Google je zatím nezapnul. Po „Enable“ to může trvat několik minut. Aplikace Infinitary to průběžně kontroluje.</string>
+      <string>Google je zatím nezapnul. Po „Enable“ to může trvat několik minut. Aplikace Penny to průběžně kontroluje.</string>
     </dict>
   </dict>
   <key>integrationsGoogleServiceOffDetail</key>
@@ -4234,13 +4234,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Povolit %1$ld použití Tajných údajů, které teď zobrazuje aplikace Infinitary, a nastavit jeho tajným údajům „Vždy povoleno“ pro jakýkoli program.</string>
+      <string>Povolit %1$ld použití Tajných údajů, které teď zobrazuje aplikace Penny, a nastavit jeho tajným údajům „Vždy povoleno“ pro jakýkoli program.</string>
       <key>few</key>
-      <string>Povolit %1$ld použití Tajných údajů, která teď zobrazuje aplikace Infinitary, a nastavit jejich tajným údajům „Vždy povoleno“ pro jakýkoli program.</string>
+      <string>Povolit %1$ld použití Tajných údajů, která teď zobrazuje aplikace Penny, a nastavit jejich tajným údajům „Vždy povoleno“ pro jakýkoli program.</string>
       <key>many</key>
-      <string>Povolit %1$ld použití Tajných údajů, která teď zobrazuje aplikace Infinitary, a nastavit jejich tajným údajům „Vždy povoleno“ pro jakýkoli program.</string>
+      <string>Povolit %1$ld použití Tajných údajů, která teď zobrazuje aplikace Penny, a nastavit jejich tajným údajům „Vždy povoleno“ pro jakýkoli program.</string>
       <key>other</key>
-      <string>Povolit %1$ld použití Tajných údajů, která teď zobrazuje aplikace Infinitary, a nastavit jejich tajným údajům „Vždy povoleno“ pro jakýkoli program.</string>
+      <string>Povolit %1$ld použití Tajných údajů, která teď zobrazuje aplikace Penny, a nastavit jejich tajným údajům „Vždy povoleno“ pro jakýkoli program.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>
@@ -4254,13 +4254,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Jednou povolit %1$ld přesně určené použití Tajných údajů, které zobrazuje aplikace Infinitary.</string>
+      <string>Jednou povolit %1$ld přesně určené použití Tajných údajů, které zobrazuje aplikace Penny.</string>
       <key>few</key>
-      <string>Jednou povolit %1$ld přesně určená použití Tajných údajů, která zobrazuje aplikace Infinitary.</string>
+      <string>Jednou povolit %1$ld přesně určená použití Tajných údajů, která zobrazuje aplikace Penny.</string>
       <key>many</key>
-      <string>Jednou povolit %1$ld přesně určeného použití Tajných údajů, která zobrazuje aplikace Infinitary.</string>
+      <string>Jednou povolit %1$ld přesně určeného použití Tajných údajů, která zobrazuje aplikace Penny.</string>
       <key>other</key>
-      <string>Jednou povolit %1$ld přesně určených použití Tajných údajů, která zobrazuje aplikace Infinitary.</string>
+      <string>Jednou povolit %1$ld přesně určených použití Tajných údajů, která zobrazuje aplikace Penny.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmTask</key>
@@ -4274,13 +4274,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Povolit %1$ld programu, který zobrazuje aplikace Infinitary, používat jeho tajné údaje po zbytek jeho úkolu.</string>
+      <string>Povolit %1$ld programu, který zobrazuje aplikace Penny, používat jeho tajné údaje po zbytek jeho úkolu.</string>
       <key>few</key>
-      <string>Povolit %1$ld programům, které zobrazuje aplikace Infinitary, používat jejich tajné údaje po zbytek jejich úkolů.</string>
+      <string>Povolit %1$ld programům, které zobrazuje aplikace Penny, používat jejich tajné údaje po zbytek jejich úkolů.</string>
       <key>many</key>
-      <string>Povolit %1$ld programu, které zobrazuje aplikace Infinitary, používat jejich tajné údaje po zbytek jejich úkolů.</string>
+      <string>Povolit %1$ld programu, které zobrazuje aplikace Penny, používat jejich tajné údaje po zbytek jejich úkolů.</string>
       <key>other</key>
-      <string>Povolit %1$ld programům, které zobrazuje aplikace Infinitary, používat jejich tajné údaje po zbytek jejich úkolů.</string>
+      <string>Povolit %1$ld programům, které zobrazuje aplikace Penny, používat jejich tajné údaje po zbytek jejich úkolů.</string>
     </dict>
   </dict>
   <key>secretsRowsTitle</key>
@@ -4454,13 +4454,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Pokaždé, když dorazí nové události. Aplikace Infinitary kontroluje každou minutu.</string>
+      <string>Pokaždé, když dorazí nové události. Aplikace Penny kontroluje každou minutu.</string>
       <key>few</key>
-      <string>Pokaždé, když dorazí nové události. Aplikace Infinitary kontroluje každé %1$ld minuty.</string>
+      <string>Pokaždé, když dorazí nové události. Aplikace Penny kontroluje každé %1$ld minuty.</string>
       <key>many</key>
-      <string>Pokaždé, když dorazí nové události. Aplikace Infinitary kontroluje každých %1$ld minuty.</string>
+      <string>Pokaždé, když dorazí nové události. Aplikace Penny kontroluje každých %1$ld minuty.</string>
       <key>other</key>
-      <string>Pokaždé, když dorazí nové události. Aplikace Infinitary kontroluje každých %1$ld minut.</string>
+      <string>Pokaždé, když dorazí nové události. Aplikace Penny kontroluje každých %1$ld minut.</string>
     </dict>
   </dict>
   <key>settingsDecisionsAnswerTagsFit</key>
@@ -4574,13 +4574,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Jeho úkol se zastaví. Aplikace Infinitary pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
+      <string>Jeho úkol se zastaví. Aplikace Penny pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
       <key>few</key>
-      <string>Jeho %1$ld úkoly se zastaví. Aplikace Infinitary pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
+      <string>Jeho %1$ld úkoly se zastaví. Aplikace Penny pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
       <key>many</key>
-      <string>Jeho %1$ld úkolu se zastaví. Aplikace Infinitary pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
+      <string>Jeho %1$ld úkolu se zastaví. Aplikace Penny pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
       <key>other</key>
-      <string>Jeho %1$ld úkolů se zastaví. Aplikace Infinitary pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
+      <string>Jeho %1$ld úkolů se zastaví. Aplikace Penny pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
     </dict>
   </dict>
   <key>settingsDevicesRemoveTasksStopOn</key>
@@ -4594,13 +4594,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Jeho úkol (%2$@) se zastaví. Aplikace Infinitary pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
+      <string>Jeho úkol (%2$@) se zastaví. Aplikace Penny pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
       <key>few</key>
-      <string>Jeho %1$ld úkoly (%2$@) se zastaví. Aplikace Infinitary pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
+      <string>Jeho %1$ld úkoly (%2$@) se zastaví. Aplikace Penny pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
       <key>many</key>
-      <string>Jeho %1$ld úkolu (%2$@) se zastaví. Aplikace Infinitary pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
+      <string>Jeho %1$ld úkolu (%2$@) se zastaví. Aplikace Penny pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
       <key>other</key>
-      <string>Jeho %1$ld úkolů (%2$@) se zastaví. Aplikace Infinitary pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
+      <string>Jeho %1$ld úkolů (%2$@) se zastaví. Aplikace Penny pak odstraní vše, co tam nastavila, včetně svých přihlášení.</string>
     </dict>
   </dict>
   <key>settingsDevicesSchedulerOffWaiting</key>

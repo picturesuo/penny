@@ -462,7 +462,7 @@ function bindPassword(): Pick<WindowsAuthenticationApi, "passwordConfirm" | "pas
           cbSize: koffi.sizeof(Info),
           hwndParent: window && window.length >= 8 ? window.readBigUInt64LE(0) : 0,
           pszMessageText: reason,
-          pszCaptionText: "Infinitary",
+          pszCaptionText: "Penny",
           hbmBanner: null,
         },
         0,

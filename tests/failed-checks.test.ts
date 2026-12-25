@@ -598,7 +598,7 @@ describe("the failed-check note", () => {
     const contributor = { login: "contributor", type: "User" };
     const crewLine = (from: string, to: string) =>
       [
-        "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+        "_Written by a Penny crewmate, an AI agent working for this project's maintainer._",
         "",
         "The maintainer's crew brought this branch up to date with the main branch.",
         "",

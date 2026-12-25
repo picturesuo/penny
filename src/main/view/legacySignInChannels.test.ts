@@ -126,7 +126,7 @@ describe("signInRequestForHome", () => {
         ["github-copilot", "oauth", { deviceId: "mini", enterpriseHost: "acme.ghe.com" }],
         [],
       ),
-    ).rejects.toThrow("Update Infinitary");
+    ).rejects.toThrow("Update Penny");
     await expect(
       signInRequestForHome(
         "inf:accounts:sign-in",

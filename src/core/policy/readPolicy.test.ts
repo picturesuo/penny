@@ -22,8 +22,8 @@ import {
 // answers, with a source that is there but cannot be read reading unreadable
 // (the captain's answer "unreadable") and one that is not there absent.
 
-const MACHINE = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Infinitary";
-const USER = "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Infinitary";
+const MACHINE = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Penny";
+const USER = "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Penny";
 const MACHINE_POLICIES = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies";
 const USER_POLICIES = "HKEY_CURRENT_USER\\SOFTWARE\\Policies";
 const REGISTRY: PolicyPlaces = {
@@ -646,11 +646,11 @@ describe("where each system reads", () => {
   it("names only places an administrator controls", () => {
     const mac = policyPlacesFor("darwin", {});
     expect(mac.profiles?.folder).toBe("/Library/Managed Preferences");
-    expect(mac.folders).toEqual(["/Library/Application Support/Infinitary"]);
+    expect(mac.folders).toEqual(["/Library/Application Support/Penny"]);
     expect(mac.registry).toBeUndefined();
     expect(policyPlacesFor("win32", {})).toEqual({
       folders: ["C:\\ProgramData\\Infinitary"],
-      registry: { key: "SOFTWARE\\Policies\\Infinitary", hives: ["HKLM", "HKCU"] },
+      registry: { key: "SOFTWARE\\Policies\\Penny", hives: ["HKLM", "HKCU"] },
     });
     expect(policyPlacesFor("linux", { HOME: "/home/someone" })).toEqual({
       folders: ["/etc/infinitary"],

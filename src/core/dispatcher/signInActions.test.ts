@@ -468,7 +468,7 @@ describe("unified sign-in channels", () => {
     try {
       await expect(
         older.signIns.start("mini", "github-copilot", "oauth", undefined, "acme.ghe.com"),
-      ).rejects.toThrow("Update Infinitary on Mac mini to sign in with GitHub Enterprise there.");
+      ).rejects.toThrow("Update Penny on Mac mini to sign in with GitHub Enterprise there.");
       expect(older.asked).toHaveLength(0);
 
       const started = await newer.signIns.start(
@@ -551,9 +551,7 @@ describe("unified sign-in channels", () => {
 
       await expect(
         olderHandlers["inf:accounts:sign-in"]("acct-mini-1", { another: true, deviceId: "mini" }),
-      ).rejects.toThrow(
-        "Update Infinitary on Mac mini to sign in with another Google account there.",
-      );
+      ).rejects.toThrow("Update Penny on Mac mini to sign in with another Google account there.");
       expect(older.asked).toHaveLength(0);
 
       const again = await newerHandlers["inf:accounts:sign-in"]("acct-mini-1", {

@@ -180,7 +180,7 @@ describe('a card\'s live attachment (docs/task-browser.md, "From a card")', () =
     };
     expect(
       textOf(marked(strip(attachmentReading(ATTACHMENT, detail(quit))), "data-attachment-line")),
-    ).toBe("localhost:5173 · stopped when Infinitary quit");
+    ).toBe("localhost:5173 · stopped when Penny quit");
   });
 
   it("opens a stopped browser again on the press only while it may be opened again", () => {

@@ -572,7 +572,7 @@ describe("Settings -> Devices", () => {
 
     const added = { ...MINI, inReach: true, remoteLogin: "sam@mini.local" };
     const updating = render({ devices: [added], updating: [added.id] });
-    expect(updating).toContain("Updating Infinitary on Mac mini…");
+    expect(updating).toContain("Updating Penny on Mac mini…");
     expect(acts(updating)).not.toContain("remove");
   });
 
@@ -604,7 +604,7 @@ describe("Settings -> Devices", () => {
     const { seenAt: _never, ...joined } = MINI;
     const held: DeviceView = { ...joined, heldOnLocalNetwork: true };
     expect(heldLine(held)).toBe(
-      "It has not reached this computer since it joined. macOS lets Infinitary on Mac mini use your local network only once someone there allows it. Added by its address, this computer reaches it with your SSH key instead.",
+      "It has not reached this computer since it joined. macOS lets Penny on Mac mini use your local network only once someone there allows it. Added by its address, this computer reaches it with your SSH key instead.",
     );
     expect(lines(held)).toEqual({
       identity: `a computer · joined today ${time(MINI.pairedAt)}`,
@@ -650,7 +650,7 @@ describe("Settings -> Devices", () => {
       workSetup: { state: "blocked", reason: "background-off" },
     };
     expect(workSetupLine(imac)).toBe(
-      "Its work cannot start: Infinitary on iMac is not allowed to run in the background. On a Mac, turn it on there in System Settings › General › Login Items.",
+      "Its work cannot start: Penny on iMac is not allowed to run in the background. On a Mac, turn it on there in System Settings › General › Login Items.",
     );
     const html = render({ devices: [imac] });
     expect(html).toContain('data-device-work-setup="background-off"');
@@ -849,7 +849,7 @@ describe("Settings -> Devices", () => {
     });
     expect(mac).toContain("New command · another computer");
     expect(mac).toContain(
-      "Run this once in Terminal on the other computer, as the user who should run its work. It gets Infinitary from this computer, so both need the same network.",
+      "Run this once in Terminal on the other computer, as the user who should run its work. It gets Penny from this computer, so both need the same network.",
     );
     expect(mac).toContain("Copy command");
     expect(mac).toContain("&#x27;/bin/sh&#x27;");
@@ -941,7 +941,7 @@ describe("Settings -> Devices", () => {
   it("asks before removing a computer that runs work, and how when it is out of reach", () => {
     expect(removeLines(BUILDER)).toEqual([
       "Remove Running as Builder? Its unmerged work comes to this computer first.",
-      "Its task on website stops. Infinitary then removes what it set up there, with its sign-ins.",
+      "Its task on website stops. Penny then removes what it set up there, with its sign-ins.",
       "website runs on this computer after.",
     ]);
     expect(removeLines(MINI)).toEqual([
@@ -962,7 +962,7 @@ describe("Settings -> Devices", () => {
       "Bringing website and api's unmerged work to this computer…",
     );
     expect(deviceSummary({ ...BUILDER, removal: "cleaning-up" }, undefined)).toBe(
-      "Removing what Infinitary set up as Builder…",
+      "Removing what Penny set up as Builder…",
     );
     const waiting = render({ devices: [{ ...MINI, removal: "when-back" }] });
     expect(waiting).toContain(`>out of reach since ${time(MINI.seenAt ?? 0)}<`);
@@ -1042,7 +1042,7 @@ describe("Settings -> Devices", () => {
       otherVersion: { app: "0.1.20", than: "older", takesWork: true, updateBy: "connection" },
     };
     const html = render({ devices: [older] });
-    expect(html).toContain("Has Infinitary 0.1.20, older than this computer&#x27;s.");
+    expect(html).toContain("Has Penny 0.1.20, older than this computer&#x27;s.");
     expect(html).not.toContain("It takes no new work");
     expect(html).toContain('data-tone="ok"');
     expect(html).toContain(">1 task<");
@@ -1064,7 +1064,7 @@ describe("Settings -> Devices", () => {
     };
     const away = render({ devices: [noWork] });
     expect(away).toContain(
-      "Has Infinitary 0.1.12, older than this computer&#x27;s. It takes no new work until it is updated.",
+      "Has Penny 0.1.12, older than this computer&#x27;s. It takes no new work until it is updated.",
     );
     expect(words(away)).toContain("a computer · joined today");
     expect(away).toContain(">no new work<");
@@ -1075,7 +1075,7 @@ describe("Settings -> Devices", () => {
 
     // One too old to say its version, or newer than this Mac's.
     expect(deviceWords.otherVersion({ than: "older", takesWork: true, updateBy: "command" })).toBe(
-      "Has an older Infinitary than this computer.",
+      "Has an older Penny than this computer.",
     );
     expect(
       deviceWords.otherVersion({
@@ -1084,11 +1084,11 @@ describe("Settings -> Devices", () => {
         takesWork: true,
         updateBy: "connection",
       }),
-    ).toBe("Has Infinitary 0.1.31, newer than this computer's.");
+    ).toBe("Has Penny 0.1.31, newer than this computer's.");
 
     const updating = render({ devices: [older], updating: [older.id] });
-    expect(updating).toContain("Updating Infinitary on Running as Builder…");
-    expect(updating).not.toContain("Has Infinitary");
+    expect(updating).toContain("Updating Penny on Running as Builder…");
+    expect(updating).not.toContain("Has Penny");
     expect(updating).not.toContain(`>${m.settingsDevicesMatch()}<`);
     expect(acts(updating)).not.toContain("remove");
     // Connected on another version, it is not out of reach: no way back.
@@ -1104,7 +1104,7 @@ describe("Settings -> Devices", () => {
   });
 
   // INF-7554's plan, piece 2: Restart Infinitary on each computer that runs work, run from its row.
-  it("offers Restart Infinitary on a computer that runs work and can be reached, and reads restarting while it runs", () => {
+  it("offers Restart Penny on a computer that runs work and can be reached, and reads restarting while it runs", () => {
     const label = deviceLabel(BUILDER);
     const html = render({ devices: [BUILDER], onRestart: noop });
     expect(html).toMatch(
@@ -1147,11 +1147,11 @@ describe("Settings -> Devices", () => {
     };
     const html = render({ devices: [linux] });
     expect(html).toContain(
-      "Has Infinitary 0.1.20, older than this computer&#x27;s. It keeps no copy of Infinitary for this connection to replace. If it runs Infinitary&#x27;s Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.",
+      "Has Penny 0.1.20, older than this computer&#x27;s. It keeps no copy of Penny for this connection to replace. If it runs Penny&#x27;s Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login. Remote Login may ask for the password of its account there. Otherwise, update Penny on that computer.",
     );
     expect(html).toContain(`>${m.settingsDevicesMatch()}<`);
     expect(render({ devices: [{ ...linux, systemPackage: "maybe" }] })).toContain(
-      "Has Infinitary 0.1.20, older than this computer&#x27;s. Its older Infinitary does not say how it was installed. If it keeps a copy of its own, Match replaces that copy over this connection. If it runs Infinitary&#x27;s Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login instead. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.",
+      "Has Penny 0.1.20, older than this computer&#x27;s. Its older Penny does not say how it was installed. If it keeps a copy of its own, Match replaces that copy over this connection. If it runs Penny&#x27;s Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login instead. Remote Login may ask for the password of its account there. Otherwise, update Penny on that computer.",
     );
     expect(render({ devices: [{ ...linux, systemPackage: undefined }] })).not.toContain(
       "Remote Login",
@@ -1233,7 +1233,7 @@ describe("Settings -> Devices", () => {
       };
       const html = render({ devices: [other] });
       const label = deviceLabel(other);
-      expect(html).toContain(`Has Infinitary 0.1.31, ${than} than this computer&#x27;s.`);
+      expect(html).toContain(`Has Penny 0.1.31, ${than} than this computer&#x27;s.`);
       expect(html).toContain(`>${m.settingsDevicesMatch()}<`);
       expect(html).toContain(`aria-label="${m.settingsDevicesMatchNamed({ device: label })}"`);
     }
@@ -1244,11 +1244,11 @@ describe("Settings -> Devices", () => {
     const behind = (html: string) => html.includes("data-behind");
     const said = (html: string) => words(html).replaceAll("&#x27;", "'");
     const older = render({ devices: [{ ...AIR, appVersion: { app: "0.8.3", than: "older" } }] });
-    expect(said(older)).toContain("Its app has Infinitary 0.8.3, older than this computer's.");
+    expect(said(older)).toContain("Its app has Penny 0.8.3, older than this computer's.");
     expect(behind(older)).toBe(true);
     // An app from before apps said their version is behind too.
     const unsaid = render({ devices: [{ ...AIR, appVersion: {} }] });
-    expect(said(unsaid)).toContain("Its app has an older Infinitary, too old to say its version.");
+    expect(said(unsaid)).toContain("Its app has an older Penny, too old to say its version.");
     expect(behind(unsaid)).toBe(true);
     // A phone's version is its own: said, never marked.
     const phone = render({
@@ -1266,17 +1266,15 @@ describe("Settings -> Devices", () => {
       appVersion: { app: "0.8.4", same: true },
     };
     const same = render({ devices: [mac] });
-    expect(deviceIdentity(mac, NOW)).toMatch(/ · Infinitary 0\.8\.4$/);
+    expect(deviceIdentity(mac, NOW)).toMatch(/ · Penny 0\.8\.4$/);
     expect(said(same)).not.toContain("as this computer does");
     expect(same).not.toContain("data-device-copy-versions");
     // Only its work connected, on this computer's version: the same mark.
-    expect(deviceIdentity({ ...mac, appVersion: undefined }, NOW)).toMatch(
-      / · Infinitary 0\.8\.4$/,
-    );
+    expect(deviceIdentity({ ...mac, appVersion: undefined }, NOW)).toMatch(/ · Penny 0\.8\.4$/);
 
     const split = render({ devices: [{ ...mac, appVersion: { app: "0.8.3", than: "older" } }] });
     expect(said(split)).toContain(
-      "Its app has Infinitary 0.8.3, older than this computer's. Its work runs Infinitary 0.8.4, as this computer does.",
+      "Its app has Penny 0.8.3, older than this computer's. Its work runs Penny 0.8.4, as this computer does.",
     );
     expect(behind(split)).toBe(true);
     // Nothing open and its work out of reach: nothing is said of a version.
@@ -1293,21 +1291,19 @@ describe("Settings -> Devices", () => {
         onUpdateApp: noop,
       });
     const getting = following({ version: "0.8.4", step: "getting", percent: 40 });
-    expect(said(getting)).toContain(
-      "Its app updates to Infinitary 0.8.4 by itself: 40% downloaded.",
-    );
+    expect(said(getting)).toContain("Its app updates to Penny 0.8.4 by itself: 40% downloaded.");
     expect(getting).toContain('aria-label="Update the app on MacBook Air"');
     const waiting = following({ version: "0.8.4", step: "waiting" });
     expect(said(waiting)).toContain(
-      "Its app has Infinitary 0.8.4 ready and starts again on it once nobody uses it there.",
+      "Its app has Penny 0.8.4 ready and starts again on it once nobody uses it there.",
     );
     expect(waiting).toContain("data-device-update-app");
     const restarting = following({ version: "0.8.4", step: "restarting" });
-    expect(said(restarting)).toContain("Its app starts again on Infinitary 0.8.4.");
+    expect(said(restarting)).toContain("Its app starts again on Penny 0.8.4.");
     expect(restarting).not.toContain("data-device-update-app");
     const cannot = following({ version: "0.8.4", step: "cannot", reason: "own-window" });
     expect(said(cannot)).toContain(
-      "Its app cannot update to Infinitary 0.8.4 by itself. It updates only from its own window there, so update it there.",
+      "Its app cannot update to Penny 0.8.4 by itself. It updates only from its own window there, so update it there.",
     );
     expect(cannot).not.toContain("data-device-update-app");
     const failed = following({
@@ -1315,7 +1311,7 @@ describe("Settings -> Devices", () => {
       step: "failed",
       problem: "The network went away.",
     });
-    expect(said(failed)).toContain("Its app could not update to Infinitary 0.8.4 by itself.");
+    expect(said(failed)).toContain("Its app could not update to Penny 0.8.4 by itself.");
     expect(failed).toContain("data-device-update-app");
     // A computer that runs work settling, here being removed, says the step but offers no
     // Update app, as every strip hides its button then.
@@ -1350,7 +1346,7 @@ describe("Settings -> Devices", () => {
   // `windows-work-copy` updates itself only from its own Version row
   // (INF-4258), and the home sends it no build over the connection, so its
   // row says to install the newer Infinitary there, with no Update button.
-  it("says to install the newer Infinitary on a Windows PC on another version, with no Update", () => {
+  it("says to install the newer Penny on a Windows PC on another version, with no Update", () => {
     const pc: DeviceView = {
       ...MINI,
       system: "windows",
@@ -1359,7 +1355,7 @@ describe("Settings -> Devices", () => {
     };
     const html = render({ devices: [pc] });
     expect(html).toContain(
-      "Has Infinitary 0.1.20, older than this computer&#x27;s. It takes no new work until it is updated. Install the newer Infinitary on that computer.",
+      "Has Penny 0.1.20, older than this computer&#x27;s. It takes no new work until it is updated. Install the newer Penny on that computer.",
     );
     expect(html).not.toContain(`>${m.settingsDevicesMatch()}<`);
     expect(acts(html)).toContain("remove");
@@ -1383,7 +1379,7 @@ describe("Settings -> Devices", () => {
     };
     const html = render({ devices: [pc] });
     expect(html).toContain(`>${m.settingsDevicesMatch()}<`);
-    expect(html).not.toContain("Install the newer Infinitary on that computer.");
+    expect(html).not.toContain("Install the newer Penny on that computer.");
   });
 
   it("says a Mac added by its address runs work for another Firstmate now, and asks only to remove it here now", () => {
@@ -1704,7 +1700,7 @@ describe("unsupported Linux automatic startup", () => {
   it("says an unreadable startup check is unknown, not a future login", () => {
     const markup = render({ devices: [{ ...MINI, automaticStartup: "unknown" }] });
     expect(markup).toContain("automatic startup not checked");
-    expect(markup).toContain("Infinitary could not check automatic startup here.");
+    expect(markup).toContain("Penny could not check automatic startup here.");
     expect(markup).not.toContain("starts the next time");
   });
 });

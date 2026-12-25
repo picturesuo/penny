@@ -146,7 +146,7 @@ const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>(
 ]);
 
 /** The name on the local door's own certificate. */
-const LOCAL_DOOR_NAME = "Infinitary local door";
+const LOCAL_DOOR_NAME = "Penny local door";
 
 import { type FrameAbout, Outbox, PHONE_PART_BYTES } from "./outbox";
 import { holdStaged } from "./stagedText";
@@ -1259,10 +1259,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         return refuse(403, "No web page reaches this door.");
       if (request.method !== "POST") return refuse(405, "The command posts its request.");
       if (!door.open?.admits(request) || !run)
-        return refuse(
-          401,
-          "This key opens nothing now: Infinitary started again since it was read.",
-        );
+        return refuse(401, "This key opens nothing now: Penny started again since it was read.");
       options.command?.(request, response);
     };
 

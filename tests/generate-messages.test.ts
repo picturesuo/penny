@@ -225,7 +225,7 @@ describe("the phone's own messages", () => {
     );
     const drifted = infoPlist.replace(
       String(catalog.phonePromptFaceId),
-      "Infinitary uses Face ID.",
+      "Penny uses Face ID.",
     );
     expect(compileCatalogs(catalogs, drifted).problems).toEqual([
       expect.stringContaining("NSFaceIDUsageDescription must read as"),
