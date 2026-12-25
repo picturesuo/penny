@@ -7,9 +7,9 @@
 "phoneShortcutGlanceWaiting" = "Čekající úkoly";
 "phoneShortcutGlanceWorking" = "Rozpracované úkoly";
 "phoneShortcutMessageAsk" = "Co má váš první důstojník slyšet?";
-"phoneShortcutMessageDescription" = "Bez otevření aplikace pošle zprávu vašemu prvnímu důstojníkovi na počítači, který Infinitary právě ukazuje.";
+"phoneShortcutMessageDescription" = "Bez otevření aplikace pošle zprávu vašemu prvnímu důstojníkovi na počítači, který Penny právě ukazuje.";
 "phoneShortcutMessageTitle" = "Napsat prvnímu důstojníkovi";
 "phoneShortcutMessageWords" = "Zpráva";
 "phoneShortcutOpenCard" = "Karta";
-"phoneShortcutOpenDescription" = "Otevře aplikaci Infinitary na kartě, která na vás čeká: na nejnovější, nebo na té, kterou vyberete.";
+"phoneShortcutOpenDescription" = "Otevře aplikaci Penny na kartě, která na vás čeká: na nejnovější, nebo na té, kterou vyberete.";
 "phoneShortcutOpenTitle" = "Otevřít čekající kartu";

@@ -14,7 +14,7 @@ export function createSqlProcessSpawner(entryPath: string): HostChildSpawner {
     spawn: (): HostChildProcess => {
       const child = stopsWithoutWaiting(
         utilityProcess.fork(entryPath, [], {
-          serviceName: "Infinitary Records",
+          serviceName: "Penny Records",
           stdio: "inherit",
         }),
       );

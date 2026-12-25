@@ -18,7 +18,7 @@ struct PhoneJoinFailureTests {
 
     @Test func aRouteNothingAnswersStillReadsAsOutOfReach() {
         #expect(PhoneJoinFailure.words(PhoneError.unavailable)
-            == "Your computer is out of reach. Check that Infinitary is open and both devices share a network.")
+            == "Your computer is out of reach. Check that Penny is open and both devices share a network.")
     }
 
     @Test func aCancelledJoinHasNoWords() {

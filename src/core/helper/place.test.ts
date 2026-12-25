@@ -120,7 +120,7 @@ describe("where the work is across the Infinitary rename", () => {
     expect(infinitary(at)).toMatchObject({ dataDir: join(at, OWN, "work"), move: null });
   });
 
-  it("reads the older folder's work, never moving it, when the person kept Infinitary's own", () => {
+  it("reads the older folder's work, never moving it, when the person kept Penny's own", () => {
     const at = appData();
     joined(join(at, OLDER, "work"));
     mkdirSync(join(at, OWN), { recursive: true });

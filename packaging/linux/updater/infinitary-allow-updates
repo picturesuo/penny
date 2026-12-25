@@ -53,7 +53,7 @@ fi
 # Only a name a sudoers line holds as it is.
 case "$user" in
   "" | root | -* | *[!A-Za-z0-9._-]*)
-    echo "Run it with sudo from the account that runs Infinitary, not as root." >&2
+    echo "Run it with sudo from the account that runs Penny, not as root." >&2
     exit 2
     ;;
 esac
@@ -67,7 +67,7 @@ ours() {
 
 if [ "$1" = off ]; then
   if [ -e "$rule" ] && ! ours "$rule"; then
-    echo "$rule is not Infinitary's rule for $user, so it stays." >&2
+    echo "$rule is not Penny's rule for $user, so it stays." >&2
     exit 4
   fi
   rm -f "$rule"
@@ -80,7 +80,7 @@ if ! command -v visudo >/dev/null 2>&1; then
   exit 3
 fi
 if [ -e "$rule" ] && ! ours "$rule"; then
-  echo "$rule is not Infinitary's rule for $user, so nothing changed." >&2
+  echo "$rule is not Penny's rule for $user, so nothing changed." >&2
   exit 4
 fi
 mkdir -p "$RULES"
@@ -103,7 +103,7 @@ fi
 mv -f "$next" "$rule"
 if ! visudo -c -q >/dev/null 2>&1; then
   rm -f "$rule"
-  echo "visudo refused this computer's sudo rules with Infinitary's, so nothing changed." >&2
+  echo "visudo refused this computer's sudo rules with Penny's, so nothing changed." >&2
   exit 5
 fi
 # A sudo that does not read its folder never lets the rule stand.

@@ -41,7 +41,7 @@ import { type TerminalStepReads, terminalStepFor } from "./terminalStepCompatibi
 import { webSearchServicesFor } from "./webSearchServicesCompatibility";
 
 // i18n-exempt: an error for a program, never shown.
-const CREW_AT_DOOR_UNREAD = "Infinitary could not tell which program asked, so nothing changed.";
+const CREW_AT_DOOR_UNREAD = "Penny could not tell which program asked, so nothing changed.";
 
 const CORE_CHANNELS = new Set<string>(CORE_INVOKE_CHANNELS);
 

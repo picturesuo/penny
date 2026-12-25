@@ -424,7 +424,7 @@ describe("the command that adds another Mac", () => {
     expect(out).toBe(
       [
         ...macAsk("MacBook Pro", ME),
-        "Type yes to agree: Getting Infinitary from MacBook Pro… done.",
+        "Type yes to agree: Getting Penny from MacBook Pro… done.",
         "Joined (stand-in).",
         "",
       ].join("\n"),
@@ -542,7 +542,7 @@ describe("the command that adds another Mac", () => {
     expect(out).toBe(
       [
         ...macAsk(LONGEST_NAME, ME),
-        `Type yes to agree: Getting Infinitary from ${LONGEST_NAME}… done.`,
+        `Type yes to agree: Getting Penny from ${LONGEST_NAME}… done.`,
         "Joined (stand-in).",
         "",
       ].join("\n"),
@@ -591,7 +591,7 @@ describe("the command that adds another Mac", () => {
     const command = (link: string) => joinCommand({ ...MAC, link });
     const tail = (lines: readonly string[]) => [
       ...macAsk("MacBook Pro", ME),
-      "Type yes to agree: Getting Infinitary from MacBook Pro… ",
+      "Type yes to agree: Getting Penny from MacBook Pro… ",
       ...lines,
       "",
     ];
@@ -755,7 +755,7 @@ describe.runIf(process.platform === "darwin")(
       const lines = shown(out).split("\n");
       expect(lines.slice(-4)).toEqual([
         commandDownloadFallback("MacBook Pro", mismatch),
-        "Getting Infinitary from MacBook Pro… done.",
+        "Getting Penny from MacBook Pro… done.",
         "Joined (stand-in).",
         "",
       ]);
@@ -790,7 +790,7 @@ describe.runIf(process.platform === "darwin")(
         expect(shown(out)).toContain(
           [
             commandDownloadFallback("MacBook Pro", false),
-            "Getting Infinitary from MacBook Pro… done.",
+            "Getting Penny from MacBook Pro… done.",
           ].join("\n"),
         );
         // The stalled transfer went with the command's downloader.
@@ -1098,7 +1098,7 @@ describe("the command run on a Linux computer", () => {
       expect(out).toBe(
         [
           ...macAsk("MacBook Pro", ME),
-          "Type yes to agree: Getting Infinitary from MacBook Pro… done.",
+          "Type yes to agree: Getting Penny from MacBook Pro… done.",
           COMMAND_INSTALLING,
           "Joined (stand-in).",
           // The install turned linger on in the same sudo step.
@@ -1222,7 +1222,7 @@ describe("the command run on a Linux computer", () => {
       expect(out).toBe(
         [
           ...macAsk("MacBook Pro", ME),
-          "Type yes to agree: Getting Infinitary from MacBook Pro… done.",
+          "Type yes to agree: Getting Penny from MacBook Pro… done.",
           COMMAND_INSTALLING,
           "Joined (stand-in).",
           ...afterLogout(ME, false),
@@ -1284,7 +1284,7 @@ describe("the command run on a Linux computer", () => {
       expect(out).toBe(
         [
           ...macAsk("MacBook Pro", ME),
-          "Type yes to agree: Getting Infinitary from MacBook Pro… done.",
+          "Type yes to agree: Getting Penny from MacBook Pro… done.",
           COMMAND_INSTALLING,
           "Did not join (stand-in).",
           ...lingerStays(ME),

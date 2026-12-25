@@ -112,7 +112,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>为让等待中的工作继续，Infinitary 使用了 %1$@ 的一次已保存的重置，还剩 %2$ld 次。</string>
+      <string>为让等待中的工作继续，Penny 使用了 %1$@ 的一次已保存的重置，还剩 %2$ld 次。</string>
     </dict>
   </dict>
   <key>automationPanelActiveCount</key>
@@ -1330,7 +1330,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Google 还没有开启。按 Enable 后可能需要几分钟。Infinitary 会继续检查。</string>
+      <string>Google 还没有开启。按 Enable 后可能需要几分钟。Penny 会继续检查。</string>
     </dict>
   </dict>
   <key>integrationsGoogleServiceOffDetail</key>
@@ -2912,7 +2912,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>现在允许 Infinitary 中显示的这 %1$ld 次机密使用，并将其机密设为对任何程序“始终允许”。</string>
+      <string>现在允许 Penny 中显示的这 %1$ld 次机密使用，并将其机密设为对任何程序“始终允许”。</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>
@@ -2926,7 +2926,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>允许一次 Infinitary 中显示的这 %1$ld 次机密使用。</string>
+      <string>允许一次 Penny 中显示的这 %1$ld 次机密使用。</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmTask</key>
@@ -2940,7 +2940,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>允许 Infinitary 中显示的 %1$ld 个程序在各自任务的剩余时间里使用其机密。</string>
+      <string>允许 Penny 中显示的 %1$ld 个程序在各自任务的剩余时间里使用其机密。</string>
     </dict>
   </dict>
   <key>secretsRowsTitle</key>
@@ -3066,7 +3066,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>每次有新事件到达时。Infinitary 每 %1$ld 分钟查看一次。</string>
+      <string>每次有新事件到达时。Penny 每 %1$ld 分钟查看一次。</string>
     </dict>
   </dict>
   <key>settingsDecisionsAnswerTagsFit</key>
@@ -3150,7 +3150,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>它的 %1$ld 个任务会停止。随后 Infinitary 会移除它在那里设置的内容，包括它的登录。</string>
+      <string>它的 %1$ld 个任务会停止。随后 Penny 会移除它在那里设置的内容，包括它的登录。</string>
     </dict>
   </dict>
   <key>settingsDevicesRemoveTasksStopOn</key>
@@ -3164,7 +3164,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>它在 %2$@ 上的 %1$ld 个任务会停止。随后 Infinitary 会移除它在那里设置的内容，包括它的登录。</string>
+      <string>它在 %2$@ 上的 %1$ld 个任务会停止。随后 Penny 会移除它在那里设置的内容，包括它的登录。</string>
     </dict>
   </dict>
   <key>settingsDevicesSchedulerOffWaiting</key>

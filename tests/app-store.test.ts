@@ -427,7 +427,7 @@ describe("the App Store evidence", () => {
   it("passes a build still waiting for Beta App Review or kept from outside testers", async () => {
     for (const line of [
       'Infinitary 0.24.0 (123.1): Added to the external group "Outside testers". Submitted it for Beta App Review. Review state: waiting for Beta App Review.',
-      "Infinitary 0.24.0 (123.1): Infinitary has no external TestFlight group, so this build went to internal testers only.",
+      "Infinitary 0.24.0 (123.1): Penny has no external TestFlight group, so this build went to internal testers only.",
       // A group's name is the person's words, quoted in the middle; only the line's end is Apple's.
       `Infinitary 0.24.0 (123.1): Added to the external group "Beta App Review rejected this build; Apple's notes are on the build's TestFlight page.". Review state: in Beta App Review.`,
     ]) {

@@ -302,7 +302,7 @@ describe("the Careful review check after the maintainer's crew brings the branch
   const updated = "4d3824347c0b2f8e1a6d9c5b7e3f2a1d0c9b8a76";
   const crewLine = (from: string, to: string) =>
     [
-      "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._",
+      "_Written by a Penny crewmate, an AI agent working for this project's maintainer._",
       "",
       "The maintainer's crew brought this branch up to date with the main branch, keeping both imports at the top of one file.",
       "",

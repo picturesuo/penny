@@ -633,7 +633,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "automation.pause-all": () => {
     openAutomation();
     window.infinitary.automation.pauseAll().catch((error: unknown) => {
-      console.warn("[infinitary] Pause all automations did not run:", error);
+      console.warn("[penny] Pause all automations did not run:", error);
     });
   },
   // The first mate's recheck: a card paused on a spent allowance says it checks.

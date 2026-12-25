@@ -50,7 +50,7 @@ const OTHER = { id: "claude-sonnet-4-5", name: "Claude Sonnet 4.5" };
 /** A pairing the app never runs (INF-9508): Antigravity's own settings choose its parts. */
 const ORCH = { id: "gemini-pro-orchestrator-neon", name: "Orchestrator (Neon)" };
 const ORCH_REFUSED =
-  "Orchestrator (Neon) pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.";
+  "Orchestrator (Neon) pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Penny can neither choose nor show them, so it does not run it.";
 const ACCOUNT = { accountId: "antigravity", providerId: ANTIGRAVITY_PROVIDER_ID };
 
 const open: ModelSession[] = [];
@@ -395,7 +395,7 @@ describe("an Antigravity crewmate", () => {
     const init = run.log().find((entry) => entry.method === "initialize");
     expect((init?.params as { clientInfo: unknown } | undefined)?.clientInfo).toEqual({
       name: "infinitary",
-      title: "Infinitary",
+      title: "Penny",
       version: "9.9.9-test",
     });
     expect(run.log()).toContainEqual({
@@ -554,7 +554,7 @@ describe("an Antigravity crewmate", () => {
     expect(claude.events.at(-1)).toEqual({ type: "turn_closed", text: "On Claude." });
 
     await expect(setUp({ models: [ORCH], turns: [] }).start()).rejects.toThrow(
-      "Antigravity offers only Orchestrator models on this sign-in, and Infinitary does not run those.",
+      "Antigravity offers only Orchestrator models on this sign-in, and Penny does not run those.",
     );
   });
 
@@ -625,7 +625,7 @@ describe("an Antigravity crewmate", () => {
       { model: GEMINI.id },
     );
     await expect(kept.start()).rejects.toThrow(
-      "Antigravity did not confirm the model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the model, so Penny sent it no work.",
     );
     expect(kept.prompts()).toEqual([]);
   });
@@ -780,7 +780,7 @@ describe("an Antigravity crewmate", () => {
       turns: [[{ say: "Never." }]],
     });
     await expect(bare.start()).rejects.toThrow(
-      "Antigravity did not confirm the model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the model, so Penny sent it no work.",
     );
     expect(bare.prompts()).toEqual([]);
 
@@ -823,7 +823,7 @@ describe("an Antigravity crewmate", () => {
       { resume: { backend: "antigravity", sessionId: "standin-forgotten" } },
     );
     await expect(failedReopen.start()).rejects.toThrow(
-      "Antigravity did not confirm the model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the model, so Penny sent it no work.",
     );
     expect(failedReopen.log()).toContainEqual(
       expect.objectContaining({ method: "session/resume" }),
@@ -838,7 +838,7 @@ describe("an Antigravity crewmate", () => {
       turns: [[{ say: "Never." }]],
     });
     await expect(another.start()).rejects.toThrow(
-      "Antigravity did not confirm the model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the model, so Penny sent it no work.",
     );
     expect(another.prompts()).toEqual([]);
   });

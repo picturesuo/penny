@@ -116,7 +116,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
 
     const [repair] = repairOf(h.tasks, h.repo.id);
     if (!repair) throw new Error("no repair task was filed");
-    const sentence = `Merged, but your project's folder was not brought up to date: it has edits that are not committed. Infinitary started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`;
+    const sentence = `Merged, but your project's folder was not brought up to date: it has edits that are not committed. Penny started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`;
     expect(reply).toContain(sentence);
     expect(h.tasks.get("shipped1")).toMatchObject({ status: "done", closedReason: "merged" });
     // The fact is kept on the merged task's record, and it is the Activity
@@ -310,7 +310,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
     expect(h.tasks.get("clicked1")).toMatchObject({ status: "done", closedReason: "merged" });
     const [repair] = repairOf(h.tasks, h.repo.id);
     if (!repair) throw new Error("no repair task was filed");
-    const sentence = `Merged, but your project's folder was not brought up to date: it has edits that are not committed. Infinitary started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`;
+    const sentence = `Merged, but your project's folder was not brought up to date: it has edits that are not committed. Penny started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`;
     // INF-1845: the note is the task's keyed warning line beside the merge's own line.
     await vi.waitFor(
       () =>
@@ -613,7 +613,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
     const [repair] = h.repairs();
     if (!repair) throw new Error("no repair task was filed");
     expect(reply).toContain(
-      `Merged, but your project's folder was not brought up to date: it is missing. Infinitary started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`,
+      `Merged, but your project's folder was not brought up to date: it is missing. Penny started ${repair.key} "${FOLDER_REPAIR_TITLE}" to do it.`,
     );
     expect(repair.shape?.in_place).toMatchObject({ cause: "missing" });
 
@@ -667,7 +667,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
     const header = h.tasks.get("header01");
     expect(header?.status).toBe("open");
     expect(couldNotStartOf(header)).toContain(
-      `Your project's folder ${h.folder} is missing, so this task cannot start on this computer. Infinitary started ${repair.key} "${FOLDER_REPAIR_TITLE}" to bring it back.`,
+      `Your project's folder ${h.folder} is missing, so this task cannot start on this computer. Penny started ${repair.key} "${FOLDER_REPAIR_TITLE}" to bring it back.`,
     );
     expect(repair.shape?.in_place).toMatchObject({
       cause: "missing",
@@ -719,7 +719,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
       shape: { in_folder: true },
     });
     await refused.started;
-    const missing = `Your project's folder ${h.folder} is missing, so this task cannot start on this computer. Infinitary started `;
+    const missing = `Your project's folder ${h.folder} is missing, so this task cannot start on this computer. Penny started `;
     expect(
       h.ops.find(
         (line) => line.includes(`task ${refused.taskId} `) && line.includes("could not start"),
@@ -866,7 +866,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
     await h.supervisor.inPlaceWork.checkFoldersAtStart();
     expect(await git(h.folder, ["rev-parse", "HEAD"])).toBe(first);
     expect(h.notes()).toEqual([
-      "The folder of shop was behind where the project lives; Infinitary brought its main up to date.",
+      "The folder of shop was behind where the project lives; Penny brought its main up to date.",
     ]);
     expect(h.repairs()).toEqual([]);
 
@@ -1005,7 +1005,7 @@ describe("a discard that leaves its pull request open (INF-549's sibling)", () =
 
     const [repair] = h.repairs();
     if (!repair) throw new Error("no repair task was filed");
-    const sentence = `Infinitary started ${repair.key} "${PULL_REPAIR_TITLE}" to close it.`;
+    const sentence = `Penny started ${repair.key} "${PULL_REPAIR_TITLE}" to close it.`;
     expect(reply).toContain(sentence);
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "dropped", closedReason: "discarded" });
     // The discarded task's record keeps the fact, as an Activity line of its own.
@@ -1063,7 +1063,7 @@ describe("a discard that leaves its pull request open (INF-549's sibling)", () =
     expect(settleLines(h.tasks, h.taskId)).toContainEqual(
       expect.stringMatching(
         new RegExp(
-          `^Discarded\\. Its pull request is still open where the project lives: .+\\. Infinitary started ${repair.key} "${PULL_REPAIR_TITLE}" to close it\\.$`,
+          `^Discarded\\. Its pull request is still open where the project lives: .+\\. Penny started ${repair.key} "${PULL_REPAIR_TITLE}" to close it\\.$`,
         ),
       ),
     );

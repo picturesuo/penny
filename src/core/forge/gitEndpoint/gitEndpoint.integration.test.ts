@@ -267,7 +267,7 @@ async function both(
 
 /** The endpoint's own read of a repository's default branch before a push (edit 3). */
 function endpointsOwnRead(exchange: Exchange): boolean {
-  return exchange.headers["user-agent"] === "git/2 (Infinitary)";
+  return exchange.headers["user-agent"] === "git/2 (Penny)";
 }
 
 /** A push advertisement's packets, the first ref line's features apart. */

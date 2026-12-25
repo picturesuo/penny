@@ -132,7 +132,7 @@ describe("a crewmate session's commit name", () => {
     const commitsAs = "Commits As <commits-as@example.invalid>";
     const gitSettings = "Git Settings <git@example.invalid>";
     const account = "The Octocat <583231+octocat@users.noreply.github.com>";
-    const infinitary = "Infinitary <infinitary@localhost>";
+    const infinitary = "Penny <penny@localhost>";
     for (let combination = 0; combination < 8; combination += 1) {
       const has = {
         commitsAs: (combination & 1) !== 0,
@@ -214,9 +214,7 @@ describe("a crewmate session's commit name", () => {
     });
   });
 
-  it("commits as Infinitary on a computer with no saved name", async () => {
-    expect(await commitWithStandIn()).toBe(
-      "Infinitary <infinitary@localhost> | Infinitary <infinitary@localhost>",
-    );
+  it("commits as Penny on a computer with no saved name", async () => {
+    expect(await commitWithStandIn()).toBe("Penny <penny@localhost> | Penny <penny@localhost>");
   });
 });

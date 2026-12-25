@@ -154,13 +154,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Infinitary wykorzystało zapisany reset na koncie %1$@, aby czekająca praca mogła ruszyć dalej. Został na nim jeszcze %2$ld.</string>
+      <string>Penny wykorzystało zapisany reset na koncie %1$@, aby czekająca praca mogła ruszyć dalej. Został na nim jeszcze %2$ld.</string>
       <key>few</key>
-      <string>Infinitary wykorzystało zapisany reset na koncie %1$@, aby czekająca praca mogła ruszyć dalej. Zostały na nim jeszcze %2$ld.</string>
+      <string>Penny wykorzystało zapisany reset na koncie %1$@, aby czekająca praca mogła ruszyć dalej. Zostały na nim jeszcze %2$ld.</string>
       <key>many</key>
-      <string>Infinitary wykorzystało zapisany reset na koncie %1$@, aby czekająca praca mogła ruszyć dalej. Zostało na nim jeszcze %2$ld.</string>
+      <string>Penny wykorzystało zapisany reset na koncie %1$@, aby czekająca praca mogła ruszyć dalej. Zostało na nim jeszcze %2$ld.</string>
       <key>other</key>
-      <string>Infinitary wykorzystało zapisany reset na koncie %1$@, aby czekająca praca mogła ruszyć dalej. Zostało na nim jeszcze %2$ld.</string>
+      <string>Penny wykorzystało zapisany reset na koncie %1$@, aby czekająca praca mogła ruszyć dalej. Zostało na nim jeszcze %2$ld.</string>
     </dict>
   </dict>
   <key>automationPanelActiveCount</key>
@@ -1894,13 +1894,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Google jeszcze jej nie włączyło. Po kliknięciu „Enable” może to potrwać kilka minut. Infinitary sprawdza dalej.</string>
+      <string>Google jeszcze jej nie włączyło. Po kliknięciu „Enable” może to potrwać kilka minut. Penny sprawdza dalej.</string>
       <key>few</key>
-      <string>Google jeszcze ich nie włączyło. Po kliknięciu „Enable” może to potrwać kilka minut. Infinitary sprawdza dalej.</string>
+      <string>Google jeszcze ich nie włączyło. Po kliknięciu „Enable” może to potrwać kilka minut. Penny sprawdza dalej.</string>
       <key>many</key>
-      <string>Google jeszcze ich nie włączyło. Po kliknięciu „Enable” może to potrwać kilka minut. Infinitary sprawdza dalej.</string>
+      <string>Google jeszcze ich nie włączyło. Po kliknięciu „Enable” może to potrwać kilka minut. Penny sprawdza dalej.</string>
       <key>other</key>
-      <string>Google jeszcze ich nie włączyło. Po kliknięciu „Enable” może to potrwać kilka minut. Infinitary sprawdza dalej.</string>
+      <string>Google jeszcze ich nie włączyło. Po kliknięciu „Enable” może to potrwać kilka minut. Penny sprawdza dalej.</string>
     </dict>
   </dict>
   <key>integrationsGoogleServiceOffDetail</key>
@@ -4154,13 +4154,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Zezwól teraz na %1$ld użycie sekretów pokazane w Infinitary i ustaw jego sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
+      <string>Zezwól teraz na %1$ld użycie sekretów pokazane w Penny i ustaw jego sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
       <key>few</key>
-      <string>Zezwól teraz na %1$ld użycia sekretów pokazane w Infinitary i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
+      <string>Zezwól teraz na %1$ld użycia sekretów pokazane w Penny i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
       <key>many</key>
-      <string>Zezwól teraz na %1$ld użyć sekretów pokazanych w Infinitary i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
+      <string>Zezwól teraz na %1$ld użyć sekretów pokazanych w Penny i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
       <key>other</key>
-      <string>Zezwól teraz na %1$ld użycia sekretów pokazanego w Infinitary i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
+      <string>Zezwól teraz na %1$ld użycia sekretów pokazanego w Penny i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>
@@ -4174,13 +4174,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Zezwól raz na %1$ld dokładnie określone użycie sekretów pokazane w Infinitary.</string>
+      <string>Zezwól raz na %1$ld dokładnie określone użycie sekretów pokazane w Penny.</string>
       <key>few</key>
-      <string>Zezwól raz na %1$ld dokładnie określone użycia sekretów pokazane w Infinitary.</string>
+      <string>Zezwól raz na %1$ld dokładnie określone użycia sekretów pokazane w Penny.</string>
       <key>many</key>
-      <string>Zezwól raz na %1$ld dokładnie określonych użyć sekretów pokazanych w Infinitary.</string>
+      <string>Zezwól raz na %1$ld dokładnie określonych użyć sekretów pokazanych w Penny.</string>
       <key>other</key>
-      <string>Zezwól raz na %1$ld dokładnie określonego użycia sekretów pokazanego w Infinitary.</string>
+      <string>Zezwól raz na %1$ld dokładnie określonego użycia sekretów pokazanego w Penny.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmTask</key>
@@ -4194,13 +4194,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Zezwól %1$ld programowi pokazanemu w Infinitary na używanie jego sekretów do końca jego zadania.</string>
+      <string>Zezwól %1$ld programowi pokazanemu w Penny na używanie jego sekretów do końca jego zadania.</string>
       <key>few</key>
-      <string>Zezwól %1$ld programom pokazanym w Infinitary na używanie ich sekretów do końca ich zadań.</string>
+      <string>Zezwól %1$ld programom pokazanym w Penny na używanie ich sekretów do końca ich zadań.</string>
       <key>many</key>
-      <string>Zezwól %1$ld programom pokazanym w Infinitary na używanie ich sekretów do końca ich zadań.</string>
+      <string>Zezwól %1$ld programom pokazanym w Penny na używanie ich sekretów do końca ich zadań.</string>
       <key>other</key>
-      <string>Zezwól %1$ld programu pokazanego w Infinitary na używanie ich sekretów do końca ich zadań.</string>
+      <string>Zezwól %1$ld programu pokazanego w Penny na używanie ich sekretów do końca ich zadań.</string>
     </dict>
   </dict>
   <key>secretsRowsTitle</key>
@@ -4374,13 +4374,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Za każdym razem, gdy nadejdą nowe zdarzenia. Infinitary sprawdza co minutę.</string>
+      <string>Za każdym razem, gdy nadejdą nowe zdarzenia. Penny sprawdza co minutę.</string>
       <key>few</key>
-      <string>Za każdym razem, gdy nadejdą nowe zdarzenia. Infinitary sprawdza co %1$ld minuty.</string>
+      <string>Za każdym razem, gdy nadejdą nowe zdarzenia. Penny sprawdza co %1$ld minuty.</string>
       <key>many</key>
-      <string>Za każdym razem, gdy nadejdą nowe zdarzenia. Infinitary sprawdza co %1$ld minut.</string>
+      <string>Za każdym razem, gdy nadejdą nowe zdarzenia. Penny sprawdza co %1$ld minut.</string>
       <key>other</key>
-      <string>Za każdym razem, gdy nadejdą nowe zdarzenia. Infinitary sprawdza co %1$ld minuty.</string>
+      <string>Za każdym razem, gdy nadejdą nowe zdarzenia. Penny sprawdza co %1$ld minuty.</string>
     </dict>
   </dict>
   <key>settingsDecisionsAnswerTagsFit</key>
@@ -4494,13 +4494,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Jego zadanie zostanie zatrzymane. Infinitary usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
+      <string>Jego zadanie zostanie zatrzymane. Penny usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
       <key>few</key>
-      <string>Jego %1$ld zadania zostaną zatrzymane. Infinitary usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
+      <string>Jego %1$ld zadania zostaną zatrzymane. Penny usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
       <key>many</key>
-      <string>Jego %1$ld zadań zostanie zatrzymanych. Infinitary usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
+      <string>Jego %1$ld zadań zostanie zatrzymanych. Penny usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
       <key>other</key>
-      <string>Jego %1$ld zadania zostanie zatrzymane. Infinitary usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
+      <string>Jego %1$ld zadania zostanie zatrzymane. Penny usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
     </dict>
   </dict>
   <key>settingsDevicesRemoveTasksStopOn</key>
@@ -4514,13 +4514,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Jego zadanie (%2$@) zostanie zatrzymane. Infinitary usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
+      <string>Jego zadanie (%2$@) zostanie zatrzymane. Penny usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
       <key>few</key>
-      <string>Jego %1$ld zadania (%2$@) zostaną zatrzymane. Infinitary usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
+      <string>Jego %1$ld zadania (%2$@) zostaną zatrzymane. Penny usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
       <key>many</key>
-      <string>Jego %1$ld zadań (%2$@) zostanie zatrzymanych. Infinitary usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
+      <string>Jego %1$ld zadań (%2$@) zostanie zatrzymanych. Penny usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
       <key>other</key>
-      <string>Jego %1$ld zadania (%2$@) zostanie zatrzymane. Infinitary usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
+      <string>Jego %1$ld zadania (%2$@) zostanie zatrzymane. Penny usunie potem to, co tam skonfigurowano, razem z logowaniami.</string>
     </dict>
   </dict>
   <key>settingsDevicesSchedulerOffWaiting</key>

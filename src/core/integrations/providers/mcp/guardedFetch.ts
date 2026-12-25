@@ -109,7 +109,7 @@ export async function readMcpDestination(
   try {
     mode = classifyCustomApiAddresses(addresses);
   } catch {
-    throw new McpAddressError(`${hostname} points somewhere Infinitary does not connect to.`);
+    throw new McpAddressError(`${hostname} points somewhere Penny does not connect to.`);
   }
   return holdMcpDestination(address, mode, restrictLoopback);
 }
@@ -205,7 +205,7 @@ export function heldApiFetch(
   return (input, init) => {
     const url = new URL(typeof input === "string" ? input : input.href);
     if (!url.href.startsWith(base) || url.username || url.password)
-      throw new McpAddressError(`Infinitary reaches only ${base} for ${service}'s events.`);
+      throw new McpAddressError(`Penny reaches only ${base} for ${service}'s events.`);
     return guarded(url, init);
   };
 }
@@ -234,7 +234,7 @@ export function guardedSignInFetch(
       addresses,
       () =>
         new McpAddressError(
-          `The sign-in at ${url.hostname} answered with a redirect, which Infinitary does not follow.`,
+          `The sign-in at ${url.hostname} answered with a redirect, which Penny does not follow.`,
         ),
     );
   };
@@ -257,7 +257,7 @@ export async function checkSignInAddress(
   const hostname = url.hostname.replace(/^\[|\]$/g, "");
   if (url.protocol !== "https:" && !(url.protocol === "http:" && server === "local"))
     throw new McpAddressError(
-      `The server's sign-in is at ${url.hostname} over plain http, which Infinitary does not use. It needs https.`,
+      `The server's sign-in is at ${url.hostname} over plain http, which Penny does not use. It needs https.`,
     );
   let addresses: readonly string[];
   try {
@@ -272,16 +272,16 @@ export async function checkSignInAddress(
     mode = classifyCustomApiAddresses(addresses);
   } catch {
     throw new McpAddressError(
-      `The server's sign-in at ${url.hostname} points somewhere Infinitary does not connect to.`,
+      `The server's sign-in at ${url.hostname} points somewhere Penny does not connect to.`,
     );
   }
   if (mode !== "public" && mode !== server)
     throw new McpAddressError(
-      `The server's sign-in at ${url.hostname} is in a private network, but the server is not, so Infinitary does not reach it.`,
+      `The server's sign-in at ${url.hostname} is in a private network, but the server is not, so Penny does not reach it.`,
     );
   if (url.protocol === "http:" && mode !== "local")
     throw new McpAddressError(
-      `The server's sign-in is at ${url.hostname} over plain http, which Infinitary does not use. It needs https.`,
+      `The server's sign-in is at ${url.hostname} over plain http, which Penny does not use. It needs https.`,
     );
   return addresses;
 }

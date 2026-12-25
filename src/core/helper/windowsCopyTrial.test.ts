@@ -26,7 +26,7 @@ import type { Schtasks } from "./windowsTask";
  * Windows check's (`updateTrial.windows.integration.test.ts`).
  */
 
-const LABEL = "Infinitary work";
+const LABEL = "Penny work";
 
 /** The work folder with a first copy kept and a second one on trial, as an update leaves it. */
 async function onTrial() {

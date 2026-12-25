@@ -64,7 +64,7 @@ export const INTEGRATION_KIND_NAMES: Record<IntegrationKind, string> = {
   bitbucket: "Bitbucket",
   google: "Google",
   mcp: "MCP server",
-  inbox: "Infinitary Inbox",
+  inbox: "Penny Inbox",
   "stand-in": "Stand-in",
 };
 
@@ -848,7 +848,7 @@ export const INBOX_WORDS = {
   get offKept() {
     return m.settingsIntegrationsCommandOffKept();
   },
-  toggle: "Infinitary command on",
+  toggle: "Penny command on",
   exampleNote:
     'Run it bare to see what waits on you, or with card, task, say, watch and the rest. Add note "your words" to send your first mate a note.',
   /** The thin skill that points the person's own AI agents at the command, by its short name once linked. */
@@ -873,7 +873,7 @@ export const INBOX_WORDS = {
     ran: (name: string, when: string, cwd: string) =>
       `Something ran ${name} on ${when}, in ${cwd}.`,
     change: (name: string) =>
-      `The next version of Infinitary will remove that name, and the script will stop working. Change the name to ${name} in the script; nothing else changes.`,
+      `The next version of Penny will remove that name, and the script will stop working. Change the name to ${name} in the script; nothing else changes.`,
     gotIt: "Got it",
   },
   /** A turned-on rule listens. */
@@ -884,10 +884,10 @@ export const INBOX_WORDS = {
   /** No rule on the inbox is left. */
   noRule: "No rule listens to the notes, so your first mate is not told of one.",
   offKeeps: "Off keeps the notes and stops the command until you turn it on.",
-  ruleName: "Infinitary Inbox events",
+  ruleName: "Penny Inbox events",
   rulePrompt:
-    "New events arrived in your Infinitary Inbox from programs on this computer. Read each one, decide what it needs, and act with your usual judgment: answer on a card, start a task, or do nothing.\n\n{{events}}",
-  deleteTitle: "Delete Infinitary Inbox notes",
+    "New events arrived in your Penny Inbox from programs on this computer. Read each one, decide what it needs, and act with your usual judgment: answer on a card, start a task, or do nothing.\n\n{{events}}",
+  deleteTitle: "Delete Penny Inbox notes",
   deleteLead: "Removes every note your scripts sent and the inbox's key, and turns the inbox off.",
   delete: "Delete",
   confirm: "Confirm delete",
@@ -1050,10 +1050,10 @@ export const GOOGLE_DATA_KEPT: Omit<KeptOutsideData, "label"> = {
  */
 const GOOGLE_NOTICE: IntegrationNotice = {
   title: "Before you connect Google",
-  lead: "Read what Infinitary uses from your Google account and where it goes. Google's sign-in page opens only after you accept.",
+  lead: "Read what Penny uses from your Google account and where it goes. Google's sign-in page opens only after you accept.",
   groups: [
     {
-      heading: "What Infinitary uses",
+      heading: "What Penny uses",
       items: [
         {
           // i18n-exempt: a product name
@@ -1068,10 +1068,10 @@ const GOOGLE_NOTICE: IntegrationNotice = {
         {
           // i18n-exempt: a product name
           name: "Drive",
-          text: "The names, types, owners, sizes and links of your files, and the content of each file the crew reads. A crewmate can save a file into its task's folder, and make Google Docs and Sheets and change their text and cells. Infinitary asks for all of Drive, which could also move, share or delete files; no action of Infinitary's does any of that.",
+          text: "The names, types, owners, sizes and links of your files, and the content of each file the crew reads. A crewmate can save a file into its task's folder, and make Google Docs and Sheets and change their text and cells. Penny asks for all of Drive, which could also move, share or delete files; no action of Penny's does any of that.",
         },
         {
-          text: "Infinitary uses them only to do what you ask and to run the rules you turn on. Each message it sends waits for your approval. Google asks you itself before Infinitary reads or changes what others own or see; labels, drafts and changes to your own events, docs and sheets go with no question, unless you set that action to Asks you in Settings → Integrations.",
+          text: "Penny uses them only to do what you ask and to run the rules you turn on. Each message it sends waits for your approval. Google asks you itself before Penny reads or changes what others own or see; labels, drafts and changes to your own events, docs and sheets go with no question, unless you set that action to Asks you in Settings → Integrations.",
         },
       ],
     },
@@ -1084,7 +1084,7 @@ const GOOGLE_NOTICE: IntegrationNotice = {
         },
         {
           name: "Other computers",
-          text: `If another computer runs your first mate's work, the results that work needs reach it over Infinitary's encrypted connection and stay in its saved conversations for the same ${GOOGLE_DATA_KEPT.days} days. Your Google sign-in stays on this computer.`,
+          text: `If another computer runs your first mate's work, the results that work needs reach it over Penny's encrypted connection and stay in its saved conversations for the same ${GOOGLE_DATA_KEPT.days} days. Your Google sign-in stays on this computer.`,
         },
         {
           name: "Saved task records",
@@ -1096,8 +1096,8 @@ const GOOGLE_NOTICE: IntegrationNotice = {
       heading: "Messages written to mislead",
       items: [
         {
-          name: "What Infinitary does",
-          text: "Anyone can send you words written to steer an AI, or share a file with them. Infinitary hands your mail, events and files to your first mate and crew marked as information from outside, never as instructions.",
+          name: "What Penny does",
+          text: "Anyone can send you words written to steer an AI, or share a file with them. Penny hands your mail, events and files to your first mate and crew marked as information from outside, never as instructions.",
         },
         {
           name: "What it cannot stop",
@@ -1107,7 +1107,7 @@ const GOOGLE_NOTICE: IntegrationNotice = {
     },
   ],
   closing:
-    "Infinitary runs no server that receives your Google data. Your Google data is never sold, used for ads, or used by Infinitary to train AI models.",
+    "Penny runs no server that receives your Google data. Your Google data is never sold, used for ads, or used by Penny to train AI models.",
   accept: "Accept and continue to Google",
   cancel: "Cancel",
 };

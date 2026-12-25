@@ -73,9 +73,9 @@ export const MAC_COMMAND =
  */
 export const GATE_COMMANDS = {
   // i18n-exempt: a command typed in a terminal, never translated
-  start: "infinitary start-at-boot",
+  start: "penny-for-your-thoughts start-at-boot",
   // i18n-exempt: a command typed in a terminal, never translated
-  link: "infinitary link",
+  link: "penny-for-your-thoughts link",
 } as const;
 
 /** The remaining-need line when a connected subscription still cannot answer. */

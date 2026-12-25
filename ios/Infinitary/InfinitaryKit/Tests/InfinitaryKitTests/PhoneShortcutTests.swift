@@ -48,8 +48,8 @@ struct PhoneShortcutTests {
 
     // A phone that shows no computer says what the widget says.
     @Test func aCheckWithNoComputerSaysToJoin() {
-        #expect(PhoneShortcut.said(nil, live: false) == "Open Infinitary to join your computer")
-        #expect(PhoneShortcut.said(.none(at: 0, colors: nil), live: true) == "Open Infinitary to join your computer")
+        #expect(PhoneShortcut.said(nil, live: false) == "Open Penny to join your computer")
+        #expect(PhoneShortcut.said(.none(at: 0, colors: nil), live: true) == "Open Penny to join your computer")
     }
 
     // The plan: "confirms only after the computer accepts, gives up at 15 seconds saying nothing was sent".

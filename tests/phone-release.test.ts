@@ -455,7 +455,7 @@ describe("external TestFlight testing", () => {
   it("writes nothing when the app has no external group", async () => {
     const apple = externalApple(["NOT_APPLICABLE"], undefined, [group]);
     expect(await share(apple)).toEqual([
-      "Infinitary has no external TestFlight group, so this build went to internal testers only.",
+      "Penny has no external TestFlight group, so this build went to internal testers only.",
     ]);
     expect(apple.writes).toEqual([]);
   });

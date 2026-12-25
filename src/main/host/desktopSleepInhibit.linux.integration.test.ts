@@ -142,7 +142,7 @@ const systemdHolds = () =>
     encoding: "utf8",
   })
     .split("\n")
-    .filter((line) => line.startsWith("Infinitary"))
+    .filter((line) => line.startsWith("Penny"))
     .map((line) => line.replace(/\s+/g, " ").trim());
 
 describe.skipIf(!runsOnLinux(ready))("staying awake on a real Linux desktop", () => {
@@ -184,13 +184,13 @@ describe.skipIf(!runsOnLinux(ready))("staying awake on a real Linux desktop", ()
       call(env, name, "/org/freedesktop/PowerManagement/Inhibit", `${name}.Inhibit.GetInhibitors`);
     const awake = port(env);
     expect(awake.start()).toBe(true);
-    await expect.poll(holders).toBe("(['Infinitary'],)");
+    await expect.poll(holders).toBe("(['Penny'],)");
     expect(systemdHolds()).toEqual([]);
     awake.stop();
     await expect.poll(holders).toBe("(@as [],)");
 
     awake.start();
-    await expect.poll(holders).toBe("(['Infinitary'],)");
+    await expect.poll(holders).toBe("(['Penny'],)");
     const ended = new Promise((resolve) => desktop.once("exit", resolve));
     desktop.kill();
     await ended;

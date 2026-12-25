@@ -1254,8 +1254,8 @@ describe("the push of a card the first mate's computer wrote itself", () => {
       "MacBook Pro",
     );
     const crewmates = stageCard("card-crewmate", {
-      title: "Restart Infinitary on this computer",
-      body: "<p>Quit and reopen Infinitary on this computer.</p>",
+      title: "Restart Penny on this computer",
+      body: "<p>Quit and reopen Penny on this computer.</p>",
     });
     notifier.observe([
       { ...own, status: "ready", createdAt: 1_000_000, currentUpdateSeen: false },
@@ -1269,10 +1269,7 @@ describe("the push of a card the first mate's computer wrote itself", () => {
         "card-sign-in-codex",
         "Sign in to Codex on Mac mini\nYour first mate moved to Mac mini from MacBook Pro, which keeps its own sign-ins. Sign in to Codex on Mac mini so your first mate and crew can use it.",
       ],
-      [
-        "card-crewmate",
-        "Restart Infinitary on this computer\nQuit and reopen Infinitary on this computer.",
-      ],
+      ["card-crewmate", "Restart Penny on this computer\nQuit and reopen Penny on this computer."],
     ]);
   });
 });

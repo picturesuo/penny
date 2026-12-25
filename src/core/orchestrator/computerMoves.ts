@@ -452,7 +452,7 @@ export class ComputerMoves {
       if (!move || this.computerMoving.has(record.id)) continue;
       if (move.phase === "waiting") void this.runComputerMove(record.id).catch(warnMove);
       else if (move.phase === "moving")
-        await this.endUnfinishedMove(record.id, "Infinitary stopped while its work moved");
+        await this.endUnfinishedMove(record.id, "Penny stopped while its work moved");
       else if (move.phase === "retiring" && (move.restartFrom !== undefined || move.preparing)) {
         // A reopen waiting for a model, or for its computer's update, goes
         // again once that wait ends.
