@@ -106,7 +106,7 @@ struct PhoneView: View {
             .background(PhoneTheme.background)
             // INF-1208's direction C: the one-row bar on a foldable too, in place of iOS 27.1's rail (`PhoneOneRowBar`).
             .phoneOneRowBar()
-            .navigationTitle("Infinitary")
+            .navigationTitle("Penny")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 // INF-1062, the captain's one-row bar: Settings at the left, the strip in the middle (PhoneWorkspace),
@@ -131,7 +131,7 @@ struct PhoneView: View {
                     }
                 }
                 if model.shown == nil || model.removed {
-                    ToolbarItem(placement: .principal) { Text("Infinitary").font(PhoneFont.headline).accessibilityAddTraits(.isHeader) }
+                    ToolbarItem(placement: .principal) { Text("Penny").font(PhoneFont.headline).accessibilityAddTraits(.isHeader) }
                 }
                 // INF-2820 piece 2, the captain's "Filter button": Filter takes the computer button's place, which Your
                 // computer in Settings replaced (piece 1); with one project or none to pick the slot stays empty.

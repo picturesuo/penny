@@ -1,7 +1,7 @@
 # Infinitary on iPhone and iPad
 
 The native SwiftUI app lives in `ios/Infinitary/`, supports iPhone and iPad from iOS 18, and reads a Mac through the published connection contract.
-Its name is Infinitary, its bundle identifier is `com.getinfinitary.app`, and its Xcode development team is Infinitary Labs, Inc. (`Y44V95NP6K`).
+Its name is Penny, its bundle identifier is `com.getinfinitary.app`, and its Xcode development team is Infinitary Labs, Inc. (`Y44V95NP6K`).
 Apple moves an app to another team only after an App Store release, so the app left the personal team's `com.getinfinitary.infinitary` for a new identifier and App Store Connect record: a tester installs it from TestFlight as a new app and pairs it again, and the old app's builds expire on their own.
 The phone is a view of the Mac, not a separate first mate or a place that runs work.
 It shows interactive cards on Home, with Tasks and Activity on their own tabs, sends the captain's messages and photos, and lets the captain start, continue, steer and interrupt work on the Mac.
@@ -2064,7 +2064,7 @@ App Review and export compliance notes:
 
 The phone's `Assets.xcassets/AppIcon.appiconset` contains a flat, opaque 1024-pixel render of `penny/assets/app-icon.svg`.
 Unlike the desktop package icon, it has no inset or baked-in corner mask; iOS supplies its own shape.
-`scripts/render-phone-icon.mjs` renders that source through a hidden Electron window and writes an RGB PNG with no alpha channel, as Apple requires, beside Google Play's icon and Android's launcher layers.
+`scripts/render-phone-icon.mjs` renders that source through a hidden Electron window and writes an RGB PNG with no alpha channel, as Apple requires, beside Google Play's icon and banner, Android's launcher layers and the small icon of Android's card alerts.
 To regenerate it, create an empty temporary folder outside the project, set `HOME`, `CFFIXED_USER_HOME` and `INFINITARY_ICON_HOME` to that folder, set `INFINITARY_LOCAL_CODESIGN_DIR` to an empty child of it, then run `node_modules/.bin/electron scripts/render-phone-icon.mjs`.
 The renderer never launches the product or reads its saved data.
 The app bundles BoringSSL as a dependency of `swift-certificates`, which builds the phone's self-signed sign-in certificate using a CryptoKit P-256 key.

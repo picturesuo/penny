@@ -291,8 +291,10 @@ class ShortcutsJourney : CardLayoutJourney() {
             device.swipe(device.displayWidth / 2, device.displayHeight * 4 / 5, device.displayWidth / 2, device.displayHeight / 5, 20)
             icon = waitFor(By.text(APP_NAME), 2_000)
         }
-        val found = icon ?: run { fail("The launcher's list of apps never showed Infinitary\n${dump()}"); error("unreachable") }
+        val found = icon ?: run { fail("The launcher's list of apps never showed $APP_NAME\n${dump()}"); error("unreachable") }
         found.holdWhenStill()
+        requireVisible(By.text(label), "the app's shortcuts over the launcher")
+        picture("launcher-shortcuts")
         tap(By.text(label), WAIT_MS)
     }
 
@@ -343,7 +345,7 @@ class ShortcutsJourney : CardLayoutJourney() {
 
     private companion object {
         // i18n-exempt: the app's name as the launcher shows it
-        const val APP_NAME = "Infinitary"
+        const val APP_NAME = "Penny"
         const val PAGES = 5
         const val ROUNDS = 4
         /**

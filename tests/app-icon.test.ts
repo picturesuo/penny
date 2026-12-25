@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { inflateSync } from "node:zlib";
 import { expect, it } from "vitest";
+import { BUILT_IN_THEMES } from "../src/shared/colorThemes";
 
 // Read the actual packaging input, not a second copy of the source artwork.
 const require = createRequire(import.meta.url);
@@ -178,6 +179,45 @@ it("draws Penny's earlier mark in the pictures made from the app icon", () => {
         expect(channel, `${name}: white at ${white}`).toBeGreaterThan(245);
       }
     }
+  }
+});
+
+// PENN-57: Google Play's wide banner carried Infinitary's name and mark on its
+// navy. It is drawn by scripts/render-phone-icon.mjs, which types the theme's
+// colors, so this reads the picture against the theme. Google Play takes it only
+// at 1024 by 500 with no alpha. Measured on the picture, the mark's paint spans
+// 124 to 367 across and 129 to 370 down, and the name's letters 433 to 894.
+it("draws Google Play's banner with Penny's mark, and its name in the theme's colors", () => {
+  const png = readFileSync(
+    resolve("packaging/play-store/listings/en-US/graphics/feature-graphic/feature-graphic.png"),
+  );
+  const { width, height, premultiplied } = iconPixels(png);
+  expect([width, height, png[25]], "1024 by 500, without alpha").toEqual([1024, 500, 2]);
+  const colour = (x: number, y: number) =>
+    `#${[0, 1, 2].map((c) => premultiplied(x, y, c).toString(16).padStart(2, "0")).join("")}`;
+  const { background, text } = BUILT_IN_THEMES.penny.seed;
+  for (const [x, y] of [
+    [0, 0],
+    [1023, 0],
+    [0, 499],
+    [1023, 499],
+    [512, 40],
+    [512, 460],
+  ] as const) {
+    expect(colour(x, y), `the paper at (${x},${y})`).toBe(background);
+  }
+  let ink = 0;
+  for (let y = 0; y < height; y++) {
+    for (let x = 400; x < width; x++) if (colour(x, y) === text) ink++;
+  }
+  expect(ink, "the name's letters in the theme's text color").toBeGreaterThan(10_000);
+  const [red = 0, green = 0, blue = 0] = [0, 1, 2].map((c) => premultiplied(253, 160, c));
+  expect(red, "the mark's paint").toBeGreaterThan(220);
+  expect(green, "the mark's paint").toBeGreaterThan(80);
+  expect(green, "the mark's paint").toBeLessThan(150);
+  expect(blue, "the mark's paint").toBeLessThan(50);
+  for (const c of [0, 1, 2]) {
+    expect(premultiplied(253, 235, c), "the mark's white bubble").toBeGreaterThan(245);
   }
 });
 
