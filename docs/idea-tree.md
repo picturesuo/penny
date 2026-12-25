@@ -31,6 +31,8 @@ A row's own rows take the next level down, and a Piece breaks into Pieces.
 A tree has one World row at its top, and that row says whose tree it is ("The trees").
 A Need names its owner and its source; one with no source reads "why: missing" until the first mate finds the reason.
 The source says where the need was said and then why, in that person's own words: `Dec 9 call: any longer and nobody will do it`.
+A Need the captain gives for someone who has not said it themselves names both as its owner, such as `you, for Marcus`.
+A Need that only limits the rest, such as costing nothing to run, is a leaf and no task: it has no rows under it, and each row it limits relies on it.
 A title holds 120 characters, an option 80, an owner 40 and a source 120 (`panel/model.ts`).
 
 The 3 px bar at a row's start, the row at the top of the view included, says who stands behind it, in three tokens every frame's stylesheet carries (`src/renderer/src/design/review.css`):
@@ -153,7 +155,7 @@ The arrows, or K J, move, ⏎ or a tap opens the leaf in its tree, and ⌫ or F 
 Where nothing is found, the card asks one question back, where they notice it or what they were doing, and searches once more with both answers; it never asks a second.
 The search changes no row.
 
-A leaf can name the rows it relies on (`relies`), as the crew's report said; relying on a row means relying on every leaf under it.
+A row can name the rows it relies on (`relies`), as the crew's report said or as the limits on it; relying on a row means relying on every leaf under it.
 What changes with a leaf is each leaf that relies on it, on a row above it, or on another leaf that changes with it (`changesWith` in `panel/model.ts`).
 
 The search has two steps (`penny/vault/search.ts`):
@@ -190,7 +192,7 @@ The selected row's fill and the meter's track are clear tints, so they show on a
 
 A Piece is small enough to be one task, so T, or the first button under the rows on every screen, hands the selected Piece to the first mate.
 The press writes `asked` on the row, which then says "task asked for" while the button stays, dimmed; the home tells the first mate once (`penny/tree/pieceTask.ts`), whichever computer or phone the press came from.
-The first mate files one task on request in the tree's project, with the Need above the Piece, its owner and its reason, and sets the task's key on the row.
+The first mate files one task on request in the tree's project, with the Need above the Piece and each limit on it, their owners and their reasons, and sets the task's key on the row.
 The press starts no work, and a merge, a payment, a sign-in and a public post keep their own cards.
 
 The row then says the key and the task's state where another row says where it came from, and T or the button opens the task:
@@ -227,7 +229,7 @@ The first mate reaches the tree through one tool, `idea_tree`, with six actions:
 
 | Action | Does |
 | --- | --- |
-| `read` | Answers a tree's outline, each row with its id: the one a card opens on, or `project`'s. Without a project or a row it adds a line for each other tree. Then what waits: the selected row without options, each choice recorded on the rows read, with the task that made it and the captain's answer, the count of choices to triage in every tree, each reversed choice still to undo in any tree, each Piece the captain asked a task from, and how many saved rows are in no tree. A row's marks name its ticked steps, the task it became and, with rows under it, its branch's add-back count and percent, and the words it had before it was reworded. A cut row's own rows are counted, not listed, until `read` names that row |
+| `read` | Answers a tree's outline, each row with its id: the one a card opens on, or `project`'s. Without a project or a row it adds a line for each other tree. Then what waits: the selected row without options, each choice recorded on the rows read, with the task that made it and the captain's answer, the count of choices to triage in every tree, each reversed choice still to undo in any tree, each Piece the captain asked a task from, and how many saved rows are in no tree. A row's marks name its options, each by the key that picks it, its ticked steps, the task it became and, with rows under it, its branch's add-back count and percent, and the words it had before it was reworded. A cut row's own rows are counted, not listed, until `read` names that row |
 | `find` | Answers up to three leaves that could cause what `text` says feels off, each with who asked, why, what changes with it, and the keys of its task, choices, reports and conversations; with none, the one question to ask ("What feels off") |
 | `add` | Adds an outline's rows under a row; with no row it starts a tree, `project`'s when it names one, from an outline whose first line is `World:` |
 | `set` | Edits one row: its title, owner, source, options, or cut and add back, but never a cut World row; on a World row also the `project` its tree belongs to, and on a Piece the `task` it became, by a key the task record has; an empty one takes it off; and `relies`, the rows it relies on, each by its id or its task's key |
@@ -264,8 +266,8 @@ So a title in an outline never ends in a bracket of its own, such as `Sync [beta
 ## What the first mate is told
 
 The runbook's guide (`guide.md`) is served as one index line and read whole when the captain explains what they are building or a report names a choice made alone.
-It says what each `idea_tree` action takes, how to break an idea down, how long each part may be, to find the real reason for a need before asking and keep it in the person's own words, to write options, the order of the five steps, to propose more cuts under 10%, how a Piece becomes a task, what to do when something feels off, and how to record and undo choices.
-Its Backtrack section turns one prompt into a whole tree, from the end backward: the World it makes, the Secret and who badly wants it, then the needs, parts and leaves, each leaf one task; it cuts a leaf with no person and no reason, and asks the captain only the choices it cannot settle, one at a time.
+It says what each `idea_tree` action takes, how to break an idea down, how long each part may be, to find the real reason for a need before asking and keep it in the person's own words, how to name its owner when the captain speaks for someone else, to write options, the order of the five steps, to propose more cuts under 10%, how a Piece becomes a task, what to do when something feels off, and how to record and undo choices.
+Its Backtrack section turns one prompt into a whole tree, from the end backward: the World it makes, the Secret and who badly wants it, then the needs, parts and leaves, each leaf one task or a limit; it cuts a leaf with no person and no reason, and asks the captain only the choices it cannot settle, one at a time.
 The crew's section (`crew.md`) asks each crewmate, whatever its work or project, to name the choices it made alone in its report, and the tasks or parts its work relies on.
 It says a merge, a payment, a sign-in and a public post are never such choices: each keeps the card and the consent it has.
 What a model does with that guidance is its own judgment; the code holds only the typed rules above.

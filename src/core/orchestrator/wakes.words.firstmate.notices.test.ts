@@ -681,6 +681,32 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
       words:
         '[fm-op] the captain pressed Make a task on the Piece "Large buttons", row p9 in an idea tree with no project. It serves the Need "Works on the shop tablet". The press is their yes to filing one task and to nothing more: it starts no work. File it now with create_task, start_policy on-request and no card first, with no repo_id; its goal is the Piece, and its constraints say that no reason for it is on record yet. Then call idea_tree with action set and fields row p9 and task, the key you filed, so the row shows it. If that row has a task already, file nothing.',
     },
+    {
+      name: "a Piece under two limits, one with who asked and why",
+      wake: {
+        facts: {
+          kind: "idea-tree-piece",
+          row: "p7",
+          title: "Swap two shifts",
+          project: { key: "SHOP", name: "Week planner" },
+          need: {
+            title: "See the whole week on one screen",
+            owner: "Dana",
+            source: "interview, Dec 3: I plan on paper",
+          },
+          limits: [
+            {
+              title: "Nothing to install",
+              owner: "you, for Dana",
+              source: "Dec 25 message: she won't manage an app",
+            },
+            { title: "Works with no connection" },
+          ],
+        },
+      },
+      words:
+        '[fm-op] the captain pressed Make a task on the Piece "Swap two shifts", row p7 in the idea tree of project Week planner (SHOP). It serves the Need "See the whole week on one screen" [Dana · interview, Dec 3: I plan on paper]. It must keep to the Need "Nothing to install" [you, for Dana · Dec 25 message: she won\'t manage an app] and the Need "Works with no connection". The press is their yes to filing one task and to nothing more: it starts no work. File it now with create_task, start_policy on-request and no card first, in that project; its goal is the Piece, and its constraints give that Need, who asked for it and their reason, and give each Need it must keep to the same way. Then call idea_tree with action set and fields row p7 and task, the key you filed, so the row shows it. If that row has a task already, file nothing.',
+    },
   ],
   // INF-13309's finding 4, the captain's pick: "A move that does not finish wakes your first
   // mate, which answers on the card or message that asked for it." INF-14952 part C: it asks

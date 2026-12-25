@@ -265,6 +265,20 @@ describe("the first mate's writes to the idea tree", () => {
     );
   });
 
+  // docs/idea-tree.md, "What the first mate writes": read showed no option saved on a row, so the
+  // first mate could neither check them nor say them again. The options are those a trial wrote.
+  it("reads a row's options back, each by the key that picks it", () => {
+    const { slice } = tree();
+    const part = byTitle(slice, "Idea tree");
+    setRow(slice, part.id, {
+      options: ["Rosa looks it up at the door", "A sign says what can be fixed today"],
+    });
+    expect(readTree(slice, part.id).text.split("\n")).toEqual([
+      'Part: Idea tree  #r5, options: 1 "Rosa looks it up at the door" + 2 "A sign says what can be fixed today"',
+      "  Piece: One line a row  #r6",
+    ]);
+  });
+
   it("holds a row to five options", () => {
     const { slice } = tree();
     const part = byTitle(slice, "Idea tree");
@@ -485,6 +499,30 @@ describe("a Piece that becomes a task", () => {
         },
         once: "idea-tree-piece:r6:5000",
       },
+    ]);
+  });
+
+  // docs/idea-tree.md, "From a Piece to a task": a limit is a Need of its own, so a Piece's task
+  // would never hear of it.
+  it("tells the first mate each limit on the Piece's branch, but not one that is cut or another Piece", () => {
+    const { slice, newId, told } = watched();
+    const limits = [
+      "Need: Nothing to install  [you, for Marcus · Dec 25 message: he won't manage an app]",
+      "Need: Works with no connection",
+      "x Need: Works on a tablet",
+    ].join("\n");
+    addRows(slice, "r3", limits, newId);
+    addRows(slice, "r5", "Piece: One key a row", newId);
+    setRow(slice, "r5", { relies: ["r9", "r11"] });
+    setRow(slice, "r6", { relies: ["r9", "r10", "r12"] });
+    ask(slice, byTitle(slice, "One line a row"), 5_000);
+    expect(told[0]?.facts.limits).toEqual([
+      {
+        title: "Nothing to install",
+        owner: "you, for Marcus",
+        source: "Dec 25 message: he won't manage an app",
+      },
+      { title: "Works with no connection" },
     ]);
   });
 

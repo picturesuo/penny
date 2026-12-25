@@ -220,6 +220,9 @@ export function readTree(
       ...(row.task ? [`task ${row.task}`] : []),
       ...(row.relies ? [`relies on ${row.relies.map((id) => `#${id}`).join(" + ")}`] : []),
       ...(row.asked === undefined ? [] : ["task asked for"]),
+      ...(row.options
+        ? [`options: ${row.options.map((option, at) => `${at + 1} "${option}"`).join(" + ")}`]
+        : []),
       ...(steps.length > 0 ? [`steps done: ${steps.join(" + ")}`] : []),
       ...(kids.length > 0 && meter.cut > 0
         ? [`added back ${meter.back} of ${meter.cut} cut: ${meter.percent}%`]
