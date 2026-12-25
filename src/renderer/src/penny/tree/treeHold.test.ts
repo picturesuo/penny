@@ -22,7 +22,8 @@ let stop = () => {};
 beforeAll(() => {
   vi.stubGlobal("window", { infinitary: { cards: { markSeen: async () => {} } } });
   // No window is drawn here, so the tree's command finds no rows to put the keyboard on.
-  vi.stubGlobal("document", { querySelector: () => null });
+  vi.stubGlobal("document", { querySelector: () => null, activeElement: null });
+  vi.stubGlobal("HTMLElement", class {});
   vi.stubGlobal("requestAnimationFrame", () => 0);
   // As the store does once the window starts (app/store.ts).
   stop = treeHold.subscribe(() => useShellStore.getState().applyHold());

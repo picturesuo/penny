@@ -118,11 +118,17 @@ async function openBoard(page: Page, reads: string = PLANNER.board): Promise<voi
 }
 
 /** Writes a row as another window does, which this one hears of from the store. */
-const writeRow = (page: Page, one: Row) =>
+const writeRow = (page: Page, one: Row): Promise<void> =>
   page.evaluate(
-    ([extensionId, at, value]) =>
-      window.infinitary.plugins.db.request({ op: "set", extensionId, key: at, value }),
-    [IDEA_TREE_PANEL, `${ROW_PREFIX}${one.id}`, rowValue(one)] as const,
+    async ([extensionId, at, value]) => {
+      await window.infinitary.plugins.db.request({
+        op: "set",
+        extensionId,
+        key: at,
+        value: JSON.parse(value),
+      });
+    },
+    [IDEA_TREE_PANEL, `${ROW_PREFIX}${one.id}`, JSON.stringify(rowValue(one))] as const,
   );
 
 async function say(page: Page, words: string): Promise<void> {
