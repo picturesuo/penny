@@ -580,9 +580,10 @@ html:has(.penny-tree:not([data-away])) .penny-mark {
 /* Too narrow for two columns: the tree stands over its words. */
 @container (max-width: 560px) {
   .penny-tree-pic {
-    --pic: min(84cqw, calc((50cqw - 98px) / 0.36), 50cqh);
+    --pic: min(84cqw, calc((50cqw - 98px) / 0.36), calc(55cqh - 32px));
     inset-inline-start: calc((100cqw - var(--pic)) / 2);
-    top: 0;
+    /* A name of four lines stands this far over the picture's own top. */
+    top: 28px;
   }
 
   .penny-column {
