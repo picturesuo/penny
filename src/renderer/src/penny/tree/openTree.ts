@@ -15,9 +15,18 @@ export function openTree(): void {
   shell.closeConversation();
   for (const record of useShellStore.getState().records)
     useShellStore.getState().closeHeldEntry(heldEntryId(record));
+  holdKeys();
+  focusRows(60);
+}
+
+/**
+ * The keyboard is in the tree from now on. A card let through before then
+ * waits again too, so one that left and comes back never lands on a key.
+ */
+export function holdKeys(): void {
+  if (treeHold.on()) return;
   useShellStore.setState({ letThroughCardIds: [] });
   treeHold.set(true);
-  focusRows(60);
 }
 
 /** The window shows once the cards over it are gone, a frame or two later, and takes focus only then. */

@@ -4,6 +4,7 @@ import { type KeyboardEvent, useEffect, useLayoutEffect, useRef } from "react";
 import { SAID_MAX, TYPED_TITLE_MAX } from "../../../../../penny/tree/model";
 import { focusWithRing } from "../../design";
 import { treeHold, treeReady } from "./hold";
+import { holdKeys } from "./openTree";
 import { LEVEL_WORDS, Reading, STATE_WORDS, whyOf } from "./Reading";
 import { TreePicture } from "./TreePicture";
 import { type IdeaTree, useIdeaTree } from "./useIdeaTree";
@@ -23,7 +24,7 @@ export function PennyTree({ away }: { away: boolean }) {
   const focusRows = () => {
     if (rows.current) focusWithRing(rows.current);
   };
-  useKeysHeld(root, rows, idea.ready);
+  useKeysHeld(root, rows, idea.ready, away);
 
   const { mode, leaf, emptySlot } = idea;
   // An empty place in the list of trees is waiting for an idea, so the field takes the keyboard.
@@ -226,6 +227,7 @@ function useKeysHeld(
   root: { current: HTMLElement | null },
   rows: { current: HTMLElement | null },
   ready: boolean,
+  away: boolean,
 ): void {
   const last = useRef<Element | null>(null);
   useEffect(() => {
@@ -234,7 +236,7 @@ function useKeysHeld(
       const held = document.activeElement;
       if (root.current?.contains(held)) {
         last.current = held;
-        treeHold.set(true);
+        holdKeys();
       } else if (document.hasFocus()) {
         last.current = null;
         treeHold.set(false);
@@ -248,6 +250,10 @@ function useKeysHeld(
       window.removeEventListener("focusout", later);
     };
   }, [root, ready]);
+  // What the person opened over the tree hides it, and a hidden list loses the keyboard with no event.
+  useEffect(() => {
+    if (away) treeHold.set(false);
+  }, [away]);
   useLayoutEffect(() => {
     if (!last.current || last.current.isConnected) return;
     last.current = null;
