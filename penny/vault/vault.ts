@@ -68,8 +68,8 @@ export class Vault {
   /** The leaves whose words match what was said, likeliest first. */
   search(leaves: readonly LeafFacts[], said: readonly string[]): Hit[] {
     const match = matchFor(said);
-    if (!match || leaves.length === 0) return [];
     return this.level(leaves, (db) => {
+      if (!match) return [];
       const ties = db.prepare("SELECT kind, key FROM tie WHERE leaf = ? ORDER BY kind, key");
       return (
         db

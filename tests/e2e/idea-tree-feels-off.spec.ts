@@ -7,6 +7,7 @@ import { DECISION_USES_WORDS } from "../../src/renderer/src/settings/modelsWords
 import { DECISION_APPROVAL_VERSION } from "../../src/shared/decisionUses";
 import * as words from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
+import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import {
   feelsOff,
   ideaField,
@@ -129,7 +130,37 @@ test("typing what feels off answers the leaves that could cause it, each with wh
   }
 });
 
-/** A signed-in account's reading: Settings lists Decisions only where a model can be placed. */
+/** One signed-in account: Settings lists Decisions only where a model can be placed. */
+const seedAccount = (userDataDir: string) => {
+  const id = "acct_codex_off";
+  const provider = "openai-codex";
+  seedAccountStore(userDataDir, provider, id, { recursive: true, mode: 0o700 });
+  const expires = Date.now() + 30 * 24 * 3600 * 1000;
+  seedAccountAuth(
+    userDataDir,
+    provider,
+    id,
+    { [provider]: { type: "oauth", access: "fake-access", refresh: "fake-refresh", expires } },
+    { mode: 0o600 },
+  );
+  seedAccountRegistry(
+    userDataDir,
+    [
+      {
+        id,
+        providerId: provider,
+        label: "Personal",
+        kind: "subscription_oauth",
+        createdAt: Date.now(),
+        enabled: true,
+      },
+    ],
+    {},
+    { mode: 0o600 },
+  );
+};
+
+/** That account's reading. */
 const accountReading = () =>
   seedQuotaFixture(scratchDir("infinitary-idea-tree-off-quota-"), {
     generatedAt: new Date().toISOString(),
@@ -178,6 +209,7 @@ test("the names of leaves reach the decision model only after the person agrees 
   const { port } = model.address() as AddressInfo;
   const userDataDir = scratchDir("infinitary-idea-tree-off-model-");
   seedPlanner(userDataDir);
+  seedAccount(userDataDir);
   const launched = await launchApp({
     userDataDir,
     withMockProvider: true,

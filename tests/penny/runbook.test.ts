@@ -59,7 +59,7 @@ describe("the Idea tree runbook", () => {
       "question every requirement, delete every part or process you can, simplify what is left, speed up the cycle, automate last",
       "When under 10% of what was cut in a branch came back, too little was cut: propose more cuts, and never hold work on it.",
       "A merge, a payment, a sign-in and a public post are never choices",
-      "One with no person who wants it and no reason, on it or on a row above it up to its Need, is cut",
+      "One with no such person and no reason of its own is cut",
       "reaches them as one question at a time",
     ]) {
       expect(guide).toContain(rule);

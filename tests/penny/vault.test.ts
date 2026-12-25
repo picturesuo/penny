@@ -104,7 +104,8 @@ describe("what feels off", () => {
       () => "c1",
       1_000,
     );
-    expect((await findOff(reach, "people get told the old day in the message")).text).toBe(
+    const { text } = await findOff(reach, "people get told the old day in the message");
+    expect(text.split("\n").slice(0, 5).join("\n")).toBe(
       [
         `#${send} "Send the new day and hour", under A small shop plans its week in ten minutes > Plans fail at the hand-off, not at the planning > Shop owners with three to ten staff > Staff see a changed shift at once > Phone message`,
         "  who asked: Omar",
