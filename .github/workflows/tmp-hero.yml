@@ -1,0 +1,48 @@
+name: tmp Penny's own hero
+on:
+  push:
+    branches: ["tmp/penny-names-hero"]
+permissions:
+  contents: read
+jobs:
+  hero:
+    name: hero
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: Application Support/firstmate
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          path: Application Support/firstmate
+      - uses: ./Application Support/firstmate/.github/actions/keep-mac-awake
+      - uses: ./Application Support/firstmate/.github/actions/pnpm
+        with:
+          working-directory: Application Support/firstmate
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./Application Support/firstmate/.github/actions/node-headers
+      - uses: ./Application Support/firstmate/.github/actions/electron-download
+        with:
+          working-directory: Application Support/firstmate
+      - run: pnpm install --frozen-lockfile
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      - shell: bash --noprofile --norc {0}
+        env:
+          PENN_PICTURES: ${{ github.workspace }}/pictures
+        run: |
+          pnpm build > build.log 2>&1; echo "RESULT build exit code: $?"; tail -3 build.log
+          pnpm exec playwright test tests/e2e/zz-penny-hero.spec.ts --no-deps --retries=0 --reporter=list
+          echo "RESULT hero exit code: $?"
+          exit 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hero
+          path: pictures
+          if-no-files-found: ignore
+          retention-days: 3
