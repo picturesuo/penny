@@ -55,11 +55,8 @@ export function indexed(texts: readonly string[]): string {
   return texts.flatMap(wordsIn).sort().join(" ");
 }
 
-/** The most different words of a complaint that are looked up. */
-const ASKED_MAX = 32;
-
 /** What the index is asked for a complaint, or null when it says nothing to look up. */
 export function matchFor(said: readonly string[]): string | null {
-  const words = [...new Set(said.flatMap(wordsIn))].slice(0, ASKED_MAX);
+  const words = [...new Set(said.flatMap(wordsIn))];
   return words.length > 0 ? words.map((word) => `"${word}"`).join(" OR ") : null;
 }

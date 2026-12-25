@@ -14,6 +14,7 @@ import { leafFacts } from "../../penny/vault/leaves";
 import { findOff, type SearchReach, watchWhatIsOff, whatIsOff } from "../../penny/vault/search";
 import { type LeafFacts, Vault } from "../../penny/vault/vault";
 import { OFF_PREFIX, ROW_PREFIX } from "../../resources/runbooks/penny-tree/panel/model";
+import { parseOption } from "../../src/core/decisions/decisionModel";
 import { PersonalStore } from "../../src/core/personal/personalStore";
 import { openInMemoryDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -155,7 +156,7 @@ describe("what feels off", () => {
     expect(decide).not.toHaveBeenCalled();
 
     allowed.on = true;
-    decide.mockResolvedValueOnce(answered("piece-2"));
+    decide.mockResolvedValueOnce(answered("pieceb"));
     expect(await titles(said)).toEqual([byWords[1], byWords[0], ...byWords.slice(2)]);
 
     // It can pick a leaf none of the words match.
@@ -169,6 +170,53 @@ describe("what feels off", () => {
       likeliest: { value: "unsure", outcome: "failed", version: "wo1", reason: "timeout" },
     });
     expect(await titles(said)).toEqual(byWords);
+  });
+
+  // The approval (`pennyDecisionOffShared`): "up to 100 pieces of your idea trees, with the part and need above them".
+  it("sends a model 100 leaves at most, each with its Need and Part alone, as options a chat model's word is read back as", async () => {
+    const { slice, newId, id, titles, decide, allowed } = home();
+    addRows(
+      slice,
+      id("A small shop plans its week in ten minutes"),
+      "Secret: Owners plan on Sunday",
+      newId,
+    );
+    allowed.on = true;
+    const sent = () => decide.mock.lastCall?.[2].likeliest?.criteria ?? {};
+    await titles("who is who");
+    expect(Object.values(sent()).sort()).toEqual(
+      [
+        "See the whole week on one screen > Week board > Drag a shift to another day",
+        "See the whole week on one screen > Week board > Colour by person",
+        "See the whole week on one screen > Print view > Fit a week on one page",
+        "Staff see a changed shift at once > Phone message > Send the new day and hour",
+        "Staff see a changed shift at once > Phone message > Ask for a yes back",
+        "Works on the shop tablet > Big buttons",
+        "Works on the shop tablet > Keeps working with no connection",
+        "Owners plan on Sunday",
+        "No piece is likelier than the others.",
+      ].sort(),
+    );
+
+    for (let at = 0; at < 100; at++)
+      addRows(slice, id("Week board"), `Piece: Rota idea ${at}`, newId);
+    await titles("who is who");
+    const options = Object.keys(sent());
+    expect(options).toHaveLength(101);
+    expect(options.map((option) => parseOption(`The answer is ${option}.`, options))).toEqual(
+      options,
+    );
+  });
+
+  // The brief: with nothing found, one question is asked, and its answer narrows the search.
+  it("looks up the answer to the question back however long the first words were", async () => {
+    const { slice, newId, id, reach } = home();
+    addRows(slice, id("Week board"), "Piece: 按颜色区分员工", newId);
+    const long =
+      "每次打开这个东西我都觉得哪里怪怪的说不上来到底是什么问题反正用起来很不舒服心里烦躁得很想直接关掉它";
+    expect((await whatIsOff(reach, [long])).hits).toEqual([]);
+    const { hits } = await whatIsOff(reach, [long, "看员工的时候"]);
+    expect(hits.map(({ row }) => row)).toEqual([id("按颜色区分员工")]);
   });
 });
 
@@ -204,7 +252,7 @@ describe("the answer on the card", () => {
     asked.slice.set(`${OFF_PREFIX}a`, { said: ["the week does not fit the page"] });
     await vi.waitFor(() => expect(asked.decide).toHaveBeenCalled());
     asked.slice.delete(`${OFF_PREFIX}a`);
-    answer(answered("piece-1"));
+    answer(answered("piecea"));
     await new Promise((resolve) => setImmediate(resolve));
     expect(asked.slice.get(`${OFF_PREFIX}a`)).toBeUndefined();
   });
@@ -224,15 +272,33 @@ describe("the answer on the card", () => {
 // The plan (docs/idea-tree.md, "The vault"): "an index, never a copy", in its own file.
 describe("the vault", () => {
   it("holds no line of a tree, a choice or a report as it was written, and writes nothing to the trees", async () => {
-    const { slice, file, titles } = home();
+    const { slice, tasks, id, file, titles } = home();
+    const colour = id("Colour by person");
+    const choice = { what: "Eight fixed colours", why: "More than eight look alike in print" };
+    const report = "The colours now follow each person across the week.";
+    const { id: taskId, key } = seedTask(tasks, {
+      id: "task-colour",
+      title: "Give each person a colour",
+      status: "completed",
+    });
+    tasks.turns.recordReport(taskId, { text: report });
+    setRow(slice, colour, { task: key });
+    recordChoice(
+      slice,
+      { row: colour, ...choice, undo: "easy", reach: "you", kind: "ordinary" },
+      () => "c1",
+      1_000,
+    );
     const before = slice.list();
     expect(await titles("colour of each person")).toEqual(["Colour by person"]);
     expect(slice.list()).toEqual(before);
+    // The index did read each of them: a word that only it says finds the leaf.
+    const terms = held(file).words.map((word) => (word as { term: string }).term);
+    expect(terms).toEqual(expect.arrayContaining(["colour", "eight", "alik", "across", "give"]));
     const bytes = readFileSync(file, "latin1").toLowerCase();
-    expect(held(file).words).toContainEqual(expect.objectContaining({ term: "colour" }));
-    const rows = [...load(slice).tree.byId.values()];
-    const lines = rows
+    const lines = [...load(slice).tree.byId.values()]
       .flatMap((row) => [row.title, row.source ?? ""])
+      .concat(choice.what, choice.why, report, "Give each person a colour")
       .filter((line) => line.includes(" "));
     expect(lines.filter((line) => bytes.includes(line.toLowerCase()))).toEqual([]);
   });

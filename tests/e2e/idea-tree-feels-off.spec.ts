@@ -25,9 +25,11 @@ import {
 } from "./ideaTree";
 import { evidenceDir, key, openTree, picture, seedPlanner } from "./ideaTreePlanner";
 import { launchApp } from "./launch";
+import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { modelsSection } from "./modelsBoard";
 import { heroShot, regionShot } from "./pictures";
 import { seedQuotaFixture } from "./quotaFixtures";
+import { whatsOff } from "./scenarios/whatsOff";
 import { shownEntry } from "./stack";
 import { PLANNER, WEEK_REASON } from "./weekPlanner";
 import { pressKey, typeInto, untilFocused } from "./windowKeys";
@@ -178,7 +180,7 @@ const accountReading = () =>
   });
 
 // The question sends leaf names to a model, so it waits for the person's own yes.
-test("the names of leaves reach the decision model only after the person agrees in Settings, and its pick then stands first", async () => {
+test("the names of leaves reach a model only after the person agrees in Settings, and the pick of a decision model or of a chat model then stands first", async () => {
   const asked: { state: Record<string, unknown>; criteria: Record<string, string> }[] = [];
   const model = createServer((request, response) => {
     const chunks: Buffer[] = [];
@@ -213,6 +215,7 @@ test("the names of leaves reach the decision model only after the person agrees 
   const launched = await launchApp({
     userDataDir,
     withMockProvider: true,
+    scenarios: [whatsOff],
     env: {
       INFINITARY_JEV_URL: `http://127.0.0.1:${port}/v1/systemone`,
       INFINITARY_QUOTA_FIXTURE_DIR: accountReading(),
@@ -259,6 +262,20 @@ test("the names of leaves reach the decision model only after the person agrees 
     });
     expect(Object.values(asked[0]?.criteria ?? {}).at(-1)).toContain(picked[0]);
     expect(picked[0]).not.toBe(byWords[0]);
+
+    await test.step("a chat model, the answerer where no decision model is set up, has its pick read too", async () => {
+      await page.evaluate(
+        (offering) =>
+          window.infinitary.models.setDecisions({
+            version: 1,
+            answerer: { kind: "adapted", offering },
+            egress: {},
+          }),
+        `${MOCK_PROVIDER_ID}/${MOCK_MODEL_ID}`,
+      );
+      expect(await searched()).toEqual(picked);
+      expect(asked).toHaveLength(1);
+    });
   } finally {
     await launched.close();
     await new Promise<void>((resolve) => model.close(() => resolve()));
