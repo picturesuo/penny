@@ -510,6 +510,7 @@ test("a leaf takes one of its options or the person's own words, says how many l
       await page.keyboard.up("4");
       await expect(leaf(page, BOARD_OPTIONS[3])).toHaveCount(1);
       expect(await mode(page)).toBe("whole");
+      await key(page, "Escape");
     });
 
     await test.step("options of about 80 characters show whole in the narrowest window", async () => {
@@ -693,6 +694,8 @@ test("each project has its own tree, the words at the root list them all, and th
       await picture(page, "trees");
       await key(page, "p");
       expect(await mode(page)).toBe("whole");
+      // The list has shown that the window knows of the new tree by now.
+      await expect(idea(page)).toContainText(PLANNER.world);
     });
 
     await test.step("an arrow and Enter open another project's tree, and a press on the words at the root lists them again", async () => {

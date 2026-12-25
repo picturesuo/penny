@@ -82,6 +82,12 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
       // "A yes on this computer"); a computer that runs no work for another keeps none.
       if (channel === "inf:local-yes:work-get" && !table.has(channel))
         return { state: null, failed: false };
+      // The home asks for the idea tree's saved rows (docs/idea-tree.md, "The window"); most have none.
+      if (channel === "inf:plugins:db" && !table.has(channel)) {
+        const { op } = request.data[0] as { op: string };
+        if (op === "list") return { entries: [] };
+        if (op === "get") return { value: null };
+      }
       if (!table.has(channel)) {
         unanswered.push(channel);
         throw new Error(`The browser test gave no answer for ${channel}`);

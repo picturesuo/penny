@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
-import { shownEntry } from "../../src/renderer/src/app/stack";
-import { useShellStore } from "../../src/renderer/src/app/store";
-import { card, DECIDE, resetShell } from "../../src/renderer/src/app/storeTestKit";
-import { treeHold } from "../../src/renderer/src/penny/tree/hold";
-import { holdKeys } from "../../src/renderer/src/penny/tree/openTree";
+import { shownEntry } from "../../app/stack";
+import { useShellStore } from "../../app/store";
+import { card, DECIDE, resetShell } from "../../app/storeTestKit";
+import { treeHold } from "./hold";
+import { holdKeys } from "./openTree";
 
 /** Every order of up to this many events is tried. */
 const LONGEST = 6;

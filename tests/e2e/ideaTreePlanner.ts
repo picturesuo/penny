@@ -21,7 +21,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { seedDelivery } from "../helpers/taskDelivery";
 import { OPEN_IDEA_TREE, rows, tree, treeHoldsKeys } from "./ideaTree";
 import type { LaunchedApp } from "./launch";
-import { atRest, resizeWindow } from "./layout";
+import { resizeWindow } from "./layout";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { regionShot } from "./pictures";
 import { seedProject } from "./projectSeed";
@@ -243,7 +243,6 @@ export const evidenceDir = () =>
 export async function picture(page: Page, name: string): Promise<void> {
   const evidence = evidenceDir();
   if (!evidence) return;
-  await atRest(tree(page));
   await regionShot(tree(page), join(evidence, `idea-tree-${name}.png`));
 }
 
@@ -252,6 +251,7 @@ export async function openTree({ app, page }: LaunchedApp): Promise<void> {
   await resizeWindow(app, page, WINDOW);
   await runFromSearch(app, page, OPEN_IDEA_TREE);
   await expect(tree(page)).toBeVisible();
+  await expect(page.locator("[data-command-search-backdrop]")).toHaveCount(0);
   await expect.poll(() => treeHoldsKeys(page)).toBe(true);
 }
 

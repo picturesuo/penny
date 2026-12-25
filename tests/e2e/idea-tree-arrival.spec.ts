@@ -65,6 +65,7 @@ test("a merge card arriving between two keys waits as one line, each key still a
 
     await test.step("words being typed in the tree's own field stay there", async () => {
       await pushCards(app, []);
+      await focusOn(field(page));
       await typeInto(field(page), "the week looks wro");
       await pushCards(app, [saved]);
       await expect(waitingCard(page)).toContainText(first.title);

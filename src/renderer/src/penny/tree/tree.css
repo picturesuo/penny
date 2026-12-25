@@ -25,7 +25,8 @@ html:has(.penny-tree:not([data-away])) .penny-mark {
 }
 
 .penny-tree-pic {
-  --pic: min(54cqw, 592px, 96cqh);
+  /* Leaves the widest name its room on both sides: the rim stands 0.36 of the picture from its middle. */
+  --pic: min(calc((31cqw - 114px) / 0.36), 592px, 96cqh);
   position: absolute;
   inset-inline-start: calc((62cqw - var(--pic)) / 2);
   top: calc((100cqh - var(--pic)) / 2);
@@ -534,7 +535,7 @@ html:has(.penny-tree:not([data-away])) .penny-mark {
 
 @container (max-width: 820px) {
   .penny-tree-pic {
-    --pic: min(50cqw, 96cqh);
+    --pic: min(calc((31cqw - 90px) / 0.36), 96cqh);
   }
 
   .penny-big {
@@ -562,6 +563,7 @@ html:has(.penny-tree:not([data-away])) .penny-mark {
   .penny-name {
     max-width: 88px;
     font-size: 13px;
+    -webkit-line-clamp: 4;
   }
 
   .penny-column {
@@ -573,7 +575,7 @@ html:has(.penny-tree:not([data-away])) .penny-mark {
 /* Too narrow for two columns: the tree stands over its words. */
 @container (max-width: 560px) {
   .penny-tree-pic {
-    --pic: min(84cqw, 50cqh);
+    --pic: min(84cqw, calc((50cqw - 90px) / 0.36), 50cqh);
     inset-inline-start: calc((100cqw - var(--pic)) / 2);
     top: 0;
   }

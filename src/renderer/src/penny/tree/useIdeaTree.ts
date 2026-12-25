@@ -342,6 +342,8 @@ export function useIdeaTree(away: boolean) {
       setWorld(last?.top ?? null);
       setBranch(null);
     } else if (row ?? gone) reveal((row ?? tree.byId.get(gone?.parent ?? "") ?? gone) as Row);
+    // The choice is what waits again, so it is read rather than its row.
+    if (again) setSel(null);
   };
 
   // --- the lists beside the tree --------------------------------------------
