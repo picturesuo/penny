@@ -18,8 +18,8 @@ permissions:
 
 jobs:
   build:
-    name: Penny docs · Build
-    runs-on: ubuntu-24.04
+    name: Manual request · Build Penny's docs site
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -40,10 +40,10 @@ jobs:
           path: docs-site/.penny/dist
 
   publish:
-    name: Penny docs · Publish
+    name: Manual request · Put Penny's docs site online
     needs: build
     if: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 10
     permissions:
       pages: write

@@ -32,6 +32,27 @@
   color: var(--sl-color-accent);
 }
 
+/* The app icon without its paper tile. */
+.site-title {
+  gap: 0.25rem;
+}
+.site-title img {
+  clip-path: circle(39%);
+}
+
+/* The line that parts the links from the theme choice, which this site leaves out. */
+.social-icons::after {
+  display: none;
+}
+
+#starlight__search input:focus {
+  outline: 2px solid var(--sl-color-accent);
+}
+
+.sl-markdown-content img {
+  margin-inline: auto;
+}
+
 /* The task marks on Tasks and crewmates, in the colors the app gives them. */
 .task-mark {
   display: inline-block;

@@ -48,7 +48,10 @@ describe("Penny's docs site", () => {
       allowed.has(name)
         ? []
         : text
-            .replace(/```[\s\S]*?```|`[^`\n]*`|\]\([^)]*\)|https?:\/\/\S+|Infinitary Labs|\.infinitary/g, "")
+            .replace(
+              /```[\s\S]*?```|`[^`\n]*`|\]\([^)]*\)|https?:\/\/\S+|Infinitary Labs|\.infinitary/g,
+              "",
+            )
             .split("\n")
             .filter((line) => /infinitary/i.test(line))
             .map((line) => `${name}: ${line}`),
