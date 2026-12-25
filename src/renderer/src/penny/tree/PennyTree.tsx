@@ -46,6 +46,8 @@ export function PennyTree({ away }: { away: boolean }) {
   return (
     <section
       ref={root}
+      // So a press on its plain words or its picture keeps the keyboard in the tree.
+      tabIndex={-1}
       className="penny-tree"
       data-penny-tree={mode}
       data-away={away ? "" : undefined}
@@ -242,7 +244,8 @@ function useKeysHeld(
         treeHold.set(false);
       }
     };
-    const later = () => queueMicrotask(settle);
+    // A press blurs before it focuses, with microtasks run between: only a task sees where the keyboard went.
+    const later = () => setTimeout(settle);
     window.addEventListener("focusin", settle);
     window.addEventListener("focusout", later);
     return () => {

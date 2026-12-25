@@ -1,10 +1,12 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
 import {
   act,
+  branchName,
   field,
   heading,
   mode,
+  pressOn,
   savedTree,
   selectedRow,
   treeHoldsKeys,
@@ -13,9 +15,22 @@ import {
 import { key, mergeCard, openTree, picture, seedPlanner } from "./ideaTreePlanner";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
-import { pushCards, shownCard, shownEntry } from "./stack";
-import { CHOICES } from "./weekPlanner";
+import { pushCards, SHOWN_ENTRY, shownCard, shownEntry } from "./stack";
+import { CHOICES, PLANNER } from "./weekPlanner";
 import { focusOn, typeInto } from "./windowKeys";
+
+type Watched = { entriesSeen?: number };
+
+/** Counts every card brought up from now on, since one that goes again is gone before a check can look. */
+const watchEntries = (page: Page) =>
+  page.evaluate((entry) => {
+    const watched = window as Watched;
+    watched.entriesSeen = 0;
+    new MutationObserver(() => {
+      if (document.querySelector(entry)) watched.entriesSeen = (watched.entriesSeen ?? 0) + 1;
+    }).observe(document.body, { childList: true, subtree: true, attributes: true });
+  }, SHOWN_ENTRY);
+const entriesSeen = (page: Page) => page.evaluate(() => (window as Watched).entriesSeen);
 
 /**
  * A card that arrives while the keyboard is in the idea tree takes no key
@@ -61,6 +76,18 @@ test("a merge card arriving between two keys waits as one line, each key still a
       await expect.poll(kept).toBe(1);
       await expect(shownEntry(page)).toHaveCount(0);
       expect(await treeHoldsKeys(page)).toBe(true);
+    });
+
+    await test.step("a press on the tree's own words or on a branch's name never brings the card up, even for one frame", async () => {
+      await watchEntries(page);
+      await pressOn(page, heading(page));
+      expect(await treeHoldsKeys(page)).toBe(true);
+      await pressOn(page, branchName(page, PLANNER.week));
+      await expect(branchName(page, PLANNER.board)).toBeVisible();
+      expect(await treeHoldsKeys(page)).toBe(true);
+      expect(await entriesSeen(page)).toBe(0);
+      await keyboard.press("Escape");
+      await expect(branchName(page, PLANNER.week)).toBeVisible();
     });
 
     await test.step("words being typed in the tree's own field stay there", async () => {

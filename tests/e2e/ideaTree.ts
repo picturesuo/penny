@@ -104,6 +104,7 @@ export const treeHoldsKeys = (page: Page): Promise<boolean> =>
 
 /** Rests the pointer on what is drawn, as a hand does, at its middle. */
 export async function pointAt(page: Page, target: Locator): Promise<void> {
+  await expect(target).toBeVisible();
   const box = await target.boundingBox();
   if (!box) throw new Error("Nothing is drawn to point at");
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 3 });
