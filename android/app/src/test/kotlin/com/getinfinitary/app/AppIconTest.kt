@@ -93,6 +93,10 @@ class AppIconTest {
         fun at(x: Int, y: Int) = Color.alpha(drawn.getPixel((x - 88) * SIZE / 848, (y - 86) * SIZE / 848))
         assertEquals("the paint above the bubble", 255, at(512, 200))
         assertEquals("the paint under the bubble", 255, at(512, 810))
+        // Infinitary's two hexagons match this mark at the other points: they left the disc's sides empty and crossed the bubble's top.
+        assertEquals("the disc's left side", 255, at(165, 512))
+        assertEquals("the disc's right side", 255, at(860, 512))
+        assertEquals("the top of the thought bubble's inside", 0, at(512, 363))
         assertEquals("inside the thought bubble", 0, at(512, 460))
         assertEquals("the larger dot under the bubble", 0, at(389, 706))
         assertEquals("the icon's corner", 0, at(100, 100))
