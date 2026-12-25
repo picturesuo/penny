@@ -1,0 +1,98 @@
+name: tmp edited
+on:
+  push:
+    branches: ["tmp/penny-names-edited"]
+permissions:
+  contents: read
+concurrency:
+  group: tmp-edited
+  cancel-in-progress: true
+jobs:
+  linux:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: rounds-1, shard: "1/3" }
+          - { name: rounds-2, shard: "2/3" }
+          - { name: rounds-3, shard: "3/3" }
+          - { name: old-code-1, shard: "1/2", main: true }
+          - { name: old-code-2, shard: "2/2", main: true }
+          - { name: breaks, breaks: true }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git checkout -q HEAD~1 && git log --oneline -1
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./.github/actions/node-headers
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      - uses: ./.github/actions/browser-chromium
+      - uses: ./.github/actions/linux-test-tools
+      - shell: bash --noprofile --norc {0}
+        run: |
+          B=$(git merge-base origin/main HEAD)
+          git diff --name-only --diff-filter=AM $B HEAD | grep -E '\.test\.tsx?$' > edited.txt; wc -l edited.txt
+          git diff --name-only --no-renames $B HEAD -- src resources packaging scripts package.json penny ios android | grep -vE '\.test\.tsx?$' > product.txt
+      - if: matrix.main
+        shell: bash --noprofile --norc {0}
+        run: |
+          B=$(git merge-base origin/main HEAD)
+          while read -r f; do
+            if git cat-file -e "$B:$f" 2>/dev/null; then git checkout -q $B -- "$f"; else git rm -q -f "$f"; fi
+          done < product.txt
+          pnpm test $(cat edited.txt) --shard=${{ matrix.shard }} --retry=0 --reporter=json --outputFile=out.json > out.log 2>&1; echo "RESULT ${{ matrix.name }} exit code: $? (it should fail)"
+          node -e '
+            const r=JSON.parse(require("fs").readFileSync("out.json","utf8")); const at=process.cwd()+"/";
+            const files=r.testResults.map(t=>({f:t.name.replace(at,""),bad:t.status!=="passed"}));
+            console.log("FAILS ON OLD CODE", files.filter(x=>x.bad).length); for(const x of files) if(!x.bad) console.log("PASSES ON OLD CODE", x.f);'
+          exit 0
+      - if: matrix.shard && !matrix.main
+        shell: bash --noprofile --norc {0}
+        run: |
+          for i in 1 2 3; do
+            pnpm test $(cat edited.txt) --shard=${{ matrix.shard }} --retry=0 > out.log 2>&1; code=$?
+            grep -aE "FAIL |Test Files  |Tests  " out.log | cut -c1-300 | sort -u | tail -60
+            [ $code = 0 ] || tail -c 15000 out.log
+            echo "RESULT ${{ matrix.name }} round $i exit code: $code"
+          done
+          exit 0
+      - if: matrix.breaks
+        shell: bash --noprofile --norc {0}
+        run: |
+          brk() { # brk <words> <file> <perl> <tests>
+            cp "$2" kept; perl -0pi -e "$3" "$2"
+            if cmp -s "$2" kept; then echo "RESULT break: $1: NOTHING CHANGED"; else
+              pnpm test $4 --retry=0 > out.log 2>&1; code=$?
+              echo "RESULT break: $1: exit code $code"; grep -aE "FAIL " out.log | cut -c1-260 | sort -u | head -8
+            fi
+            cp kept "$2"
+          }
+          N="tests/penny/names.test.ts"; C="tests/penny/nameCheck.test.ts"
+          brk "French keeps its elision" penny/names.ts 's/  fr: \[\[/  xx: [[/' $N
+          brk "Spanish keeps e" penny/names.ts 's/  es: \[/  xx: [/' $N
+          brk "the company is renamed too" penny/names.ts 's/\| Labs\\\\b/|XX/' $N
+          brk "one more message keeps the name" penny/names.ts 's/"shareReportSaid"\]/"shareReportSaid", "settingsReset"]/; s/"settingsReset"/"accountsAntigravityNoTools"/' $N
+          brk "the account and command keep their old names" penny/names.ts 's/devicesHomeAccountAsk: "penny",\n  shellGateCommandsMac: "penny-for-your-thoughts",//' $N
+          brk "a note naming both apps is rewritten" penny/names.ts 's/return \/\\bPenny\\b\/\.test\(words\) \? words : /return /' "$N src/core/releaseNotes/catalog.test.ts"
+          brk "the check skips markup" penny/nameCheck.ts 's/ts\.isJsxText\(node\) \|\|//' $C
+          brk "the check skips typed commands" penny/nameCheck.ts 's/\.replace\(COMMAND, "penny-for-your-thoughts "\)//' $C
+          brk "a kept name counts in every file" penny/nameCheck.ts 's/entry\.path === path/true/' $C
+          brk "Whats New is packed as written" src/core/releaseNotes/catalog.ts 's/\n    \.map\(pennysNote\)//' src/core/releaseNotes/catalog.test.ts
+          brk "a report naming Penny is held" src/core/feedback/guard.ts 's/  "penny",\n//' src/core/feedback/guard.test.ts
+          brk "the version after Penny is not read" src/core/devices/joinCommand.ts 's/v="\\\$\{v#Penny \}"; //' src/core/devices/joinCommand.test.ts
+          brk "an older copys version is not read" src/core/devices/joinCommand.ts 's/v="\\\$\{v#Infinitary \}"; //' src/core/devices/joinCommand.test.ts
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            pnpm test $N $C src/core/releaseNotes/catalog.test.ts src/core/feedback/guard.test.ts src/core/devices/joinCommand.test.ts --retry=0 > out.log 2>&1; echo "RESULT new tests round $i exit code: $? $(grep -aE 'Tests  ' out.log)"
+          done
+          exit 0
