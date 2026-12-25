@@ -15,6 +15,13 @@ const filesIn = (folder: string, name: RegExp) =>
     .filter((file) => name.test(file))
     .map((file) => folder + file);
 
+// Only the journeys in question: weighing every journey takes seconds a file.
+const journeys = [
+  "tests/e2e/idea-tree.spec.ts",
+  "tests/e2e/idea-tree-kept.spec.ts",
+  "tests/e2e/idea-tree-feels-off.spec.ts",
+];
+
 // Pull request 22 edited penny/tree/ideaTree.ts and its branch check ran no
 // journey. All of penny/'s code counts, not only penny/tree/.
 it("requests every idea tree journey for every code file of Penny's idea tree", () => {
@@ -31,12 +38,6 @@ it("requests every idea tree journey for every code file of Penny's idea tree", 
       "resources/runbooks/penny-tree/panel/panel.css",
     ]),
   );
-  // Only the journeys in question: weighing every journey takes seconds a file.
-  const journeys = [
-    "tests/e2e/idea-tree.spec.ts",
-    "tests/e2e/idea-tree-kept.spec.ts",
-    "tests/e2e/idea-tree-feels-off.spec.ts",
-  ];
   const missed = files.filter((file) => {
     const asked = requested(select({ changed: [file], sourceDiff: "", specs: journeys, read }));
     return !journeys.every((journey) => asked.has(journey));
@@ -48,7 +49,7 @@ it("requests every idea tree journey for every code file of Penny's idea tree", 
 // first mate's context, and an edit to it asked for no journey.
 it("requests the first launch journey for Penny's greeting", () => {
   const reader = "tests/e2e/first-launch.spec.ts";
-  const specs = [reader, "tests/e2e/idea-tree.spec.ts", "tests/e2e/idea-tree-kept.spec.ts"];
+  const specs = [reader, ...journeys];
   const asked = requested(select({ changed: ["penny/greeting.ts"], sourceDiff: "", specs, read }));
   expect([...asked.keys()]).toContain(reader);
 });
