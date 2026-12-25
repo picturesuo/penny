@@ -131,27 +131,20 @@ test("typing what feels off answers the leaves that could cause it, each with wh
 
 /** A signed-in account's reading: Settings lists Decisions only where a model can be placed. */
 const accountReading = () =>
-  seedQuotaFixture(
-    scratchDir("infinitary-idea-tree-off-quota-"),
-    {
-      generatedAt: new Date().toISOString(),
-      providers: [
-        {
-          provider: "codex",
-          label: "Codex",
-          accountId: "acct_codex_off",
-          accountLabel: "Personal",
-          status: "ok",
-          stale: false,
-          windows: [{ id: "weekly", label: "weekly", percentRemaining: 62 }],
-        },
-      ],
-    },
-    {
-      generatedAt: new Date().toISOString(),
-      models: [{ provider: "codex", id: "gpt-5.5", label: "gpt-5.5" }],
-    },
-  );
+  seedQuotaFixture(scratchDir("infinitary-idea-tree-off-quota-"), {
+    generatedAt: new Date().toISOString(),
+    providers: [
+      {
+        provider: "codex",
+        label: "Codex",
+        accountId: "acct_codex_off",
+        accountLabel: "Personal",
+        status: "ok",
+        stale: false,
+        windows: [{ id: "weekly", label: "weekly", percentRemaining: 62 }],
+      },
+    ],
+  });
 
 // The question sends leaf names to a model, so it waits for the person's own yes.
 test("the names of leaves reach the decision model only after the person agrees in Settings, and its pick then stands first", async () => {
