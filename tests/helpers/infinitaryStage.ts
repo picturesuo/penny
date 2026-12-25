@@ -1,13 +1,14 @@
 /**
  * The inherited test files that read Infinitary's own home: its cube face, crew
- * figures, welcome, first-launch choices or the Dark look it starts in. Penny draws its own home instead
- * (penny/README.md, "Penny's own home"), so each file here opens the app on
- * Infinitary's, whose code Penny keeps for the weekly pull. A pulled test that
+ * figures, welcome, first-launch choices, or the Dark look and font it starts
+ * in. Penny draws its own home instead (penny/README.md, "Penny's own home"),
+ * so each file here opens the app on Infinitary's, whose code Penny keeps for the weekly pull. A pulled test that
  * reads that home is added here, never rewritten.
  */
 const INFINITARY_STAGE_FILES: ReadonlySet<string> = new Set([
   // Journeys (tests/e2e).
   "agent-hover-sidebar.spec.ts",
+  "app-actions.spec.ts",
   "batch-gate.spec.ts",
   "bedrock-provider.spec.ts",
   "character-cinch.spec.ts",
@@ -29,6 +30,8 @@ const INFINITARY_STAGE_FILES: ReadonlySet<string> = new Set([
   "filed-task-model.spec.ts",
   "first-crewmate-note.spec.ts",
   "first-launch.spec.ts",
+  "font-choice.spec.ts",
+  "frame-vehicle.spec.ts",
   "join-by-address.spec.ts",
   "large-fleet.spec.ts",
   "last-turn.spec.ts",
@@ -38,11 +41,15 @@ const INFINITARY_STAGE_FILES: ReadonlySet<string> = new Set([
   "openrouter-crew.spec.ts",
   "paired-window-settings.spec.ts",
   "panel-settings-change.spec.ts",
+  "personal-panels.spec.ts",
+  "personalize.spec.ts",
   "phase1-shell.spec.ts",
   "preferences.spec.ts",
   "program-constellation.spec.ts",
   "project-focus.spec.ts",
+  "release-notes.spec.ts",
   "run-window.spec.ts",
+  "settings-save-recovery.spec.ts",
   "sharing.spec.ts",
   "still-character.spec.ts",
   "task-record-stack.spec.ts",

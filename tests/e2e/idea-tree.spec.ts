@@ -762,7 +762,7 @@ test("choices open by rank, Keep and Reverse answer only the tree while a merge 
       await expect(rowBadges(row(page, PLANNER.colour))).toHaveText(["1"]);
       await key(page, "r");
       await expect(row(page, PLANNER.colour)).toHaveAttribute("data-review", "changed");
-      await expectBar(row(page, PLANNER.colour), YELLOW_DARK);
+      await expectBar(row(page, PLANNER.colour), YELLOW_LIGHT);
       await expect(triageCount(page)).toHaveAttribute("data-penny-triage", "1");
       await expect(choiceCard(page)).toContainText(CHOICES.storage.what);
       await picture(page, "choice-reversed-next-open");
@@ -833,7 +833,7 @@ test("choices open by rank, Keep and Reverse answer only the tree while a merge 
       await expect(step(again, 0)).toHaveAttribute("aria-pressed", "true");
       await expect(step(again, 1)).toHaveAttribute("aria-pressed", "false");
       await expect(row(again, PLANNER.print)).toHaveAttribute("data-review", "reviewed");
-      await expectBar(row(again, PLANNER.colour), YELLOW_DARK);
+      await expectBar(row(again, PLANNER.colour), YELLOW_LIGHT);
       await expect(row(again, PLANNER.cut[4])).not.toHaveAttribute("data-cut");
       await expect(row(again, PLANNER.cut[3])).toHaveAttribute("data-cut", "");
       await expect(meter(again)).toHaveAttribute("data-penny-meter", "1/10");
@@ -1439,12 +1439,17 @@ test("an empty tree shows only its field, the first idea typed is the World row,
       await expect(rowSource(row(page, SECRET))).toHaveText(m.pennyPanelYouSaid());
     });
 
-    await test.step("the yellow of a changed row is the dark theme's, then the light theme's", async () => {
-      expect(await tokenColor(page, "--review-changed")).toBe(YELLOW_DARK);
-      await page.evaluate(async () => {
-        const appearance = await window.infinitary.settings.getAppearance();
-        await window.infinitary.settings.setAppearance({ ...appearance, theme: "light" });
-      });
+    await test.step("the yellow of a changed row is a light theme's in Penny's look and in Light, and the dark theme's in Dark", async () => {
+      const wear = (theme: "dark" | "light") =>
+        page.evaluate(async (theme) => {
+          const appearance = await window.infinitary.settings.getAppearance();
+          const plain = { ...appearance, theme, colorTheme: undefined };
+          await window.infinitary.settings.setAppearance(plain);
+        }, theme);
+      expect(await tokenColor(page, "--review-changed")).toBe(YELLOW_LIGHT);
+      await wear("dark");
+      await expect.poll(() => tokenColor(page, "--review-changed")).toBe(YELLOW_DARK);
+      await wear("light");
       await expect.poll(() => tokenColor(page, "--review-changed")).toBe(YELLOW_LIGHT);
       await picture(page, "light");
     });
