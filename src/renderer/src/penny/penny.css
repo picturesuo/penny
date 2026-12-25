@@ -122,8 +122,9 @@ html:has([data-penny-first]) :is([data-rail], [data-prompt-dock]) {
    included, and takes the hidden message box's room. */
 .penny-first .fm-gate,
 .penny-first .fm-gate[data-sign-in-step] {
-  top: calc(36% + 74px);
+  top: calc(36% + 62px);
   bottom: 24px;
+  padding-block-start: 12px; /* as .penny-topic's */
 }
 
 .penny-first .fm-gate-inner,
@@ -143,7 +144,7 @@ html:has([data-penny-first]) :is([data-rail], [data-prompt-dock]) {
   position: absolute;
   inset: calc(36% + 62px) auto auto 50%; /* physical: centred on the window */
   width: min(80vw, 615px);
-  max-height: calc(64% - 134px);
+  max-height: calc(64% - 146px);
   padding-block-start: 12px; /* the scroll edge cuts Arabic's marks, which rise above their line */
   overflow-y: auto;
   transform: translateX(-50%);

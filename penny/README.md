@@ -78,7 +78,7 @@ Settle the conflicts in this order:
 5. **The first mate's prompt.** Each pull brings new served text, so run `node scripts/prompt-budget.ts`.
    Over the budget, trim it in a commit of its own (`docs/orchestrator-contract.md`, "How a trim works"); the budget stays as it is.
 6. **Tests that list every panel or runbook.** A new Infinitary test may not know the idea tree: add its row to the test, or its lines to `scripts/languageSites.json`, as `tests/browser/app-panel-titles.test.tsx` does.
-7. **Tests that read Infinitary's stage.** A new Infinitary test that reads its cube face, crew figures, welcome, first-launch choices or starting Dark look fails on Penny's home: add its file to `tests/helpers/infinitaryStage.ts`.
+7. **Tests that read Infinitary's stage.** A new Infinitary test that reads its cube face, crew figures, welcome, first-launch choices or starting Dark look, or its side panels or message box before sign-in, fails on Penny's home: add its file to `tests/helpers/infinitaryStage.ts`.
 
 The size headroom leaves out the lines Infinitary itself added to a large file, so never split one of its files to get a pull through.
 

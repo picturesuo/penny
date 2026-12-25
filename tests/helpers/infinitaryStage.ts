@@ -1,9 +1,11 @@
 /**
  * The inherited test files that read Infinitary's own home: its cube face, crew
- * figures, welcome, first-launch choices, or the Dark look and font it starts
- * in. Penny draws its own home instead (penny/README.md, "Penny's own home"),
- * so each file here opens the app on Infinitary's, whose code Penny keeps for the weekly pull. A pulled test that
- * reads that home is added here, never rewritten.
+ * figures, welcome, first-launch choices, the Dark look and font it starts in,
+ * or its side panels and message box before sign-in, which Penny's first open
+ * hides. Penny draws its own home instead (penny/README.md, "Penny's own
+ * home"), so each file here opens the app on Infinitary's, whose code Penny
+ * keeps for the weekly pull. A pulled test that reads that home is added here,
+ * never rewritten.
  */
 const INFINITARY_STAGE_FILES: ReadonlySet<string> = new Set([
   // Journeys (tests/e2e).
