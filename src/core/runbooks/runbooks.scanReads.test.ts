@@ -272,12 +272,11 @@ describe("the kept runbook scan", () => {
       runbooks: books,
     };
     const read = () => {
-      // Batched pull requests start off, so their panel's gate is shut; the idea tree starts on.
+      // Batched pull requests start off, so their panel's gate is shut.
       expect(appPanelGates(sources)).toEqual({
         knowledge: false,
         automation: false,
         "runbook-batches": false,
-        "runbook-penny-tree": true,
       });
       expect(programsWithheld(withheld, { repoId: null })).toBeUndefined();
       expect(books.wakes()).toEqual(new Set());

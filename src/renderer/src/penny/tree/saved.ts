@@ -1,4 +1,4 @@
-import type { PanelStore } from "@infinitary/contracts";
+import type { PanelStore } from "@shared/personal/contracts";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   type Act,
@@ -8,7 +8,7 @@ import {
   rowValue,
   type SavedTree,
   savePress,
-} from "./model";
+} from "../../../../../penny/tree/model";
 
 /**
  * The saved tree, followed live. A press of the captain's draws at once and is
@@ -60,7 +60,7 @@ export function useSaved(store: PanelStore): {
       changes.current += 1;
       unsaved.current += 1;
       setSaved((now) => (now && act(now)?.next) ?? now);
-      // Sent before the read `savePress` waits for: a card closed right after Enter keeps the idea.
+      // Sent before the read `savePress` waits for: a window closed right after Enter keeps the idea.
       if (added) void store.set(`${ROW_PREFIX}${added.id}`, rowValue(added)).catch(() => {});
       const press = line.current.then(() => savePress(store, act));
       line.current = press;

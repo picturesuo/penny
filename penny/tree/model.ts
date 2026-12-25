@@ -1,9 +1,17 @@
 /**
- * The idea tree's rules, with no imports: the panel's frame, its card and the
- * core's `idea_tree` tool (penny/tree/) all read the tree through this one
- * file, so a row means the same thing wherever it is read or written
+ * The idea tree's rules, with no imports: the window (src/renderer/src/penny/tree/)
+ * and the core's `idea_tree` tool both read the tree through this one file,
+ * so a row means the same thing wherever it is read or written
  * (docs/idea-tree.md).
  */
+
+export const IDEA_TREE_RUNBOOK = "penny-tree";
+
+/**
+ * The slice of the panel store that holds the trees. The runbook's panel, gone
+ * since the tree became the window, gave it this name; every saved tree is under it.
+ */
+export const IDEA_TREE_PANEL = `${IDEA_TREE_RUNBOOK}-panel`;
 
 export const LEVELS = ["world", "secret", "who", "need", "part", "piece"] as const;
 export type Level = (typeof LEVELS)[number];
@@ -42,6 +50,8 @@ export const SAID_MAX = 200;
 /** Names the World row of the tree a card opens on. */
 export const TOP_KEY = "top";
 export const VIEW_KEY = "view";
+/** True while the Idea tree runbook is off in Settings: the window draws no tree. */
+export const HIDDEN_KEY = "hidden";
 /** The captain's newest presses, for U. */
 export const PRESSES_KEY = "presses";
 export const ROW_PREFIX = "row:";
@@ -451,25 +461,6 @@ export function slotsOf(tree: Tree, projects: readonly Project[]): Slot[] {
   ];
 }
 
-export function isOpen(row: Row, flipped: ReadonlySet<string>): boolean {
-  return (row.cut !== "cut") !== flipped.has(row.id);
-}
-
-export type Line = { row: Row; depth: number };
-
-/** The rows drawn under the focused row: its branch, top down, a closed row's own rows left out. */
-export function visible(tree: Tree, focus: string, flipped: ReadonlySet<string>): Line[] {
-  const out: Line[] = [];
-  const walk = (parent: string, depth: number) => {
-    for (const kid of tree.kids(parent)) {
-      out.push({ row: kid, depth });
-      if (isOpen(kid, flipped)) walk(kid.id, depth + 1);
-    }
-  };
-  walk(focus, 0);
-  return out;
-}
-
 /** The level a row's own rows take: one down, and a piece breaks into pieces. */
 export function childLevel(level: Level): Level {
   return LEVELS[Math.min(LEVELS.indexOf(level) + 1, LEVELS.length - 1)] as Level;
@@ -621,8 +612,7 @@ export type Press = {
 /** How many presses U can take back, one after another. */
 export const PRESSES_MAX = 20;
 
-const same = (a: unknown, b: unknown) =>
-  JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
 /** What a press changed on a row, or null when it changed nothing there. */
 export function changedFields(before: Row, after: Row): Pick<Press, "was" | "now"> | null {

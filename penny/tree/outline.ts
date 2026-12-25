@@ -1,12 +1,4 @@
-import {
-  childLevel,
-  LEVELS,
-  type Level,
-  NAME_MAX,
-  type Row,
-  SOURCE_MAX,
-  TITLE_MAX,
-} from "../../resources/runbooks/penny-tree/panel/model";
+import { childLevel, LEVELS, type Level, NAME_MAX, type Row, SOURCE_MAX, TITLE_MAX } from "./model";
 
 /**
  * The idea tree as plain text, one row a line (docs/idea-tree.md, "The

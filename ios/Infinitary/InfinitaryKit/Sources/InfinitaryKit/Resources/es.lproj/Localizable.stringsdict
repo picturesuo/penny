@@ -2343,7 +2343,97 @@
       <string>Las lecturas de %2$@ fallan desde las %3$@, %1$ld intentos seguidos.</string>
     </dict>
   </dict>
-  <key>pennyPanelToTriage</key>
+  <key>pennyTreeChanging</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>hoja cambia</string>
+      <key>many</key>
+      <string>hojas cambian</string>
+      <key>other</key>
+      <string>hojas cambian</string>
+    </dict>
+  </dict>
+  <key>pennyTreeCutCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>recortadas: %1$ld</string>
+      <key>many</key>
+      <string>recortadas: %1$ld</string>
+      <key>other</key>
+      <string>recortadas: %1$ld</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$ld hoja, hechas: %1$@</string>
+      <key>many</key>
+      <string>%2$ld hojas, hechas: %1$@</string>
+      <key>other</key>
+      <string>%2$ld hojas, hechas: %1$@</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesNow</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>hoja, hechas: %1$@</string>
+      <key>many</key>
+      <string>hojas, hechas: %1$@</string>
+      <key>other</key>
+      <string>hojas, hechas: %1$@</string>
+    </dict>
+  </dict>
+  <key>pennyTreeOffOf</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>de %1$ld podrían ser la causa</string>
+      <key>many</key>
+      <string>de %1$ld podrían ser la causa</string>
+      <key>other</key>
+      <string>de %1$ld podrían ser la causa</string>
+    </dict>
+  </dict>
+  <key>pennyTreeToTriage</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2361,7 +2451,7 @@
       <string>%1$ld por clasificar</string>
     </dict>
   </dict>
-  <key>pennyPanelUnshown</key>
+  <key>pennyTreeUnshown</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2377,24 +2467,6 @@
       <string>%1$ld filas no se pueden mostrar</string>
       <key>other</key>
       <string>%1$ld filas no se pueden mostrar</string>
-    </dict>
-  </dict>
-  <key>pennyPanelWaitForYou</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld te espera</string>
-      <key>many</key>
-      <string>%1$ld te esperan</string>
-      <key>other</key>
-      <string>%1$ld te esperan</string>
     </dict>
   </dict>
   <key>phoneAddressSweeping</key>

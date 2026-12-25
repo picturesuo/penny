@@ -16,7 +16,6 @@ export const APP_PANEL_TITLE_WORDS: Readonly<Record<BuiltinFramePanel, () => str
   knowledge: m.panelTitleKnowledge,
   now: m.panelTitleTasks,
   "batches-panel": m.panelTitleBatches,
-  "penny-tree-panel": m.settingsRunbookPennyTreeName,
 };
 
 /** The words of one of the app's own panels' title, by the panel's id; none for any other panel. */
@@ -105,10 +104,6 @@ export const APP_PANEL_COMMAND_WORDS: Readonly<
     label: m.commandPanelBatchesPanelStop,
     words: m.commandPanelBatchesPanelStopWords,
   },
-  "panel:penny-tree-panel/open": {
-    label: m.pennyTreeOpen,
-    words: m.pennyTreeOpenWords,
-  },
 };
 
 /**
@@ -127,7 +122,6 @@ export const APP_PANEL_HEADER_WORDS: Readonly<Record<string, () => string>> = {
   "knowledge/open": m.commandPanelKnowledgeOpen,
   "automation/open": m.commandSettingsAutomation,
   "batches-panel/open": m.commandPanelBatchesPanelOpen,
-  "penny-tree-panel/open": m.pennyTreeOpen,
 };
 
 /**
@@ -140,7 +134,6 @@ export const APP_PANEL_CARD_TITLE_WORDS: Readonly<Record<string, () => string>> 
   "now/board": APP_PANEL_TITLE_WORDS.now,
   "knowledge/browser": APP_PANEL_TITLE_WORDS.knowledge,
   "batches-panel/details": APP_PANEL_TITLE_WORDS["batches-panel"],
-  "penny-tree-panel/tree": APP_PANEL_TITLE_WORDS["penny-tree-panel"],
 };
 
 /** The words of one of the app's own panels' header button labels; none for any other panel's. */

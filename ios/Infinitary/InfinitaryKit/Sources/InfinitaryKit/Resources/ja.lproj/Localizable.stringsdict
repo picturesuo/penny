@@ -1823,7 +1823,77 @@
       <string>%2$@ からの読み込みが %3$@ から失敗しています（%1$ld 回連続）。</string>
     </dict>
   </dict>
-  <key>pennyPanelToTriage</key>
+  <key>pennyTreeChanging</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>枚の葉が変わります</string>
+    </dict>
+  </dict>
+  <key>pennyTreeCutCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>削った行 %1$ld件</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>葉%2$ld枚、%1$@枚は完成</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesNow</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>枚の葉、%1$@枚は完成</string>
+    </dict>
+  </dict>
+  <key>pennyTreeOffOf</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld枚のうち、原因かもしれない葉</string>
+    </dict>
+  </dict>
+  <key>pennyTreeToTriage</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1837,7 +1907,7 @@
       <string>仕分け待ち %1$ld件</string>
     </dict>
   </dict>
-  <key>pennyPanelUnshown</key>
+  <key>pennyTreeUnshown</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1849,20 +1919,6 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld行を表示できません</string>
-    </dict>
-  </dict>
-  <key>pennyPanelWaitForYou</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>%1$ld件があなた待ち</string>
     </dict>
   </dict>
   <key>phoneAddressSweeping</key>

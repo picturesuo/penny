@@ -1,8 +1,11 @@
+import type { StoreSlice } from "../../src/core/personal/personalStore";
 import {
   CHOICE_PREFIX,
   type Choice,
   choiceOf,
   choiceValue,
+  IDEA_TREE_PANEL,
+  IDEA_TREE_RUNBOOK,
   lastOrder,
   lastWorld,
   meterOf,
@@ -31,8 +34,7 @@ import {
   WHY_MAX,
   whyMissing,
   worldOf,
-} from "../../resources/runbooks/penny-tree/panel/model";
-import type { StoreSlice } from "../../src/core/personal/personalStore";
+} from "./model";
 import { levelName, outlineLine, parseOutline, tooLong } from "./outline";
 
 /**
@@ -50,10 +52,7 @@ import { levelName, outlineLine, parseOutline, tooLong } from "./outline";
  * never stand in for one of those answers.
  */
 
-export const IDEA_TREE_RUNBOOK = "penny-tree";
-
-/** The panel whose slice of the store holds the tree: the runbook's `panel` folder. */
-export const IDEA_TREE_PANEL = `${IDEA_TREE_RUNBOOK}-panel`;
+export { IDEA_TREE_PANEL, IDEA_TREE_RUNBOOK };
 
 /**
  * Whether a panel's saved data holds idea trees, so that Purge task data keeps it. A copy of the

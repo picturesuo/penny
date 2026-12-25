@@ -1,8 +1,8 @@
-import type { PanelProps } from "@infinitary/contracts";
 import { useEffect, useMemo, useState } from "react";
-import { type Row, type TaskState, taskStateOf } from "./model";
+import { type Row, type TaskState, taskStateOf } from "../../../../../penny/tree/model";
+import { followRead } from "./reach";
 
-/** The task a Piece became, as the card reads it. */
+/** The task a Piece became, as the window reads it. */
 export type LinkedTask = { id: string; key: string; state: TaskState };
 
 type Found = Record<string, LinkedTask>;
@@ -25,10 +25,7 @@ const split = (keys: string) => (keys ? keys.split(" ") : []);
  * drops a task a week after it is done and at once when it is dropped, so a
  * key it does not list is looked up once among closed work.
  */
-export function useLinkedTasks(
-  reads: PanelProps["reads"],
-  rows: readonly Row[] | undefined,
-): ReadonlyMap<string, LinkedTask> {
+export function useLinkedTasks(rows: readonly Row[] | undefined): ReadonlyMap<string, LinkedTask> {
   const [board, setBoard] = useState<Found | null>(null);
   const [closed, setClosed] = useState<Found>({});
   const keys = useMemo(
@@ -39,12 +36,12 @@ export function useLinkedTasks(
   useEffect(() => {
     if (!keys) return;
     const wanted = new Set(split(keys));
-    return reads.subscribe("tasks.board", {}, ({ tasks }) => {
+    return followRead("tasks.board", {}, ({ tasks }) => {
       const next = pick(tasks, wanted);
-      // The board is pushed on every task's change; the card draws again only for one of its own.
+      // The board is pushed on every task's change; the window draws again only for one of its own.
       setBoard((now) => (JSON.stringify(now) === JSON.stringify(next) ? now : next));
     });
-  }, [reads, keys]);
+  }, [keys]);
 
   const missing = board
     ? split(keys)
@@ -53,7 +50,7 @@ export function useLinkedTasks(
     : "";
   useEffect(() => {
     const stops = split(missing).map((key) => {
-      const stop = reads.subscribe("tasks.search", { query: key }, (tasks) => {
+      const stop = followRead("tasks.search", { query: key }, (tasks) => {
         setClosed((now) => ({ ...now, ...pick(tasks, new Set([key])) }));
         // Closed work stays as it closed, and the board lists it again if it is reopened.
         queueMicrotask(() => stop());
@@ -63,7 +60,7 @@ export function useLinkedTasks(
     return () => {
       for (const stop of stops) stop();
     };
-  }, [reads, missing]);
+  }, [missing]);
 
   return useMemo(() => new Map(Object.entries({ ...closed, ...board })), [closed, board]);
 }

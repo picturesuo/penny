@@ -2,6 +2,7 @@ import { showsStageGreeting } from "@shared/firstRun";
 import { memo, useCallback, useRef, useState } from "react";
 import { PennyGate } from "../penny/PennyFirstOpen";
 import { PennyGreeting } from "../penny/PennyGreeting";
+import { PennyTree } from "../penny/tree/PennyTree";
 import { useListening } from "./HomeMate";
 import { useCardUp } from "./LastTurn";
 import { CardLayer } from "./stage/CardLayer";
@@ -29,6 +30,7 @@ export const HomeScreen = memo(function HomeScreen() {
       data-screen-label={screenLabel}
       style={{ position: "absolute", inset: 0, pointerEvents: showCards ? "auto" : "none" }}
     >
+      <PennyTree away={showCards || greetingShown || gateOpen} />
       {!showCards && !greetingShown && <GateLayer open={gateOpen} />}
       {greetingShown && <PennyGreeting />}
       {(showCards || layerUp) && <CardLayer onEmptied={emptied} />}

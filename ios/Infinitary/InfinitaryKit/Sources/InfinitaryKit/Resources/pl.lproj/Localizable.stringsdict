@@ -2603,7 +2603,107 @@
       <string>Odczyty z %2$@ nie udają się od %3$@ – %1$ld nieudanej próby z rzędu.</string>
     </dict>
   </dict>
-  <key>pennyPanelToTriage</key>
+  <key>pennyTreeChanging</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>liść się zmienia</string>
+      <key>few</key>
+      <string>liście się zmieniają</string>
+      <key>many</key>
+      <string>liści się zmienia</string>
+      <key>other</key>
+      <string>liścia się zmienia</string>
+    </dict>
+  </dict>
+  <key>pennyTreeCutCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>skreślone: %1$ld</string>
+      <key>few</key>
+      <string>skreślone: %1$ld</string>
+      <key>many</key>
+      <string>skreślone: %1$ld</string>
+      <key>other</key>
+      <string>skreślone: %1$ld</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$ld liść, gotowe: %1$@</string>
+      <key>few</key>
+      <string>%2$ld liście, gotowe: %1$@</string>
+      <key>many</key>
+      <string>%2$ld liści, gotowe: %1$@</string>
+      <key>other</key>
+      <string>%2$ld liścia, gotowe: %1$@</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesNow</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>liść, gotowe: %1$@</string>
+      <key>few</key>
+      <string>liście, gotowe: %1$@</string>
+      <key>many</key>
+      <string>liści, gotowe: %1$@</string>
+      <key>other</key>
+      <string>liścia, gotowe: %1$@</string>
+    </dict>
+  </dict>
+  <key>pennyTreeOffOf</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>z %1$ld może być przyczyną</string>
+      <key>few</key>
+      <string>z %1$ld może być przyczyną</string>
+      <key>many</key>
+      <string>z %1$ld może być przyczyną</string>
+      <key>other</key>
+      <string>z %1$ld może być przyczyną</string>
+    </dict>
+  </dict>
+  <key>pennyTreeToTriage</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2623,7 +2723,7 @@
       <string>%1$ld do przejrzenia</string>
     </dict>
   </dict>
-  <key>pennyPanelUnshown</key>
+  <key>pennyTreeUnshown</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2641,26 +2741,6 @@
       <string>%1$ld wierszy nie można pokazać</string>
       <key>other</key>
       <string>%1$ld wiersza nie można pokazać</string>
-    </dict>
-  </dict>
-  <key>pennyPanelWaitForYou</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld czeka na ciebie</string>
-      <key>few</key>
-      <string>%1$ld czekają na ciebie</string>
-      <key>many</key>
-      <string>%1$ld czeka na ciebie</string>
-      <key>other</key>
-      <string>%1$ld czeka na ciebie</string>
     </dict>
   </dict>
   <key>phoneAddressSweeping</key>

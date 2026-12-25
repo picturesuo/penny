@@ -2,26 +2,27 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import * as m from "../../resources/runbooks/penny-tree/panel/messages.generated";
 import { DECISION_USES_WORDS } from "../../src/renderer/src/settings/modelsWords";
 import { DECISION_APPROVAL_VERSION } from "../../src/shared/decisionUses";
-import * as words from "../../src/shared/i18n/messages.generated";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import {
-  feelsOff,
-  ideaField,
-  leafAlso,
-  leafFrom,
-  leaves,
-  offNote,
-  pressIn,
-  rows as rowList,
-  rowTitle,
+  expectReading,
+  field,
+  heading,
+  litLeaves,
+  mode,
+  note,
+  pick,
+  picks,
+  pressOn,
+  reasons,
   savedTree,
   selectedRow,
-  setTouchScreen,
+  total,
   tree,
+  treeHoldsKeys,
 } from "./ideaTree";
 import { evidenceDir, key, openTree, picture, seedPlanner } from "./ideaTreePlanner";
 import { launchApp } from "./launch";
@@ -30,30 +31,30 @@ import { modelsSection } from "./modelsBoard";
 import { heroShot, regionShot } from "./pictures";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { whatsOff } from "./scenarios/whatsOff";
-import { shownEntry } from "./stack";
-import { PLANNER, WEEK_REASON } from "./weekPlanner";
-import { pressKey, typeInto, untilFocused } from "./windowKeys";
+import { BOARD_OPTIONS, PLANNER, WEEK_REASON } from "./weekPlanner";
+import { focusOn, pressKey, typeInto, untilFocused } from "./windowKeys";
 
 /**
- * What feels off (docs/idea-tree.md): a person types it on the card and gets
- * the leaves that could cause it, each with who asked, why, and what else
- * changes with it.
+ * What feels off (docs/idea-tree.md): a person types it in the window's field
+ * and the leaves that could cause it light up, each with who asked, why, what
+ * else changes with it, and what they can do about it.
  */
 
 const HARD_TO_TELL = "I cannot tell which person has which colour";
 
 const say = async (page: Page, words: string) => {
-  await typeInto(ideaField(page), words);
-  await pressKey(ideaField(page), "Enter");
+  await focusOn(field(page));
+  await typeInto(field(page), words);
+  await pressKey(field(page), "Enter");
 };
-const leafTitles = (page: Page) => rowTitle(leaves(page)).allTextContents();
+const found = (page: Page) =>
+  picks(page).evaluateAll((all) => all.map((one) => one.getAttribute("data-title") ?? ""));
 const settingsPicture = async (region: Locator, name: string) => {
   const evidence = evidenceDir();
   if (evidence) await regionShot(region, join(evidence, `idea-tree-${name}.png`));
 };
-const list = (page: Page) => tree(page).locator("[data-penny-off]");
 
-test("typing what feels off answers the leaves that could cause it, each with who asked, why and what else changes, and Enter opens one in the tree", async () => {
+test("saying what feels off lights the leaves that could cause it, picking one shows who asked, why and what else changes, and an option taken there comes back with Undo", async () => {
   const userDataDir = scratchDir("infinitary-idea-tree-off-");
   seedPlanner(userDataDir, { relies: true });
   const launched = await launchApp({ userDataDir, withMockProvider: true });
@@ -62,70 +63,76 @@ test("typing what feels off answers the leaves that could cause it, each with wh
     await openTree(launched);
     const rows = savedTree(userDataDir).rows;
 
-    await test.step("F has the field take what feels off, and F again takes it back", async () => {
+    await test.step("F puts the keyboard in the field, and Escape gives it back to the tree", async () => {
       await key(page, "f");
-      await untilFocused(ideaField(page));
-      await expect(ideaField(page)).toHaveAttribute("placeholder", m.pennyPanelOffAsk());
-      await picture(page, "off-asking");
-      await pressIn(feelsOff(page));
-      await expect(ideaField(page)).toHaveAttribute("placeholder", m.pennyPanelTell());
+      await untilFocused(field(page));
+      await expect(field(page)).toHaveAttribute("placeholder", m.pennyTreeOffAsk());
+      await page.keyboard.press("Escape");
+      expect(await treeHoldsKeys(page)).toBe(true);
     });
 
-    await test.step("the likeliest leaf stands first, with the Need's owner and reason, and all that relies on it", async () => {
-      await pressIn(feelsOff(page));
+    await test.step("every leaf found lights in the tree, the likeliest first in the list", async () => {
       await say(page, HARD_TO_TELL);
-      const first = leaves(page).first();
-      await expect(rowTitle(first)).toHaveText(PLANNER.colour);
-      await expect(leafFrom(first)).toHaveText(`${WEEK_REASON.owner} · ${WEEK_REASON.source}`);
-      await expect(leafAlso(first)).toHaveText(
-        m.pennyPanelOffAlso({ titles: [PLANNER.print, PLANNER.tablet].join(" · ") }),
-      );
-      await expect(list(page)).toBeFocused();
+      await expect(pick(page, 1)).toHaveAttribute("data-title", PLANNER.colour);
+      const titles = await found(page);
+      await expect(total(page)).toHaveText(String(titles.length));
+      expect(await litLeaves(page)).toEqual([...titles].sort());
+      expect(await treeHoldsKeys(page)).toBe(true);
       await picture(page, "off-found");
       if (evidenceDir()) {
-        await heroShot(launched.app, page, {
-          region: shownEntry(page),
-          name: "idea-tree-feels-off",
-        });
+        await heroShot(launched.app, page, { region: tree(page), name: "idea-tree-window-off" });
       }
     });
 
-    await test.step("Enter opens the leaf in the tree, and nothing in the trees changed", async () => {
-      await pressKey(list(page), "Enter");
-      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.colour);
-      await expect(ideaField(page)).toHaveAttribute("placeholder", m.pennyPanelTell());
+    await test.step("a digit opens one, with the Need's owner and reason, and all that relies on it; nothing changed yet", async () => {
+      await key(page, "1");
+      await expectReading(page, PLANNER.colour);
+      await expect(reasons(page)).toHaveText([
+        `${WEEK_REASON.owner} · ${WEEK_REASON.source}`,
+        PLANNER.week,
+        m.pennyTreeOffAlso({ titles: [PLANNER.print, PLANNER.tablet].join(" · ") }),
+      ]);
+      await picture(page, "off-leaf");
       expect(savedTree(userDataDir).rows).toEqual(rows);
+      await key(page, "Escape");
+      expect(await mode(page)).toBe("found");
+      await expect(selectedRow(page)).toHaveAttribute("data-title", PLANNER.colour);
+    });
+
+    await test.step("the person's own words on it say how many leaves change, and Undo puts the tree back", async () => {
+      await key(page, "Enter");
+      await say(page, BOARD_OPTIONS[3]);
+      // The leaf itself and the two that rely on it.
+      await expect(total(page)).toHaveText("3");
+      await picture(page, "off-changed");
+      await key(page, "u");
+      await expect.poll(() => savedTree(userDataDir).rows).toEqual(rows);
     });
 
     await test.step("words that match nothing get one question, and its answer is searched with them", async () => {
-      await key(page, "f");
       await say(page, "it gets on everyone's nerves");
-      await expect(offNote(page)).toHaveText(m.pennyPanelOffWhere());
-      await expect(ideaField(page)).toHaveAttribute("placeholder", m.pennyPanelOffWhere());
+      await expect(note(page)).toHaveText(m.pennyTreeOffWhere());
+      await expect(field(page)).toHaveAttribute("placeholder", m.pennyTreeOffWhere());
       await picture(page, "off-question");
       await say(page, "when I drag something");
-      await expect.poll(() => leafTitles(page)).toEqual([PLANNER.drag]);
+      await expect.poll(() => found(page)).toEqual([PLANNER.drag]);
     });
 
     await test.step("a second miss says so and asks no more", async () => {
-      await pressKey(list(page), "f");
-      await untilFocused(rowList(page));
-      await key(page, "f");
+      await key(page, "Escape");
       await say(page, "it gets on everyone's nerves");
-      await expect(offNote(page)).toHaveText(m.pennyPanelOffWhere());
+      await expect(note(page)).toHaveText(m.pennyTreeOffWhere());
       await say(page, "honestly, everywhere");
-      await expect(offNote(page)).toHaveText(m.pennyPanelOffNothing());
-      await expect(ideaField(page)).toHaveAttribute("placeholder", m.pennyPanelOffAsk());
+      await expect(note(page)).toHaveText(m.pennyTreeOffNothing());
+      await expect(field(page)).toHaveAttribute("placeholder", m.pennyTreeOffAsk());
       await picture(page, "off-nothing");
     });
 
-    await test.step("on a touch screen a tap asks and a tap opens the leaf", async () => {
-      await pressIn(feelsOff(page));
-      await setTouchScreen(page, true);
-      await pressIn(feelsOff(page));
+    await test.step("a press asks and a press opens the leaf", async () => {
+      await pressOn(page, field(page));
       await say(page, HARD_TO_TELL);
-      await pressIn(leaves(page).first());
-      await expect(rowTitle(selectedRow(page))).toHaveText(PLANNER.colour);
+      await pressOn(page, pick(page, 1));
+      await expect(heading(page)).toHaveText(PLANNER.colour);
     });
   } finally {
     await launched.close();
@@ -235,8 +242,8 @@ test("the names of leaves reach a model only after the person agrees in Settings
       await openTree(launched);
       await key(page, "f");
       await say(page, "the week on a page, a colour for each person");
-      await expect(leaves(page)).not.toHaveCount(0);
-      return leafTitles(page);
+      await expect(picks(page)).not.toHaveCount(0);
+      return found(page);
     };
     const byWords = await searched();
     expect(byWords.length).toBeGreaterThan(1);
@@ -249,7 +256,7 @@ test("the names of leaves reach a model only after the person agrees in Settings
     const use = page.locator('[data-decision-use="whats-off"]');
     await use.getByRole("switch").click();
     const dialog = page.getByRole("dialog");
-    await expect(dialog).toContainText(words.pennyDecisionOffShared());
+    await expect(dialog).toContainText(m.pennyDecisionOffShared());
     await settingsPicture(dialog, "off-consent");
     await dialog.getByRole("button", { name: DECISION_USES_WORDS.turnOn, exact: true }).click();
     await expect(use.getByRole("switch")).toHaveAttribute("aria-checked", "true");
@@ -273,9 +280,7 @@ test("the names of leaves reach a model only after the person agrees in Settings
           }),
         `${MOCK_PROVIDER_ID}/${MOCK_MODEL_ID}`,
       );
-      // Back to the tree, since a new search starts from its rows.
-      await pressKey(list(page), "f");
-      await untilFocused(rowList(page));
+      await key(page, "Escape");
       expect(await searched()).toEqual(picked);
       expect(asked).toHaveLength(1);
     });

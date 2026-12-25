@@ -18,6 +18,7 @@ import {
 import { requestCharacterEmote } from "../character/emoteSignal";
 import { stageNow } from "../character/stageClock";
 import { changesOff, changesOffWords, isView, linkCameBack } from "../devices/viewWords";
+import { treeHold } from "../penny/tree/hold";
 import {
   beginPointing,
   offersSettingsSection,
@@ -570,6 +571,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     window.infinitary.cards.onCards((cards) => get().applyCards(cards));
     // The project focus holds other projects' cards back (docs/project-focus.md "The card stack").
     projectFocus.subscribe(() => get().applyHold());
+    treeHold.subscribe(() => get().applyHold());
     window.infinitary.cards.onThread((thread) => get().applyThread(thread.cardId, thread.messages));
     // Each open card's unsent draft follows every window (./cardDrafts.ts).
     startCardDrafts(get, set, useShellStore.subscribe);

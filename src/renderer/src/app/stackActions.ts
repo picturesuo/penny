@@ -16,6 +16,7 @@ import {
 } from "../cards/cardReadingPlace";
 import { requestCharacterNotice } from "../character/emoteSignal";
 import { changesOff } from "../devices/viewWords";
+import { treeHold } from "../penny/tree/hold";
 import { leaveCard } from "./cardActions";
 import { readCardsAgain } from "./cardsReadAgain";
 import { forgetConversationVisit } from "./conversationVisit";
@@ -370,12 +371,12 @@ function letThroughUnder(s: Pick<ShellState, "letThroughCardIds" | "letThroughFo
     : [];
 }
 
-/** What the project focus holds back now: its other projects' cards, short of those let through. */
+/** What is held back now, short of the cards let through: every card while the idea tree holds the keyboard, else other projects' than the focus. */
 function holdOf(
   s: Pick<ShellState, "letThroughCardIds" | "letThroughFocus">,
 ): (card: Card) => boolean {
   const letThrough = letThroughUnder(s);
-  return (card) => !letThrough.includes(card.id) && focusHoldsBack(card);
+  return (card) => !letThrough.includes(card.id) && (treeHold.on() || focusHoldsBack(card));
 }
 
 /** Puts `held` at the front of the stack, shown, in place of the records `replaces` names. */

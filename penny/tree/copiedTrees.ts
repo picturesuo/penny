@@ -1,13 +1,13 @@
-import { PRESSES_KEY, TOP_KEY, VIEW_KEY } from "../../resources/runbooks/penny-tree/panel/model";
 import type { PersonalStore } from "../../src/core/personal/personalStore";
 import {
   type RunbookManifest,
   type RunbookView,
   runbookPanelSlice,
 } from "../../src/shared/runbooks";
-import { IDEA_TREE_PANEL, IDEA_TREE_RUNBOOK } from "./ideaTree";
+import { holdsIdeaTree, IDEA_TREE_PANEL, IDEA_TREE_RUNBOOK } from "./ideaTree";
+import { PRESSES_KEY, TOP_KEY, VIEW_KEY } from "./model";
 
-/** The Idea tree runbook's one panel folder, which a copy of it keeps. */
+/** The panel folder the Idea tree runbook once had, which a copy made then still has. */
 const PANEL_FOLDER = "panel";
 
 /**
@@ -40,9 +40,11 @@ export function gatherCopiedTrees(
   },
 ): void {
   const gather = () => {
-    for (const { id, source, panels } of runbooks.list({ kept: true }))
-      if (source === "personal" && panels?.some((panel) => panel.id === IDEA_TREE_PANEL))
-        gatherTrees(store, runbookPanelSlice(id, PANEL_FOLDER));
+    for (const { id, source } of runbooks.list({ kept: true })) {
+      if (source !== "personal") continue;
+      const from = runbookPanelSlice(id, PANEL_FOLDER);
+      if (holdsIdeaTree(from, store.forExtension(from))) gatherTrees(store, from);
+    }
   };
   gather();
   runbooks.subscribe(gather);

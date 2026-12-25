@@ -1,3 +1,8 @@
+import type { EventScreenModels } from "../../src/core/decisions/eventScreen";
+import type { PersonalStore, StoreSlice } from "../../src/core/personal/personalStore";
+import { letters } from "../../src/core/placed/computerChoice";
+import type { DecisionQuestion } from "../../src/shared/decisions";
+import { IDEA_TREE_PANEL, load, type TreeAnswer } from "../tree/ideaTree";
 import {
   changesWith,
   FOUND_MAX,
@@ -7,12 +12,7 @@ import {
   type Row,
   reasonFor,
   type Tree,
-} from "../../resources/runbooks/penny-tree/panel/model";
-import type { EventScreenModels } from "../../src/core/decisions/eventScreen";
-import type { PersonalStore, StoreSlice } from "../../src/core/personal/personalStore";
-import { letters } from "../../src/core/placed/computerChoice";
-import type { DecisionQuestion } from "../../src/shared/decisions";
-import { IDEA_TREE_PANEL, load, type TreeAnswer } from "../tree/ideaTree";
+} from "../tree/model";
 import { leafFacts, type TaskRecordReads } from "./leaves";
 import type { Hit, LeafFacts, Vault } from "./vault";
 

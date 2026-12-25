@@ -463,9 +463,8 @@ describe("the your-surfaces section", () => {
       { id: "batches", source: "builtin", enabled: false },
       { id: "batches", source: "personal", enabled: true },
     ]);
-    // Every built-in runbook's gate is answered: the idea tree's runbook is not in either list, so its gate is shut.
-    expect(builtinOn).toEqual({ "runbook-batches": true, "runbook-penny-tree": false });
-    expect(copyOn).toEqual({ "runbook-batches": false, "runbook-penny-tree": false });
+    expect(builtinOn).toEqual({ "runbook-batches": true });
+    expect(copyOn).toEqual({ "runbook-batches": false });
     const copy = {
       extensions: [{ ...extension("batches-panel", "Batches"), source: "installed" as const }],
     };

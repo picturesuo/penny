@@ -1,14 +1,7 @@
-import {
-  needOf,
-  pathTo,
-  ROW_PREFIX,
-  type Row,
-  rowOf,
-  worldOf,
-} from "../../resources/runbooks/penny-tree/panel/model";
 import { seatTool } from "../../src/core/axi/appToolWords";
 import type { StoreSlice } from "../../src/core/personal/personalStore";
 import { IDEA_TREE_PANEL, type KeyedProject, load } from "./ideaTree";
+import { needOf, pathTo, ROW_PREFIX, type Row, rowOf, worldOf } from "./model";
 
 type NeedFacts = { title: string; owner?: string; source?: string };
 

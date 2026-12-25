@@ -1,11 +1,4 @@
-import {
-  type Choice,
-  leavesOf,
-  pathTo,
-  type Row,
-  reasonFor,
-  type Tree,
-} from "../../resources/runbooks/penny-tree/panel/model";
+import { type Choice, leavesOf, pathTo, type Row, reasonFor, type Tree } from "../tree/model";
 import type { LeafFacts, Tie } from "./vault";
 
 /** What the vault reads of the task record. */

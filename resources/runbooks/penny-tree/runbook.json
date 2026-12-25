@@ -4,6 +4,5 @@
   "description": "Break what you are building into a tree of smaller and smaller rows, and review the choices your crew made alone afterward.",
   "firstmate": "guide.md",
   "firstmateWhen": "the captain explains what they are building or an idea for it, asks about their idea tree, or a report names a choice the crew made alone.",
-  "crew": { "file": "crew.md" },
-  "panels": ["panel"]
+  "crew": { "file": "crew.md" }
 }

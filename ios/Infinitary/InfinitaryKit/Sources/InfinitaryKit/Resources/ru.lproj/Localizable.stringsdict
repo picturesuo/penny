@@ -2603,7 +2603,107 @@
       <string>Чтение из %2$@ не удаётся с %3$@: %1$ld попытки подряд.</string>
     </dict>
   </dict>
-  <key>pennyPanelToTriage</key>
+  <key>pennyTreeChanging</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>лист меняется</string>
+      <key>few</key>
+      <string>листа меняются</string>
+      <key>many</key>
+      <string>листов меняются</string>
+      <key>other</key>
+      <string>листа меняются</string>
+    </dict>
+  </dict>
+  <key>pennyTreeCutCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>убрано: %1$ld</string>
+      <key>few</key>
+      <string>убрано: %1$ld</string>
+      <key>many</key>
+      <string>убрано: %1$ld</string>
+      <key>other</key>
+      <string>убрано: %1$ld</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$ld лист, готово: %1$@</string>
+      <key>few</key>
+      <string>%2$ld листа, готово: %1$@</string>
+      <key>many</key>
+      <string>%2$ld листов, готово: %1$@</string>
+      <key>other</key>
+      <string>%2$ld листа, готово: %1$@</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesNow</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>лист, готово: %1$@</string>
+      <key>few</key>
+      <string>листа, готово: %1$@</string>
+      <key>many</key>
+      <string>листов, готово: %1$@</string>
+      <key>other</key>
+      <string>листа, готово: %1$@</string>
+    </dict>
+  </dict>
+  <key>pennyTreeOffOf</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>из %1$ld могут быть причиной</string>
+      <key>few</key>
+      <string>из %1$ld могут быть причиной</string>
+      <key>many</key>
+      <string>из %1$ld могут быть причиной</string>
+      <key>other</key>
+      <string>из %1$ld могут быть причиной</string>
+    </dict>
+  </dict>
+  <key>pennyTreeToTriage</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2623,7 +2723,7 @@
       <string>%1$ld на разбор</string>
     </dict>
   </dict>
-  <key>pennyPanelUnshown</key>
+  <key>pennyTreeUnshown</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2641,26 +2741,6 @@
       <string>%1$ld строк нельзя показать</string>
       <key>other</key>
       <string>%1$ld строки нельзя показать</string>
-    </dict>
-  </dict>
-  <key>pennyPanelWaitForYou</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld ждёт вас</string>
-      <key>few</key>
-      <string>%1$ld ждут вас</string>
-      <key>many</key>
-      <string>%1$ld ждут вас</string>
-      <key>other</key>
-      <string>%1$ld ждут вас</string>
     </dict>
   </dict>
   <key>phoneAddressSweeping</key>

@@ -2343,7 +2343,97 @@
       <string>Les lectures depuis %2$@ échouent depuis %3$@, %1$ld essais d’affilée.</string>
     </dict>
   </dict>
-  <key>pennyPanelToTriage</key>
+  <key>pennyTreeChanging</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>feuille change</string>
+      <key>many</key>
+      <string>feuilles changent</string>
+      <key>other</key>
+      <string>feuilles changent</string>
+    </dict>
+  </dict>
+  <key>pennyTreeCutCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>coupées : %1$ld</string>
+      <key>many</key>
+      <string>coupées : %1$ld</string>
+      <key>other</key>
+      <string>coupées : %1$ld</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$ld feuille, construites : %1$@</string>
+      <key>many</key>
+      <string>%2$ld feuilles, construites : %1$@</string>
+      <key>other</key>
+      <string>%2$ld feuilles, construites : %1$@</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesNow</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>feuille, construites : %1$@</string>
+      <key>many</key>
+      <string>feuilles, construites : %1$@</string>
+      <key>other</key>
+      <string>feuilles, construites : %1$@</string>
+    </dict>
+  </dict>
+  <key>pennyTreeOffOf</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>sur %1$ld pourraient en être la cause</string>
+      <key>many</key>
+      <string>sur %1$ld pourraient en être la cause</string>
+      <key>other</key>
+      <string>sur %1$ld pourraient en être la cause</string>
+    </dict>
+  </dict>
+  <key>pennyTreeToTriage</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2361,7 +2451,7 @@
       <string>%1$ld à trier</string>
     </dict>
   </dict>
-  <key>pennyPanelUnshown</key>
+  <key>pennyTreeUnshown</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2377,24 +2467,6 @@
       <string>%1$ld lignes ne peuvent pas être affichées</string>
       <key>other</key>
       <string>%1$ld lignes ne peuvent pas être affichées</string>
-    </dict>
-  </dict>
-  <key>pennyPanelWaitForYou</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld vous attend</string>
-      <key>many</key>
-      <string>%1$ld vous attendent</string>
-      <key>other</key>
-      <string>%1$ld vous attendent</string>
     </dict>
   </dict>
   <key>phoneAddressSweeping</key>
