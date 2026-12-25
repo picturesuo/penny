@@ -1837,6 +1837,20 @@
       <string>待过目 %1$ld 项</string>
     </dict>
   </dict>
+  <key>pennyPanelUnshown</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 行无法显示</string>
+    </dict>
+  </dict>
   <key>pennyPanelWaitForYou</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

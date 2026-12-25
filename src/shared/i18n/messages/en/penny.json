@@ -4,6 +4,7 @@
   "pennyPanelAfterSteps": "After steps 1 to 4",
   "pennyPanelAskFirstMate": "Ask for five options",
   "pennyPanelAskOptions": "Give me five options for “{title}” in my idea tree.",
+  "pennyPanelBefore": "before: “{words}”",
   "pennyPanelChoiceCard": "Choice {rank}",
   "pennyPanelCrumbs": "Path",
   "pennyPanelCut": "Cut",
@@ -51,6 +52,11 @@
   "pennyPanelUndoLast": "undo",
   "pennyPanelUndoMedium": "medium",
   "pennyPanelUndoTag": "undo: {how}",
+  "pennyPanelUnshown": {
+    "plural": "count",
+    "one": "{count} row can't be shown",
+    "other": "{count} rows can't be shown"
+  },
   "pennyPanelWaitForYou": {
     "plural": "count",
     "one": "{count} waits for you",

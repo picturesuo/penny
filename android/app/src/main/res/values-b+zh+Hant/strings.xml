@@ -3701,6 +3701,7 @@
     <string name="pennyPanelAfterSteps">完成第 1 到 4 步後</string>
     <string name="pennyPanelAskFirstMate">要五個選項</string>
     <string name="pennyPanelAskOptions">就我想法樹裡的「%1$s」給我五個選項。</string>
+    <string name="pennyPanelBefore">之前：「%1$s」</string>
     <string name="pennyPanelChoiceCard">選擇 %1$s</string>
     <string name="pennyPanelCrumbs">路徑</string>
     <string name="pennyPanelCut">刪減</string>
@@ -3746,6 +3747,9 @@
     <string name="pennyPanelUndoLast">復原</string>
     <string name="pennyPanelUndoMedium">中等</string>
     <string name="pennyPanelUndoTag">復原：%1$s</string>
+    <plurals name="pennyPanelUnshown">
+        <item quantity="other">%1$s 列無法顯示</item>
+    </plurals>
     <plurals name="pennyPanelWaitForYou">
         <item quantity="other">%1$s 項在等你</item>
     </plurals>

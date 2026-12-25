@@ -5,7 +5,7 @@ Everything Penny adds on top of Infinitary lives here, so the weekly pull from I
 After it changes, run `scripts/render-app-icon.mjs` (Mac, Windows and Linux), `scripts/render-tray-icon.mjs` (the top bar) and `scripts/render-phone-icon.mjs` (iPhone, Google Play and Android); each file's header says how.
 `tree/` is the idea tree's core: its outline text, what the first mate may write to it, the first mate's `idea_tree` tool and the notice that a Piece was asked to become a task.
 
-A part that Infinitary only loads from a folder of its own lives in that folder under Penny's name instead: the Idea tree runbook and its panel are `resources/runbooks/penny-tree/`, its unit tests `tests/penny/`, its journey `tests/e2e/idea-tree.spec.ts` and its review colors `src/renderer/src/design/review.css` (`docs/idea-tree.md`, "Where its parts live").
+A part that Infinitary only loads from a folder of its own lives in that folder under Penny's name instead: the Idea tree runbook and its panel are `resources/runbooks/penny-tree/`, its unit tests `tests/penny/`, its journeys `tests/e2e/idea-tree.spec.ts` and `tests/e2e/idea-tree-kept.spec.ts`, and its review colors `src/renderer/src/design/review.css` (`docs/idea-tree.md`, "Where its parts live").
 
 ## GitHub workflows
 

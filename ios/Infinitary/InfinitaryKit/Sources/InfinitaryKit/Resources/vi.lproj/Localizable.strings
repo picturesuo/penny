@@ -3308,6 +3308,7 @@
 "pennyPanelAfterSteps" = "Sau các bước 1 đến 4";
 "pennyPanelAskFirstMate" = "Xin năm phương án";
 "pennyPanelAskOptions" = "Cho tôi năm phương án cho “%1$@” trong cây ý tưởng của tôi.";
+"pennyPanelBefore" = "trước đó: “%1$@”";
 "pennyPanelChoiceCard" = "Lựa chọn %1$@";
 "pennyPanelCrumbs" = "Đường dẫn";
 "pennyPanelCut" = "Cắt";

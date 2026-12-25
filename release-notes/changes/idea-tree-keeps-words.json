@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "idea-tree-keeps-words",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "The idea tree keeps your own words when a row is reworded",
+      "body": "When the first mate rewords an idea you typed, or replaces the reason for a need, the row still shows what it said before. A press on a card that is out of date changes only what you pressed, so it no longer takes a task or a new title off the row. A piece whose task was dropped can ask for another. Saved rows that cannot be shown are counted on the card, and a tree is never called empty while it has saved rows. A project you remove and add again can have its old tree back.",
+      "picture": {
+        "dark": "idea-tree-keeps-words-dark.webp",
+        "light": "idea-tree-keeps-words-light.webp",
+        "alt": "The idea tree of a week planner with the row Barcode check-in selected, and under the rows the line before: Scan the barcode instead, the words that were typed first"
+      },
+      "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

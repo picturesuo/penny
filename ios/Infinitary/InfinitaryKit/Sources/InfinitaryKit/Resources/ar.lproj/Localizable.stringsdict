@@ -3147,6 +3147,30 @@
       <string>للفرز: %1$ld</string>
     </dict>
   </dict>
+  <key>pennyPanelUnshown</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>صفوف لا يمكن عرضها: %1$ld</string>
+      <key>one</key>
+      <string>صفوف لا يمكن عرضها: %1$ld</string>
+      <key>two</key>
+      <string>صفوف لا يمكن عرضها: %1$ld</string>
+      <key>few</key>
+      <string>صفوف لا يمكن عرضها: %1$ld</string>
+      <key>many</key>
+      <string>صفوف لا يمكن عرضها: %1$ld</string>
+      <key>other</key>
+      <string>صفوف لا يمكن عرضها: %1$ld</string>
+    </dict>
+  </dict>
   <key>pennyPanelWaitForYou</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

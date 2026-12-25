@@ -4,6 +4,7 @@
   "pennyPanelAfterSteps": "Po krokach od 1 do 4",
   "pennyPanelAskFirstMate": "Poproś o pięć opcji",
   "pennyPanelAskOptions": "Podaj mi pięć opcji dla wiersza „{title}” w moim drzewie pomysłów.",
+  "pennyPanelBefore": "wcześniej: „{words}”",
   "pennyPanelChoiceCard": "Wybór {rank}",
   "pennyPanelCrumbs": "Ścieżka",
   "pennyPanelCut": "Skreśl",
@@ -53,6 +54,13 @@
   "pennyPanelUndoLast": "cofnij",
   "pennyPanelUndoMedium": "średnie",
   "pennyPanelUndoTag": "cofnięcie: {how}",
+  "pennyPanelUnshown": {
+    "plural": "count",
+    "one": "{count} wiersza nie można pokazać",
+    "few": "{count} wierszy nie można pokazać",
+    "many": "{count} wierszy nie można pokazać",
+    "other": "{count} wiersza nie można pokazać"
+  },
   "pennyPanelWaitForYou": {
     "plural": "count",
     "one": "{count} czeka na ciebie",

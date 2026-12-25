@@ -4,6 +4,7 @@
   "pennyPanelAfterSteps": "Après les étapes 1 à 4",
   "pennyPanelAskFirstMate": "Demander cinq options",
   "pennyPanelAskOptions": "Donne-moi cinq options pour « {title} » dans mon arbre d’idées.",
+  "pennyPanelBefore": "avant : « {words} »",
   "pennyPanelChoiceCard": "Choix {rank}",
   "pennyPanelCrumbs": "Chemin",
   "pennyPanelCut": "Couper",
@@ -52,6 +53,12 @@
   "pennyPanelUndoLast": "annuler",
   "pennyPanelUndoMedium": "moyenne",
   "pennyPanelUndoTag": "annulation : {how}",
+  "pennyPanelUnshown": {
+    "plural": "count",
+    "one": "{count} ligne ne peut pas être affichée",
+    "many": "{count} lignes ne peuvent pas être affichées",
+    "other": "{count} lignes ne peuvent pas être affichées"
+  },
   "pennyPanelWaitForYou": {
     "plural": "count",
     "one": "{count} vous attend",

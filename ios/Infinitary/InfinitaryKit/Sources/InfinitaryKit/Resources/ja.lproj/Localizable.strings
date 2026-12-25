@@ -3308,6 +3308,7 @@
 "pennyPanelAfterSteps" = "ステップ1から4の完了後";
 "pennyPanelAskFirstMate" = "選択肢を5つ頼む";
 "pennyPanelAskOptions" = "アイデアツリーの「%1$@」について、選択肢を5つ出してください。";
+"pennyPanelBefore" = "変更前：「%1$@」";
 "pennyPanelChoiceCard" = "選択 %1$@";
 "pennyPanelCrumbs" = "パス";
 "pennyPanelCut" = "削る";

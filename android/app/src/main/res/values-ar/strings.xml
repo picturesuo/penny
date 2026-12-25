@@ -4351,6 +4351,7 @@
     <string name="pennyPanelAfterSteps">بعد الخطوات من 1 إلى 4</string>
     <string name="pennyPanelAskFirstMate">طلب خمسة خيارات</string>
     <string name="pennyPanelAskOptions">أعطني خمسة خيارات لـ «%1$s» في شجرة أفكاري.</string>
+    <string name="pennyPanelBefore">قبل ذلك: «%1$s»</string>
     <string name="pennyPanelChoiceCard">الاختيار %1$s</string>
     <string name="pennyPanelCrumbs">المسار</string>
     <string name="pennyPanelCut">حذف</string>
@@ -4401,6 +4402,14 @@
     <string name="pennyPanelUndoLast">تراجع</string>
     <string name="pennyPanelUndoMedium">متوسط</string>
     <string name="pennyPanelUndoTag">التراجع: %1$s</string>
+    <plurals name="pennyPanelUnshown">
+        <item quantity="zero">صفوف لا يمكن عرضها: %1$s</item>
+        <item quantity="one">صفوف لا يمكن عرضها: %1$s</item>
+        <item quantity="two">صفوف لا يمكن عرضها: %1$s</item>
+        <item quantity="few">صفوف لا يمكن عرضها: %1$s</item>
+        <item quantity="many">صفوف لا يمكن عرضها: %1$s</item>
+        <item quantity="other">صفوف لا يمكن عرضها: %1$s</item>
+    </plurals>
     <plurals name="pennyPanelWaitForYou">
         <item quantity="zero">بانتظارك: %1$s</item>
         <item quantity="one">بانتظارك: %1$s</item>

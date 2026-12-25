@@ -10,13 +10,20 @@ import {
 import { createIdeaTreeTool, ideaTreeDelegate } from "../../penny/tree/ideaTreeTool";
 import { type PieceTaskWake, watchPieceAsks } from "../../penny/tree/pieceTask";
 import {
+  addAct,
+  answerAct,
   CHOICE_PREFIX,
+  changedFields,
   choiceOf,
   choiceValue,
+  editAct,
   ROW_PREFIX,
   type Row,
+  readSaved,
   rowOf,
   rowValue,
+  savePress,
+  undoAct,
 } from "../../resources/runbooks/penny-tree/panel/model";
 import { PersonalStore, type StoreSlice } from "../../src/core/personal/personalStore";
 import { validateToolArgs } from "../../src/core/session/toolArgs";
@@ -177,6 +184,69 @@ describe("the first mate's writes to the idea tree", () => {
     });
   });
 
+  // Only the tree a card opens on was protected, so another whole tree could be cut.
+  it("cuts no tree's World row, by a set or in an outline", () => {
+    const { slice, newId } = tree();
+    addRows(slice, undefined, "World: Browsing feels as calm as reading", newId);
+    expect(slice.get("top")).toBe("r9");
+    expect(setRow(slice, "r1", { cut: "cut" })).toEqual({
+      ok: false,
+      text: "The World row cannot be cut: it is the tree. Cut the rows under it.",
+    });
+    expect(addRows(slice, undefined, "x World: Reading aloud", newId)).toEqual({
+      ok: false,
+      text: "Line 1 is the World row, which is the tree: cut the rows under it. To add to a tree there is, name the row to add under.",
+    });
+    expect(rowsOf(slice).filter((row) => row.parent === null && row.cut)).toEqual([]);
+  });
+
+  // The words a person typed, and the reason they gave, were nowhere after a rewording.
+  it("keeps the captain's typed words and a replaced reason on the row, and reads them back", () => {
+    const { slice } = tree();
+    const typed = { ...byTitle(slice, "Idea tree"), title: "volunteers text it from the shelf" };
+    slice.set(`${ROW_PREFIX}${typed.id}`, rowValue({ ...typed, mark: "said" }));
+    setRow(slice, typed.id, { title: "Weekly SMS reminder" });
+    setRow(slice, typed.id, { title: "Weekly text" });
+    expect(byTitle(slice, "Weekly text").words).toEqual(["volunteers text it from the shelf"]);
+
+    const need = byTitle(slice, "Every detail filled in from the ground up").id;
+    // The old reason still stands inside the longer one, so nothing was replaced.
+    setRow(slice, need, { source: "message of Dec 22: I forget half of it" });
+    expect(rowOf(need, slice.get(`${ROW_PREFIX}${need}`))).not.toHaveProperty("words");
+    setRow(slice, need, { source: "Detail matters" });
+    expect(readTree(slice, need).text.split("\n").slice(0, 2)).toEqual([
+      'Need: Every detail filled in from the ground up  [you · Detail matters]  #r4, added back 0 of 1 cut: 0%, before it was reworded: "you · message of Dec 22: I forget half of it"',
+      '  Part: Weekly text  #r5, before it was reworded: "volunteers text it from the shelf"',
+    ]);
+  });
+
+  // A row an older version wrote lost what a newer one had saved on it.
+  it("writes a row back with the fields it does not know", () => {
+    const { slice } = tree();
+    const part = byTitle(slice, "Idea tree");
+    slice.set(`${ROW_PREFIX}${part.id}`, { ...rowValue(part), color: "teal" });
+    setRow(slice, part.id, { owner: "Ana" });
+    expect(slice.get(`${ROW_PREFIX}${part.id}`)).toMatchObject({ owner: "Ana", color: "teal" });
+  });
+
+  // One bad row hid its whole branch, and a bad World row read as an empty tree.
+  it("counts the rows no tree can show, and never calls a tree with saved rows empty", () => {
+    const { slice } = tree();
+    const damage = (id: string) =>
+      slice.set(`${ROW_PREFIX}${id}`, {
+        ...Object(slice.get(`${ROW_PREFIX}${id}`)),
+        level: "theme",
+      });
+    damage("r5");
+    expect(readTree(slice).text).toContain(
+      "\n2 saved rows are in no tree, since a row cannot be read or the one above it is gone. They are kept: tell the captain, and add none of them again.",
+    );
+    damage("r1");
+    expect(readTree(slice).text).toBe(
+      "No idea tree can be read. 8 saved rows are in no tree, since a row cannot be read or the one above it is gone. They are kept: tell the captain, and add none of them again.",
+    );
+  });
+
   it("holds a row to five options", () => {
     const { slice } = tree();
     const part = byTitle(slice, "Idea tree");
@@ -321,6 +391,35 @@ describe("a tree for each project", () => {
     expect(byTitle(slice, "Anyone can build what they can explain").project).toBeUndefined();
   });
 
+  // A project added again has a new id, so its old tree read as no tree at all.
+  it("finds the tree of a project that was removed and added again", () => {
+    const { slice, newId } = tree();
+    addRows(slice, undefined, BROWSER, newId, LOON);
+    const again = { ...LOON, id: "p-loon-2", key: "LOON2" };
+    const now = [{ ...LOON, archived: true }, CHUM, again];
+    expect(readTree(slice, undefined, { projects: now, project: again }).text.split("\n")).toEqual([
+      "Loon has no idea tree yet.",
+      "Tree of a project that is gone: World: Browsing feels as calm as reading  #r9, project Loon",
+      "If one of these is Loon's from before, give it back: action set with its row and project.",
+      "If its tree is not among them, start it: action add with project and an outline whose first line is its World row.",
+    ]);
+    setRow(slice, "r9", { project: again });
+    expect(readTree(slice, undefined, { projects: now, project: again }).text).toContain(
+      "World: Browsing feels as calm as reading  #r9, project Loon",
+    );
+  });
+
+  // Two windows can each start a tree for one project, and read named only the first.
+  it("names a project's second tree when it reads the first", () => {
+    const { slice, newId } = tree();
+    addRows(slice, undefined, BROWSER, newId, LOON);
+    const second = { ...byTitle(slice, "Browsing feels as calm as reading"), id: "w2", order: 9 };
+    slice.set(`${ROW_PREFIX}w2`, rowValue({ ...second, title: "Typed on the phone" }));
+    expect(readTree(slice, undefined, { projects, project: LOON }).text.split("\n").at(-1)).toBe(
+      "Another tree: World: Typed on the phone  #w2, project Loon",
+    );
+  });
+
   it("starts no tree from an outline sent without the row it belongs under", () => {
     const { slice, newId } = tree();
     expect(addRows(slice, undefined, "Offline cache", newId)).toEqual({
@@ -422,6 +521,82 @@ describe("a Piece that becomes a task", () => {
       ok: false,
       text: "Only a Piece becomes a task, and this row is a Part: break it down to Pieces and set the task on one.",
     });
+  });
+});
+
+// A press on a card that was out of date wrote its whole old row back.
+describe("a press on a card that is out of date", () => {
+  /** The card's side of the same store, as a panel's page reaches it. */
+  const panelStore = (slice: StoreSlice) => ({
+    get: async (key: string) => slice.get(key),
+    set: async (key: string, value: Parameters<StoreSlice["set"]>[1]) => slice.set(key, value),
+    delete: async (key: string) => slice.delete(key),
+    list: async (prefix: string) => slice.list(prefix),
+  });
+  const press = (drawn: Row, after: Row) => {
+    const changed = changedFields(drawn, after);
+    if (!changed) throw new Error("The press changed nothing");
+    return editAct({ row: drawn.id, ...changed });
+  };
+
+  it("saves only its own field, and leaves what the first mate wrote since", async () => {
+    const { slice } = tree();
+    const piece = { ...byTitle(slice, "One line a row"), asked: 5_000 };
+    slice.set(`${ROW_PREFIX}${piece.id}`, rowValue(piece));
+    setRow(slice, piece.id, { task: "PENNY-7", options: ["Two lines on a phone"] });
+    const late = press(piece, { ...piece, review: "reviewed" });
+    expect(await savePress(panelStore(slice), late)).toEqual({ kept: true, whole: true });
+    const saved = byTitle(slice, "One line a row");
+    expect(saved).toMatchObject({
+      review: "reviewed",
+      task: "PENNY-7",
+      options: ["Two lines on a phone"],
+    });
+    expect(saved).not.toHaveProperty("asked");
+  });
+
+  it("changes nothing once another device changed the same field, and says so", async () => {
+    const { slice } = tree();
+    const part = byTitle(slice, "Idea tree");
+    const store = panelStore(slice);
+    await savePress(store, press(part, { ...part, steps: [true, false, false, false, false] }));
+    const late = press(part, { ...part, steps: [false, true, false, false, false] });
+    expect(await savePress(store, late)).toEqual({ kept: false, whole: false });
+    expect(byTitle(slice, "Idea tree").steps).toEqual([true, false, false, false, false]);
+  });
+
+  it("answers a choice once: the first of Keep and Reverse stands", async () => {
+    const { slice } = tree();
+    const row = byTitle(slice, "Idea tree").id;
+    const choice = { row, what: "One key a row", why: "Two writers never clash" };
+    recordChoice(
+      slice,
+      { ...choice, undo: "easy", reach: "you", kind: "ordinary" },
+      () => "c1",
+      5_000,
+    );
+    const store = panelStore(slice);
+    await savePress(store, answerAct("c1", "reversed", 7_000));
+    expect((await savePress(store, answerAct("c1", "kept", 8_000))).kept).toBe(false);
+    expect(choiceOf("c1", slice.get(`${CHOICE_PREFIX}c1`))?.state).toBe("reversed");
+    expect(byTitle(slice, "Idea tree").review).toBe("changed");
+  });
+
+  it("takes back the press the card shows, and never one made since on another device", async () => {
+    const { slice } = tree();
+    const store = panelStore(slice);
+    const part = byTitle(slice, "Idea tree");
+    await savePress(store, press(part, { ...part, review: "reviewed" }));
+    const drawn = (await readSaved(store)).presses.at(-1);
+    const typed: Row = { ...part, id: "t1", title: "Typed on the phone", mark: "said" };
+    await savePress(store, addAct(typed));
+    expect((await savePress(store, undoAct(drawn))).kept).toBe(false);
+    expect(byTitle(slice, "Typed on the phone").id).toBe("t1");
+    const newest = (await readSaved(store)).presses.at(-1);
+    expect((await savePress(store, undoAct(newest))).kept).toBe(true);
+    expect((await savePress(store, undoAct(drawn))).kept).toBe(true);
+    expect(rowsOf(slice)).toHaveLength(8);
+    expect(byTitle(slice, "Idea tree").review).toBe("unreviewed");
   });
 });
 

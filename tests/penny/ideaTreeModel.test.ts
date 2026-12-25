@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   addedPress,
   type Choice,
+  canBecomeTask,
   changedFields,
   cutToggled,
   lastAnswered,
@@ -74,6 +75,15 @@ describe("the idea tree's rules", () => {
     ["dropped", null, "dropped"],
   ] as const)("says a task that is %s with activity %s %s", (status, activity, says) => {
     expect(taskStateOf({ status, activity })).toBe(says);
+  });
+
+  // A Piece whose task was dropped could never ask for another.
+  it("lets a Piece ask again once its task was dropped, and only then", () => {
+    const filed = row("piece", "tree", 0, { level: "piece", task: "PENN-12" });
+    expect(canBecomeTask(filed)).toBe(false);
+    expect(canBecomeTask(filed, "waits")).toBe(false);
+    expect(canBecomeTask(filed, "dropped")).toBe(true);
+    expect(canBecomeTask({ ...filed, cut: "cut" }, "dropped")).toBe(false);
   });
 
   // STRATEGY.md: work is triaged by what is hardest to undo and affects the most people first.

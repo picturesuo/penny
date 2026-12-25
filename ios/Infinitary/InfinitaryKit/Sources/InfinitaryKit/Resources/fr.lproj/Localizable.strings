@@ -3308,6 +3308,7 @@
 "pennyPanelAfterSteps" = "Après les étapes 1 à 4";
 "pennyPanelAskFirstMate" = "Demander cinq options";
 "pennyPanelAskOptions" = "Donne-moi cinq options pour « %1$@ » dans mon arbre d’idées.";
+"pennyPanelBefore" = "avant : « %1$@ »";
 "pennyPanelChoiceCard" = "Choix %1$@";
 "pennyPanelCrumbs" = "Chemin";
 "pennyPanelCut" = "Couper";

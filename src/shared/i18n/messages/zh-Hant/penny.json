@@ -4,6 +4,7 @@
   "pennyPanelAfterSteps": "完成第 1 到 4 步後",
   "pennyPanelAskFirstMate": "要五個選項",
   "pennyPanelAskOptions": "就我想法樹裡的「{title}」給我五個選項。",
+  "pennyPanelBefore": "之前：「{words}」",
   "pennyPanelChoiceCard": "選擇 {rank}",
   "pennyPanelCrumbs": "路徑",
   "pennyPanelCut": "刪減",
@@ -50,6 +51,10 @@
   "pennyPanelUndoLast": "復原",
   "pennyPanelUndoMedium": "中等",
   "pennyPanelUndoTag": "復原：{how}",
+  "pennyPanelUnshown": {
+    "plural": "count",
+    "other": "{count} 列無法顯示"
+  },
   "pennyPanelWaitForYou": {
     "plural": "count",
     "other": "{count} 項在等你"

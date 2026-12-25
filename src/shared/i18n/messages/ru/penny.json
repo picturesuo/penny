@@ -4,6 +4,7 @@
   "pennyPanelAfterSteps": "После шагов с 1 по 4",
   "pennyPanelAskFirstMate": "Запросить пять вариантов",
   "pennyPanelAskOptions": "Дай мне пять вариантов для строки «{title}» в моём дереве идей.",
+  "pennyPanelBefore": "раньше: «{words}»",
   "pennyPanelChoiceCard": "Выбор {rank}",
   "pennyPanelCrumbs": "Путь",
   "pennyPanelCut": "Убрать",
@@ -53,6 +54,13 @@
   "pennyPanelUndoLast": "отменить",
   "pennyPanelUndoMedium": "средне",
   "pennyPanelUndoTag": "отмена: {how}",
+  "pennyPanelUnshown": {
+    "plural": "count",
+    "one": "{count} строку нельзя показать",
+    "few": "{count} строки нельзя показать",
+    "many": "{count} строк нельзя показать",
+    "other": "{count} строки нельзя показать"
+  },
   "pennyPanelWaitForYou": {
     "plural": "count",
     "one": "{count} ждёт вас",

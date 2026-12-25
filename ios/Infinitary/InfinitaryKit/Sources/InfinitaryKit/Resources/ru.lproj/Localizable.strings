@@ -3308,6 +3308,7 @@
 "pennyPanelAfterSteps" = "После шагов с 1 по 4";
 "pennyPanelAskFirstMate" = "Запросить пять вариантов";
 "pennyPanelAskOptions" = "Дай мне пять вариантов для строки «%1$@» в моём дереве идей.";
+"pennyPanelBefore" = "раньше: «%1$@»";
 "pennyPanelChoiceCard" = "Выбор %1$@";
 "pennyPanelCrumbs" = "Путь";
 "pennyPanelCut" = "Убрать";

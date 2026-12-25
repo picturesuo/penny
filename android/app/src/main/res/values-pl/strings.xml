@@ -4091,6 +4091,7 @@
     <string name="pennyPanelAfterSteps">Po krokach od 1 do 4</string>
     <string name="pennyPanelAskFirstMate">Poproś o pięć opcji</string>
     <string name="pennyPanelAskOptions">Podaj mi pięć opcji dla wiersza „%1$s” w moim drzewie pomysłów.</string>
+    <string name="pennyPanelBefore">wcześniej: „%1$s”</string>
     <string name="pennyPanelChoiceCard">Wybór %1$s</string>
     <string name="pennyPanelCrumbs">Ścieżka</string>
     <string name="pennyPanelCut">Skreśl</string>
@@ -4139,6 +4140,12 @@
     <string name="pennyPanelUndoLast">cofnij</string>
     <string name="pennyPanelUndoMedium">średnie</string>
     <string name="pennyPanelUndoTag">cofnięcie: %1$s</string>
+    <plurals name="pennyPanelUnshown">
+        <item quantity="one">%1$s wiersza nie można pokazać</item>
+        <item quantity="few">%1$s wierszy nie można pokazać</item>
+        <item quantity="many">%1$s wierszy nie można pokazać</item>
+        <item quantity="other">%1$s wiersza nie można pokazać</item>
+    </plurals>
     <plurals name="pennyPanelWaitForYou">
         <item quantity="one">%1$s czeka na ciebie</item>
         <item quantity="few">%1$s czekają na ciebie</item>

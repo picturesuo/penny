@@ -124,6 +124,9 @@ export function parseOutline(source: string, parentLevel: Level | null): Outline
             : `${at} is a ${LEVEL_NAMES[level]} under a ${LEVEL_NAMES[above]}: a ${LEVEL_NAMES[above]} breaks into ${LEVEL_NAMES[expected]} rows.`,
       };
     }
+    if (above === null && mark === "x ") {
+      return { error: `${at} is the World row, which is the tree: cut the rows under it.` };
+    }
     if (above === null && rows.some((row) => row.depth === 0)) {
       return { error: `${at} is a second top row: a tree has one World row.` };
     }

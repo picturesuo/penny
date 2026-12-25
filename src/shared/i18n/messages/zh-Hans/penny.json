@@ -4,6 +4,7 @@
   "pennyPanelAfterSteps": "完成第 1 到 4 步后",
   "pennyPanelAskFirstMate": "要五个选项",
   "pennyPanelAskOptions": "就我想法树里的“{title}”给我五个选项。",
+  "pennyPanelBefore": "之前：“{words}”",
   "pennyPanelChoiceCard": "选择 {rank}",
   "pennyPanelCrumbs": "路径",
   "pennyPanelCut": "删减",
@@ -50,6 +51,10 @@
   "pennyPanelUndoLast": "撤销",
   "pennyPanelUndoMedium": "中等",
   "pennyPanelUndoTag": "撤销：{how}",
+  "pennyPanelUnshown": {
+    "plural": "count",
+    "other": "{count} 行无法显示"
+  },
   "pennyPanelWaitForYou": {
     "plural": "count",
     "other": "{count} 项在等你"

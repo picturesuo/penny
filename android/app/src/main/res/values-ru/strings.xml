@@ -4091,6 +4091,7 @@
     <string name="pennyPanelAfterSteps">После шагов с 1 по 4</string>
     <string name="pennyPanelAskFirstMate">Запросить пять вариантов</string>
     <string name="pennyPanelAskOptions">Дай мне пять вариантов для строки «%1$s» в моём дереве идей.</string>
+    <string name="pennyPanelBefore">раньше: «%1$s»</string>
     <string name="pennyPanelChoiceCard">Выбор %1$s</string>
     <string name="pennyPanelCrumbs">Путь</string>
     <string name="pennyPanelCut">Убрать</string>
@@ -4139,6 +4140,12 @@
     <string name="pennyPanelUndoLast">отменить</string>
     <string name="pennyPanelUndoMedium">средне</string>
     <string name="pennyPanelUndoTag">отмена: %1$s</string>
+    <plurals name="pennyPanelUnshown">
+        <item quantity="one">%1$s строку нельзя показать</item>
+        <item quantity="few">%1$s строки нельзя показать</item>
+        <item quantity="many">%1$s строк нельзя показать</item>
+        <item quantity="other">%1$s строки нельзя показать</item>
+    </plurals>
     <plurals name="pennyPanelWaitForYou">
         <item quantity="one">%1$s ждёт вас</item>
         <item quantity="few">%1$s ждут вас</item>

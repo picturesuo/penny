@@ -3308,6 +3308,7 @@
 "pennyPanelAfterSteps" = "Po krokach od 1 do 4";
 "pennyPanelAskFirstMate" = "Poproś o pięć opcji";
 "pennyPanelAskOptions" = "Podaj mi pięć opcji dla wiersza „%1$@” w moim drzewie pomysłów.";
+"pennyPanelBefore" = "wcześniej: „%1$@”";
 "pennyPanelChoiceCard" = "Wybór %1$@";
 "pennyPanelCrumbs" = "Ścieżka";
 "pennyPanelCut" = "Skreśl";

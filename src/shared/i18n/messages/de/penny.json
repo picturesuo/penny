@@ -4,6 +4,7 @@
   "pennyPanelAfterSteps": "Nach den Schritten 1 bis 4",
   "pennyPanelAskFirstMate": "Fünf Optionen anfordern",
   "pennyPanelAskOptions": "Gib mir fünf Optionen für „{title}“ in meinem Ideenbaum.",
+  "pennyPanelBefore": "vorher: „{words}“",
   "pennyPanelChoiceCard": "Wahl {rank}",
   "pennyPanelCrumbs": "Pfad",
   "pennyPanelCut": "Streichen",
@@ -51,6 +52,11 @@
   "pennyPanelUndoLast": "rückgängig",
   "pennyPanelUndoMedium": "mittel",
   "pennyPanelUndoTag": "rückgängig: {how}",
+  "pennyPanelUnshown": {
+    "plural": "count",
+    "one": "{count} Zeile kann nicht angezeigt werden",
+    "other": "{count} Zeilen können nicht angezeigt werden"
+  },
   "pennyPanelWaitForYou": {
     "plural": "count",
     "one": "{count} wartet auf dich",

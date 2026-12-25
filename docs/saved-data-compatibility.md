@@ -1393,6 +1393,9 @@ A person's own copy of the runbook keeps the same keys under `<copy id>:<panel f
 They are new keys in a table every build has, so no migration adds them, and turning the runbook off or on leaves them in place.
 A build without the idea tree never reads them, and a row or choice whose value does not parse is left out of the tree and kept as saved.
 A row whose parent is gone is not drawn and is not deleted.
+The card and the first mate's `read` count both kinds, so a tree with saved rows never reads as an empty one.
+`words` on a row holds what the first mate's rewording replaced, a typed title or a reason, oldest first; rows saved before have none.
+A field a build does not know on a row or a choice is carried through every write that build makes, so a newer build finds it again; builds from before this rule drop such fields, `words` among them, from a row they write.
 Every row saved with no parent at the World level is a tree, and `project` on it is the id of the project the tree belongs to; a World row saved before there was more than one tree has none and reads as a tree with no project, its rows and review marks as they were.
 A build from before then draws the tree `top` names and leaves the others as saved; it takes `project` off a World row only if it writes that row, and the tree then has no project.
 On a Piece, `task` is the key of the task it became and `asked` the time the captain asked for one; rows saved before have neither, and an older build leaves both off a row it writes, which unlinks the row and changes no task.

@@ -164,6 +164,16 @@ export function reasonLine(page: Page): Locator {
   return optionStrip(page).locator("[data-penny-reason]");
 }
 
+/** What the selected row said before the first mate changed it, a line each, oldest first. */
+export function replacedWords(page: Page): Locator {
+  return optionStrip(page).locator("[data-penny-words]");
+}
+
+/** The top line's count of saved rows no tree can draw. */
+export function unshownCount(page: Page): Locator {
+  return tree(page).locator("[data-penny-unshown]");
+}
+
 export function askForOptions(page: Page): Locator {
   return tree(page).locator("[data-penny-ask]");
 }
