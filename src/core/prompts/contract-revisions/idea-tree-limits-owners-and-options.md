@@ -12,5 +12,5 @@ What the first mate is now told in the Idea tree runbook's guide, which it reads
 The `idea-tree-piece` wake, which owns the rule for a press of Make a task, names each limit on the Piece with who asked and why, and says to give it in the constraints.
 It says nothing more when there is none.
 
-The guide grows by about 130 tokens, read only when its moment comes.
+The guide grows by about 120 tokens, read only when its moment comes.
 The tool's name, description and parameters and the first mate's fixed prompt do not change.
