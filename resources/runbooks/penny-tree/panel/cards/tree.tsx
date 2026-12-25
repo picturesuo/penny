@@ -69,7 +69,7 @@ import { type LinkedTask, useLinkedTasks } from "../tasks";
  * idea. P, or a press on the project's name on the top line, puts the list of
  * trees in the rows' place, one line a tree, and a pick there opens one.
  * F, or a press on the top line, has the field take what feels off instead, and
- * the leaves that could cause it stand in the rows' place (./off.tsx).
+ * the leaves that could cause it stand in the rows' place (../off.tsx).
  * A choice the crew made alone hangs on its row as a numbered badge and
  * opens under it.
  * On a touch screen the selected row's cut and review marks are buttons
