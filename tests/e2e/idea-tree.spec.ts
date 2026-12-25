@@ -603,7 +603,7 @@ test("a leaf takes one of its options or the person's own words, says how many l
     });
 
     await test.step("D does nothing on the World row, which is its tree", async () => {
-      for (const down of [PLANNER.week, PLANNER.who, PLANNER.world]) {
+      for (const down of [PLANNER.week, PLANNER.who, PLANNER.secret, PLANNER.world]) {
         await key(page, "ArrowDown");
         await expect(selectedRow(page)).toHaveAttribute("data-title", down);
       }
