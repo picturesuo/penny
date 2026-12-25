@@ -36,6 +36,7 @@ const work: RunbookFacts = {
 
 const INDEX = "the captain explains what they are building or an idea for it";
 const CREW = "name each choice you made without asking that someone could want reversed";
+const RELIES = "Name there too each other task whose work yours cannot do without, by its key";
 const HOLDS =
   "a merge, a payment, a sign-in and a public post are never such choices, and each keeps the card and the consent it has now";
 
@@ -50,7 +51,7 @@ describe("the Idea tree runbook", () => {
   });
 
   // STRATEGY.md: a requirement keeps a sourced reason, and Automate comes last of the five steps.
-  it("answers its guide whole: the levels, the real reason, the five steps and the four holds", () => {
+  it("answers its guide whole: the levels, the real reason, the leaves it cuts, the five steps and the four holds", () => {
     const guide = books(true).firstmateGuide(IDEA_TREE_RUNBOOK).text;
     for (const rule of [
       "World (the change it makes in the world)",
@@ -58,6 +59,8 @@ describe("the Idea tree runbook", () => {
       "question every requirement, delete every part or process you can, simplify what is left, speed up the cycle, automate last",
       "When under 10% of what was cut in a branch came back, too little was cut: propose more cuts, and never hold work on it.",
       "A merge, a payment, a sign-in and a public post are never choices",
+      "One with no person who wants it and no reason, on it or on a row above it up to its Need, is cut",
+      "reaches them as one question at a time",
     ]) {
       expect(guide).toContain(rule);
     }
@@ -71,8 +74,9 @@ describe("the Idea tree runbook", () => {
       "Call idea_tree with an action and, in fields, everything that action takes, row, outline and choice included",
       "with project, a project's name, that project's tree; with row, only that row's branch; with neither, the tree the captain has open and a line for each other tree.",
       "add writes an outline's rows under row, from outline; without row it starts a new tree, for project when you name one, and the outline's first line is its World row.",
-      "set edits one row, named by row; fields holds what changes: title, owner, source, options (a list), cut (cut, or back to add it back); on a World row, project, which gives the tree to that project; on a Piece, task, the key of the task it became, empty to take it off.",
+      "set edits one row, named by row; fields holds what changes: title, owner, source, options (a list), cut (cut, or back to add it back), relies (a list of the rows it relies on, each by its id or its task's key, which replaces the list it had); on a World row, project, which gives the tree to that project; on a Piece, task, the key of the task it became, empty to take it off.",
       `fields holds what, why, undo (${oneOf(UNDO)}), reach (${oneOf(REACH)}), kind (${oneOf(CHOICE_KINDS)}) and task, the task that made it.`,
+      "find answers up to three leaves that could cause what the captain says feels off, from text, their own words",
       "undone marks a reversed choice undone; choice is its id.",
       `A title holds ${TITLE_MAX} characters, an option ${TYPED_TITLE_MAX}, an owner ${NAME_MAX} and a source ${SOURCE_MAX}.`,
     ]) {
@@ -84,6 +88,7 @@ describe("the Idea tree runbook", () => {
   it("tells a crewmate to name the choices it made alone, and that the four holds keep their card", () => {
     const section = books(true).crewSections(work).join("\n");
     expect(section).toContain(CREW);
+    expect(section).toContain(RELIES);
     expect(section).toContain(HOLDS);
   });
 

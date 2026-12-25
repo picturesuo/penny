@@ -3694,6 +3694,12 @@
     <string name="pastedFileMeta">文件 · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">移除文件，%1$s</string>
     <string name="pastedFileRemoveNamed">移除 %1$s</string>
+    <string name="pennyDecisionOffChoice">你随时可以关闭它，搜索就会重新只按词语进行。</string>
+    <string name="pennyDecisionOffCost">每次搜索找到不止一个小块时，会提一个简短问题。没有答案时，词语最接近的小块排在最前。</string>
+    <string name="pennyDecisionOffName">找出不对劲的原因</string>
+    <string name="pennyDecisionOffPicked">选出了最可能的小块</string>
+    <string name="pennyDecisionOffReads">你在想法树中输入哪里不对劲时，模型会从词语相符的小块中选出最可能的原因。它读取你输入的内容，以及这些小块的名称和它们上方的行。</string>
+    <string name="pennyDecisionOffShared">你输入的内容，以及你的想法树中最多 12 个小块的名称和它们上方的行，会发送给回答判断的模型。</string>
     <string name="pennyOpenAsk">你想做什么？</string>
     <string name="pennyOpenEdit">编辑想法</string>
     <string name="pennyOpenElsewhere">使用另一台电脑</string>
@@ -3721,6 +3727,14 @@
     <string name="pennyPanelNext">下一个</string>
     <string name="pennyPanelNoProject">无项目</string>
     <string name="pennyPanelNotSaved">未保存</string>
+    <string name="pennyPanelOffAlone">没有其他变化</string>
+    <string name="pennyPanelOffAlso">也会变化：%1$s</string>
+    <string name="pennyPanelOffAsk">哪里不对劲？</string>
+    <string name="pennyPanelOffFailed">无法搜索，请重试</string>
+    <string name="pennyPanelOffKey">不对劲？</string>
+    <string name="pennyPanelOffLooking">正在搜索</string>
+    <string name="pennyPanelOffNothing">你的想法树中没有相符的内容</string>
+    <string name="pennyPanelOffWhere">你在哪里注意到的？</string>
     <string name="pennyPanelOpenTask">打开 %1$s</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">贡献者</string>

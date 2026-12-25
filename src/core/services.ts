@@ -1289,7 +1289,7 @@ export async function createServices(
     repos,
   });
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
-  const ideaTree = startIdeaTree(personalStore, runbooks, tasks);
+  const ideaTree = startIdeaTree(personalStore, runbooks, tasks, paths, decisions);
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
     step,
@@ -1669,6 +1669,7 @@ export async function createServices(
     eventScreenOffer,
     corrections,
     tagging,
+    ideaTree,
     stopLivenessSweep: () => {
       awake.stop();
       stopPolicyPush();

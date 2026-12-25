@@ -1,7 +1,8 @@
-import { rmSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { IDEA_TREE_PANEL, IDEA_TREE_RUNBOOK } from "../../penny/tree/ideaTree";
-import { createIdeaTreeTool, ideaTreeDelegate } from "../../penny/tree/ideaTreeTool";
+import { createIdeaTreeTool } from "../../penny/tree/ideaTreeTool";
 import { type Core, startCore } from "../../src/core/index";
 import { PersonalStore } from "../../src/core/personal/personalStore";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
@@ -28,9 +29,9 @@ afterEach(async () => {
 
 /** The first mate's tool, on the running home's own record. */
 const firstmateTree = () => {
-  const { recordDatabase, runbooks, tasks } = core.services;
+  const { recordDatabase } = core.services;
   const personalStore = new PersonalStore(recordDatabase);
-  const tool = createIdeaTreeTool(ideaTreeDelegate(personalStore, runbooks, tasks));
+  const tool = createIdeaTreeTool(core.services.ideaTree);
   const ideaTree = async (action: string, fields: object) =>
     (await tool.run({ action, fields })).text;
   return { personalStore, ideaTree };
@@ -95,11 +96,16 @@ it("keeps every idea tree through Purge task data, while tasks and other panels'
   expect(JSON.stringify(saved)).toContain("Most ideas die between steps");
   personalStore.set("reading", "items", ["The Mom Test"]);
   seedTask(tasks, { id: "t-rivets", title: "Count the rivets", status: "cancelled" });
+  // The search's own file holds words of the tasks behind each leaf, so it goes with them.
+  await ideaTree("find", { text: "ideas die halfway" });
+  const vault = join(userData, "penny", "vault.db");
+  expect(existsSync(vault)).toBe(true);
 
   await core.dispatch("inf:retention:purge", []);
 
   expect(await ideaTree("read", {})).toBe(read);
   expect(personalStore.list(IDEA_TREE_PANEL)).toEqual(saved);
+  expect(existsSync(vault)).toBe(false);
   expect(personalStore.get("reading", "items")).toBeUndefined();
   expect(tasks.list().map((task) => task.title)).not.toContain("Count the rivets");
 }, 30_000);

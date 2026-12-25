@@ -3301,6 +3301,12 @@
 "pastedFileMeta" = "ملف · %2$@ · %1$@ ك.ب";
 "pastedFileRemove" = "إزالة الملف، %1$@";
 "pastedFileRemoveNamed" = "إزالة %1$@";
+"pennyDecisionOffChoice" = "أوقف هذا متى شئت فيعود البحث إلى الاعتماد على الكلمات وحدها.";
+"pennyDecisionOffCost" = "سؤال قصير واحد لكل بحث يجد أكثر من قطعة. وحين لا يصل جواب، تأتي الكلمات الأقرب أولًا.";
+"pennyDecisionOffName" = "العثور على ما لا يبدو صحيحًا";
+"pennyDecisionOffPicked" = "اختار القطعة الأرجح";
+"pennyDecisionOffReads" = "حين تكتب ما لا يبدو صحيحًا في شجرة أفكارك، يختار نموذج السبب الأرجح من بين القطع التي تطابقها كلماتك. يقرأ ما كتبته وأسماء تلك القطع مع الصفوف التي فوقها.";
+"pennyDecisionOffShared" = "يذهب ما كتبته وأسماء ما يصل إلى 12 قطعة من أشجار أفكارك، مع الصفوف التي فوقها، إلى النموذج الذي يجيب عن القرارات.";
 "pennyOpenAsk" = "ماذا تريد أن تصنع؟";
 "pennyOpenEdit" = "تعديل الفكرة";
 "pennyOpenElsewhere" = "استخدام حاسوب آخر";
@@ -3328,6 +3334,14 @@
 "pennyPanelNext" = "التالي";
 "pennyPanelNoProject" = "بلا مشروع";
 "pennyPanelNotSaved" = "لم يُحفظ";
+"pennyPanelOffAlone" = "لا يتغير شيء آخر";
+"pennyPanelOffAlso" = "يتغير معه أيضًا: %1$@";
+"pennyPanelOffAsk" = "ما الذي لا يبدو صحيحًا؟";
+"pennyPanelOffFailed" = "تعذّر البحث، حاول مرة أخرى";
+"pennyPanelOffKey" = "شيء غير صحيح؟";
+"pennyPanelOffLooking" = "جارٍ البحث";
+"pennyPanelOffNothing" = "لا شيء مطابق في أشجارك";
+"pennyPanelOffWhere" = "أين تلاحظ ذلك؟";
 "pennyPanelOpenTask" = "فتح %1$@";
 "pennyPanelPercent" = "%1$@%%";
 "pennyPanelReachContributors" = "المساهمون";

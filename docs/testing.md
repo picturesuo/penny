@@ -1930,7 +1930,7 @@ Rows marked `request` also run on a task branch's request; these name journeys n
 | `src/core/orchestrator/promptContext.ts`, whose prompt the stand-in reads | `dependency-wait.spec.ts` |
 | `src/core/tasks/taskDetail.ts`, which the journey reads through the running app | `card-action-feedback.spec.ts` |
 | `src/renderer/src/app/language.ts`, `src/shared/i18n/start.ts` or `src/shared/i18n/load.ts` | `knowledge-directions.spec.ts` |
-| a `.ts` or `.tsx` file under `penny/`, Penny's own code, which sits outside `src/`, or `resources/runbooks/penny-tree/` | `idea-tree.spec.ts`, `idea-tree-kept.spec.ts` |
+| a `.ts` or `.tsx` file under `penny/`, Penny's own code, which sits outside `src/`, or `resources/runbooks/penny-tree/` | `idea-tree.spec.ts`, `idea-tree-kept.spec.ts`, `idea-tree-feels-off.spec.ts` |
 
 Directory paths match descendants, a `*` in a path stands for any text, and other file paths match exactly.
 A request also names each journey that imports a changed file of `penny/`, as it does for an edited helper: `first-launch.spec.ts` for `penny/greeting.ts`.

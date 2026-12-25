@@ -3301,6 +3301,12 @@
 "pastedFileMeta" = "soubor · %2$@ · %1$@ kB";
 "pastedFileRemove" = "Odebrat soubor, %1$@";
 "pastedFileRemoveNamed" = "Odebrat soubor %1$@";
+"pennyDecisionOffChoice" = "Můžete to kdykoli vypnout a hledání se pak znovu řídí jen slovy.";
+"pennyDecisionOffCost" = "Jedna krátká otázka na hledání, které najde víc než jeden dílek. Když žádná odpověď nepřijde, první je dílek s nejbližšími slovy.";
+"pennyDecisionOffName" = "Najít, co nesedí";
+"pennyDecisionOffPicked" = "vybral nejpravděpodobnější dílek";
+"pennyDecisionOffReads" = "Když ve stromu nápadů napíšete, co nesedí, model vybere nejpravděpodobnější příčinu z dílků, jejichž slova odpovídají. Čte, co jste napsali, a názvy těchto dílků s řádky nad nimi.";
+"pennyDecisionOffShared" = "To, co jste napsali, a názvy až 12 dílků z vašich stromů nápadů s řádky nad nimi jdou modelu, který odpovídá na rozhodnutí.";
 "pennyOpenAsk" = "Co chcete vytvořit?";
 "pennyOpenEdit" = "Upravit nápad";
 "pennyOpenElsewhere" = "Použít jiný počítač";
@@ -3328,6 +3334,14 @@
 "pennyPanelNext" = "další";
 "pennyPanelNoProject" = "bez projektu";
 "pennyPanelNotSaved" = "neuloženo";
+"pennyPanelOffAlone" = "nic dalšího se nezmění";
+"pennyPanelOffAlso" = "změní se také: %1$@";
+"pennyPanelOffAsk" = "Co nesedí?";
+"pennyPanelOffFailed" = "hledání se nepovedlo, zkuste to znovu";
+"pennyPanelOffKey" = "něco nesedí?";
+"pennyPanelOffLooking" = "hledá se";
+"pennyPanelOffNothing" = "ve vašich stromech nic neodpovídá";
+"pennyPanelOffWhere" = "Kde si toho všímáte?";
 "pennyPanelOpenTask" = "Otevřít úkol %1$@";
 "pennyPanelPercent" = "%1$@ %%";
 "pennyPanelReachContributors" = "přispěvatelé";

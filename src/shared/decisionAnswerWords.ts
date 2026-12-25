@@ -140,6 +140,9 @@ const USE_ANSWERS: Record<DecisionUseId, (answers: readonly Answer[]) => (string
       unsure,
     }),
   }),
+  "whats-off": byQuestion({
+    likeliest: options({ unsure }, m.pennyDecisionOffPicked),
+  }),
   "event-screen": byQuestion({
     screen: options({
       match: m.settingsDecisionsAnswerEventMatch,

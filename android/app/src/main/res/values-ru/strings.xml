@@ -4084,6 +4084,12 @@
     <string name="pastedFileMeta">файл · %2$s · %1$s КБ</string>
     <string name="pastedFileRemove">Удалить файл, %1$s</string>
     <string name="pastedFileRemoveNamed">Удалить %1$s</string>
+    <string name="pennyDecisionOffChoice">Это можно выключить в любой момент, и тогда поиск снова будет идти только по словам.</string>
+    <string name="pennyDecisionOffCost">Один короткий вопрос на поиск, который нашёл больше одного куска. Если ответа нет, первым стоит кусок с самыми близкими словами.</string>
+    <string name="pennyDecisionOffName">Найти, что не так</string>
+    <string name="pennyDecisionOffPicked">выбран самый вероятный кусок</string>
+    <string name="pennyDecisionOffReads">Когда вы пишете в дереве идей, что не так, модель выбирает самую вероятную причину среди кусков, чьи слова совпали. Читает то, что вы написали, и названия этих кусков со строками над ними.</string>
+    <string name="pennyDecisionOffShared">То, что вы написали, и названия до 12 кусков ваших деревьев идей со строками над ними передаются модели, отвечающей на решения.</string>
     <string name="pennyOpenAsk">Что вы хотите создать?</string>
     <string name="pennyOpenEdit">Изменить идею</string>
     <string name="pennyOpenElsewhere">Использовать другой компьютер</string>
@@ -4111,6 +4117,14 @@
     <string name="pennyPanelNext">далее</string>
     <string name="pennyPanelNoProject">без проекта</string>
     <string name="pennyPanelNotSaved">не сохранено</string>
+    <string name="pennyPanelOffAlone">больше ничего не меняется</string>
+    <string name="pennyPanelOffAlso">также меняется: %1$s</string>
+    <string name="pennyPanelOffAsk">Что не так?</string>
+    <string name="pennyPanelOffFailed">не удалось выполнить поиск, попробуйте ещё раз</string>
+    <string name="pennyPanelOffKey">что-то не так?</string>
+    <string name="pennyPanelOffLooking">поиск</string>
+    <string name="pennyPanelOffNothing">в ваших деревьях ничего не совпало</string>
+    <string name="pennyPanelOffWhere">Где вы это замечаете?</string>
     <string name="pennyPanelOpenTask">Открыть %1$s</string>
     <string name="pennyPanelPercent">%1$s %%</string>
     <string name="pennyPanelReachContributors">участники</string>

@@ -4,11 +4,14 @@ import {
   type Choice,
   canBecomeTask,
   changedFields,
+  changesWith,
   cutToggled,
   lastAnswered,
+  leavesOf,
   meterOf,
   nextChoice,
   type Press,
+  pathTo,
   pressesOf,
   type Row,
   ranked,
@@ -371,5 +374,69 @@ describe("the idea tree's rules", () => {
     const orphaned = treeOf([...rows, row("lost", "no-such-row", 0)], "world");
     expect(orphaned.byId.has("lost")).toBe(false);
     expect(orphaned.byId.size).toBe(rows.length);
+  });
+});
+
+// The plan's "What drives what": a leaf names the ones it relies on, so a change can show what else moves.
+describe("what changes with a leaf", () => {
+  const titled = (among: Row[], id: string) =>
+    changesWith(treeOf(among, "world"), id).map(({ id }) => id);
+
+  it("is each leaf that relies on it, on a row above it, or on a leaf that changes with it", () => {
+    const board = row("board", "need", 4);
+    const drag = row("drag", "board", 0, { level: "piece" });
+    const print = row("print", "need", 5, { relies: ["board"] });
+    const page = row("page", "print", 0, { level: "piece" });
+    const mail = row("mail", "need", 6, { relies: ["page"] });
+    const gone = row("gone", "need", 7, { relies: ["drag"], cut: "cut" });
+    expect(titled([...rows, board, drag, print, page, mail, gone], "drag")).toEqual([
+      "page",
+      "mail",
+    ]);
+  });
+
+  /**
+   * The rule: what changes with a leaf is every other leaf that reaches it
+   * through what leaves rely on, each once, and never the leaf itself,
+   * whatever loops the rows name. Checked against that relation worked out
+   * over every pair of leaves.
+   */
+  it("holds for any tree, with loops, cut rows and rows that rely on a whole branch", () => {
+    let state = 611;
+    const random = (below: number) => {
+      state = (Math.imul(state, 1_103_515_245) + 12_345) & 0x7fffffff;
+      return (state >>> 8) % below;
+    };
+    for (let at = 0; at < 3_000; at++) {
+      const size = 3 + random(10);
+      const made: Row[] = [row("world", null, 0, { level: "world" })];
+      for (let index = 1; index < size; index++) {
+        const relies = Array.from({ length: random(3) }, () => `n${1 + random(size)}`);
+        made.push(
+          row(`n${index}`, made[random(made.length)]?.id ?? "world", index, {
+            ...(relies.length > 0 ? { relies } : {}),
+            ...(random(6) === 0 ? { cut: "cut" } : {}),
+          }),
+        );
+      }
+      const grown = treeOf(made, "world");
+      const leaves = leavesOf(grown, "world").map(({ id }) => id);
+      const reaches = new Set<string>();
+      for (const from of leaves)
+        for (const on of leaves) {
+          const above = new Set(pathTo(grown, on).map(({ id }) => id));
+          const named = pathTo(grown, from).flatMap(({ relies }) => relies ?? []);
+          if (named.some((id) => above.has(id))) reaches.add(`${from}>${on}`);
+        }
+      for (const by of leaves)
+        for (const from of leaves)
+          for (const on of leaves)
+            if (reaches.has(`${from}>${by}`) && reaches.has(`${by}>${on}`))
+              reaches.add(`${from}>${on}`);
+      for (const leaf of leaves)
+        expect(titled(made, leaf).sort(), `case ${at}, ${leaf}`).toEqual(
+          leaves.filter((from) => from !== leaf && reaches.has(`${from}>${leaf}`)).sort(),
+        );
+    }
   });
 });

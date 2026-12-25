@@ -3301,6 +3301,12 @@
 "pastedFileMeta" = "file · %2$@ · %1$@ KB";
 "pastedFileRemove" = "Remove file, %1$@";
 "pastedFileRemoveNamed" = "Remove %1$@";
+"pennyDecisionOffChoice" = "Turn this off at any time and the search goes by its words alone again.";
+"pennyDecisionOffCost" = "One short question per search that finds more than one piece. When no answer comes, the closest words stand first.";
+"pennyDecisionOffName" = "Find what feels off";
+"pennyDecisionOffPicked" = "picked the likeliest piece";
+"pennyDecisionOffReads" = "When you type what feels off in your idea tree, a model picks the likeliest cause among the pieces whose words match. It reads what you typed and those pieces' names with the rows above them.";
+"pennyDecisionOffShared" = "What you typed and the names of up to 12 pieces of your idea trees, with the rows above them, go to the model answering decisions.";
 "pennyOpenAsk" = "What do you want to make?";
 "pennyOpenEdit" = "Edit idea";
 "pennyOpenElsewhere" = "Use another computer";
@@ -3328,6 +3334,14 @@
 "pennyPanelNext" = "next";
 "pennyPanelNoProject" = "no project";
 "pennyPanelNotSaved" = "not saved";
+"pennyPanelOffAlone" = "nothing else changes";
+"pennyPanelOffAlso" = "also changes: %1$@";
+"pennyPanelOffAsk" = "What feels off?";
+"pennyPanelOffFailed" = "could not search, try again";
+"pennyPanelOffKey" = "feels off?";
+"pennyPanelOffLooking" = "searching";
+"pennyPanelOffNothing" = "nothing in your trees matches";
+"pennyPanelOffWhere" = "Where do you notice it?";
 "pennyPanelOpenTask" = "Open %1$@";
 "pennyPanelPercent" = "%1$@%%";
 "pennyPanelReachContributors" = "contributors";

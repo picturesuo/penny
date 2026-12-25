@@ -3301,6 +3301,12 @@
 "pastedFileMeta" = "fichier · %2$@ · %1$@ Ko";
 "pastedFileRemove" = "Retirer le fichier, %1$@";
 "pastedFileRemoveNamed" = "Retirer %1$@";
+"pennyDecisionOffChoice" = "Désactivez-le à tout moment et la recherche ne se fie de nouveau qu’aux mots.";
+"pennyDecisionOffCost" = "Une courte question par recherche qui trouve plus d’un morceau. Quand aucune réponse ne vient, le morceau aux mots les plus proches reste en tête.";
+"pennyDecisionOffName" = "Trouver ce qui cloche";
+"pennyDecisionOffPicked" = "a choisi le morceau le plus probable";
+"pennyDecisionOffReads" = "Quand vous écrivez ce qui cloche dans votre arbre d’idées, un modèle choisit la cause la plus probable parmi les morceaux dont les mots correspondent. Il lit ce que vous avez écrit et les noms de ces morceaux avec les lignes au-dessus.";
+"pennyDecisionOffShared" = "Ce que vous avez écrit et les noms de 12 morceaux au plus de vos arbres d’idées, avec les lignes au-dessus, vont au modèle qui répond aux décisions.";
 "pennyOpenAsk" = "Que voulez-vous créer ?";
 "pennyOpenEdit" = "Modifier l’idée";
 "pennyOpenElsewhere" = "Utiliser un autre ordinateur";
@@ -3328,6 +3334,14 @@
 "pennyPanelNext" = "suivant";
 "pennyPanelNoProject" = "aucun projet";
 "pennyPanelNotSaved" = "non enregistré";
+"pennyPanelOffAlone" = "rien d’autre ne change";
+"pennyPanelOffAlso" = "change aussi : %1$@";
+"pennyPanelOffAsk" = "Qu’est-ce qui cloche ?";
+"pennyPanelOffFailed" = "recherche impossible, réessayez";
+"pennyPanelOffKey" = "ça cloche ?";
+"pennyPanelOffLooking" = "recherche";
+"pennyPanelOffNothing" = "rien ne correspond dans vos arbres";
+"pennyPanelOffWhere" = "Où le remarquez-vous ?";
 "pennyPanelOpenTask" = "Ouvrir %1$@";
 "pennyPanelPercent" = "%1$@ %%";
 "pennyPanelReachContributors" = "contributeurs";

@@ -196,6 +196,8 @@ export type AppPaths = {
    * never opens, reads or deletes it.
    */
   knowledgeDir: string;
+  /** Penny's own files: the idea trees' vault (docs/idea-tree.md). */
+  pennyDir: string;
 };
 
 export function appPathsFor(userData: string): AppPaths {
@@ -246,6 +248,7 @@ export function appPathsFor(userData: string): AppPaths {
     overflowDir: join(userData, "overflow"),
     attachmentsDir: join(userData, "attachments"),
     knowledgeDir: join(userData, "knowledge"),
+    pennyDir: join(userData, "penny"),
   };
 }
 

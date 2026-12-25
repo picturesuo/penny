@@ -3694,6 +3694,12 @@
     <string name="pastedFileMeta">ファイル · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">ファイルを削除（%1$s）</string>
     <string name="pastedFileRemoveNamed">%1$s を削除</string>
+    <string name="pennyDecisionOffChoice">いつでもオフにでき、そうすると検索は再び言葉だけで行われます。</string>
+    <string name="pennyDecisionOffCost">2つ以上のピースが見つかった検索ごとに、短い質問を1つ行います。答えが来ないときは、言葉が最も近いピースが先頭になります。</string>
+    <string name="pennyDecisionOffName">しっくりこない原因を探す</string>
+    <string name="pennyDecisionOffPicked">最も可能性の高いピースを選択</string>
+    <string name="pennyDecisionOffReads">アイデアツリーにしっくりこない点を入力すると、言葉が一致するピースの中から最も可能性の高い原因をモデルが選びます。入力した内容と、それらのピースの名前およびその上の行を読みます。</string>
+    <string name="pennyDecisionOffShared">入力した内容と、アイデアツリーのピース最大12個の名前およびその上の行が、判断に答えるモデルに送られます。</string>
     <string name="pennyOpenAsk">何を作りたいですか？</string>
     <string name="pennyOpenEdit">アイデアを編集</string>
     <string name="pennyOpenElsewhere">別のコンピューターを使う</string>
@@ -3721,6 +3727,14 @@
     <string name="pennyPanelNext">次へ</string>
     <string name="pennyPanelNoProject">プロジェクトなし</string>
     <string name="pennyPanelNotSaved">未保存</string>
+    <string name="pennyPanelOffAlone">ほかに変わるものはありません</string>
+    <string name="pennyPanelOffAlso">一緒に変わるもの：%1$s</string>
+    <string name="pennyPanelOffAsk">何がしっくりきませんか？</string>
+    <string name="pennyPanelOffFailed">検索できませんでした。もう一度お試しください</string>
+    <string name="pennyPanelOffKey">違和感がある？</string>
+    <string name="pennyPanelOffLooking">検索中</string>
+    <string name="pennyPanelOffNothing">ツリーに一致するものがありません</string>
+    <string name="pennyPanelOffWhere">どこで気づきますか？</string>
     <string name="pennyPanelOpenTask">%1$s を開く</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">コントリビューター</string>

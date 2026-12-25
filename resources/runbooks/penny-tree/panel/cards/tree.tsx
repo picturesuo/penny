@@ -33,6 +33,7 @@ import {
   pathTo,
   type Row,
   ranked,
+  SAID_MAX,
   type Slot,
   slotsOf,
   stepsAfterPress,
@@ -58,6 +59,7 @@ import {
 import styles from "../panel.css";
 import { useSaved } from "../saved";
 import { type LinkedTask, useLinkedTasks } from "../tasks";
+import { OffRows, offRowId, useWhatIsOff } from "./off";
 
 /**
  * The idea tree's card (docs/idea-tree.md, "The card"): the whole front end.
@@ -66,6 +68,8 @@ import { type LinkedTask, useLinkedTasks } from "../tasks";
  * row's whole reason and five options under them and one field to type an
  * idea. P, or a press on the project's name on the top line, puts the list of
  * trees in the rows' place, one line a tree, and a pick there opens one.
+ * F, or a press on the top line, has the field take what feels off instead, and
+ * the leaves that could cause it stand in the rows' place (./off.tsx).
  * A choice the crew made alone hangs on its row as a numbered badge and
  * opens under it.
  * On a touch screen the selected row's cut and review marks are buttons
@@ -251,6 +255,10 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   const selRow = selId ? tree.byId.get(selId) : undefined;
   const world = worldOf(tree, focusRow?.id ?? null);
   const slots = useMemo(() => slotsOf(tree, projects), [tree, projects]);
+  const whatIsOff = useWhatIsOff(store, tree);
+  const [leafId, setLeafId] = useState<string | null>(null);
+  const leaf = whatIsOff.found.find((row) => row.id === leafId) ?? whatIsOff.found[0];
+  const answersOff = whatIsOff.asking && whatIsOff.off !== null;
   const listing = at !== null;
   const slot = slots.find((entry) => entry.id === (at ?? world?.id ?? NEW_SLOT));
   const onTop = selRow !== undefined && selRow.id === focusRow?.id;
@@ -265,6 +273,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   const shownChoice =
     openChoice &&
     !listing &&
+    !answersOff &&
     (openChoice.row === focusRow?.id || lines.some((line) => line.row.id === openChoice.row))
       ? openChoice
       : null;
@@ -279,6 +288,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
 
   const show = (next: View) => {
     setAt(null);
+    if (whatIsOff.asking) whatIsOff.setAsking(false);
     setView(next);
   };
 
@@ -331,6 +341,14 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   useLayoutEffect(() => {
     if (at) document.getElementById(rowDomId(at))?.scrollIntoView({ block: "nearest" });
   }, [at]);
+  // The leaves found take the keyboard, so the arrows walk them at once.
+  const foundOff = whatIsOff.found.length > 0;
+  useLayoutEffect(() => {
+    if (foundOff) focusWithRing(rowsRef.current ?? document.body);
+  }, [foundOff]);
+  useLayoutEffect(() => {
+    if (leaf) document.getElementById(offRowId(leaf.id))?.scrollIntoView({ block: "nearest" });
+  }, [leaf]);
   // The list and the tree draw rows of their own, so the keyboard goes along;
   // an idea being typed keeps it.
   const listed = useRef(listing);
@@ -413,7 +431,28 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     idField()?.focus();
   };
 
-  const switchTree = () => setAt(listing ? null : (slot?.id ?? NEW_SLOT));
+  const switchTree = () => {
+    if (whatIsOff.asking) whatIsOff.setAsking(false);
+    setAt(listing ? null : (slot?.id ?? NEW_SLOT));
+  };
+
+  const askOff = () => {
+    if (!tree.top) return;
+    setAt(null);
+    whatIsOff.setAsking(!whatIsOff.asking);
+    if (!whatIsOff.asking) idField()?.focus();
+  };
+
+  const moveLeaf = (by: number) => {
+    const { found } = whatIsOff;
+    const index = found.findIndex((row) => row.id === leaf?.id) + by;
+    const next = found[Math.max(0, Math.min(found.length - 1, index))];
+    if (next) setLeafId(next.id);
+  };
+
+  const openLeaf = (row: Row | undefined) => {
+    if (row) show(reveal(row));
+  };
 
   const moveSlot = (by: number) => {
     const index = slots.findIndex((entry) => entry.id === slot?.id) + by;
@@ -477,6 +516,14 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
   };
 
   const say = () => {
+    if (whatIsOff.asking) {
+      const words = idea.trim();
+      if (!words) return;
+      setIdea("");
+      setLeafId(null);
+      whatIsOff.say(words);
+      return;
+    }
     const title = idea.trim().slice(0, TYPED_TITLE_MAX);
     if (!title) return;
     setIdea("");
@@ -590,6 +637,7 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       ["n", next],
       ["u", undo],
       ["p", switchTree],
+      ["f", askOff],
     ];
     const inList: [string, () => void][] = [
       ["ArrowDown", () => moveSlot(1)],
@@ -597,6 +645,14 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       ["j", () => moveSlot(1)],
       ["k", () => moveSlot(-1)],
       ["Enter", () => choose(slot)],
+    ];
+    const inAnswers: [string, () => void][] = [
+      ["ArrowDown", () => moveLeaf(1)],
+      ["ArrowUp", () => moveLeaf(-1)],
+      ["j", () => moveLeaf(1)],
+      ["k", () => moveLeaf(-1)],
+      ["Enter", () => openLeaf(leaf)],
+      ["Backspace", askOff],
     ];
     const inTree: [string, () => void][] = [
       ["ArrowDown", () => move(1)],
@@ -625,11 +681,11 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
           ] satisfies [string, () => void][])
         : []),
     ];
-    const acts = new Map([...anywhere, ...(listing ? inList : inTree)]);
-    const act = !listing && /^[1-5]$/.test(key) ? () => pick(Number(key) - 1) : acts.get(key);
+    const acts = new Map([...anywhere, ...(answersOff ? inAnswers : listing ? inList : inTree)]);
+    const act = !listing && !answersOff && /^[1-5]$/.test(key) ? () => pick(Number(key) - 1) : acts.get(key);
     if (!act) return;
     const walks =
-      key.startsWith("Arrow") || key === "j" || (key === "k" && (listing || !answering));
+      key.startsWith("Arrow") || key === "j" || (key === "k" && (listing || answersOff || !answering));
     if (!event.repeat || walks) act();
     event.preventDefault();
     // An act that went to the idea field, as a pick of an empty slot does, leaves the keyboard there.
@@ -730,6 +786,11 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
         ? m.pennyPanelMakeTask()
         : null;
   const taskReady = linked !== undefined || canAsk;
+  const asks = whatIsOff.askedBack
+    ? m.pennyPanelOffWhere()
+    : whatIsOff.asking
+      ? m.pennyPanelOffAsk()
+      : m.pennyPanelTell();
   const headNote = focusRow ? taskNote(focusRow, tasks.get(focusRow.task ?? "")) : null;
 
   const topLine = (
@@ -760,6 +821,17 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
       {undoable ? (
         <button type="button" className="fm-penny-tree-topkey" data-penny-undo="" onClick={undo}>
           <kbd>U</kbd> {m.pennyPanelUndoLast()}
+        </button>
+      ) : null}
+      {tree.top ? (
+        <button
+          type="button"
+          className="fm-penny-tree-topkey"
+          data-penny-feels-off=""
+          aria-pressed={whatIsOff.asking}
+          onClick={askOff}
+        >
+          <kbd>F</kbd> {m.pennyPanelOffKey()}
         </button>
       ) : null}
       {tree.top ? (
@@ -840,7 +912,15 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
     >
       <style>{styles}</style>
       {topLine}
-      {listing ? (
+      {answersOff ? (
+        <OffRows
+          tree={tree}
+          whatIsOff={whatIsOff}
+          selected={leaf}
+          rows={rowsRef}
+          choose={openLeaf}
+        />
+      ) : listing ? (
         list
       ) : focusRow ? (
         <>
@@ -1080,9 +1160,9 @@ export default function IdeaTree({ store, reads, point, card }: PanelProps) {
         <Input
           id={SAY_ID}
           value={idea}
-          placeholder={m.pennyPanelTell()}
-          aria-label={m.pennyPanelTell()}
-          maxLength={TYPED_TITLE_MAX}
+          placeholder={asks}
+          aria-label={asks}
+          maxLength={whatIsOff.asking ? SAID_MAX : TYPED_TITLE_MAX}
           onChange={(event) => setIdea(event.target.value)}
           onSend={say}
           style={{ blockSize: 36, borderRadius: "var(--radius-pill)", paddingBlock: 0 }}

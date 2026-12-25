@@ -433,6 +433,49 @@
   }
 }
 
+/* What feels off: what they said, then a leaf's title over who asked, why and what else changes. */
+.fm-penny-tree-topkey[aria-pressed="true"] {
+  color: var(--fg-1);
+}
+
+.fm-penny-tree-off-said {
+  flex: none;
+  padding-inline: 9px 6px;
+  font-size: var(--text-base);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.fm-penny-tree-off-note {
+  flex: none;
+  min-block-size: 1lh;
+  margin-block: 2px 8px;
+  padding-inline: 9px 6px;
+  color: var(--fg-2);
+}
+
+.fm-penny-tree-off {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  margin-block-end: 4px;
+  padding-block: 6px;
+}
+
+.fm-penny-tree-off > * {
+  overflow-wrap: anywhere;
+}
+
+.fm-penny-tree-off-from {
+  color: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.fm-penny-tree-off-from[data-kind="missing"] {
+  color: var(--warn);
+}
+
 .fm-penny-tree .fm-penny-tree-badge {
   display: inline-flex;
   flex: none;

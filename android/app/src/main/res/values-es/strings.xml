@@ -3954,6 +3954,12 @@
     <string name="pastedFileMeta">archivo · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">Quitar archivo, %1$s</string>
     <string name="pastedFileRemoveNamed">Quitar %1$s</string>
+    <string name="pennyDecisionOffChoice">Desactívalo cuando quieras y la búsqueda volverá a guiarse solo por las palabras.</string>
+    <string name="pennyDecisionOffCost">Una pregunta breve por cada búsqueda que encuentre más de una pieza. Cuando no llega respuesta, va primero la pieza con las palabras más cercanas.</string>
+    <string name="pennyDecisionOffName">Encontrar lo que no encaja</string>
+    <string name="pennyDecisionOffPicked">eligió la pieza más probable</string>
+    <string name="pennyDecisionOffReads">Cuando escribes en tu árbol de ideas lo que no encaja, un modelo elige la causa más probable entre las piezas cuyas palabras coinciden. Lee lo que escribiste y los nombres de esas piezas con las filas que tienen encima.</string>
+    <string name="pennyDecisionOffShared">Lo que escribiste y los nombres de hasta 12 piezas de tus árboles de ideas, con las filas que tienen encima, van al modelo que responde las decisiones.</string>
     <string name="pennyOpenAsk">¿Qué quieres crear?</string>
     <string name="pennyOpenEdit">Editar la idea</string>
     <string name="pennyOpenElsewhere">Usar otra computadora</string>
@@ -3981,6 +3987,14 @@
     <string name="pennyPanelNext">siguiente</string>
     <string name="pennyPanelNoProject">sin proyecto</string>
     <string name="pennyPanelNotSaved">no guardado</string>
+    <string name="pennyPanelOffAlone">no cambia nada más</string>
+    <string name="pennyPanelOffAlso">también cambia: %1$s</string>
+    <string name="pennyPanelOffAsk">¿Qué no encaja?</string>
+    <string name="pennyPanelOffFailed">no se pudo buscar, inténtalo de nuevo</string>
+    <string name="pennyPanelOffKey">¿algo no encaja?</string>
+    <string name="pennyPanelOffLooking">buscando</string>
+    <string name="pennyPanelOffNothing">nada coincide en tus árboles</string>
+    <string name="pennyPanelOffWhere">¿Dónde lo notas?</string>
     <string name="pennyPanelOpenTask">Abrir %1$s</string>
     <string name="pennyPanelPercent">%1$s %%</string>
     <string name="pennyPanelReachContributors">colaboradores</string>

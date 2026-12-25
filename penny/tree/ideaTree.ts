@@ -9,6 +9,8 @@ import {
   NAME_MAX,
   OPTIONS_MAX,
   type Project,
+  pathTo,
+  RELIES_MAX,
   type Reach,
   ROW_PREFIX,
   type Row,
@@ -216,6 +218,7 @@ export function readTree(
       ...(row.mark === "said" ? ["the captain typed it"] : []),
       ...(row.mark === "picked" ? ["the captain picked it"] : []),
       ...(row.task ? [`task ${row.task}`] : []),
+      ...(row.relies ? [`relies on ${row.relies.map((id) => `#${id}`).join(" + ")}`] : []),
       ...(row.asked === undefined ? [] : ["task asked for"]),
       ...(steps.length > 0 ? [`steps done: ${steps.join(" + ")}`] : []),
       ...(kids.length > 0 && meter.cut > 0
@@ -357,6 +360,8 @@ export type RowPatch = {
   project?: Project | null;
   /** The key of the task a Piece became; empty takes it off, and the ask that led to it. */
   task?: string;
+  /** The rows this one relies on, each by its id or its task's key; empty takes them off. */
+  relies?: string[];
 };
 
 /**
@@ -415,6 +420,9 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
     );
   }
 
+  const named = patch.relies && reliedOn(tree, row, patch.relies);
+  if (named && "ok" in named) return named;
+
   const retitled = title !== undefined && title !== row.title;
   const said =
     retitled ||
@@ -430,6 +438,7 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
     project: _project,
     task: _task,
     asked: _asked,
+    relies: _relies,
     mark,
     ...kept
   } = row;
@@ -447,6 +456,7 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
   ];
   const project = patch.project === undefined ? row.project : patch.project?.id;
   const task = patch.task ?? row.task;
+  const relies = named ? named.rows : row.relies;
   const asked = patch.task === undefined ? row.asked : undefined;
   const next: Row = {
     ...kept,
@@ -462,6 +472,7 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
     ...(task ? { task } : {}),
     ...(asked === undefined ? {} : { asked }),
     ...(words.length > 0 ? { words } : {}),
+    ...(relies?.length ? { relies } : {}),
   };
   slice.set(`${ROW_PREFIX}${id}`, rowValue(next));
   let stale = 0;
@@ -475,6 +486,31 @@ export function setRow(slice: StoreSlice, id: string, patch: RowPatch): TreeAnsw
   return done(
     `Row #${id} saved${said ? ", marked as written by AI and not reviewed" : ""}${stale > 0 ? `; ${stale} reviewed ${stale === 1 ? "row under it now reads" : "rows under it now read"} as changed above` : ""}.`,
   );
+}
+
+/** The rows `row` is said to rely on, or why one of them cannot be. */
+function reliedOn(tree: Tree, row: Row, names: readonly string[]): { rows: string[] } | TreeAnswer {
+  const rows = new Set<string>();
+  for (const name of names.map((entry) => entry.trim().replace(/^#/, "")).filter(Boolean)) {
+    const on =
+      tree.byId.get(name) ??
+      [...tree.byId.values()].find((other) => other.task?.toLowerCase() === name.toLowerCase());
+    if (!on) {
+      return refuse(
+        `No row has the id ${name} or a task with that key. Read the tree for its rows' ids.`,
+      );
+    }
+    if (pathTo(tree, row.id).some((above) => above.id === on.id)) {
+      return refuse(
+        `Row #${row.id} cannot rely on ${on.id === row.id ? "itself" : `#${on.id}, which it is under`}: name the other rows it needs.`,
+      );
+    }
+    rows.add(on.id);
+  }
+  if (rows.size > RELIES_MAX) {
+    return refuse(`A row relies on ${RELIES_MAX} rows at most; ${rows.size} were sent.`);
+  }
+  return { rows: [...rows] };
 }
 
 export type ChoiceInput = {
