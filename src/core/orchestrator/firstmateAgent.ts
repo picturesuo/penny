@@ -1150,6 +1150,11 @@ export class FirstmateAgent {
     return this.seat.preflightModel();
   }
 
+  /** The first launch says whether nobody has signed in yet (`FirstmateSeat.beforeSignIn`). */
+  readsBeforeSignIn(read: () => boolean): void {
+    this.seat.beforeSignIn = read;
+  }
+
   /** Read, or accepted as a steer; delivery still waits on the read (docs/task-capture.md). */
   private holdsWords(askId: string): boolean {
     const steered = this.acceptedSteers.some((steer) => steer.askId === askId);

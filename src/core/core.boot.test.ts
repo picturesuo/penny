@@ -654,11 +654,14 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
 
   // The review of INF-4930: a home that adds this computer takes it over in place only while
   // nothing was saved here, so a paired device counts as a model account does, read with no secret.
+  // Nobody has signed in by then, so Penny's first open stays (docs/first-launch.md, "Before
+  // anyone signs in").
   it("calls a first launch untouched until a device is paired here", async () => {
     const booted = await boot(true);
     expect(await booted.dispatch("inf:app:first-run", [])).toMatchObject({
       gateOpen: true,
       untouched: true,
+      beforeSignIn: true,
     });
     const key = createKeyIdentity("Phone");
     const held = booted.services.devices.claim(
@@ -680,7 +683,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     );
     if (!held.ok) throw new Error(held.reason);
     const after = await booted.dispatch("inf:app:first-run", []);
-    expect(after.gateOpen).toBe(true);
+    expect(after).toMatchObject({ gateOpen: true, beforeSignIn: true });
     expect(after.untouched).toBeUndefined();
   }, 60_000);
 

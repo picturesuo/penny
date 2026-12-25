@@ -141525,6 +141525,10 @@
           "untouched": {
             "type": "boolean",
             "const": true
+          },
+          "beforeSignIn": {
+            "type": "boolean",
+            "const": true
           }
         },
         "required": [
@@ -141661,6 +141665,10 @@
             ]
           },
           "untouched": {
+            "type": "boolean",
+            "const": true
+          },
+          "beforeSignIn": {
             "type": "boolean",
             "const": true
           }

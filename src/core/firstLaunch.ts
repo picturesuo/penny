@@ -12,6 +12,7 @@ import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
 import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
 import { firstmateCanServe } from "./orchestrator/firstmateAvailability";
 import type { Flagship } from "./orchestrator/flagship";
+import { FIRSTMATE_SIGN_IN_CARD_ID } from "./orchestrator/hostCards";
 import type { LocalOrchestratorService } from "./orchestrator/localOrchestrator";
 import { type AppPaths, crewmateCardPicturesDir } from "./paths";
 import type { AccountVault } from "./pi/accountVault";
@@ -62,7 +63,7 @@ export function startFirstLaunch(options: {
     "list" | "customUnchecked" | "availableModelsByAccount" | "mayHoldAccounts"
   >;
   auth: Pick<PiAuthService, "customProviderModels">;
-  firstmate: Pick<FirstmateAgent, "preflightModel">;
+  firstmate: Pick<FirstmateAgent, "preflightModel" | "readsBeforeSignIn">;
   tasks: Pick<
     TaskService,
     "list" | "capture" | "hasKind" | "hasFinishedTask" | "finishedCrewmates"
@@ -75,7 +76,7 @@ export function startFirstLaunch(options: {
     cards: Pick<
       CrewSupervisor["cards"],
       "addRecordedFirstmateNote" | "has" | "get" | "takeDown" | "values"
-    >;
+    > & { hostCards: Pick<CrewSupervisor["cards"]["hostCards"], "withdrawHostCard"> };
   };
   cardDrafts: Pick<CardDrafts, "hasReplyDraft">;
   sharing: Pick<SharingService, "record">;
@@ -137,7 +138,8 @@ export function startFirstLaunch(options: {
       }),
     hasActivity: () =>
       hasPriorActivity({ tasks: options.tasks, cards: options.cards, repos: options.repos }),
-    hasConnections: () => vault.mayHoldAccounts() || options.hasConnections(),
+    hasAccounts: () => vault.mayHoldAccounts(),
+    hasConnections: options.hasConnections,
     ...crewFacts(options.tasks),
     createFirstCrewmateNote: presentFirstCrewmateNote(supervisor.cards),
     getCard: (cardId) => supervisor.cards.get(cardId),
@@ -149,6 +151,7 @@ export function startFirstLaunch(options: {
     onGateClosed: () => options.deviceSetup.firstmateAnswers(),
   });
   options.deviceSetup.readsGate(() => firstRun.gateUpAsRead());
+  options.firstmate.readsBeforeSignIn(() => firstRun.beforeSignIn());
   // Release notes (docs/release-notes.md "The startup note"): a packaged
   // build reads the catalog it carries; a dev or e2e run reads one only from
   // INFINITARY_RELEASE_NOTES_DIR, like the update overrides, and otherwise
@@ -209,6 +212,9 @@ export function startFirstLaunch(options: {
   return {
     firstRun,
     begin: () => {
+      // An earlier version left the first mate's sign-in card up before anyone had signed in.
+      if (firstRun.beforeSignIn())
+        supervisor.cards.hostCards.withdrawHostCard(FIRSTMATE_SIGN_IN_CARD_ID, "first-open-asks");
       firstRun.reconcile();
       firstRun.reconcileFirstCrewmateArrival([...supervisor.cards.values()]);
       reconcileReleaseNotes();
