@@ -913,7 +913,7 @@ function pennysNote(entry: NoteEntry): NoteEntry {
   return {
     ...entry,
     title: noteSaysPenny(entry.title),
-    body: noteSaysPenny(entry.body),
+    ...(entry.body !== undefined ? { body: noteSaysPenny(entry.body) } : {}),
     ...(entry.picture
       ? { picture: { ...entry.picture, alt: noteSaysPenny(entry.picture.alt) } }
       : {}),
