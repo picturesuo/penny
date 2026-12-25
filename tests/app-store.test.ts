@@ -53,7 +53,7 @@ describe("the App Store listing", () => {
 
   // Apple's limits for each field; the shared tool checks all of them but the subtitle's.
   it.each(listings)("keeps the %s listing within Apple's limits", (_, text) => {
-    expect(section(text, "App name")).toBe("Infinitary");
+    expect(section(text, "App name")).toBe("Penny");
     expect([...(section(text, "Subtitle") ?? "")].length).toBeLessThanOrEqual(30);
     expect([...(section(text, "Promotional text") ?? "")].length).toBeLessThanOrEqual(170);
     // Apple counts the keywords in bytes: Japanese and Arabic letters take three and two.
