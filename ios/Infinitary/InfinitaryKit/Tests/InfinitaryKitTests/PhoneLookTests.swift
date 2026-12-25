@@ -42,7 +42,7 @@ struct PhoneLookTests {
     /// chose, in the computer's order.
     @Test func offersTheBuiltInThemesUnderTheirMakersNames() {
         #expect(PhoneLook.allCases.dropFirst(3).map(\.words) == [
-            "Rosé Pine", "Rosé Pine Moon", "Rosé Pine Dawn", "Catppuccin Latte", "Catppuccin Frappé",
+            "Penny", "Rosé Pine", "Rosé Pine Moon", "Rosé Pine Dawn", "Catppuccin Latte", "Catppuccin Frappé",
             "Catppuccin Macchiato", "Catppuccin Mocha", "One Dark", "One Light", "Dracula", "Night Owl",
             "Night Owl Light", "Tokyo Night",
         ])

@@ -39,7 +39,7 @@ class PhoneLookTest {
     /** INF-6888's part 3: the built-in themes under the makers' names the captain chose, in the computer's order. */
     @Test fun offersTheBuiltInThemesUnderTheirMakersNames() = assertEquals(
         listOf(
-            "Rosé Pine", "Rosé Pine Moon", "Rosé Pine Dawn", "Catppuccin Latte", "Catppuccin Frappé",
+            "Penny", "Rosé Pine", "Rosé Pine Moon", "Rosé Pine Dawn", "Catppuccin Latte", "Catppuccin Frappé",
             "Catppuccin Macchiato", "Catppuccin Mocha", "One Dark", "One Light", "Dracula", "Night Owl",
             "Night Owl Light", "Tokyo Night",
         ),
