@@ -74,7 +74,7 @@ The picture stands at the start of the window (`layoutOf` in `penny/tree/layout.
 - A leaf is a row with nothing uncut under it: filled once its task is done, ringed in the accent while its task runs or a choice on it was reversed, and hollow before.
 - Past 150 leaves (`LEAVES_MAX`) each Part draws as one dot sized by its count; when even the Parts are more than that, each branch does.
   Every leaf is drawn once or counted in one dot, so the dots always add up to the leaves.
-- The names are the branches off the fork; one that would cover another hides until its branch is pointed at.
+- The names are the branches off the fork; one that would cover another, or the words beside the tree, hides until its branch is pointed at.
 - A press on a branch opens it as the whole tree, and Escape or Whole tree goes back out; a press on a leaf, or on a row of the trunk, opens that row.
 
 A tree made while the window is open grows one level at a time, once; a tree that was there already draws at once, and so does every tree under reduced motion.
