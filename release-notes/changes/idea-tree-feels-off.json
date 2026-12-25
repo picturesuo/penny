@@ -11,7 +11,7 @@
         "light": "idea-tree-feels-off-light.webp",
         "alt": "The idea tree of a week planner after typing that nobody can tell which person has which colour: the piece that could cause it, with who asked, why and what else changes with it"
       },
-      "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
+      "noDocsSite": "No page under docs-site/ covers the idea tree, which Infinitary does not have; Penny's own pages for it and for privacy, in penny/docs-site/pages/, change with this one.",
       "provenance": {
         "origin": "change"
       }

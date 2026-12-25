@@ -41,6 +41,16 @@ Work through a branch in this order:
 Penny counts what you cut and what you added back.
 Under 10% added back, it tells you to cut more.
 
+## What feels off
+
+When something you are building feels wrong and you cannot say which part, press F and type it in your own words, or tell your first mate.
+Up to three pieces that could cause it come up, each with who asked for it, why, and what else changes with it.
+Press Enter on one to open it in its tree.
+When nothing matches, Penny asks you one question and looks once more.
+
+The search runs on your computer and goes by your words.
+To have a model pick the likeliest piece too, turn on **Find what feels off** in Settings → **Intelligence** → **Models** → **Decisions**; [Privacy](/privacy/#decision-models-you-turn-on) says what it is sent.
+
 ## From a piece to a task
 
 Select a **Piece** and press T.
@@ -65,6 +75,7 @@ A merge, a payment, a sign-in or a public post is never decided this way: each w
 | D | Cut the row, or add it back |
 | W | Mark the row reviewed |
 | T | Make a task from a piece, or open its task |
+| F | Say what feels off, or go back to the tree |
 | P | List the trees |
 | N | Open the next choice |
 | K, R | Keep or reverse the open choice |
