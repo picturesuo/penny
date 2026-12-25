@@ -2818,27 +2818,13 @@
     "settings/panels": [
       {
         "on": [
-          "ar-XB settings/panels"
-        ],
-        "issues": [
-          "data-panels-state-words horizontal overflow",
-          "data-panels-state-words horizontal overflow",
-          "data-panels-state-words horizontal overflow",
-          "span horizontal overflow",
-          "span horizontal overflow",
-          "span horizontal overflow"
-        ]
-      },
-      {
-        "on": [
+          "ar-XB settings/panels",
           "pl settings/panels"
         ],
         "issues": [
           "data-panels-state-words horizontal overflow",
           "data-panels-state-words horizontal overflow",
           "data-panels-state-words horizontal overflow",
-          "data-panels-state-words horizontal overflow",
-          "span horizontal overflow",
           "span horizontal overflow",
           "span horizontal overflow",
           "span horizontal overflow"
