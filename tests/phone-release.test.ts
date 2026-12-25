@@ -201,9 +201,7 @@ describe("Apple readiness and receipt readings", () => {
     expect(
       await checkReady(readiness({ apps: [otherApp, app], bundleIds: [otherBundle, bundle] })),
     ).toEqual({ app: app.id, readyGroups: 1 });
-    await expect(findPhoneApp(readiness({ apps: [otherApp] }))).rejects.toThrow(
-      "Create the Penny",
-    );
+    await expect(findPhoneApp(readiness({ apps: [otherApp] }))).rejects.toThrow("Create the Penny");
     await expect(checkReady(readiness({ bundleIds: [otherBundle] }))).rejects.toThrow("Register");
     await expect(
       findPhoneApp(readiness({ apps: [app, { ...app, id: otherApp.id }] })),
