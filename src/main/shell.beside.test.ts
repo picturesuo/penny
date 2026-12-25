@@ -2,7 +2,7 @@ import { join } from "node:path";
 import { CONTRACT_CHANGES } from "@core/connection/contractChanges";
 import * as m from "@shared/i18n/messages.generated";
 import { presetKeymap, type SavedKeymap } from "@shared/keymap";
-import { DEFAULT_SHELL_PREFERENCES } from "@shared/preferences";
+import { FIRST_LOOK } from "@shared/preferences";
 import { describe, expect, it, vi } from "vitest";
 import {
   besideShell,
@@ -171,7 +171,7 @@ describe("the window beside a command's first mate", () => {
         caughtUp: 1,
       });
     expect(await at.shell.dispatch("inf:repos:list", [])).toEqual({ run: "inf:repos:list" });
-    await expect.poll(() => at.shell.preferences.get().appearance.theme).toBe("light");
+    await expect.poll(() => at.shell.preferences.get().appearance.size).toBe(125);
     await expect.poll(() => at.shell.dictationEnabled()).toBe(true);
   });
 
@@ -188,9 +188,7 @@ describe("the window beside a command's first mate", () => {
     // The start returns with no door open yet, so the window is made now, drawn with the look
     // kept here.
     await at.shell.start();
-    expect((await at.shell.dispatch("inf:shell:preferences", [])).appearance.theme).toBe(
-      DEFAULT_SHELL_PREFERENCES.appearance.theme,
-    );
+    expect((await at.shell.dispatch("inf:shell:preferences", [])).appearance).toEqual(FIRST_LOOK);
     const sent = at.shell.dispatch("inf:converse", ["Fix the login page"]);
     expect(command.asked("inf:converse")).toEqual([]);
     at.command.records = { running: true, run: JOINED, lastStop: null };
@@ -199,9 +197,10 @@ describe("the window beside a command's first mate", () => {
     expect(command.asked("inf:converse")).toEqual([["Fix the login page"]]);
     const asked = command.run.dispatch.mock.calls.map(([channel]) => channel);
     expect(asked.indexOf("inf:own-window:here")).toBeLessThan(asked.indexOf("inf:converse"));
-    // It read nothing before the welcome, so it reads nothing twice; the welcome brings the look.
+    // It read nothing before the welcome, so it reads nothing twice; the welcome brings the look,
+    // told by its size, since the look kept here is light too.
     expect(at.shell.thisMac()).toEqual({ role: "home", left: null, byCommand: true });
-    expect(at.shell.preferences.get().appearance.theme).toBe("light");
+    expect(at.shell.preferences.get().appearance.size).toBe(125);
   });
 
   // INF-3645's review: a command's first mate opens no page itself, so a sign-in started
@@ -513,7 +512,7 @@ describe("the window beside a command's first mate", () => {
     await expect
       .poll(() => at.shell.thisMac(), { timeout: 5_000 })
       .toEqual({ role: "home", left: null, byCommand: true, caughtUp: 1 });
-    await expect.poll(() => at.shell.preferences.get().appearance.theme).toBe("light");
+    await expect.poll(() => at.shell.preferences.get().appearance.size).toBe(125);
   });
 
   // The captain's answer update=window-installs. Where the first mate can replace the program
