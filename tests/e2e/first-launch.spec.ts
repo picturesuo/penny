@@ -9,6 +9,7 @@ import {
   STAGE_GREETING_TITLE,
 } from "@shared/stageGreeting";
 import { WELCOME_FIRSTMATE_STARTER, WELCOME_TITLE } from "@shared/welcome";
+import { PENNY_GREETING } from "../../penny/greeting";
 import { GATE_HOME_TITLE, gateIntro } from "../../src/renderer/src/app/firstRunGateWords";
 import { scratchDir } from "../helpers/scratchDirs";
 import { expectClaudeConnected } from "./claudeAccount";
@@ -245,7 +246,8 @@ test("fresh key setup shows the stage greeting without inference, restores it, a
   expect(mockProvider.requests()).toBe(0);
 
   // Pressing Build something new drafts "Build me " without sending; sending clears the greeting
-  // and brings the first answer card up alone in front, with the greeting words in first-mate context.
+  // and brings the first answer card up alone in front, with the question of Penny's own home in
+  // first-mate context (penny/greeting.ts).
   mockProvider.failFirstmate(false);
   await launched.page.locator('[data-stage-starter="build"]').click();
   await expect(promptInput(launched.page)).toHaveValue("Build me ");
@@ -256,7 +258,7 @@ test("fresh key setup shows the stage greeting without inference, restores it, a
     launched.page.getByPlaceholder(hintOnThisComputer(m.shellPromptVoice)),
   ).toBeVisible();
   await expect.poll(() => mockProvider.requestBodies().length).toBeGreaterThan(0);
-  expect(mockProvider.requestBodies()[0]).toContain(STAGE_GREETING_TITLE);
+  expect(mockProvider.requestBodies()[0]).toContain(PENNY_GREETING.title);
   await expect(shownCard(launched.page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 30_000 });
   const cards = await launched.page.evaluate(() => window.infinitary.cards.list());
   expect(cards.map((c) => c.title)).toEqual([MOCK_ANSWER_TITLE]);
