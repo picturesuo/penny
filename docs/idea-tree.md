@@ -160,7 +160,7 @@ The search has two steps (`penny/vault/search.ts`):
 
 1. Plain text, on this computer, over each leaf's title, its reason, the rows above it, its choices, and its task and that task's reports.
 2. One question to a decision model, which picks the likeliest leaf, whether or not a word of it matched, and puts it first.
-   It names 100 leaves at most, the ones the text found first, each by its Need, its Part and itself.
+   It names 100 leaves at most, the ones the text found first, each by its Need, its Part and itself, and no other row above it.
    It is the use `whats-off`, off until the person allows it, since the names of what they are building leave the computer (`docs/decision-models.md`, "The uses").
    Off, unsure or failed, the text's own order stands.
 
@@ -288,8 +288,7 @@ Words are matched by their stem in English and by pairs of letters in Chinese, J
 ### How well it finds
 
 `node penny/vault/measure.ts` tries the complaints in `tests/fixtures/idea-tree-search/` on the made-up tree beside them, by plain text alone, and prints how often a right leaf is among the three and every complaint it missed.
-By words alone a right leaf was among the three for 15 of 48 complaints, since people name what happened and seldom the piece that caused it.
-A Claude Haiku given the search's own question over the same 47 leaves picked a right leaf first for 44, and with the text's leaves behind its pick 46 had one among the three.
+It asks no decision model, so it says nothing of how often a model's pick is right.
 A Claude model wrote the tree, and another, without seeing the search, wrote the complaints and their right answers, so a real tree may come out lower.
 For a real tree, name its record and a list of complaints, each with the titles of the leaves that would be right: `node penny/vault/measure.ts <data folder>/firstmate.db <complaints.json>`; it reads the record and writes nothing to it.
 
