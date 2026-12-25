@@ -117,6 +117,7 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
       expect(existsSync(cmdPath), `${name}.cmd must exist`).toBe(true);
       expect(readFileSync(cmdPath, "utf8"), `${name}.cmd must match`).toBe(first);
     }
+    expect(existsSync(join(AXI_BIN, "penny-axi.cmd"))).toBe(false);
     expect(existsSync(join(AXI_BIN, "infinitary-axi.cmd"))).toBe(false);
     expect(existsSync(join(AXI_BIN, "infinitary-inbox-axi.cmd"))).toBe(false);
   });
@@ -128,6 +129,7 @@ describe("Windows task command launchers (INF-9314 part 2)", () => {
   it("refuses captain commands and every tool name outside the crew allowlist", () => {
     const rejected = [
       "",
+      "penny-axi",
       "infinitary-axi",
       "infinitary-inbox-axi",
       "infinitary-crew-shell",

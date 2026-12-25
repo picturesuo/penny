@@ -1,43 +1,48 @@
+import releaseSource from "../../packaging/release-source.json" with { type: "json" };
 import { SOURCE_LANGUAGE } from "./i18n/languages.ts";
 
+/** Penny's public project, whose first page says how to get Penny and whose files hold its help pages. */
+const PROJECT_PAGE = `https://github.com/${releaseSource.repository}`;
+
 /**
- * Pages of the project's website and docs site that the desktop app or the phone opens. The privacy policy is English
- * only: the site serves no translated copy, so a language's own address would not answer.
+ * Pages the desktop app or the phone opens. Penny has no website: one that is null has no page of Penny's own, so
+ * nothing on screen offers it and nothing leads to Infinitary's in its place.
  */
-export const PRIVACY_POLICY_PAGE = "https://getinfinitary.com/privacy/";
+export const PRIVACY_POLICY_PAGE: string | null = null;
 /** Where a person gets Infinitary for their computer, which the phone's first screen names. */
-export const DOWNLOADS_PAGE = "https://getinfinitary.com/downloads/";
+export const DOWNLOADS_PAGE = PROJECT_PAGE;
 /**
- * Infinitary for iPhone and iPad on the App Store: About in the iPhone's Settings opens it, the desktop's phone panel
- * draws it as a code for the phone's camera, and `infinitary link --phone` prints it. The address names no country, so
- * Apple sends each visitor to their own country's store.
+ * The iPhone and iPad app on the App Store: About in the iPhone's Settings opens it, the desktop's phone panel draws it
+ * as a code for the phone's camera, and `infinitary link --phone` prints it. It stays null until Penny's own app is
+ * listed; an address that names no country sends each visitor to their own country's store.
  */
-export const APP_STORE_PAGE = "https://apps.apple.com/app/infinitary/id6838484382";
+export const APP_STORE_PAGE: string | null = null;
 /**
- * Infinitary for Android phones on Google Play, which the desktop's phone panel draws beside the App Store's code and
+ * The Android app on Google Play, which the desktop's phone panel draws beside the App Store's code and
  * `infinitary link --phone` prints. It stays null until the listing is live, since a code for an app Google Play does
  * not list opens its "not found" page; the listing's address is `https://play.google.com/store/apps/details?id=` and
  * the Android app's package name.
  */
 export const GOOGLE_PLAY_PAGE: string | null = null;
 
-/** Where each phone gets Infinitary, in the order the phone panel and the link command show them. */
+/** Where each phone gets the app, in the order the phone panel and the link command show them; empty while no store lists it. */
 export function phoneAppStores(
   googlePlay: string | null = GOOGLE_PLAY_PAGE,
+  appStore: string | null = APP_STORE_PAGE,
 ): readonly { store: "app-store" | "google-play"; page: string }[] {
   return [
-    { store: "app-store", page: APP_STORE_PAGE },
+    ...(appStore ? [{ store: "app-store" as const, page: appStore }] : []),
     ...(googlePlay ? [{ store: "google-play" as const, page: googlePlay }] : []),
   ];
 }
-/** Where the docs site is published; its own pages and the app's links to them name it. */
+/** Where Infinitary's docs site is published, whose pages this repository keeps. */
 export const DOCS_SITE = "https://docs.getinfinitary.com";
 /**
- * A docs site page and one of its sections in the person's language. English keeps the bare address and every other
- * language lives under its tag in lowercase; a language the site has not shipped yet redirects to the English page.
- * The section is the English heading's id, which every translated page keeps as `{#id}`.
+ * A help page and one of its sections in the person's language, read in Penny's own project. English keeps the bare
+ * folder and every other language lives under its tag in lowercase. The section is the English heading's id, which
+ * GitHub finds on the English page only, so another language's page opens at its top.
  */
 export function docsPage(page: string, section: string, language: string): string {
   const segment = language === SOURCE_LANGUAGE ? "" : `${language.toLowerCase()}/`;
-  return `${DOCS_SITE}/${segment}${page}/#${section}`;
+  return `${PROJECT_PAGE}/blob/main/docs-site/src/content/docs/${segment}${page}.md#${section}`;
 }

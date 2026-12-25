@@ -16963,37 +16963,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookFeedbackDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `يحوّل /feedback إلى بلاغ لصانع Infinitary تراجعه قبل نشره.`;
+        return `يحوّل /feedback إلى بلاغ لصانع Penny تراجعه قبل نشره.`;
       case "cs":
-        return `Udělá z /feedback issue pro tvůrce aplikace Infinitary, které před zveřejněním zkontrolujete.`;
+        return `Udělá z /feedback issue pro tvůrce aplikace Penny, které před zveřejněním zkontrolujete.`;
       case "de":
-        return `Macht aus /feedback ein Issue für den Hersteller von Infinitary, das du prüfst, bevor es veröffentlicht wird.`;
+        return `Macht aus /feedback ein Issue für den Hersteller von Penny, das du prüfst, bevor es veröffentlicht wird.`;
       case "es":
-        return `Convierte /feedback en una incidencia para quien hace Infinitary, que revisas antes de que se publique.`;
+        return `Convierte /feedback en una incidencia para quien hace Penny, que revisas antes de que se publique.`;
       case "fr":
-        return `Transforme /feedback en un ticket pour l’auteur d’Infinitary, que vous relisez avant sa publication.`;
+        return `Transforme /feedback en un ticket pour l’auteur de Penny, que vous relisez avant sa publication.`;
       case "ja":
-        return `/feedback を Infinitary の作り手への Issue にし、公開前にあなたが確認します。`;
+        return `/feedback を Penny の作り手への Issue にし、公開前にあなたが確認します。`;
       case "ko":
-        return `/feedback를 Infinitary 제작자에게 보내는 이슈로 만들고, 게시하기 전에 직접 검토해요.`;
+        return `/feedback를 Penny 제작자에게 보내는 이슈로 만들고, 게시하기 전에 직접 검토해요.`;
       case "pl":
-        return `Zamienia /feedback w zgłoszenie dla twórcy Infinitary, które przeglądasz przed publikacją.`;
+        return `Zamienia /feedback w zgłoszenie dla twórcy Penny, które przeglądasz przed publikacją.`;
       case "pt-BR":
-        return `Transforma /feedback em uma issue para quem faz o Infinitary, que você revisa antes de ser publicada.`;
+        return `Transforma /feedback em uma issue para quem faz o Penny, que você revisa antes de ser publicada.`;
       case "ru":
-        return `Превращает /feedback в issue для создателя Infinitary, которое вы просматриваете перед публикацией.`;
+        return `Превращает /feedback в issue для создателя Penny, которое вы просматриваете перед публикацией.`;
       case "vi":
-        return `Chuyển /feedback thành một issue gửi tới người tạo ra Infinitary để bạn rà soát trước khi đăng.`;
+        return `Chuyển /feedback thành một issue gửi tới người tạo ra Penny để bạn rà soát trước khi đăng.`;
       case "zh-Hans":
-        return `把 /feedback 变成发给 Infinitary 制作者的议题，发布前由你审阅。`;
+        return `把 /feedback 变成发给 Penny 制作者的议题，发布前由你审阅。`;
       case "zh-Hant":
-        return `把 /feedback 變成發給 Infinitary 製作者的議題，發布前由你審閱。`;
+        return `把 /feedback 變成發給 Penny 製作者的議題，發布前由你審閱。`;
       case "en-XA":
-        return `[Ţûŕñš /ƒééðƀáçķ îñţö áñ îššûé ƒöŕ Îñƒîñîţáŕý'š ɱáķéŕ ţĥáţ ýöû ŕéṽîéŵ ƀéƒöŕé îţ îš þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţûŕñš /ƒééðƀáçķ îñţö áñ îššûé ƒöŕ Þéññý'š ɱáķéŕ ţĥáţ ýöû ŕéṽîéŵ ƀéƒöŕé îţ îš þûƀļîšĥéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Turns /feedback into an issue for Infinitary's maker that you review before it is published.‬`;
+        return `‮Turns /feedback into an issue for Penny's maker that you review before it is published.‬`;
     }
-    return `Turns /feedback into an issue for Infinitary's maker that you review before it is published.`;
+    return `Turns /feedback into an issue for Penny's maker that you review before it is published.`;
   }
   function settingsRunbookFeedbackName() {
     switch (currentLanguage()) {
@@ -24896,6 +24896,8 @@ ${events}` : prompt;
     codexClientVersion: string().regex(CODEX_CLIENT_VERSION_PATTERN).optional().catch(void 0)
   });
   object({
+    /** The address that gave the answer; absent on one kept before it was recorded. */
+    url: string().optional(),
     starters: servedStartersSchema.shape.starters.nullable(),
     checkedAt: number(),
     codexClientVersion: string().regex(CODEX_CLIENT_VERSION_PATTERN).optional()

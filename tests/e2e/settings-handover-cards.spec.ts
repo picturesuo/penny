@@ -3,7 +3,6 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { claimLink } from "@core/devices/dial";
 import { type ElectronApplication, expect, type Locator, type Page, test } from "@playwright/test";
-import * as m from "@shared/i18n/messages.generated";
 import { readHomeNumber } from "../../src/core/devices/homeNumber";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
@@ -268,7 +267,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
     const linksMade = await countLinksMade(launched.app);
 
     const phone =
-      await test.step("the phone card makes no link before its click or after Not now, and with no phone yet opens at Get the app", async () => {
+      await test.step("the phone card makes no link before its click or after Not now, and its click opens the phone's code", async () => {
         const offer = offeredCard("device-invite", { how: "phone" }, []);
         await ask(page, "device-invite", { how: "phone" });
         let card = await handoverCard(page, offer);
@@ -281,17 +280,6 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
         await ask(page, "device-invite", { how: "phone" });
         card = await handoverCard(page, offer);
         await pressKey(card.getByRole("button", { name: offer.label, exact: true }), "Enter");
-        // The card follows + A phone's rule, so a first phone gets the app
-        // before any link exists.
-        const getApp = page.locator('[data-panel-state="app"]');
-        await expect(
-          getApp.getByRole("img", { name: m.settingsDevicesPhoneAppCodeLabel(), exact: true }),
-        ).toBeVisible();
-        expect(await linksMade()).toBe(0);
-        await pressKey(
-          getApp.getByRole("button", { name: m.settingsDevicesPanelPhoneHaveApp(), exact: true }),
-          "Enter",
-        );
         const panel = page.locator('[data-panel-state="open"]');
         await expect(panel.locator("[data-phone-code]")).toBeVisible();
         // The one link the first mate's own computer made is the captain's click's.

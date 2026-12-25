@@ -2350,8 +2350,6 @@ public enum PhoneMessages {
     public static func `firstCrewmateNowWorks`() -> String { PhoneWords.format("firstCrewmateNowWorks", []) }
     public static func `firstCrewmatePutAway`() -> String { PhoneWords.format("firstCrewmatePutAway", []) }
     public static func `firstCrewmateTitle`() -> String { PhoneWords.format("firstCrewmateTitle", []) }
-    public static func `followOnXLead`() -> String { PhoneWords.format("followOnXLead", []) }
-    public static func `followOnXTail`() -> String { PhoneWords.format("followOnXTail", []) }
     public static func `fseventsdAfter`(`after`: String, `before`: String) -> String { PhoneWords.format("fseventsdAfter", [`after`, `before`]) }
     public static func `fseventsdAsking`() -> String { PhoneWords.format("fseventsdAsking", []) }
     public static func `fseventsdAutoAfter`(`after`: String, `before`: String) -> String { PhoneWords.format("fseventsdAutoAfter", [`after`, `before`]) }
@@ -11292,8 +11290,6 @@ extension PhoneWords {
         "firstCrewmateNowWorks": [],
         "firstCrewmatePutAway": [],
         "firstCrewmateTitle": [],
-        "followOnXLead": [],
-        "followOnXTail": [],
         "fseventsdAfter": ["after", "before"],
         "fseventsdAsking": [],
         "fseventsdAutoAfter": ["after", "before"],

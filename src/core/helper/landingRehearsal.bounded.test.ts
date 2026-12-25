@@ -105,9 +105,9 @@ async function computerIn(each: Case): Promise<string> {
   const tip = each.branch.endsWith("extra") ? extra : base;
   if (each.branch !== "none") await git(repo, ["branch", BRANCH, tip]);
   if (each.branch.startsWith("own"))
-    await git(repo, ["config", `branch.${BRANCH}.infinitaryTask`, TASK]);
+    await git(repo, ["config", `branch.${BRANCH}.pennyTask`, TASK]);
   if (each.branch === "other-task")
-    await git(repo, ["config", `branch.${BRANCH}.infinitaryTask`, "t-another"]);
+    await git(repo, ["config", `branch.${BRANCH}.pennyTask`, "t-another"]);
   if (each.branch === "checked-out")
     await git(repo, ["worktree", "add", "--quiet", join(dir, "elsewhere"), BRANCH]);
   if (each.folder === "plain") {

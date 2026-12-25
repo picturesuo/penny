@@ -1489,7 +1489,7 @@
 "composerFilesBudget" = "A message takes up to %1$@ MB of files together.";
 "composerFolderNotProject" = "That folder could not be added as a project.";
 "composerFolderProject" = "That folder is already one of your projects.";
-"composerHintFeedback" = "%1$@: tell Infinitary's maker about a problem or an idea";
+"composerHintFeedback" = "%1$@: tell Penny's maker about a problem or an idea";
 "composerHintReplaces" = "replaces ·";
 "composerHintSendsAsNew" = "sends as new";
 "composerPictureOpen" = "Open %1$@";
@@ -2233,7 +2233,7 @@
 "feedbackStripIdea" = "A new idea";
 "feedbackStripNoAccount" = "Nothing is sent before your click. It goes under your GitHub account.";
 "feedbackSubmitButton" = "Submit feedback";
-"feedbackTaskTitle" = "Feedback for Infinitary's maker";
+"feedbackTaskTitle" = "Feedback for Penny's maker";
 "fileAdd" = "Add files";
 "fileCancel" = "Cancel preparing %1$@";
 "fileDropHere" = "Drop files to add them";
@@ -2251,8 +2251,6 @@
 "firstCrewmateNowWorks" = "A crewmate works";
 "firstCrewmatePutAway" = "You can put this card away. The work goes on, and you can ask me for something else meanwhile.";
 "firstCrewmateTitle" = "A crewmate is on it";
-"followOnXLead" = "Infinitary is on X: follow ";
-"followOnXTail" = " for news between releases.";
 "fseventsdAfter" = "The file change service went from %2$@ to %1$@. Infinitary will reopen its affected Claude Code sessions at their next turn.";
 "fseventsdAsking" = "Approve the restart in the macOS prompt on this Mac.";
 "fseventsdAutoAfter" = "The service held %2$@, so this Mac restarted it on its own after saving a diagnostic sample. The fresh copy uses %1$@. Infinitary will reopen its affected Claude Code sessions at their next turn.";
@@ -3810,19 +3808,19 @@
 "phoneReportFactReason" = "The reason you pick";
 "phoneReportFactReply" = "That it was a reply to your message";
 "phoneReportFailed" = "The report did not go through. Try again in a moment.";
-"phoneReportLead" = "Tell Infinitary Labs, which makes Infinitary, that a model wrote something offensive or harmful.";
+"phoneReportLead" = "Tell Penny's maker that a model wrote something offensive or harmful.";
 "phoneReportMore" = "To say more, type /feedback in the message box.";
 "phoneReportNever" = "The words themselves, your work, your name or anything else that identifies you";
 "phoneReportNeverHeading" = "Never sent";
 "phoneReportNowhere" = "Infinitary on %1$@ has no address to send reports to.";
-"phoneReportOff" = "Your organization turned off sending to Infinitary Labs from %1$@.";
+"phoneReportOff" = "Your organization turned off sending to Penny's maker from %1$@.";
 "phoneReportOffensive" = "Offensive or hateful";
 "phoneReportOther" = "Something else";
 "phoneReportOutOfReach" = "%1$@ is out of reach. You can send this report once it is back.";
 "phoneReportReply" = "Report this reply";
 "phoneReportSample" = "This is the sample, so nothing was sent.";
 "phoneReportSend" = "Send report";
-"phoneReportSent" = "Report sent to Infinitary Labs. Thank you.";
+"phoneReportSent" = "Report sent to Penny's maker. Thank you.";
 "phoneReportSexual" = "Sexual";
 "phoneReportUpdate" = "Update Infinitary on %1$@ to send reports.";
 "phoneReportViolent" = "Violent or dangerous";
@@ -6955,7 +6953,7 @@
 "settingsRunbookComputerCleanupName" = "Computer cleanup";
 "settingsRunbookDeliveryDescription" = "How crewmates judge checks, repairs and readiness to merge.";
 "settingsRunbookDeliveryName" = "Delivery judgment";
-"settingsRunbookFeedbackDescription" = "Turns /feedback into an issue for Infinitary's maker that you review before it is published.";
+"settingsRunbookFeedbackDescription" = "Turns /feedback into an issue for Penny's maker that you review before it is published.";
 "settingsRunbookFeedbackName" = "Feedback";
 "settingsRunbookFormalVerificationDescription" = "Check by machine, across many cases, each rule a change makes that must hold in every case. Experimental.";
 "settingsRunbookFormalVerificationName" = "Formal verification";
@@ -7211,7 +7209,7 @@
 "settingsSharingReportNoCard" = "This computer keeps no such card.";
 "settingsSharingReportOnlyPhone" = "Only a paired phone sends a report of a model’s words.";
 "settingsSharingTerms" = "The terms";
-"settingsSharingUpdateCheck" = "Whatever Diagnostics says, the update check also tells Infinitary Labs whether Infinitary on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID.";
+"settingsSharingUpdateCheck" = "Whatever Diagnostics says, the update check also tells GitHub, which hosts Penny's updates, whether this computer already checked today and this month. It carries no ID.";
 "settingsSharingWhatWouldLeave" = "What would leave %1$@";
 "settingsSoundAmbientMusic" = "Ambient music";
 "settingsSoundAmbientMusicDescription" = "Calm music, procedurally generated on your computer as it plays, so it never loops. It follows the crew and chimes when something waits for you.";

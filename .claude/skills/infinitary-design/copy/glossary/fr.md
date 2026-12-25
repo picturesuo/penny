@@ -108,7 +108,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | exempt (from a host's rule set) | exemptée | GitHub's French docs; the rule set applies none of its rules to that sign-in. |
 | extra usage (Claude's credits past the allowance) | utilisation supplémentaire | |
 | feed / activity | Activité | |
-| feedback (/feedback, to Infinitary's maker) | avis | "Envoyer un avis"; the card's button is "Envoyer l’avis". |
+| feedback (/feedback, to Penny's maker) | avis | "Envoyer un avis"; the card's button is "Envoyer l’avis". |
 | fetch (a server's list of models) | récupérer | "Récupérer depuis le serveur", "Récupération…". |
 | file (to the backlog) | classer | "Pourquoi elle a été classée"; only for the backlog. |
 | file picker (the computer's own) | sélecteur de fichiers | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |

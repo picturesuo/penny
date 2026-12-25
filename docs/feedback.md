@@ -19,7 +19,7 @@ The first mate's turn carries the words as the captain typed them, with one adde
 
 Two more ways start it:
 
-- Typing `/` as the first word of the main message box shows the slash hint in its foot row: "/feedback: tell Infinitary's maker about a problem or an idea" (`typingSlashCommand`, `src/shared/composer.ts`; `docs/composer.md`, "Growth and reflow").
+- Typing `/` as the first word of the main message box shows the slash hint in its foot row: "/feedback: tell Penny's maker about a problem or an idea" (`typingSlashCommand`, `src/shared/composer.ts`; `docs/composer.md`, "Growth and reflow").
   Tab is never taken.
 - Send Feedback… in the Help menu, and the window command `feedback.start` ("Send feedback"), go home and start `/feedback ` in the main message box with the caret after it (`docs/keyboard.md`).
 
@@ -42,7 +42,7 @@ While the built-in Feedback runbook is on, a `/feedback` message from any messag
 - its latest turn failed: the failure card ("Your first mate hit a problem") is up, and a successful turn takes it down;
 - the newest message it was handed ended with no answer after its one retry (`unresolved`, `docs/task-capture.md`, "Answer delivery"), the message whose "Your first mate may have missed your message" notice the app raised, unless the person took that message back.
 
-The app then starts the feedback task itself, the way the guide would: on this computer, in no project, with the words verbatim, where they were typed and which fact held, under the title "Feedback for Infinitary's maker".
+The app then starts the feedback task itself, the way the guide would: on this computer, in no project, with the words verbatim, where they were typed and which fact held, under the title "Feedback for Penny's maker".
 The message's ask is covered by that task, its reply line reads "Started: …", and the first mate is never served it.
 A correction of an earlier message, or a task the app cannot start, still goes to the first mate.
 The crewmate drafts and asks on its card as from any other start, so nothing is published before the person's click.

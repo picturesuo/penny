@@ -310,6 +310,8 @@ export type ServedStarters = z.infer<typeof servedStartersSchema>;
  * the version that answer named, if any.
  */
 export const savedServedStartersSchema = z.object({
+  /** The address that gave the answer; absent on one kept before it was recorded. */
+  url: z.string().optional(),
   starters: servedStartersSchema.shape.starters.nullable(),
   checkedAt: z.number(),
   codexClientVersion: z.string().regex(CODEX_CLIENT_VERSION_PATTERN).optional(),

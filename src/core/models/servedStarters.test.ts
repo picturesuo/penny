@@ -143,6 +143,29 @@ describe("the served starter list", () => {
     ]);
   });
 
+  // PENN-44: Penny takes its starting models from its own release, never from Infinitary. An answer an
+  // earlier Penny kept from Infinitary's list names no address, or Infinitary's.
+  it.each([undefined, "https://example.invalid/infinitary-starters.json"])(
+    "drops an answer kept from another address (%s) and asks its own",
+    async (url) => {
+      const { settings, slots, clock } = setup([account("openai-codex", codexIds)]);
+      settings.setServedStarters({
+        ...(url ? { url } : {}),
+        starters: served.starters,
+        checkedAt: clock(),
+      });
+      const { calls, fetchImpl } = feed(new TypeError("fetch failed"));
+
+      await createServedStarters({ settings, fetchImpl, now: clock }).refresh();
+      slots.reconcile();
+
+      expect(calls).toEqual(["https://picturesuo.github.io/feeds/infinitary-starters.json"]);
+      expect(slots.slotsOf({ provider: "openai-codex", id: "gpt-6.1-terra" })).toEqual(
+        STARTER_SLOTS["openai-codex"]?.["gpt-6.1-terra"],
+      );
+    },
+  );
+
   it("asks again after a day; a failed or unreadable answer keeps the list and a 404 withdraws it", async () => {
     const { settings, slots, clock, advance } = setup([account("openai-codex", codexIds)]);
     const { calls, fetchImpl } = feed(

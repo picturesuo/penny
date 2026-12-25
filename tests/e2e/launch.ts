@@ -542,6 +542,9 @@ export function hermeticEnv(input: {
     INFINITARY_GEMINI_DECISIONS_URL: "http://127.0.0.1:9/gemini-decisions",
     // So does a decision asked of OpenCode Go's decision models.
     INFINITARY_OPENCODE_GO_DECISIONS_BASE_URL: "http://127.0.0.1:9/inference/go/systemone/v1",
+    // A run from source has no releases, so every journey is offered the made-up next version
+    // (docs/alpha.md); a spec that reads a stand-in of the published files turns it off in `env`.
+    INFINITARY_SIMULATE_UPDATE: "1",
     // The served starter list is asked of the same unused port, so every
     // journey starts on the shipped starter map (docs/model-lists.md).
     INFINITARY_STARTERS_URL: "http://127.0.0.1:9/infinitary-starters.json",

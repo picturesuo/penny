@@ -4,8 +4,8 @@ import XCTest
 extension PhoneJourney {
     /// The first screen's sample (docs/ios.md, "The sample"): made-up cards, tasks and Activity drawn by the app's own
     /// views, with no computer joined. Data: the sample's own English words. Completion: an answered card leaves and its
-    /// task is done, a started task's Crewmate tab reads, a message gets the sample's fixed reply, Settings links the
-    /// privacy policy and asks for no notifications, and leaving from the line under the bar or from Your computer
+    /// task is done, a started task's Crewmate tab reads, a message gets the sample's fixed reply, Settings asks for no
+    /// notifications, and leaving from the line under the bar or from Your computer
     /// returns to the first screen. On an iPad, the one with a keyboard's focus, the sample opens and leaves by keys
     /// (docs/keyboard.md, "A new feature"). The disposable test home stays unjoined.
     func testSample() async throws {
@@ -95,7 +95,7 @@ extension PhoneJourney {
             "Started writing the spring newsletter")).firstMatch.waitForPresence(timeout: 10), app.debugDescription)
         picture("sample-activity")
 
-        // Settings opens from the keyboard; About links the privacy policy, and the computer's page leaves the sample.
+        // Settings opens from the keyboard, and the computer's page leaves the sample.
         try await pressPhoneKey(",", modifiers: .command, in: app)
         // INF-14041: the First mate side shows the sample computer's own row, and none of the pages a computer answers.
         XCTAssertTrue(app.buttons["phone-settings-computer"].waitForPresence(timeout: 10), app.debugDescription)
@@ -107,60 +107,10 @@ extension PhoneJourney {
         picture("sample-settings-this-phone")
         let about = app.buttons["phone-settings-about"]
         tapOnPhone(about)
-        XCTAssertTrue(app.links["privacy-policy"].waitForPresence(timeout: 10), app.debugDescription)
-        // INF-7401's approved plan, piece 6: About links the live App Store listing in the phone's words.
-        let appStore = app.links["app-store"]
-        XCTAssertTrue(appStore.waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertEqual(appStore.label, "Infinitary on the App Store")
+        XCTAssertTrue(app.staticTexts["app-version"].waitForPresence(timeout: 10), app.debugDescription)
+        // PENN-44: Penny has no privacy page and no store lists its app yet, so About offers neither link.
+        XCTAssertFalse(app.links["privacy-policy"].exists || app.links["app-store"].exists, app.debugDescription)
         picture("sample-settings-about")
-        // The approved plan: every control works from the keyboard. Return on About opens the
-        // privacy policy in the browser, with nothing focused first. That visits the public policy page, which only an
-        // approved proof run may do, so it runs only when the run asks for the visit (phone.yml's
-        // site_visit input); an ordinary run stays off the site. Safari's address field in the active tab shows the
-        // site, then, once pressed, the whole address, and the page's heading shows it loaded the policy.
-        if pad && ProcessInfo.processInfo.environment["INFINITARY_PHONE_SITE_VISIT"] == "1" {
-            // src/shared/sitePages.ts, PRIVACY_POLICY_PAGE.
-            let policyPage = "https://getinfinitary.com/privacy/"
-            app.typeKey("\n", modifierFlags: [])
-            let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-            XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "Return on About opens the privacy policy")
-            // The active tab's own address field is a button until pressed and a text field holding the whole address after;
-            // pressing it also opens a second field labeled Address over the page, which shows only the site, beside
-            // Safari's first-use search prompt on a fresh simulator.
-            let activeTab = NSPredicate(format: "identifier BEGINSWITH 'SearchFieldItemView?isActive=true'")
-            let address = safari.buttons.matching(activeTab).firstMatch
-            let editor = safari.textFields.matching(activeTab).firstMatch
-            XCTAssertTrue(address.waitForPresence(timeout: 20), "Safari shows the tab's address field: \(safari.debugDescription)")
-            XCTAssertTrue(waitForPhonePredicate(NSPredicate(format: "value CONTAINS 'getinfinitary.com'"), object: address,
-                                                timeout: 20) == .completed, "The address field shows Infinitary's site: \(safari.debugDescription)")
-            // WebKit gives a heading its level as its value, so this is the page's first-level heading, not any matching text.
-            let heading = safari.webViews.firstMatch.otherElements
-                .matching(NSPredicate(format: "label == 'Privacy policy' AND (value == '1' OR value == 1)")).firstMatch
-            XCTAssertTrue(heading.waitForPresence(timeout: 30), "The page's heading is the privacy policy: \(safari.debugDescription)")
-            XCTAssertFalse(safari.webViews.firstMatch.staticTexts["Page not found"].exists, safari.debugDescription)
-            tapOnPhone(address)
-            let firstUse = safari.scrollViews["UniversalSearchFirstTimeExperienceView"].buttons["Continue"]
-            if firstUse.waitForPresence(timeout: 3) {
-                tapOnPhone(firstUse)
-                // Reading a missing element's value fails the test, so the editor's existence is asked first.
-                if !editor.exists { tapOnPhone(address) } else if editor.value as? String != policyPage { tapOnPhone(editor) }
-            }
-            XCTAssertTrue(editor.waitForPresence(timeout: 10), "Pressing the address field edits it: \(safari.debugDescription)")
-            // Safari swaps the site for the whole address a moment after the press, so the value is waited for.
-            XCTAssertTrue(waitForPhonePredicate(NSPredicate(format: "value == %@", policyPage), object: editor, timeout: 10) == .completed,
-                          "The address field shows \(policyPage): \(safari.debugDescription)")
-            app.activate()
-            XCTAssertTrue(app.links["privacy-policy"].waitForPresence(timeout: 10), app.debugDescription)
-        }
-        // Every control works from the keyboard: the first Tab rings the privacy policy and the second the App Store
-        // link. This follows the policy visit, whose Return must find nothing ringed.
-        if pad {
-            app.typeKey("\t", modifierFlags: [])
-            XCTAssertTrue(app.links["privacy-policy"].isSelected, "Tab rings the privacy policy: \(app.debugDescription)")
-            app.typeKey("\t", modifierFlags: [])
-            XCTAssertTrue(appStore.isSelected, "Tab rings the App Store link: \(app.debugDescription)")
-            XCTAssertFalse(app.links["privacy-policy"].isSelected, "One link is ringed at a time")
-        }
         // Back from About shows the This phone side it was opened from.
         tapOnPhone(app.buttons["phone-settings-back"])
         XCTAssertTrue(about.waitForPresence(timeout: 10), app.debugDescription)

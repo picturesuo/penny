@@ -561,7 +561,7 @@ export function LinkPanelView({
         </Button>
       </div>
     );
-  if (panel.state === "app" || panel.make === "phone")
+  if (panel.state === "app" || (panel.make === "phone" && phoneAppStores().length))
     return (
       <PhonePanel
         panel={panel}

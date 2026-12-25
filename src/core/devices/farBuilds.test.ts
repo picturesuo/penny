@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { BUILDS_URL } from "../update/releaseBuilds";
+import { PUBLIC_RELEASE_NAMES, publicBuildsUrl } from "../update/releaseSource";
 import { buildDownloadUrl, buildUpdateTarget } from "../update/updateChannels";
 import { FarBuilds } from "./farBuilds";
 import { PublishedBuilds } from "./publishedBuilds";
@@ -11,27 +11,30 @@ import { PublishedBuilds } from "./publishedBuilds";
 // line for its own package, from where this version publishes it.
 const version = "0.6.0";
 const rpm = {
-  url: buildDownloadUrl(version, `infinitary-${version}-linux-x86_64.rpm`),
+  url: buildDownloadUrl(version, `infinitary-${version}-linux-x86_64.rpm`, PUBLIC_RELEASE_NAMES),
   sha256: "a".repeat(64),
 };
 
-const release = buildUpdateTarget({
-  version,
-  assetName: `infinitary-${version}-linux-x86_64.rpm`,
-  sha256: rpm.sha256,
-  sourceCommit: "affbc83e0b6ed93d40ca01e6d287823df02e7d39",
-});
+const release = buildUpdateTarget(
+  {
+    version,
+    assetName: `infinitary-${version}-linux-x86_64.rpm`,
+    sha256: rpm.sha256,
+    sourceCommit: "affbc83e0b6ed93d40ca01e6d287823df02e7d39",
+  },
+  PUBLIC_RELEASE_NAMES,
+);
 
 function farBuilds() {
   const requests: string[] = [];
   const published = new PublishedBuilds({
     version,
     dir: join(scratchDir("infinitary-far-package-"), "builds"),
-    buildsUrl: BUILDS_URL,
+    buildsUrl: publicBuildsUrl,
     fetchImpl: async (input) => {
       const url = String(input);
       requests.push(url);
-      if (url === BUILDS_URL)
+      if (url === publicBuildsUrl)
         return Response.json({
           schemaVersion: 1,
           channels: {
@@ -55,5 +58,5 @@ it("finds an rpm where the builds file publishes this version's, and none for a 
   expect(await builds.linuxPackageDownload("x64", "nix")).toBeNull();
   expect(await builds.linuxPackageDownload("arm64", "rpm")).toBeNull();
   // A kind with no file of its own on the release is read from the builds file alone.
-  expect(requests.every((url) => url === BUILDS_URL)).toBe(true);
+  expect(requests.every((url) => url === publicBuildsUrl)).toBe(true);
 });

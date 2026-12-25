@@ -1872,7 +1872,7 @@
     <string name="composerFilesBudget">Uma mensagem leva até %1$s MB de arquivos no total.</string>
     <string name="composerFolderNotProject">Não foi possível adicionar essa pasta como projeto.</string>
     <string name="composerFolderProject">Essa pasta já é um dos seus projetos.</string>
-    <string name="composerHintFeedback">%1$s: conte ao criador do Infinitary um problema ou uma ideia</string>
+    <string name="composerHintFeedback">%1$s: conte ao criador do Penny um problema ou uma ideia</string>
     <string name="composerHintReplaces">substitui ·</string>
     <string name="composerHintSendsAsNew">envia como nova</string>
     <plurals name="composerLines">
@@ -2701,7 +2701,7 @@
     <string name="feedbackStripIdea">Uma nova ideia</string>
     <string name="feedbackStripNoAccount">Nada é enviado antes do seu clique. Vai com a sua conta do GitHub.</string>
     <string name="feedbackSubmitButton">Enviar feedback</string>
-    <string name="feedbackTaskTitle">Feedback para o criador do Infinitary</string>
+    <string name="feedbackTaskTitle">Feedback para o criador do Penny</string>
     <string name="fileAdd">Adicionar arquivos</string>
     <string name="fileCancel">Cancelar o preparo de %1$s</string>
     <string name="fileDropHere">Solte arquivos para adicioná-los</string>
@@ -2724,8 +2724,6 @@
     <string name="firstCrewmateNowWorks">Um tripulante trabalha</string>
     <string name="firstCrewmatePutAway">Você pode guardar este cartão. O trabalho continua, e enquanto isso você pode me pedir outra coisa.</string>
     <string name="firstCrewmateTitle">Um tripulante está cuidando disso</string>
-    <string name="followOnXLead">O Infinitary está no X: siga\u0020</string>
-    <string name="followOnXTail">\u0020para ver as novidades entre as versões.</string>
     <string name="fseventsdAfter">O uso de memória do serviço de alterações de arquivos passou de %2$s para %1$s. O Infinitary reabrirá as sessões afetadas do Claude Code no próximo turno.</string>
     <string name="fseventsdAsking">Autorize o reinício na janela do macOS neste Mac.</string>
     <string name="fseventsdAutoAfter">O serviço ocupava %2$s, então este Mac o reiniciou sozinho depois de salvar uma amostra de diagnóstico. A nova cópia usa %1$s. O Infinitary reabrirá as sessões afetadas do Claude Code no próximo turno.</string>
@@ -4568,19 +4566,19 @@
     <string name="phoneReportFactReason">O motivo que você escolher</string>
     <string name="phoneReportFactReply">Que era uma resposta à sua mensagem</string>
     <string name="phoneReportFailed">A denúncia não foi enviada. Tente de novo daqui a pouco.</string>
-    <string name="phoneReportLead">Avise à Infinitary Labs, que cria o Infinitary, que um modelo escreveu algo ofensivo ou prejudicial.</string>
+    <string name="phoneReportLead">Avise ao criador do Penny que um modelo escreveu algo ofensivo ou prejudicial.</string>
     <string name="phoneReportMore">Para contar mais, digite /feedback na caixa de mensagem.</string>
     <string name="phoneReportNever">As próprias palavras, seu trabalho, seu nome nem nada mais que identifique você</string>
     <string name="phoneReportNeverHeading">Nunca é enviado</string>
     <string name="phoneReportNowhere">O Infinitary em %1$s não tem um endereço para enviar denúncias.</string>
-    <string name="phoneReportOff">Sua organização desativou os envios à Infinitary Labs a partir de %1$s.</string>
+    <string name="phoneReportOff">Sua organização desativou os envios ao criador do Penny a partir de %1$s.</string>
     <string name="phoneReportOffensive">Ofensivo ou de ódio</string>
     <string name="phoneReportOther">Outra coisa</string>
     <string name="phoneReportOutOfReach">%1$s está fora de alcance. Você poderá enviar esta denúncia quando ele voltar.</string>
     <string name="phoneReportReply">Denunciar esta resposta</string>
     <string name="phoneReportSample">Este é o exemplo, então nada foi enviado.</string>
     <string name="phoneReportSend">Enviar denúncia</string>
-    <string name="phoneReportSent">Denúncia enviada à Infinitary Labs. Obrigado.</string>
+    <string name="phoneReportSent">Denúncia enviada ao criador do Penny. Obrigado.</string>
     <string name="phoneReportSexual">Sexual</string>
     <string name="phoneReportUpdate">Atualize o Infinitary em %1$s para enviar denúncias.</string>
     <string name="phoneReportViolent">Violento ou perigoso</string>
@@ -8278,7 +8276,7 @@
     <string name="settingsRunbookComputerCleanupName">Limpeza do computador</string>
     <string name="settingsRunbookDeliveryDescription">Como os tripulantes julgam verificações, reparos e se algo está pronto para o merge.</string>
     <string name="settingsRunbookDeliveryName">Critério de entrega</string>
-    <string name="settingsRunbookFeedbackDescription">Transforma /feedback em uma issue para quem faz o Infinitary, que você revisa antes de ser publicada.</string>
+    <string name="settingsRunbookFeedbackDescription">Transforma /feedback em uma issue para quem faz o Penny, que você revisa antes de ser publicada.</string>
     <string name="settingsRunbookFeedbackName">Feedback</string>
     <string name="settingsRunbookFormalVerificationDescription">Verifique por máquina, em muitos casos, cada regra que uma mudança cria e que precisa valer em todos os casos. Experimental.</string>
     <string name="settingsRunbookFormalVerificationName">Verificação formal</string>
@@ -8539,7 +8537,7 @@
     <string name="settingsSharingReportNoCard">Este computador não guarda esse cartão.</string>
     <string name="settingsSharingReportOnlyPhone">Só um celular pareado envia uma denúncia sobre as palavras de um modelo.</string>
     <string name="settingsSharingTerms">Os termos</string>
-    <string name="settingsSharingUpdateCheck">Seja qual for o Diagnóstico, a verificação de atualizações também informa à Infinitary Labs se o Infinitary neste computador já verificou hoje e neste mês, para contar quantos computadores usam o app. Ela não leva nenhum ID.</string>
+    <string name="settingsSharingUpdateCheck">Seja qual for o Diagnóstico, a verificação de atualizações também informa ao GitHub, que hospeda as atualizações do Penny, se este computador já verificou hoje e neste mês. Ela não leva nenhum ID.</string>
     <string name="settingsSharingWhatWouldLeave">O que sairia de %1$s</string>
     <string name="settingsSoundAmbientMusic">Música ambiente</string>
     <string name="settingsSoundAmbientMusicDescription">Música tranquila, gerada proceduralmente no seu computador enquanto toca, então nunca se repete. A música acompanha a tripulação e toca um sino quando algo espera por você.</string>

@@ -31,13 +31,7 @@ import {
   readLinuxInstallation,
 } from "./linuxInstall";
 import { createMacUpdateChecker, type MacUpdateDriver } from "./macUpdates";
-import {
-  BUILDS_URL,
-  type BuildDownload,
-  buildOfferFor,
-  parseBuilds,
-  WINDOWS_INSTALLER,
-} from "./releaseBuilds";
+import { type BuildDownload, buildOfferFor, parseBuilds, WINDOWS_INSTALLER } from "./releaseBuilds";
 import { PUBLIC_RELEASE_NAMES, publicBuildsUrl, releaseSource } from "./releaseSource";
 import { createRootUpdater, type RootUpdater } from "./rootUpdater";
 import { createSourceUpdateChecker } from "./sourceUpdates";
@@ -321,7 +315,6 @@ function simulatedNext(currentVersion: string, channel: UpdateChannel): string {
 }
 
 export function createUpdateChecker(options: CreateUpdateCheckerOptions): UpdateChecker {
-  const tapNow = options.tap ?? (() => TAP);
   const targetsUrlFor = (tap: TapNames) => options.targetsUrl ?? targetsUrlOf(tap);
   const releasesUrlFor = (tap: TapNames) => options.releasesUrl ?? releasesUrlOf(tap);
   const intervalMs = options.intervalMs ?? DEFAULT_INTERVAL_MS;
@@ -338,8 +331,10 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   const linux = options.linux;
   const windows = linux ? undefined : options.windows;
   const windowsFollow = windows ? options.followWindows : undefined;
-  // Both read the builds file of this build's own tap, never a cask's.
+  // Both read Penny's own builds file, never a cask's.
   const readsBuilds = !!(linux || windows);
+  /** Whose releases this copy reads. An offer is kept and found by it, so every step asks here. */
+  const tapNow = readsBuilds ? () => PUBLIC_RELEASE_NAMES : (options.tap ?? (() => TAP));
   const buildsUrl = options.buildsUrl ?? publicBuildsUrl;
   // The download server counts a marked read by its path and query alone,
   // and Windows and Linux read the same file with the same User-Agent, so a
@@ -453,36 +448,18 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
     channel: UpdateChannel,
     where: { system: string; chip: string; kind: string },
   ): Promise<Offer | null> {
-    let response: Response;
-    let fromTap = false;
-    // The mark goes to the download server's builds file alone, never to the tap's fallback.
     const mark = options.activeMarks?.next();
-    try {
-      response = await fetchImpl(where.system === "windows" ? windowsBuildsUrl : buildsUrl, {
-        headers: {
-          Accept: "application/json",
-          ...REQUEST_HEADERS,
-          ...(mark ? { [ACTIVE_MARK_HEADER]: mark.value } : {}),
-        },
-      });
-      if (response.ok) mark?.answered();
-    } catch (error) {
-      // INF-1613: before the bucket/domain exists, newly released Linux copies still read the tap.
-      if (options.buildsUrl) throw error;
-      fromTap = true;
-      response = await fetchImpl(BUILDS_URL, {
-        headers: { Accept: "application/json", ...REQUEST_HEADERS },
-      });
-    }
-    // Keep historical downloads reachable before the new host's first publication.
-    if (response.status === 404 && !options.buildsUrl && !fromTap)
-      response = await fetchImpl(BUILDS_URL, {
-        headers: { Accept: "application/json", ...REQUEST_HEADERS },
-      });
+    const response = await fetchImpl(where.system === "windows" ? windowsBuildsUrl : buildsUrl, {
+      headers: {
+        Accept: "application/json",
+        ...REQUEST_HEADERS,
+        ...(mark ? { [ACTIVE_MARK_HEADER]: mark.value } : {}),
+      },
+    });
+    if (response.ok) mark?.answered();
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(`Update builds request failed: ${response.status}`);
-    const data: unknown = await response.json();
-    const builds = parseBuilds(data, PUBLIC_RELEASE_NAMES) ?? parseBuilds(data);
+    const builds = parseBuilds(await response.json(), PUBLIC_RELEASE_NAMES);
     if (!builds) throw new Error("Update builds are invalid");
     const offer = buildOfferFor(builds, channel, where);
     return offer
@@ -572,8 +549,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   async function getStatus(): Promise<UpdateStatus> {
     await options.policy?.ready;
     const channel = channelNow();
-    // Linux and Windows have no casks: an installation there always reads this build's own tap.
-    const tap = readsBuilds ? TAP : tapNow();
+    const tap = tapNow();
     const fake = simulated(channel, tap);
     if (fake) return fake;
     const key = keyOf(channel, tap);
@@ -594,7 +570,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   async function checkNow(): Promise<UpdateStatus> {
     await options.policy?.ready;
     const channel = channelNow();
-    const tap = readsBuilds ? TAP : tapNow();
+    const tap = tapNow();
     const fake = simulated(channel, tap);
     if (fake) return fake;
     const good = lastGood.get(keyOf(channel, tap));
@@ -613,9 +589,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
 
   async function openReleasePage(): Promise<void> {
     const status = await getStatus();
-    await openExternal(
-      status.releaseUrl ?? releasesPageFor(status.channel, readsBuilds ? TAP : tapNow()),
-    );
+    await openExternal(status.releaseUrl ?? releasesPageFor(status.channel, tapNow()));
   }
 
   const saving = options.saving ?? createUpdateSaving(undefined);
@@ -627,7 +601,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   async function readBeforeInstall(): Promise<UpdateStatus> {
     await options.policy?.ready;
     const channel = channelNow();
-    const tap = readsBuilds ? TAP : tapNow();
+    const tap = tapNow();
     if (simulated(channel, tap) || !fetchImpl) return getStatus();
     try {
       return await read(channel, tap);
@@ -673,7 +647,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
         version: offer.version,
         channel,
         download,
-        page: offer.url ?? releasesPageFor(channel, TAP),
+        page: offer.url ?? releasesPageFor(channel, tapNow()),
       };
       return (beforeReplace) => installWindows(plan, beforeReplace);
     }
@@ -682,7 +656,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
 
   async function installOnce(asked?: UpdateInstallOptions): Promise<UpdateInstallResult> {
     const status = await readBeforeInstall();
-    const offer = lastOffer.get(keyOf(status.channel, TAP));
+    const offer = lastOffer.get(keyOf(status.channel, tapNow()));
     const installer = status.install
       ? installerFor(offer, status.channel, asked?.allowPasswordFree === true)
       : null;
@@ -813,7 +787,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
             version,
             channel: channelNow(),
             download: wanted.download,
-            page: releasesPageFor(channelNow(), TAP),
+            page: releasesPageFor(channelNow(), tapNow()),
           },
           async () => {
             await beforeReplace();
@@ -871,9 +845,10 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
     if (locked()) throw new PolicyLocked("updateChannel");
     await saveChannel(next);
     for (const channel of ["stable", "alpha"] as const) {
-      lastGood.delete(keyOf(channel, TAP));
-      attemptedAt.delete(keyOf(channel, TAP));
-      lastOffer.delete(keyOf(channel, TAP));
+      const key = keyOf(channel, tapNow());
+      lastGood.delete(key);
+      attemptedAt.delete(key);
+      lastOffer.delete(key);
     }
     return withUpdateWork(await getStatus(), saving);
   }
@@ -1053,8 +1028,13 @@ export function createInstalledUpdateChecker(
   const installation = options.macDriver?.installation;
   const cannotUpdate =
     installation?.kind === "unknown" ? UPDATE_PROBLEMS.unknownInstallation : null;
-  // Penny Dev has no releases: every source below would offer it Infinitary's.
-  if (cannotUpdate || (app.packaged && app.flavor === "dev")) {
+  // Neither Penny Dev nor a run from source has releases: every source below would offer them
+  // Infinitary's. A test names a stand-in for a run from source, or asks for the made-up offer.
+  const simulateUpdate = !app.packaged && settingFrom(env, "SIMULATE_UPDATE") === "1";
+  const noReleases = app.packaged
+    ? app.flavor === "dev"
+    : !simulateUpdate && !options.macDriver && !Object.values(overrides).some(Boolean);
+  if (cannotUpdate || noReleases) {
     const status = async (): Promise<UpdateStatus> => {
       await policy?.ready;
       const lock = lockedChannel(policy?.current() ?? null);
@@ -1263,10 +1243,7 @@ export function createInstalledUpdateChecker(
     openExternal: options.openExternal,
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     saving,
-    // A run from source not started by `pnpm dev`'s starter, as a journey's,
-    // is never behind a release, so the indicator shows a made-up offer
-    // there to keep it visible; a journey opts out.
-    simulateUpdate: !app.packaged && settingFrom(env, "SIMULATE_UPDATE") !== "0",
+    simulateUpdate,
   });
   return checker;
 }

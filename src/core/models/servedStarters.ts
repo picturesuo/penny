@@ -5,7 +5,7 @@ import {
   savedServedStartersSchema,
   servedStartersSchema,
 } from "@shared/modelSlots";
-import { STARTERS_URL } from "../update/updateChannels";
+import { STARTERS_URL } from "../update/releaseSource";
 import { putServedCodexClientVersion } from "./piAccountLists";
 
 /**
@@ -59,7 +59,7 @@ export function servedStartersFile(path: string): ServedStartersStore {
 
 export type ServedStartersOptions = {
   settings: ServedStartersStore;
-  /** The served file; this build's own tap's by default. */
+  /** The served file; this build's own feed's by default. */
   url?: string;
   fetchImpl?: typeof fetch;
   now: () => number;
@@ -98,6 +98,7 @@ export function createServedStarters(options: ServedStartersOptions): ServedStar
     codexClientVersion: string | undefined,
   ) => {
     const saved: SavedServedStarters = {
+      url,
       starters,
       checkedAt: options.now(),
       ...(codexClientVersion ? { codexClientVersion } : {}),
@@ -130,7 +131,9 @@ export function createServedStarters(options: ServedStartersOptions): ServedStar
 
   return {
     refresh() {
-      const saved = options.settings.getServedStarters();
+      // An answer another address gave, such as Infinitary's before Penny read its own, never counts.
+      const kept = options.settings.getServedStarters();
+      const saved = kept?.url === url ? kept : null;
       if (!started) {
         started = true;
         inForce(saved);

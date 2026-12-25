@@ -1948,7 +1948,7 @@
     <string name="composerFilesBudget">Zpráva pojme soubory celkem do %1$s MB.</string>
     <string name="composerFolderNotProject">Tuto složku se nepodařilo přidat jako projekt.</string>
     <string name="composerFolderProject">Tato složka už je jedním z vašich projektů.</string>
-    <string name="composerHintFeedback">%1$s: sdělit tvůrci aplikace Infinitary problém nebo nápad</string>
+    <string name="composerHintFeedback">%1$s: sdělit tvůrci aplikace Penny problém nebo nápad</string>
     <string name="composerHintReplaces">nahradí ·</string>
     <string name="composerHintSendsAsNew">odešle jako novou</string>
     <plurals name="composerLines">
@@ -2794,7 +2794,7 @@
     <string name="feedbackStripIdea">Nový nápad</string>
     <string name="feedbackStripNoAccount">Před vaším kliknutím se nic neodešle. Zveřejní se pod vaším účtem GitHub.</string>
     <string name="feedbackSubmitButton">Odeslat zpětnou vazbu</string>
-    <string name="feedbackTaskTitle">Zpětná vazba pro tvůrce aplikace Infinitary</string>
+    <string name="feedbackTaskTitle">Zpětná vazba pro tvůrce aplikace Penny</string>
     <string name="fileAdd">Přidat soubory</string>
     <string name="fileCancel">Zrušit přípravu souboru %1$s</string>
     <string name="fileDropHere">Pusťte sem soubory, které chcete přidat</string>
@@ -2818,8 +2818,6 @@
     <string name="firstCrewmateNowWorks">Člen posádky pracuje</string>
     <string name="firstCrewmatePutAway">Tuto kartu můžete zavřít. Práce pokračuje a mezitím mě můžete požádat o něco jiného.</string>
     <string name="firstCrewmateTitle">Člen posádky na tom pracuje</string>
-    <string name="followOnXLead">Infinitary je na síti X: sledujte\u0020</string>
-    <string name="followOnXTail">\u0020a dozvíte se novinky i mezi vydáními.</string>
     <string name="fseventsdAfter">Služba sledování změn souborů klesla z %2$s na %1$s. Infinitary znovu otevře dotčené konverzace Claude Code při jejich dalším kole.</string>
     <string name="fseventsdAsking">Schvalte restart v dialogu macOS na tomto počítači.</string>
     <string name="fseventsdAutoAfter">Služba zabírala %2$s, a tak ji tento počítač po uložení diagnostického vzorku sám restartoval. Nová instance zabírá %1$s. Infinitary znovu otevře dotčené konverzace Claude Code při jejich dalším kole.</string>
@@ -4719,19 +4717,19 @@
     <string name="phoneReportFactReason">Důvod, který vyberete</string>
     <string name="phoneReportFactReply">Že šlo o odpověď na vaši zprávu</string>
     <string name="phoneReportFailed">Nahlášení se nepodařilo odeslat. Zkuste to za chvíli znovu.</string>
-    <string name="phoneReportLead">Dejte společnosti Infinitary Labs, která vyvíjí aplikaci Infinitary, vědět, že model napsal něco urážlivého nebo škodlivého.</string>
+    <string name="phoneReportLead">Dejte tvůrci aplikace Penny vědět, že model napsal něco urážlivého nebo škodlivého.</string>
     <string name="phoneReportMore">Chcete-li napsat víc, zadejte do pole pro zprávu /feedback.</string>
     <string name="phoneReportNever">Samotný text, vaše práce, vaše jméno ani nic jiného, podle čeho vás lze identifikovat</string>
     <string name="phoneReportNeverHeading">Nikdy se neodesílá</string>
     <string name="phoneReportNowhere">Aplikace Infinitary na počítači %1$s nemá adresu, kam nahlášení posílat.</string>
-    <string name="phoneReportOff">Vaše organizace vypnula na počítači %1$s odesílání společnosti Infinitary Labs.</string>
+    <string name="phoneReportOff">Vaše organizace vypnula na počítači %1$s odesílání tvůrci aplikace Penny.</string>
     <string name="phoneReportOffensive">Urážlivé nebo nenávistné</string>
     <string name="phoneReportOther">Něco jiného</string>
     <string name="phoneReportOutOfReach">Počítač %1$s je mimo dosah. Nahlášení můžete odeslat, až bude zpět.</string>
     <string name="phoneReportReply">Nahlásit tuto odpověď</string>
     <string name="phoneReportSample">Toto je ukázka, takže nic nebylo odesláno.</string>
     <string name="phoneReportSend">Odeslat nahlášení</string>
-    <string name="phoneReportSent">Nahlášení odesláno společnosti Infinitary Labs. Děkujeme.</string>
+    <string name="phoneReportSent">Nahlášení odesláno tvůrci aplikace Penny. Děkujeme.</string>
     <string name="phoneReportSexual">Sexuální</string>
     <string name="phoneReportUpdate">Chcete-li odesílat nahlášení, aktualizujte aplikaci Infinitary na počítači %1$s.</string>
     <string name="phoneReportViolent">Násilné nebo nebezpečné</string>
@@ -8542,7 +8540,7 @@
     <string name="settingsRunbookComputerCleanupName">Úklid počítače</string>
     <string name="settingsRunbookDeliveryDescription">Jak členové posádky posuzují kontroly, opravy a připravenost ke sloučení.</string>
     <string name="settingsRunbookDeliveryName">Úsudek o doručení</string>
-    <string name="settingsRunbookFeedbackDescription">Udělá z /feedback issue pro tvůrce aplikace Infinitary, které před zveřejněním zkontrolujete.</string>
+    <string name="settingsRunbookFeedbackDescription">Udělá z /feedback issue pro tvůrce aplikace Penny, které před zveřejněním zkontrolujete.</string>
     <string name="settingsRunbookFeedbackName">Zpětná vazba</string>
     <string name="settingsRunbookFormalVerificationDescription">Strojově ověří na mnoha případech každé pravidlo, které změna zavádí a které musí platit vždy. Experimentální.</string>
     <string name="settingsRunbookFormalVerificationName">Formální verifikace</string>
@@ -8804,7 +8802,7 @@
     <string name="settingsSharingReportNoCard">Tento počítač takovou kartu neuchovává.</string>
     <string name="settingsSharingReportOnlyPhone">Nahlášení slov modelu odesílá jen spárovaný telefon.</string>
     <string name="settingsSharingTerms">Podmínky</string>
-    <string name="settingsSharingUpdateCheck">Bez ohledu na Diagnostiku sděluje kontrola aktualizací společnosti Infinitary Labs také, zda aplikace Infinitary na tomto počítači už dnes a tento měsíc kontrolu provedla, aby šlo spočítat, kolik počítačů aplikaci používá. Nenese žádné ID.</string>
+    <string name="settingsSharingUpdateCheck">Bez ohledu na Diagnostiku sděluje kontrola aktualizací také GitHubu, který hostuje aktualizace aplikace Penny, zda tento počítač už dnes a tento měsíc kontrolu provedl. Nenese žádné ID.</string>
     <string name="settingsSharingWhatWouldLeave">Co by opustilo %1$s</string>
     <string name="settingsSoundAmbientMusic">Ambientní hudba</string>
     <string name="settingsSoundAmbientMusicDescription">Klidná hudba, kterou váš počítač procedurálně generuje přímo při přehrávání, takže se nikdy neopakuje. Sleduje dění v posádce a zazvoní, když na vás něco čeká.</string>

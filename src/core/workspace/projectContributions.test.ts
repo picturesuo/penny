@@ -666,7 +666,7 @@ describe("approved once-per-project contribution consent", () => {
     ).toBe("");
     expect(await git(world.folder, ["config", "--get", "core.bare"])).toBe("false");
     expect(
-      await git(world.folder, ["config", "--get", "infinitary.contributionPush"]).catch(() => ""),
+      await git(world.folder, ["config", "--get", "penny.contributionPush"]).catch(() => ""),
     ).toBe("");
   });
 

@@ -196,8 +196,8 @@ struct PhoneSettingsSheet: View {
                 Text("Infinitary").font(PhoneFont.headline)
                 Text(PhoneMessages.phoneSettingsVersion(version: Self.version)).font(PhoneFont.data).foregroundStyle(PhoneTheme.muted)
                     .accessibilityIdentifier("app-version")
-                if let privacy = URL(string: PhoneContract.privacyPolicyPage),
-                   let store = URL(string: PhoneContract.appStorePage) {
+                if let privacy = PhoneContract.privacyPolicyPage.flatMap({ URL(string: $0) }),
+                   let store = PhoneContract.appStorePage.flatMap({ URL(string: $0) }) {
                     Link(PhoneMessages.phoneSettingsPrivacy(), destination: privacy)
                         .font(PhoneFont.callout).foregroundStyle(PhoneTheme.accent).frame(minHeight: 44)
                         .padding(.top, PhoneTheme.space3).accessibilityIdentifier("privacy-policy")

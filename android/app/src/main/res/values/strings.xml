@@ -1796,7 +1796,7 @@
     <string name="composerFilesBudget">A message takes up to %1$s MB of files together.</string>
     <string name="composerFolderNotProject">That folder could not be added as a project.</string>
     <string name="composerFolderProject">That folder is already one of your projects.</string>
-    <string name="composerHintFeedback">%1$s: tell Infinitary\'s maker about a problem or an idea</string>
+    <string name="composerHintFeedback">%1$s: tell Penny\'s maker about a problem or an idea</string>
     <string name="composerHintReplaces">replaces ·</string>
     <string name="composerHintSendsAsNew">sends as new</string>
     <plurals name="composerLines">
@@ -2608,7 +2608,7 @@
     <string name="feedbackStripIdea">A new idea</string>
     <string name="feedbackStripNoAccount">Nothing is sent before your click. It goes under your GitHub account.</string>
     <string name="feedbackSubmitButton">Submit feedback</string>
-    <string name="feedbackTaskTitle">Feedback for Infinitary\'s maker</string>
+    <string name="feedbackTaskTitle">Feedback for Penny\'s maker</string>
     <string name="fileAdd">Add files</string>
     <string name="fileCancel">Cancel preparing %1$s</string>
     <string name="fileDropHere">Drop files to add them</string>
@@ -2630,8 +2630,6 @@
     <string name="firstCrewmateNowWorks">A crewmate works</string>
     <string name="firstCrewmatePutAway">You can put this card away. The work goes on, and you can ask me for something else meanwhile.</string>
     <string name="firstCrewmateTitle">A crewmate is on it</string>
-    <string name="followOnXLead">Infinitary is on X: follow\u0020</string>
-    <string name="followOnXTail">\u0020for news between releases.</string>
     <string name="fseventsdAfter">The file change service went from %2$s to %1$s. Infinitary will reopen its affected Claude Code sessions at their next turn.</string>
     <string name="fseventsdAsking">Approve the restart in the macOS prompt on this Mac.</string>
     <string name="fseventsdAutoAfter">The service held %2$s, so this Mac restarted it on its own after saving a diagnostic sample. The fresh copy uses %1$s. Infinitary will reopen its affected Claude Code sessions at their next turn.</string>
@@ -4417,19 +4415,19 @@
     <string name="phoneReportFactReason">The reason you pick</string>
     <string name="phoneReportFactReply">That it was a reply to your message</string>
     <string name="phoneReportFailed">The report did not go through. Try again in a moment.</string>
-    <string name="phoneReportLead">Tell Infinitary Labs, which makes Infinitary, that a model wrote something offensive or harmful.</string>
+    <string name="phoneReportLead">Tell Penny\'s maker that a model wrote something offensive or harmful.</string>
     <string name="phoneReportMore">To say more, type /feedback in the message box.</string>
     <string name="phoneReportNever">The words themselves, your work, your name or anything else that identifies you</string>
     <string name="phoneReportNeverHeading">Never sent</string>
     <string name="phoneReportNowhere">Infinitary on %1$s has no address to send reports to.</string>
-    <string name="phoneReportOff">Your organization turned off sending to Infinitary Labs from %1$s.</string>
+    <string name="phoneReportOff">Your organization turned off sending to Penny\'s maker from %1$s.</string>
     <string name="phoneReportOffensive">Offensive or hateful</string>
     <string name="phoneReportOther">Something else</string>
     <string name="phoneReportOutOfReach">%1$s is out of reach. You can send this report once it is back.</string>
     <string name="phoneReportReply">Report this reply</string>
     <string name="phoneReportSample">This is the sample, so nothing was sent.</string>
     <string name="phoneReportSend">Send report</string>
-    <string name="phoneReportSent">Report sent to Infinitary Labs. Thank you.</string>
+    <string name="phoneReportSent">Report sent to Penny\'s maker. Thank you.</string>
     <string name="phoneReportSexual">Sexual</string>
     <string name="phoneReportUpdate">Update Infinitary on %1$s to send reports.</string>
     <string name="phoneReportViolent">Violent or dangerous</string>
@@ -8014,7 +8012,7 @@
     <string name="settingsRunbookComputerCleanupName">Computer cleanup</string>
     <string name="settingsRunbookDeliveryDescription">How crewmates judge checks, repairs and readiness to merge.</string>
     <string name="settingsRunbookDeliveryName">Delivery judgment</string>
-    <string name="settingsRunbookFeedbackDescription">Turns /feedback into an issue for Infinitary\'s maker that you review before it is published.</string>
+    <string name="settingsRunbookFeedbackDescription">Turns /feedback into an issue for Penny\'s maker that you review before it is published.</string>
     <string name="settingsRunbookFeedbackName">Feedback</string>
     <string name="settingsRunbookFormalVerificationDescription">Check by machine, across many cases, each rule a change makes that must hold in every case. Experimental.</string>
     <string name="settingsRunbookFormalVerificationName">Formal verification</string>
@@ -8274,7 +8272,7 @@
     <string name="settingsSharingReportNoCard">This computer keeps no such card.</string>
     <string name="settingsSharingReportOnlyPhone">Only a paired phone sends a report of a model’s words.</string>
     <string name="settingsSharingTerms">The terms</string>
-    <string name="settingsSharingUpdateCheck">Whatever Diagnostics says, the update check also tells Infinitary Labs whether Infinitary on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID.</string>
+    <string name="settingsSharingUpdateCheck">Whatever Diagnostics says, the update check also tells GitHub, which hosts Penny\'s updates, whether this computer already checked today and this month. It carries no ID.</string>
     <string name="settingsSharingWhatWouldLeave">What would leave %1$s</string>
     <string name="settingsSoundAmbientMusic">Ambient music</string>
     <string name="settingsSoundAmbientMusicDescription">Calm music, procedurally generated on your computer as it plays, so it never loops. It follows the crew and chimes when something waits for you.</string>

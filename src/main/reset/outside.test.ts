@@ -236,10 +236,10 @@ describe("the command's link and skill a reset clears", () => {
     for (const name of beside) mkdirSync(join(parent, name));
     const linkDir = scratchDir("inf-reset-command-bin-");
     const homeDir = scratchDir("inf-reset-command-home-");
-    const skillDir = join(homeDir, ".claude", "skills", "infinitary-axi");
+    const skillDir = join(homeDir, ".claude", "skills", "penny-axi");
     mkdirSync(skillDir, { recursive: true });
     writeFileSync(join(skillDir, "SKILL.md"), SKILL_TEXT);
-    const command = join(parent, "Infinitary.app", "axi-bin", "infinitary-axi");
+    const command = join(parent, "Infinitary.app", "axi-bin", "penny-axi");
     return {
       linkDir,
       homeDir,
@@ -251,21 +251,21 @@ describe("the command's link and skill a reset clears", () => {
 
   it("removes this copy's own link and the skill as the app wrote it", () => {
     const at = place();
-    symlinkSync(at.command, join(at.linkDir, "infinitary-axi"));
+    symlinkSync(at.command, join(at.linkDir, "penny-axi"));
     expect(clearCommandLink({ flavor: "release", ...at })).toBe(true);
-    expect(() => lstatSync(join(at.linkDir, "infinitary-axi"))).toThrow();
+    expect(() => lstatSync(join(at.linkDir, "penny-axi"))).toThrow();
     expect(existsSync(at.skillDir)).toBe(false);
   });
 
   it("keeps a link to another copy, a skill the person changed, and the shared skill beside another flavor", () => {
     const other = place();
     symlinkSync(
-      "/Applications/Infinitary Dev.app/axi-bin/infinitary-axi",
-      join(other.linkDir, "infinitary-axi"),
+      "/Applications/Infinitary Dev.app/axi-bin/penny-axi",
+      join(other.linkDir, "penny-axi"),
     );
     writeFileSync(join(other.skillDir, "SKILL.md"), `${SKILL_TEXT}\nMy own note.\n`);
     expect(clearCommandLink({ flavor: "release", ...other })).toBe(true);
-    expect(lstatSync(join(other.linkDir, "infinitary-axi")).isSymbolicLink()).toBe(true);
+    expect(lstatSync(join(other.linkDir, "penny-axi")).isSymbolicLink()).toBe(true);
     expect(existsSync(join(other.skillDir, "SKILL.md"))).toBe(true);
     const beside = place(["penny-for-your-thoughts-dev"]);
     expect(clearCommandLink({ flavor: "release", ...beside })).toBe(true);

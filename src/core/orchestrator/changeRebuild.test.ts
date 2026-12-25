@@ -123,7 +123,7 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
       });
       // The repository's own record of the task's branch, as a task's start writes it:
       // its mark and its own remote (`createTaskWorktree`, `inheritWorktreeRemotes`).
-      folder.git("config", `branch.${OLD}.infinitaryTask`, ID);
+      folder.git("config", `branch.${OLD}.pennyTask`, ID);
       folder.git("remote", "add", `infinitary-${OLD}`, ORIGIN);
       folder.git("config", `branch.${OLD}.remote`, `infinitary-${OLD}`);
       folder.git("config", `branch.${OLD}.pushRemote`, `infinitary-${OLD}`);
@@ -156,11 +156,11 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
       expect(folder.git("rev-parse", OLD)).toBe(folder.oldTip);
       // The repository's record moved too: the new branch is the task's and pushes through
       // the task's remote, and the old one is an ordinary branch no cleanup of the task's takes.
-      expect(folder.git("config", "--get", `branch.${NEW}.infinitaryTask`)).toBe(ID);
+      expect(folder.git("config", "--get", `branch.${NEW}.pennyTask`)).toBe(ID);
       expect(folder.git("config", "--get", `branch.${NEW}.pushRemote`)).toBe(`infinitary-${NEW}`);
       expect(folder.git("remote", "get-url", `infinitary-${NEW}`)).toBe(ORIGIN);
-      expect(folder.git("config", "--get-regexp", "^branch\\..*\\.infinitarytask$")).toBe(
-        `branch.${NEW}.infinitarytask ${ID}`,
+      expect(folder.git("config", "--get-regexp", "^branch\\..*\\.pennytask$")).toBe(
+        `branch.${NEW}.pennytask ${ID}`,
       );
       expect(folder.git("remote")).not.toContain(`infinitary-${OLD}`);
       expect(at.forge.calls.filter((call) => /^(openChange|close|putIn)/.test(call))).toEqual([]);
@@ -368,15 +368,15 @@ describe("a task whose builder rebuilt its work on a new branch", () => {
     // the mark and the task's remote go back to it while the rebuilt branch stays checked out.
     const markedCopy = () => {
       const folder = rebuiltFolder();
-      folder.git("config", `branch.${OLD}.infinitaryTask`, ID);
+      folder.git("config", `branch.${OLD}.pennyTask`, ID);
       folder.git("remote", "add", `infinitary-${OLD}`, ORIGIN);
       folder.git("config", `branch.${OLD}.remote`, `infinitary-${OLD}`);
       folder.git("config", `branch.${OLD}.pushRemote`, `infinitary-${OLD}`);
       return folder;
     };
     const markedOld = (folder: ReturnType<typeof rebuiltFolder>) => {
-      expect(folder.git("config", "--get-regexp", "^branch\\..*\\.infinitarytask$")).toBe(
-        `branch.${OLD}.infinitarytask ${ID}`,
+      expect(folder.git("config", "--get-regexp", "^branch\\..*\\.pennytask$")).toBe(
+        `branch.${OLD}.pennytask ${ID}`,
       );
       expect(folder.git("config", "--get", `branch.${OLD}.pushRemote`)).toBe(`infinitary-${OLD}`);
       expect(folder.git("remote", "get-url", `infinitary-${OLD}`)).toBe(ORIGIN);

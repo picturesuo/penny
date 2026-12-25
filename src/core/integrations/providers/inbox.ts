@@ -57,7 +57,7 @@ export const INBOX_EVENT: IntegrationEventSpec = {
   name: "event_arrived",
   label: "An event arrives",
   description:
-    "Each event a program on this computer drops into the inbox with infinitary-axi note; the summary is where it came from, when the program named it, and its words.",
+    "Each event a program on this computer drops into the inbox with penny-axi note; the summary is where it came from, when the program named it, and its words.",
   every: 1,
   atOnce: true,
 };
@@ -149,7 +149,7 @@ export type InboxOptions = {
   dir: string;
   /** The app's data folder, whose local door the command enters through. */
   dataDir: string;
-  /** The launcher's `infinitary-axi` name in the app's `axi-bin` folder. */
+  /** The launcher's `penny-axi` name in the app's `axi-bin` folder. */
   command: string;
   /**
    * The data folder the launcher reads when nothing names one: the

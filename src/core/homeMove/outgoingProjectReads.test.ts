@@ -159,8 +159,8 @@ function pushesOf(repo: string): Record<string, string[]> {
     }
   };
   const kept: Record<string, string[]> = {
-    "infinitary.contributionPush": read("infinitary.contributionPush"),
-    "infinitary.contributionPushPrevious": read("infinitary.contributionPushPrevious"),
+    "penny.contributionPush": read("penny.contributionPush"),
+    "penny.contributionPushPrevious": read("penny.contributionPushPrevious"),
   };
   for (const name of run(repo, "remote").split("\n").filter(Boolean))
     kept[`remote.${name}.pushurl`] = read(`remote.${name}.pushurl`);
@@ -206,6 +206,8 @@ describe("the push addresses a move or a takeover carries", () => {
       if (managed) await setManagedOriginPush(old, managed);
       const read = { id: `r${index}`, path: old, remotes: (await readRemotes(old)) ?? [] };
       const before = pushesOf(old);
+      // Both sides read empty, and match, once the app saves the push under another name.
+      expect(before["penny.contributionPush"]).toEqual(managed ? [managed] : []);
       for (const [crossing, cross] of Object.entries(CROSSINGS)) {
         const crossed = cross(read);
         const landed = join(root, `landed-${crossing}-${index}`);

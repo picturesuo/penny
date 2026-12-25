@@ -99,11 +99,11 @@ async function managedPushOf(
 ): Promise<MovedProject["remotes"][number]["managedPush"]> {
   const read = async (key: string) =>
     (await configValues(path, ["--local"], key).catch(() => []))[0];
-  const push = await read("infinitary.contributionPush");
+  const push = await read("penny.contributionPush");
   if (!push) return undefined;
   let previous: unknown;
   try {
-    previous = JSON.parse((await read("infinitary.contributionPushPrevious")) ?? "[]");
+    previous = JSON.parse((await read("penny.contributionPushPrevious")) ?? "[]");
   } catch {
     return undefined;
   }

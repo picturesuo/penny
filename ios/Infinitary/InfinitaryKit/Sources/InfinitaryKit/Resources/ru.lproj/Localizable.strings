@@ -1489,7 +1489,7 @@
 "composerFilesBudget" = "Одно сообщение вмещает файлы общим объёмом до %1$@ МБ.";
 "composerFolderNotProject" = "Эту папку не удалось добавить как проект.";
 "composerFolderProject" = "Эта папка уже есть среди ваших проектов.";
-"composerHintFeedback" = "%1$@: рассказать создателю Infinitary о проблеме или идее";
+"composerHintFeedback" = "%1$@: рассказать создателю Penny о проблеме или идее";
 "composerHintReplaces" = "заменяет ·";
 "composerHintSendsAsNew" = "отправляет как новое";
 "composerPictureOpen" = "Открыть %1$@";
@@ -2233,7 +2233,7 @@
 "feedbackStripIdea" = "Новая идея";
 "feedbackStripNoAccount" = "До вашего нажатия ничего не отправляется. Публикация пойдёт от вашего аккаунта GitHub.";
 "feedbackSubmitButton" = "Отправить отзыв";
-"feedbackTaskTitle" = "Отзыв для создателя Infinitary";
+"feedbackTaskTitle" = "Отзыв для создателя Penny";
 "fileAdd" = "Добавить файлы";
 "fileCancel" = "Отменить подготовку файла %1$@";
 "fileDropHere" = "Отпустите файлы, чтобы добавить их";
@@ -2251,8 +2251,6 @@
 "firstCrewmateNowWorks" = "Член экипажа работает";
 "firstCrewmatePutAway" = "Эту карточку можно убрать. Работа продолжается, а вы тем временем можете попросить меня о чём-то ещё.";
 "firstCrewmateTitle" = "Член экипажа взялся за дело";
-"followOnXLead" = "Infinitary есть в X: подписывайтесь на ";
-"followOnXTail" = " — там новости между выпусками.";
 "fseventsdAfter" = "Служба изменений файлов: было %2$@, стало %1$@. Infinitary заново откроет затронутые разговоры Claude Code при их следующем ходе.";
 "fseventsdAsking" = "Подтвердите перезапуск в запросе macOS на этом компьютере.";
 "fseventsdAutoAfter" = "Служба занимала %2$@, поэтому этот компьютер сам перезапустил её, предварительно сохранив диагностический снимок. Новый экземпляр занимает %1$@. Infinitary заново откроет затронутые разговоры Claude Code при их следующем ходе.";
@@ -3810,19 +3808,19 @@
 "phoneReportFactReason" = "Причина, которую вы выберете";
 "phoneReportFactReply" = "Что это был ответ на ваше сообщение";
 "phoneReportFailed" = "Жалоба не отправлена. Попробуйте ещё раз чуть позже.";
-"phoneReportLead" = "Сообщите Infinitary Labs, которая создаёт Infinitary, что модель написала что-то оскорбительное или вредное.";
+"phoneReportLead" = "Сообщите создателю Penny, что модель написала что-то оскорбительное или вредное.";
 "phoneReportMore" = "Чтобы рассказать подробнее, введите /feedback в поле сообщения.";
 "phoneReportNever" = "Сами слова, ваша работа, ваше имя и всё остальное, что указывает на вас";
 "phoneReportNeverHeading" = "Никогда не отправляется";
 "phoneReportNowhere" = "У Infinitary на %1$@ нет адреса для отправки жалоб.";
-"phoneReportOff" = "Ваша организация отключила отправку в Infinitary Labs с %1$@.";
+"phoneReportOff" = "Ваша организация отключила отправку создателю Penny с %1$@.";
 "phoneReportOffensive" = "Оскорбительное или разжигающее ненависть";
 "phoneReportOther" = "Другое";
 "phoneReportOutOfReach" = "Компьютер %1$@ вне досягаемости. Вы сможете отправить жалобу, когда он снова будет на связи.";
 "phoneReportReply" = "Пожаловаться на ответ";
 "phoneReportSample" = "Это пример, поэтому ничего не отправлено.";
 "phoneReportSend" = "Отправить жалобу";
-"phoneReportSent" = "Жалоба отправлена в Infinitary Labs. Спасибо.";
+"phoneReportSent" = "Жалоба отправлена создателю Penny. Спасибо.";
 "phoneReportSexual" = "Сексуальное";
 "phoneReportUpdate" = "Обновите Infinitary на %1$@, чтобы отправлять жалобы.";
 "phoneReportViolent" = "Насилие или опасность";
@@ -6955,7 +6953,7 @@
 "settingsRunbookComputerCleanupName" = "Очистка компьютера";
 "settingsRunbookDeliveryDescription" = "Как члены экипажа оценивают проверки, исправления и готовность к слиянию.";
 "settingsRunbookDeliveryName" = "Оценка доставки";
-"settingsRunbookFeedbackDescription" = "Превращает /feedback в issue для создателя Infinitary, которое вы просматриваете перед публикацией.";
+"settingsRunbookFeedbackDescription" = "Превращает /feedback в issue для создателя Penny, которое вы просматриваете перед публикацией.";
 "settingsRunbookFeedbackName" = "Отзывы";
 "settingsRunbookFormalVerificationDescription" = "Машинно проверяйте на множестве случаев каждое правило изменения, которое должно выполняться всегда. Экспериментальное.";
 "settingsRunbookFormalVerificationName" = "Формальная верификация";
@@ -7211,7 +7209,7 @@
 "settingsSharingReportNoCard" = "На этом компьютере нет такой карточки.";
 "settingsSharingReportOnlyPhone" = "Жалобу на слова модели отправляет только подключённый телефон.";
 "settingsSharingTerms" = "Условия";
-"settingsSharingUpdateCheck" = "Независимо от «Диагностики», проверка обновлений также сообщает Infinitary Labs, проверяло ли приложение Infinitary на этом компьютере обновления сегодня и в этом месяце, чтобы считать, сколько компьютеров им пользуются. Идентификатора она не передаёт.";
+"settingsSharingUpdateCheck" = "Независимо от «Диагностики», проверка обновлений также сообщает GitHub, где размещены обновления Penny, проверял ли этот компьютер обновления сегодня и в этом месяце. Идентификатора она не передаёт.";
 "settingsSharingWhatWouldLeave" = "Что покинет %1$@";
 "settingsSoundAmbientMusic" = "Фоновая музыка";
 "settingsSoundAmbientMusicDescription" = "Спокойная музыка, которую ваш компьютер создаёт прямо во время звучания, поэтому она никогда не повторяется по кругу. Она следует за работой экипажа и подаёт сигнал, когда что-то ждёт вас.";

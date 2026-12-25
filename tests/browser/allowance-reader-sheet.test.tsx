@@ -162,7 +162,9 @@ test("a Claude Code access row's allowance reader is checked and saved from the 
   await expect
     .poll(() => bridge.requests("inf:app:open-external"))
     .toEqual([
-      ["https://docs.getinfinitary.com/subscriptions-and-quota/#claude-code-access-through-a-hub"],
+      [
+        "https://github.com/picturesuo/penny/blob/main/docs-site/src/content/docs/subscriptions-and-quota.md#claude-code-access-through-a-hub",
+      ],
     ]);
   await userEvent.keyboard("{Escape}");
   await expect.poll(sheet).toBeNull();

@@ -42,6 +42,7 @@ import {
   sandboxOff,
 } from "../helper/words";
 import { linuxUpdateCommand } from "../update/linuxInstall";
+import { PUBLIC_RELEASE_NAMES } from "../update/releaseSource";
 import { buildDownloadUrl } from "../update/updateChannels";
 import { claimLink } from "./dial";
 import type { FarBuild } from "./farBuilds";
@@ -171,7 +172,7 @@ const UPDATE_LINE =
   linuxUpdateCommand(
     { chip: "x64", package: "deb" },
     {
-      url: `https://github.com/infinitary-labs/homebrew-tap/releases/download/v${VERSION}/infinitary-${VERSION}-linux-amd64.deb`,
+      url: `https://picturesuo.github.io/releases/v${VERSION}/infinitary-${VERSION}-linux-amd64.deb`,
       sha256: "a".repeat(64),
     },
   ) ?? "";
@@ -211,7 +212,7 @@ type LinuxStandIns = {
   swaps?: boolean;
   /** Whether systemd lets this user keep its work on after logout itself, or runs at all (`none`, as in a container). */
   linger?: "allowed" | "refused" | "none";
-  /** Whether dpkg knows an `infinitary` package there. */
+  /** Whether dpkg knows a `penny-for-your-thoughts` package there. */
   dpkg?: boolean;
   /** Where apt installs the Ubuntu package's program, the version that program answers, and how its join exits. */
   installs?: { program: string; version: string; exit?: number };
@@ -259,7 +260,10 @@ function linuxTools(has: LinuxStandIns): string {
       ...(has.installs ? [`cp ${record("program")} ${shellWord(has.installs.program)}`] : []),
       // dpkg's own rows: a package half configured, or only one the package needs.
       ...(has.apt.fails === "part"
-        ? [`echo "iF  infinitary 1.0 amd64 Infinitary" >> ${record("dpkg")}`, "exit 100"]
+        ? [
+            `echo "iF  penny-for-your-thoughts 1.0 amd64 Infinitary" >> ${record("dpkg")}`,
+            "exit 100",
+          ]
         : []),
       ...(has.apt.fails === "needs"
         ? [
@@ -485,7 +489,7 @@ describe("the command that adds another Mac", () => {
     // An alpha's version, the longest a release is named by, at its published addresses.
     const version = `${VERSION}-alpha.99`;
     const published = (want: Parameters<typeof publishedAssetName>[1]) =>
-      buildDownloadUrl(version, publishedAssetName(version, want) ?? "");
+      buildDownloadUrl(version, publishedAssetName(version, want) ?? "", PUBLIC_RELEASE_NAMES);
     const text = joinCommand({
       for: "another-mac",
       link: longest.link,
@@ -1143,7 +1147,7 @@ describe("the command run on a Linux computer", () => {
         linuxUpdateCommand(
           { chip: "x64", package: "deb" },
           {
-            url: `https://github.com/infinitary-labs/homebrew-tap/releases/download/v${VERSION}/infinitary-${VERSION}-linux-amd64.deb`,
+            url: `https://picturesuo.github.io/releases/v${VERSION}/infinitary-${VERSION}-linux-amd64.deb`,
             sha256: "e".repeat(64),
           },
         ) ?? "";
@@ -1151,7 +1155,7 @@ describe("the command run on a Linux computer", () => {
         linuxUpdateCommand(
           { chip: "arm64", package: "deb" },
           {
-            url: `https://github.com/infinitary-labs/homebrew-tap/releases/download/v${VERSION}/infinitary-${VERSION}-linux-arm64.deb`,
+            url: `https://picturesuo.github.io/releases/v${VERSION}/infinitary-${VERSION}-linux-arm64.deb`,
             sha256: "f".repeat(64),
           },
         ) ?? "";

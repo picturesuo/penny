@@ -1948,7 +1948,7 @@
     <string name="composerFilesBudget">Одно сообщение вмещает файлы общим объёмом до %1$s МБ.</string>
     <string name="composerFolderNotProject">Эту папку не удалось добавить как проект.</string>
     <string name="composerFolderProject">Эта папка уже есть среди ваших проектов.</string>
-    <string name="composerHintFeedback">%1$s: рассказать создателю Infinitary о проблеме или идее</string>
+    <string name="composerHintFeedback">%1$s: рассказать создателю Penny о проблеме или идее</string>
     <string name="composerHintReplaces">заменяет ·</string>
     <string name="composerHintSendsAsNew">отправляет как новое</string>
     <plurals name="composerLines">
@@ -2794,7 +2794,7 @@
     <string name="feedbackStripIdea">Новая идея</string>
     <string name="feedbackStripNoAccount">До вашего нажатия ничего не отправляется. Публикация пойдёт от вашего аккаунта GitHub.</string>
     <string name="feedbackSubmitButton">Отправить отзыв</string>
-    <string name="feedbackTaskTitle">Отзыв для создателя Infinitary</string>
+    <string name="feedbackTaskTitle">Отзыв для создателя Penny</string>
     <string name="fileAdd">Добавить файлы</string>
     <string name="fileCancel">Отменить подготовку файла %1$s</string>
     <string name="fileDropHere">Отпустите файлы, чтобы добавить их</string>
@@ -2818,8 +2818,6 @@
     <string name="firstCrewmateNowWorks">Член экипажа работает</string>
     <string name="firstCrewmatePutAway">Эту карточку можно убрать. Работа продолжается, а вы тем временем можете попросить меня о чём-то ещё.</string>
     <string name="firstCrewmateTitle">Член экипажа взялся за дело</string>
-    <string name="followOnXLead">Infinitary есть в X: подписывайтесь на\u0020</string>
-    <string name="followOnXTail">\u0020— там новости между выпусками.</string>
     <string name="fseventsdAfter">Служба изменений файлов: было %2$s, стало %1$s. Infinitary заново откроет затронутые разговоры Claude Code при их следующем ходе.</string>
     <string name="fseventsdAsking">Подтвердите перезапуск в запросе macOS на этом компьютере.</string>
     <string name="fseventsdAutoAfter">Служба занимала %2$s, поэтому этот компьютер сам перезапустил её, предварительно сохранив диагностический снимок. Новый экземпляр занимает %1$s. Infinitary заново откроет затронутые разговоры Claude Code при их следующем ходе.</string>
@@ -4719,19 +4717,19 @@
     <string name="phoneReportFactReason">Причина, которую вы выберете</string>
     <string name="phoneReportFactReply">Что это был ответ на ваше сообщение</string>
     <string name="phoneReportFailed">Жалоба не отправлена. Попробуйте ещё раз чуть позже.</string>
-    <string name="phoneReportLead">Сообщите Infinitary Labs, которая создаёт Infinitary, что модель написала что-то оскорбительное или вредное.</string>
+    <string name="phoneReportLead">Сообщите создателю Penny, что модель написала что-то оскорбительное или вредное.</string>
     <string name="phoneReportMore">Чтобы рассказать подробнее, введите /feedback в поле сообщения.</string>
     <string name="phoneReportNever">Сами слова, ваша работа, ваше имя и всё остальное, что указывает на вас</string>
     <string name="phoneReportNeverHeading">Никогда не отправляется</string>
     <string name="phoneReportNowhere">У Infinitary на %1$s нет адреса для отправки жалоб.</string>
-    <string name="phoneReportOff">Ваша организация отключила отправку в Infinitary Labs с %1$s.</string>
+    <string name="phoneReportOff">Ваша организация отключила отправку создателю Penny с %1$s.</string>
     <string name="phoneReportOffensive">Оскорбительное или разжигающее ненависть</string>
     <string name="phoneReportOther">Другое</string>
     <string name="phoneReportOutOfReach">Компьютер %1$s вне досягаемости. Вы сможете отправить жалобу, когда он снова будет на связи.</string>
     <string name="phoneReportReply">Пожаловаться на ответ</string>
     <string name="phoneReportSample">Это пример, поэтому ничего не отправлено.</string>
     <string name="phoneReportSend">Отправить жалобу</string>
-    <string name="phoneReportSent">Жалоба отправлена в Infinitary Labs. Спасибо.</string>
+    <string name="phoneReportSent">Жалоба отправлена создателю Penny. Спасибо.</string>
     <string name="phoneReportSexual">Сексуальное</string>
     <string name="phoneReportUpdate">Обновите Infinitary на %1$s, чтобы отправлять жалобы.</string>
     <string name="phoneReportViolent">Насилие или опасность</string>
@@ -8542,7 +8540,7 @@
     <string name="settingsRunbookComputerCleanupName">Очистка компьютера</string>
     <string name="settingsRunbookDeliveryDescription">Как члены экипажа оценивают проверки, исправления и готовность к слиянию.</string>
     <string name="settingsRunbookDeliveryName">Оценка доставки</string>
-    <string name="settingsRunbookFeedbackDescription">Превращает /feedback в issue для создателя Infinitary, которое вы просматриваете перед публикацией.</string>
+    <string name="settingsRunbookFeedbackDescription">Превращает /feedback в issue для создателя Penny, которое вы просматриваете перед публикацией.</string>
     <string name="settingsRunbookFeedbackName">Отзывы</string>
     <string name="settingsRunbookFormalVerificationDescription">Машинно проверяйте на множестве случаев каждое правило изменения, которое должно выполняться всегда. Экспериментальное.</string>
     <string name="settingsRunbookFormalVerificationName">Формальная верификация</string>
@@ -8804,7 +8802,7 @@
     <string name="settingsSharingReportNoCard">На этом компьютере нет такой карточки.</string>
     <string name="settingsSharingReportOnlyPhone">Жалобу на слова модели отправляет только подключённый телефон.</string>
     <string name="settingsSharingTerms">Условия</string>
-    <string name="settingsSharingUpdateCheck">Независимо от «Диагностики», проверка обновлений также сообщает Infinitary Labs, проверяло ли приложение Infinitary на этом компьютере обновления сегодня и в этом месяце, чтобы считать, сколько компьютеров им пользуются. Идентификатора она не передаёт.</string>
+    <string name="settingsSharingUpdateCheck">Независимо от «Диагностики», проверка обновлений также сообщает GitHub, где размещены обновления Penny, проверял ли этот компьютер обновления сегодня и в этом месяце. Идентификатора она не передаёт.</string>
     <string name="settingsSharingWhatWouldLeave">Что покинет %1$s</string>
     <string name="settingsSoundAmbientMusic">Фоновая музыка</string>
     <string name="settingsSoundAmbientMusicDescription">Спокойная музыка, которую ваш компьютер создаёт прямо во время звучания, поэтому она никогда не повторяется по кругу. Она следует за работой экипажа и подаёт сигнал, когда что-то ждёт вас.</string>

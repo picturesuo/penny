@@ -4,6 +4,7 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { thisDeviceSystem } from "../../src/core/platform";
+import { PUBLIC_RELEASE_NAMES } from "../../src/core/update/releaseSource";
 import { buildDownloadUrl, buildUpdateTarget } from "../../src/core/update/updateChannels";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
@@ -23,12 +24,15 @@ const OFFERED = "0.8.14-alpha.106";
 const INSTALLED = "0.8.9-alpha.42";
 
 function debBuild(version: string) {
-  const release = buildUpdateTarget({
-    version,
-    assetName: `Infinitary-${version}-universal.zip`,
-    sha256: "5".repeat(64),
-    sourceCommit: "7".repeat(40),
-  });
+  const release = buildUpdateTarget(
+    {
+      version,
+      assetName: `Infinitary-${version}-universal.zip`,
+      sha256: "5".repeat(64),
+      sourceCommit: "7".repeat(40),
+    },
+    PUBLIC_RELEASE_NAMES,
+  );
   const chip = thisDeviceSystem("linux").chip ?? process.arch;
   return {
     version,
@@ -38,7 +42,11 @@ function debBuild(version: string) {
       linux: {
         [chip]: {
           deb: {
-            url: buildDownloadUrl(version, `infinitary-${version}-linux-amd64.deb`),
+            url: buildDownloadUrl(
+              version,
+              `infinitary-${version}-linux-amd64.deb`,
+              PUBLIC_RELEASE_NAMES,
+            ),
             sha256: "b".repeat(64),
           },
         },

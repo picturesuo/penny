@@ -1720,7 +1720,7 @@
     <string name="composerFilesBudget">메시지 하나에는 파일을 합쳐서 %1$sMB까지 담을 수 있어요.</string>
     <string name="composerFolderNotProject">이 폴더를 프로젝트로 추가할 수 없어요.</string>
     <string name="composerFolderProject">이 폴더는 이미 내 프로젝트예요.</string>
-    <string name="composerHintFeedback">%1$s: Infinitary 제작자에게 문제나 아이디어를 알립니다</string>
+    <string name="composerHintFeedback">%1$s: Penny 제작자에게 문제나 아이디어를 알립니다</string>
     <string name="composerHintReplaces">대신 보내기 ·</string>
     <string name="composerHintSendsAsNew">새로 보내기</string>
     <plurals name="composerLines">
@@ -2515,7 +2515,7 @@
     <string name="feedbackStripIdea">새 아이디어</string>
     <string name="feedbackStripNoAccount">클릭하기 전에는 아무것도 보내지 않습니다. 내 GitHub 계정으로 게시됩니다.</string>
     <string name="feedbackSubmitButton">피드백 제출</string>
-    <string name="feedbackTaskTitle">Infinitary 제작자에게 보내는 피드백</string>
+    <string name="feedbackTaskTitle">Penny 제작자에게 보내는 피드백</string>
     <string name="fileAdd">파일 추가</string>
     <string name="fileCancel">%1$s 준비 취소</string>
     <string name="fileDropHere">파일을 여기에 놓아 추가하세요</string>
@@ -2536,8 +2536,6 @@
     <string name="firstCrewmateNowWorks">선원이 일하는 중</string>
     <string name="firstCrewmatePutAway">이 카드는 치워도 돼요. 작업은 계속되고, 그동안 다른 일을 맡겨도 돼요.</string>
     <string name="firstCrewmateTitle">선원이 맡았어요</string>
-    <string name="followOnXLead">Infinitary가 X에 있어요. 릴리스 사이의 소식은\u0020</string>
-    <string name="followOnXTail">\u0020계정을 팔로우해 받아 보세요.</string>
     <string name="fseventsdAfter">파일 변경 서비스의 메모리 사용량이 %2$s에서 %1$s로 바뀌었어요. Infinitary는 영향받은 Claude Code 세션을 다음 턴에 다시 열어요.</string>
     <string name="fseventsdAsking">이 Mac의 macOS 창에서 재시작을 승인하세요.</string>
     <string name="fseventsdAutoAfter">서비스가 %2$s를 쓰고 있어서 이 Mac이 진단 샘플을 저장한 뒤 스스로 재시작했어요. 새 프로세스는 %1$s를 써요. Infinitary는 영향받은 Claude Code 세션을 다음 턴에 다시 열어요.</string>
@@ -4266,19 +4264,19 @@
     <string name="phoneReportFactReason">고른 이유</string>
     <string name="phoneReportFactReply">내 메시지에 대한 답장이었다는 것</string>
     <string name="phoneReportFailed">신고를 보내지 못했어요. 잠시 후 다시 시도해 주세요.</string>
-    <string name="phoneReportLead">모델이 불쾌하거나 해로운 내용을 썼다고 Infinitary를 만드는 Infinitary Labs에 알려요.</string>
+    <string name="phoneReportLead">모델이 불쾌하거나 해로운 내용을 썼다고 Penny 제작자에게 알려요.</string>
     <string name="phoneReportMore">더 자세히 알리려면 메시지 상자에 /feedback을 입력하세요.</string>
     <string name="phoneReportNever">쓰인 말 자체, 내 작업, 이름, 그 밖에 나를 알아볼 수 있는 모든 것</string>
     <string name="phoneReportNeverHeading">보내지 않는 내용</string>
     <string name="phoneReportNowhere">%1$s의 Infinitary에는 신고를 보낼 주소가 없어요.</string>
-    <string name="phoneReportOff">조직에서 %1$s가 Infinitary Labs에 보내는 것을 꺼 두었어요.</string>
+    <string name="phoneReportOff">조직에서 %1$s가 Penny 제작자에게 보내는 것을 꺼 두었어요.</string>
     <string name="phoneReportOffensive">불쾌하거나 혐오적인 내용</string>
     <string name="phoneReportOther">기타</string>
     <string name="phoneReportOutOfReach">%1$s에 연결할 수 없어요. 다시 연결되면 이 신고를 보낼 수 있어요.</string>
     <string name="phoneReportReply">이 답장 신고</string>
     <string name="phoneReportSample">샘플이라서 아무것도 보내지 않았어요.</string>
     <string name="phoneReportSend">신고 보내기</string>
-    <string name="phoneReportSent">Infinitary Labs에 신고를 보냈어요. 고마워요.</string>
+    <string name="phoneReportSent">Penny 제작자에게 신고를 보냈어요. 고마워요.</string>
     <string name="phoneReportSexual">성적인 내용</string>
     <string name="phoneReportUpdate">신고를 보내려면 %1$s의 Infinitary를 업데이트하세요.</string>
     <string name="phoneReportViolent">폭력적이거나 위험한 내용</string>
@@ -7750,7 +7748,7 @@
     <string name="settingsRunbookComputerCleanupName">컴퓨터 정리</string>
     <string name="settingsRunbookDeliveryDescription">선원이 검사, 수리, 병합 준비 여부를 어떻게 판단하는지.</string>
     <string name="settingsRunbookDeliveryName">전달 판단</string>
-    <string name="settingsRunbookFeedbackDescription">/feedback를 Infinitary 제작자에게 보내는 이슈로 만들고, 게시하기 전에 직접 검토해요.</string>
+    <string name="settingsRunbookFeedbackDescription">/feedback를 Penny 제작자에게 보내는 이슈로 만들고, 게시하기 전에 직접 검토해요.</string>
     <string name="settingsRunbookFeedbackName">피드백</string>
     <string name="settingsRunbookFormalVerificationDescription">변경이 만드는, 모든 경우에 성립해야 하는 규칙을 기계로 여러 경우에 걸쳐 확인해요. 실험적 기능이에요.</string>
     <string name="settingsRunbookFormalVerificationName">형식 검증</string>
@@ -8009,7 +8007,7 @@
     <string name="settingsSharingReportNoCard">이 컴퓨터에는 그런 카드가 없어요.</string>
     <string name="settingsSharingReportOnlyPhone">모델이 쓴 말에 대한 신고는 페어링된 휴대폰에서만 보낼 수 있어요.</string>
     <string name="settingsSharingTerms">약관</string>
-    <string name="settingsSharingUpdateCheck">진단 설정과 관계없이, 업데이트 확인은 이 컴퓨터의 Infinitary가 오늘과 이번 달에 이미 확인했는지도 Infinitary Labs에 알려요. 앱을 쓰는 컴퓨터 수를 세기 위해서이고, ID는 담기지 않아요.</string>
+    <string name="settingsSharingUpdateCheck">진단 설정과 관계없이, 업데이트 확인은 이 컴퓨터가 오늘과 이번 달에 이미 확인했는지도 Penny의 업데이트를 호스팅하는 GitHub에 알려요. ID는 담기지 않아요.</string>
     <string name="settingsSharingWhatWouldLeave">%1$s에서 나가게 될 내용</string>
     <string name="settingsSoundAmbientMusic">앰비언트 음악</string>
     <string name="settingsSoundAmbientMusicDescription">이 컴퓨터에서 재생하는 동안 절차적으로 생성하는 잔잔한 음악이라 반복되지 않아요. 선원들의 작업을 따라 바뀌고, 선장님을 기다리는 일이 있으면 차임이 울려요.</string>

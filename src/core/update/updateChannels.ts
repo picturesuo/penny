@@ -124,18 +124,8 @@ function rawUrlOf(tap: TapNames, file: string): string {
   return `https://raw.githubusercontent.com/${tap.repo}/HEAD/${file}`;
 }
 
-/**
- * The starter list served beside the update feed (docs/model-lists.md,
- * "The served starter list"), read from this build's own tap.
- */
-export const STARTERS_URL = rawUrlOf(TAP, "infinitary-starters.json");
-
 export function targetsUrlOf(tap: TapNames): string {
   return rawUrlOf(tap, tap.targetsFile);
-}
-
-export function buildsUrlOf(tap: TapNames): string {
-  return rawUrlOf(tap, tap.buildsFile);
 }
 
 /**

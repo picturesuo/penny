@@ -6,6 +6,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { WINDOWS_HAND_OVER_WORDS } from "@shared/updateWords";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { PUBLIC_RELEASE_NAMES } from "./releaseSource";
 import { buildDownloadUrl, UPDATE_CHANNEL_MARKER } from "./updateChannels";
 import {
   createWindowsInstaller,
@@ -86,7 +87,7 @@ function installer(
     version: VERSION,
     channel: "alpha",
     download: {
-      url: buildDownloadUrl(VERSION, name),
+      url: buildDownloadUrl(VERSION, name, PUBLIC_RELEASE_NAMES),
       sha256: createHash("sha256").update(INSTALLER).digest("hex"),
     },
     page: PAGE,

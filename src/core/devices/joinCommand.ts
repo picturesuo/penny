@@ -40,6 +40,7 @@ import { LINUX_APP_FILE, LINUX_TOOL_NEEDS, SANDBOX_PROBE } from "./farSystems";
 import { DOWNLOAD_IDLE_SECONDS, MAC_DOWNLOAD, oneLine } from "./remoteDownload";
 import {
   SUDO_ASKS_PASSWORD_CASE,
+  UBUNTU_PACKAGE,
   UBUNTU_PACKAGE_BIN,
   UBUNTU_PACKAGE_RELEASES,
 } from "./ubuntuPackage";
@@ -371,8 +372,8 @@ const MAC_SCRIPT = [
   // the search path - joins by itself, asking its own yes, with nothing got
   // from this computer; one of another version stops with the line that
   // updates it (captain's picks on INF-1181).
-  'I=""; if [ "$W" = linux ]; then if [ -x "$O" ]; then I="$O"; else I="$(command -v infinitary 2>/dev/null)"; fi; fi',
-  `if [ -n "$I" ]; then v="$("$I" work version 2>/dev/null | head -n 1)"; v="\${v#Infinitary }"; v="\${v%% *}"; if [ "$v" != "$V" ]; then ${say(OTHER_VERSION.slice(0, 1))}; if [ -n "$Q" ] && command -v dpkg-query >/dev/null 2>&1 && dpkg-query -W infinitary >/dev/null 2>&1; then Z="$Q"; ${say(OTHER_VERSION.slice(1, -1))}; else ${say(otherVersion(NAME, VERSION, null).slice(1, -1))}; fi; ${say(OTHER_VERSION.slice(-1))}; exit 1; fi; j "$I" work join; exit "$r"; fi`,
+  `I=""; if [ "$W" = linux ]; then if [ -x "$O" ]; then I="$O"; else I="$(command -v ${UBUNTU_PACKAGE} 2>/dev/null)"; fi; fi`,
+  `if [ -n "$I" ]; then v="$("$I" work version 2>/dev/null | head -n 1)"; v="\${v#Infinitary }"; v="\${v%% *}"; if [ "$v" != "$V" ]; then ${say(OTHER_VERSION.slice(0, 1))}; if [ -n "$Q" ] && command -v dpkg-query >/dev/null 2>&1 && dpkg-query -W ${UBUNTU_PACKAGE} >/dev/null 2>&1; then Z="$Q"; ${say(OTHER_VERSION.slice(1, -1))}; else ${say(otherVersion(NAME, VERSION, null).slice(1, -1))}; fi; ${say(OTHER_VERSION.slice(-1))}; exit 1; fi; j "$I" work join; exit "$r"; fi`,
   // Ubuntu 24.04 and 26.04 with none get the Ubuntu package, which keeps the
   // sandbox on and brings git and Xvfb, and install it with sudo, as adding
   // the computer by its address does; an account that may not stops here.
@@ -424,7 +425,7 @@ const MAC_SCRIPT = [
   // Whether linger was on before, and every package's state, so a stop after says what the install left.
   `g="$(lg)"`,
   'x0="$(dpkg -l 2>/dev/null | cksum)"',
-  `if ! sudo /bin/sh -c ${shellWord(UBUNTU_INSTALL)} firstmate "$F" "$U" "$h"; then if [ "$(dpkg -l 2>/dev/null | cksum)" = "$x0" ]; then ${say(commandInstallFailed())}; else ${say(commandInstallFailed("part").slice(0, 1))}; if dpkg -l infinitary 2>/dev/null | grep -q "^[a-z][^n]"; then ${say(commandInstallFailed("part").slice(1))}; else ${say(commandInstallFailed("needs").slice(1))}; fi; fi; rm -rf "$T"; exit 1; fi`,
+  `if ! sudo /bin/sh -c ${shellWord(UBUNTU_INSTALL)} firstmate "$F" "$U" "$h"; then if [ "$(dpkg -l 2>/dev/null | cksum)" = "$x0" ]; then ${say(commandInstallFailed())}; else ${say(commandInstallFailed("part").slice(0, 1))}; if dpkg -l ${UBUNTU_PACKAGE} 2>/dev/null | grep -q "^[a-z][^n]"; then ${say(commandInstallFailed("part").slice(1))}; else ${say(commandInstallFailed("needs").slice(1))}; fi; fi; rm -rf "$T"; exit 1; fi`,
   `rm -rf "$T"; j "$O" work join --agreed; if [ "$r" != 0 ] && [ "$g" != yes ] && [ "$(lg)" = yes ]; then ${say(lingerStays(USER))}; fi; exit "$r"`,
   "fi",
   'B=""',

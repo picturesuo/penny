@@ -183,6 +183,8 @@ It never sends anything itself.
 
 ## Infinitary from your terminal
 
+In Penny this command is `penny-axi` (`CAPTAIN_COMMAND`, `src/shared/through.ts`), so it and Infinitary's `infinitary-axi` can both be linked on one computer; Infinitary's comments and pages keep the old name.
+
 `infinitary-axi` (`src/core/axi/captainCommands.ts`, door `src/core/axi/commandDoor.ts`; INF-1894 and INF-1895, from INF-1880's and INF-1893's agreed plans) is the one command a person runs rather than a crewmate: Infinitary from any shell of theirs on the first mate's computer, as the captain.
 It uses the same launcher, but it enters through the connection's local door (`docs/connection.md`, "The local door"), never the task channel: the launcher reads the door's `address`, `pin` and `key` from `local-door/` in the data folder, `INFINITARY_DATA` or else the release's own (`~/Library/Application Support/infinitary` on a Mac, `$XDG_CONFIG_HOME/infinitary` or `~/.config/infinitary` on Linux), and posts to the door's `/command` path over TLS 1.3 with curl pinned to the door's key, the door's key in a header read from a file only this user can read.
 No door files mean the app is closed: it prints `NO_CHANNEL` and exits 1.

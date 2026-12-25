@@ -616,7 +616,7 @@ describe("a change rebuilt while it waits", () => {
       taskId: LEGEND.taskId,
       head: LEGEND.head,
       on: PRACTICE,
-      branch: "refs/infinitary/practice/0a1b2c3d",
+      branch: "refs/penny/practice/0a1b2c3d",
       members: stacked.onBatch.members,
       at: 6_000,
       practice: true as const,

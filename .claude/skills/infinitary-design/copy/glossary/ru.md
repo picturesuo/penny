@@ -120,7 +120,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | exempt (from a host's rule set) | освобождён | The rule set applies none of its rules to that sign-in. |
 | extra usage (Claude's credits past the allowance) | дополнительное использование | |
 | feed / activity | Активность | |
-| feedback (/feedback, to Infinitary's maker) | отзыв | "Отправить отзыв". |
+| feedback (/feedback, to Penny's maker) | отзыв | "Отправить отзыв". |
 | file (to the backlog) | отложить в бэклог | "Почему её отложили в бэклог". |
 | file change service (fseventsd) | служба изменений файлов | |
 | file picker (the computer's own) | окно выбора файлов | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |

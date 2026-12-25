@@ -16,17 +16,18 @@ import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { DeviceChip } from "@shared/devices";
 import type { SystemPackageKind } from "@shared/workUpdate";
-import { BUILDS_FILE, BUILDS_URL, parseBuilds } from "../update/releaseBuilds";
-import { PUBLIC_RELEASE_NAMES, publicBuildsUrl } from "../update/releaseSource";
-import { buildDownloadUrl, INFINITARY_TAP, publicTagFor, TAP_REPO } from "../update/updateChannels";
+import { BUILDS_FILE, parseBuilds } from "../update/releaseBuilds";
+import { PUBLIC_RELEASE_NAMES, publicBuildsUrl, releaseSource } from "../update/releaseSource";
+import { buildDownloadUrl, publicTagFor } from "../update/updateChannels";
 import { LINUX_APP_FILE } from "./farSystems";
 
 /**
  * The Firstmate published for another system, at this computer's own
  * version (docs/devices.md, "Infinitary for another system"): a Mac's
  * universal zip, a Windows x64 app zip, or Linux's AppImage or Ubuntu
- * package on x64 or arm64, from this version's release on the public tap.
- * Its SHA-256 is the one the tap's builds file names for this
+ * package on x64 or arm64, from this version's release of Penny's own, never
+ * Infinitary's.
+ * Its SHA-256 is the one the feed's builds file names for this
  * version (`infinitary-builds.json`), written after the release fetched
  * every file back and checked it; a version the file no longer names is
  * checked against the `.sha256` its release publishes beside the file. The
@@ -197,41 +198,28 @@ export class PublishedBuilds {
     signal?: AbortSignal,
   ): Promise<{ url: string; sha256: string } | null> {
     const { version } = this.options;
-    // Old release links remain valid; an exact historical version may still live on the tap.
-    const sources = [
-      { url: this.options.buildsUrl ?? publicBuildsUrl, names: PUBLIC_RELEASE_NAMES },
-      { url: this.options.buildsUrl ?? BUILDS_URL, names: INFINITARY_TAP },
-    ];
-    for (const source of sources) {
-      const allowUnreachable = !this.options.buildsUrl && source.url === publicBuildsUrl;
-      const builds = await this.readJson(source.url, signal, allowUnreachable);
-      const parsed = builds === null ? null : parseBuilds(builds, source.names);
-      for (const entry of [parsed?.channels.stable, parsed?.channels.alpha]) {
-        if (entry?.version !== version) continue;
-        const download = entry.systems[want.system]?.[want.chip]?.[want.kind];
-        if (download) return download;
-      }
-      if (!asset) continue;
-      const url = buildDownloadUrl(version, asset, source.names);
-      const sidecar = await this.readText(`${url}.sha256`, signal, allowUnreachable);
-      if (sidecar === null) continue;
-      const sha256 = /^([0-9a-f]{64})\b/.exec(sidecar.trim())?.[1];
-      if (!sha256 || !SHA256.test(sha256))
-        throw new PublishedBuildError(
-          "unreachable",
-          `The checksum published for ${asset} is unreadable.`,
-        );
-      return { url, sha256 };
+    const builds = await this.readJson(this.options.buildsUrl ?? publicBuildsUrl, signal);
+    const parsed = builds === null ? null : parseBuilds(builds, PUBLIC_RELEASE_NAMES);
+    for (const entry of [parsed?.channels.stable, parsed?.channels.alpha]) {
+      if (entry?.version !== version) continue;
+      const download = entry.systems[want.system]?.[want.chip]?.[want.kind];
+      if (download) return download;
     }
-    return null;
+    if (!asset) return null;
+    const url = buildDownloadUrl(version, asset, PUBLIC_RELEASE_NAMES);
+    const sidecar = await this.readText(`${url}.sha256`, signal);
+    if (sidecar === null) return null;
+    const sha256 = /^([0-9a-f]{64})\b/.exec(sidecar.trim())?.[1];
+    if (!sha256 || !SHA256.test(sha256))
+      throw new PublishedBuildError(
+        "unreachable",
+        `The checksum published for ${asset} is unreadable.`,
+      );
+    return { url, sha256 };
   }
 
-  private async readJson(
-    url: string,
-    signal?: AbortSignal,
-    allowUnreachable = false,
-  ): Promise<unknown | null> {
-    const text = await this.readText(url, signal, allowUnreachable);
+  private async readJson(url: string, signal?: AbortSignal): Promise<unknown | null> {
+    const text = await this.readText(url, signal);
     if (text === null) return null;
     try {
       return JSON.parse(text) as unknown;
@@ -241,11 +229,7 @@ export class PublishedBuilds {
   }
 
   /** The text at `url`; null on a 404, a rejection when the tap could not be read. */
-  private async readText(
-    url: string,
-    signal?: AbortSignal,
-    allowUnreachable = false,
-  ): Promise<string | null> {
+  private async readText(url: string, signal?: AbortSignal): Promise<string | null> {
     let response: Response;
     try {
       response = await this.fetchImpl(url, {
@@ -254,7 +238,6 @@ export class PublishedBuilds {
         ...(signal ? { signal } : {}),
       });
     } catch {
-      if (allowUnreachable && !signal?.aborted) return null;
       throw new PublishedBuildError("unreachable", "The release downloads could not be reached.");
     }
     if (response.status === 404) return null;
@@ -348,8 +331,8 @@ export async function sha256Of(path: string): Promise<string | null> {
   return hash.digest("hex");
 }
 
-/** Where the tap's releases download from, which a stand-in tap's folder mirrors. */
-const RELEASES_PREFIX = `https://github.com/${TAP_REPO}/releases/download/`;
+/** Where releases download from, which a stand-in tap's folder mirrors. */
+const RELEASES_PREFIX = `${releaseSource.downloadBase}releases/`;
 
 /**
  * A development run's stand-in for the public tap (docs/devices.md,
@@ -362,7 +345,7 @@ export function standInTapFetch(dir: string): typeof fetch {
   return async (input) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     const relative =
-      url === BUILDS_URL
+      url === publicBuildsUrl
         ? BUILDS_FILE
         : url.startsWith(RELEASES_PREFIX)
           ? url.slice(RELEASES_PREFIX.length)

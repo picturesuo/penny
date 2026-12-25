@@ -106,7 +106,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | exempt (from a host's rule set) | 不受……約束 | 「不受規則集 X 約束」; the rule set applies none of its rules to that sign-in. |
 | extra usage (Claude's credits past the allowance) | 額外用量 | |
 | feed / activity | 動態 | The Activity label. |
-| feedback (/feedback, to Infinitary's maker) | 意見回饋 | 「傳送意見回饋」; the card's button is 「送出意見回饋」. |
+| feedback (/feedback, to Penny's maker) | 意見回饋 | 「傳送意見回饋」; the card's button is 「送出意見回饋」. |
 | file (to the backlog) | 排入 | Only for the backlog, as in 排入的原因. |
 | file picker (the computer's own) | 檔案選擇器 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | finding | 發現 | Counter 項, as on cards. |

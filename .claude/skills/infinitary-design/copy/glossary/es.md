@@ -105,7 +105,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | exempt (from a host's rule set) | exento | The rule set applies none of its rules to that sign-in. |
 | extra usage (Claude's credits past the allowance) | uso adicional | |
 | feed / activity | Actividad | |
-| feedback (/feedback, to Infinitary's maker) | comentarios | Plural: "Enviar comentarios"; a comment on a card part stays "comentario" in the singular. |
+| feedback (/feedback, to Penny's maker) | comentarios | Plural: "Enviar comentarios"; a comment on a card part stays "comentario" in the singular. |
 | fetch (a server's list of models) | obtener | "Obtener del servidor", "Obteniendo…". |
 | file (to the backlog) | anotar | "Por qué se anotó"; only for the backlog, never for work that starts now. |
 | file picker (the computer's own) | selector de archivos | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |

@@ -105,7 +105,7 @@ async function pushedTaskHere(options: { changes?: readonly string[] } = {}) {
     writeFileSync(join(fetching, "footer.html"), "<footer>teal</footer>\n");
     const theirs = await commit(fetching, "feat: a teal footer");
     await git(fetching, ["switch", "--quiet", own]);
-    await git(clone, ["config", `branch.${branch}.infinitaryTask`, "t-moving"]);
+    await git(clone, ["config", `branch.${branch}.pennyTask`, "t-moving"]);
     return theirs;
   };
   return { at, home, here, branch, pushed, tip, clone, move, unfinished, leaveTheirs };

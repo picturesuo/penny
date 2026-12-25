@@ -34,6 +34,7 @@ import {
   remoteLoginRefusalLines,
 } from "@shared/remoteLogin";
 import type { DeviceSignIns } from "@shared/signIns";
+import { phoneAppStores } from "@shared/sitePages";
 import type { DeviceTailscale, TailscaleStatus } from "@shared/tailscale";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import "../accounts/connectChips.css";
@@ -493,11 +494,11 @@ function HomeDevicesTab({
   );
 
   // The phone panel's steps (components/devices/PhoneView): joining makes
-  // the link; going back to getting the app stops the link it showed, so a
+  // the link, at once while no store lists the app; going back to getting the app stops the link it showed, so a
   // later join starts a fresh clock.
   const phoneStep = useCallback(
     async (step: PhoneStep) => {
-      if (step === "join") return make("phone");
+      if (step === "join" || !phoneAppStores().length) return make("phone");
       const open = usePanel.getState().panel;
       usePanel.getState().showApp();
       if (open?.state === "open")

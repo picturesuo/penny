@@ -98,7 +98,7 @@ describe("a moving task's own branch where it arrives (the move-in brief: never 
         if (c.owner !== "unmarked")
           await git(repo, [
             "config",
-            `branch.${branch}.infinitaryTask`,
+            `branch.${branch}.pennyTask`,
             c.owner === "this-task" ? taskId : "another1",
           ]);
         if (c.checkedOut)

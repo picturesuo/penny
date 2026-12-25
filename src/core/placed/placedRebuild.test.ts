@@ -111,7 +111,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     );
     await git(work, ["switch", "--quiet", old]);
     expect(await declared(old)).toContain(`Moved this task's change from ${REBUILT} to ${old}.`);
-    expect(await git(clone, ["config", "--get", `branch.${old}.infinitaryTask`])).toBe("t-rb");
+    expect(await git(clone, ["config", "--get", `branch.${old}.pennyTask`])).toBe("t-rb");
     await git(work, ["switch", "--quiet", REBUILT]);
 
     const steps: Step[] = [
@@ -139,8 +139,8 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     expect(home.tasks.get("t-rb")?.branch).toBe(REBUILT);
     // The computer's own record of the task's branch moved with the task's: what its
     // bundles home, moves, remade copies and close read as the task's branch.
-    expect(await git(clone, ["config", "--get", `branch.${REBUILT}.infinitaryTask`])).toBe("t-rb");
-    await expect(git(clone, ["config", "--get", `branch.${old}.infinitaryTask`])).rejects.toThrow();
+    expect(await git(clone, ["config", "--get", `branch.${REBUILT}.pennyTask`])).toBe("t-rb");
+    await expect(git(clone, ["config", "--get", `branch.${old}.pennyTask`])).rejects.toThrow();
     expect(said(api.requests[asked + 3])).toContain(`Opened the pushed branch ${REBUILT}`);
     // The rebuilt branch, not the old one, came home and went up under its own name.
     expect(await git(project.home, ["rev-parse", `refs/heads/${REBUILT}`])).toBe(tip);
@@ -263,11 +263,11 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     const here = home.tasks.get("t-rbb")?.worktreeDir ?? "";
     expect(await git(here, ["branch", "--show-current"])).toBe(REBUILT);
     expect(await git(here, ["rev-parse", "HEAD"])).toBe(tip);
-    expect(await git(project.home, ["config", "--get", `branch.${REBUILT}.infinitaryTask`])).toBe(
+    expect(await git(project.home, ["config", "--get", `branch.${REBUILT}.pennyTask`])).toBe(
       "t-rbb",
     );
     await expect(
-      git(project.home, ["config", "--get", `branch.${old}.infinitaryTask`]),
+      git(project.home, ["config", "--get", `branch.${old}.pennyTask`]),
     ).rejects.toThrow();
     expect(await git(project.origin, ["rev-parse", `refs/heads/${old}`])).toBe(oldTip);
   });

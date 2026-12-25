@@ -4,7 +4,7 @@
   "composerFilesBudget": "Одно сообщение вмещает файлы общим объёмом до {max} МБ.",
   "composerFolderNotProject": "Эту папку не удалось добавить как проект.",
   "composerFolderProject": "Эта папка уже есть среди ваших проектов.",
-  "composerHintFeedback": "{command}: рассказать создателю Infinitary о проблеме или идее",
+  "composerHintFeedback": "{command}: рассказать создателю Penny о проблеме или идее",
   "composerHintReplaces": "заменяет ·",
   "composerHintSendsAsNew": "отправляет как новое",
   "composerLines": {

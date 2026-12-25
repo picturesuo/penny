@@ -1212,7 +1212,7 @@ export class AxiChannel {
     const captain = grant.tools.captain;
     const op = message.op as CaptainOp;
     if (!captain || !Object.hasOwn(captain, op))
-      return { text: "That is not an infinitary-axi operation.", refused: "invalid" };
+      return { text: `That is not a ${INFINITARY_COMMAND} operation.`, refused: "invalid" };
     try {
       return { data: await captain[op]((message.input ?? {}) as never) };
     } catch (error) {

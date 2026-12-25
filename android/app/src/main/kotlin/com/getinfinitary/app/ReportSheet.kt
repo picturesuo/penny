@@ -47,7 +47,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Report, the iPhone's `PhoneReportSheet` (docs/sharing.md, "A report of a model's words"): a reason, then exactly what
- * would go to Infinitary Labs and what never goes, before Send. One line under Send says why it waits, or how it went.
+ * would go to Penny's maker and what never goes, before Send. One line under Send says why it waits, or how it went.
  * The sample sends nothing and says so.
  */
 @Composable

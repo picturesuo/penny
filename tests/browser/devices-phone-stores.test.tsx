@@ -11,10 +11,11 @@ import "../../src/renderer/src/settings/devices.css";
  * Get the app on the phone panel (`src/shared/contract-changes/android-system.md`;
  * design skill components/devices/PhoneView): the plan's android-contract part
  * offers Google Play beside the App Store, and the captain chose to show it
- * only once the listing is live, so this draws the panel with a listing
- * address passed in.
+ * only once the listing is live, so this draws the panel with the listings'
+ * addresses passed in.
  */
 
+const APP_STORE = "https://apps.apple.com/app/id1";
 const PLAY = "https://play.google.com/store/apps/details?id=com.example.app";
 
 function draw(stores: ReturnType<typeof phoneAppStores>) {
@@ -33,7 +34,7 @@ function draw(stores: ReturnType<typeof phoneAppStores>) {
 }
 
 test("with a Google Play listing, Get the app shows both stores' codes side by side, App Store first", () => {
-  const { mount, close } = draw(phoneAppStores(PLAY));
+  const { mount, close } = draw(phoneAppStores(PLAY, APP_STORE));
   try {
     expect(mount.textContent).toContain(
       "Scan a code with your phone’s camera to get Infinitary: the App Store for an iPhone or iPad, Google Play for an Android phone.",
@@ -65,7 +66,7 @@ test("with a Google Play listing, Get the app shows both stores' codes side by s
 });
 
 test("with no Google Play listing, Get the app shows the App Store's code alone, as before", () => {
-  const { mount, close } = draw(phoneAppStores(null));
+  const { mount, close } = draw(phoneAppStores(null, APP_STORE));
   try {
     expect(mount.textContent).toContain(m.settingsDevicesPanelPhoneAppScan());
     expect(mount.querySelector("[data-phone-store]")).toBeNull();

@@ -59,12 +59,14 @@ const ASKED: HomeRead[] = [
 /**
  * The environment the core reads at boot, as the journeys' launcher sets it:
  * no model catalog download, and an update source that answers nothing, so
- * the boot reaches no network.
+ * the boot reaches no network. A run from source has no releases, so it is
+ * offered the made-up next version (docs/alpha.md) for the pages that draw one.
  */
 const OFFLINE: Record<string, string> = {
   PI_OFFLINE: "1",
   INFINITARY_UPDATE_TARGETS_URL: "http://127.0.0.1:9/targets",
   INFINITARY_UPDATE_RELEASES_URL: "http://127.0.0.1:9/releases",
+  INFINITARY_SIMULATE_UPDATE: "1",
 };
 
 /**

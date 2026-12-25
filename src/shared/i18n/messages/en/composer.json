@@ -4,7 +4,7 @@
   "composerFilesBudget": "A message takes up to {max} MB of files together.",
   "composerFolderNotProject": "That folder could not be added as a project.",
   "composerFolderProject": "That folder is already one of your projects.",
-  "composerHintFeedback": "{command}: tell Infinitary's maker about a problem or an idea",
+  "composerHintFeedback": "{command}: tell Penny's maker about a problem or an idea",
   "composerHintReplaces": "replaces ·",
   "composerHintSendsAsNew": "sends as new",
   "composerLines": {

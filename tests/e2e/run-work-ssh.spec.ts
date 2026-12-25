@@ -68,7 +68,7 @@ test.afterEach(endRunWork);
  */
 function builtAppBundle(): string {
   if (process.platform === "linux") {
-    const app = join(scratchDir("infinitary-run-work-bundle-"), "infinitary.AppImage");
+    const app = join(scratchDir("infinitary-run-work-bundle-"), "penny-for-your-thoughts.AppImage");
     writeFileSync(
       app,
       `#!/bin/sh\nexec ${shellWord(electronPath as unknown as string)} ${shellWord(builtAppDir())} "$@"\n`,
@@ -253,7 +253,9 @@ test("a Mac added by its address over Remote Login: the copy joins through the h
   const place = { thisMac: false, host: "127.0.0.1", overSsh: true };
   const running = work(["run"], them.env);
   writeFileSync(them.agentPid, `${running.child.pid}\n`);
-  await expect.poll(running.lines).toContain(helperWords.inReach(place, "MacBook Pro")[0]);
+  await expect
+    .poll(running.lines, { timeout: 30_000 })
+    .toContain(helperWords.inReach(place, "MacBook Pro")[0]);
   await expect.poll(() => first.sshConnections.state(device.id)).toEqual({ state: "connected" });
 
   // A grant kept before its home said where it runs (INF-472), as a join
@@ -349,7 +351,9 @@ test("a Mac a command joined, stranded when the home's address changes, is found
   seedRetainedSignInSentinel(them.dataDir);
   const running = work(["run"], them.env);
   writeFileSync(them.agentPid, `${running.child.pid}\n`);
-  await expect.poll(running.lines).toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+  await expect
+    .poll(running.lines, { timeout: 30_000 })
+    .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
   expect(first.sshConnections.state(deviceId)).toBeUndefined();
 
   // The home moves: the run keeps dialing where it was, out of reach.

@@ -15,6 +15,9 @@ import { readSavedData } from "./savedData";
 import { UPDATE_RESUME_MARKER, updateResume } from "./scenarios/updateResume";
 import { commandSearch, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
+/** A started copy offers its own update, not the made-up one every journey is offered (./launch.ts). */
+const FROM_STARTER = { INFINITARY_SIMULATE_UPDATE: "0" };
+
 const GIT_ENV = {
   ...process.env,
   GIT_AUTHOR_NAME: "Test",
@@ -64,7 +67,7 @@ test("a copy run from source updates from the keyboard, handing the update to it
   const { copy, from, to, starter } = sourceCopy(1);
   const launched = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_DEV_STARTER: starter },
+    env: { ...FROM_STARTER, INFINITARY_DEV_STARTER: starter },
   });
   const { app, page } = launched;
   try {
@@ -102,7 +105,7 @@ test("a copy run from source that is up to date refuses the update command, sayi
   const { starter } = sourceCopy(0);
   const launched = await launchApp({
     withMockProvider: true,
-    env: { INFINITARY_DEV_STARTER: starter },
+    env: { ...FROM_STARTER, INFINITARY_DEV_STARTER: starter },
   });
   const { app, page } = launched;
   try {
@@ -133,7 +136,7 @@ test("a copy run from source saves a crewmate's running work before it asks its 
   const launched = await launchApp({
     withMockProvider: true,
     scenarios: [updateResume(1)],
-    env: { INFINITARY_DEV_STARTER: starter },
+    env: { ...FROM_STARTER, INFINITARY_DEV_STARTER: starter },
   });
   const { app, page } = launched;
   try {

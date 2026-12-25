@@ -20,8 +20,8 @@ class JoinTextTest {
     }
 
     @Test
-    fun theCodeGetTheAppShowsIsTheAppsDownloadNotADamagedLink() {
-        assertEquals(JoinText.Download, JoinText.read("https://apps.apple.com/app/infinitary/id6838484382"))
+    fun theDownloadsPageIsTheAppsDownloadNotADamagedLink() {
+        assertEquals(JoinText.Download, JoinText.read("https://github.com/picturesuo/penny"))
     }
 
     /**

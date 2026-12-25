@@ -1796,7 +1796,7 @@
     <string name="composerFilesBudget">Eine Nachricht nimmt Dateien bis zu %1$s MB zusammen auf.</string>
     <string name="composerFolderNotProject">Dieser Ordner konnte nicht als Projekt hinzugefügt werden.</string>
     <string name="composerFolderProject">Dieser Ordner ist schon eines deiner Projekte.</string>
-    <string name="composerHintFeedback">%1$s: dem Macher von Infinitary ein Problem oder eine Idee mitteilen</string>
+    <string name="composerHintFeedback">%1$s: dem Macher von Penny ein Problem oder eine Idee mitteilen</string>
     <string name="composerHintReplaces">ersetzt ·</string>
     <string name="composerHintSendsAsNew">sendet als neue</string>
     <plurals name="composerLines">
@@ -2608,7 +2608,7 @@
     <string name="feedbackStripIdea">Eine neue Idee</string>
     <string name="feedbackStripNoAccount">Vor deinem Klick wird nichts gesendet. Es erscheint unter deinem GitHub-Konto.</string>
     <string name="feedbackSubmitButton">Feedback absenden</string>
-    <string name="feedbackTaskTitle">Feedback an den Macher von Infinitary</string>
+    <string name="feedbackTaskTitle">Feedback an den Macher von Penny</string>
     <string name="fileAdd">Dateien hinzufügen</string>
     <string name="fileCancel">Vorbereitung von %1$s abbrechen</string>
     <string name="fileDropHere">Dateien hier ablegen, um sie hinzuzufügen</string>
@@ -2630,8 +2630,6 @@
     <string name="firstCrewmateNowWorks">Ein Crewmitglied arbeitet</string>
     <string name="firstCrewmatePutAway">Du kannst diese Karte weglegen. Die Arbeit geht weiter, und du kannst mich in der Zwischenzeit um etwas anderes bitten.</string>
     <string name="firstCrewmateTitle">Ein Crewmitglied ist dran</string>
-    <string name="followOnXLead">Infinitary ist auf X: Folge\u0020</string>
-    <string name="followOnXTail">\u0020für Neuigkeiten zwischen den Releases.</string>
     <string name="fseventsdAfter">Der Speicherbedarf des Dateiänderungsdienstes sank von %2$s auf %1$s. Infinitary öffnet die betroffenen Claude-Code-Sitzungen bei der nächsten Anfrage erneut.</string>
     <string name="fseventsdAsking">Bestätige den Neustart im macOS-Dialog auf diesem Mac.</string>
     <string name="fseventsdAutoAfter">Der Dienst belegte %2$s, daher hat dieser Mac ihn nach dem Sichern einer Diagnoseprobe selbst neu gestartet. Die neue Instanz belegt %1$s. Infinitary öffnet die betroffenen Claude-Code-Sitzungen bei der nächsten Anfrage erneut.</string>
@@ -4417,19 +4415,19 @@
     <string name="phoneReportFactReason">Der Grund, den du wählst</string>
     <string name="phoneReportFactReply">Dass es eine Antwort auf deine Nachricht war</string>
     <string name="phoneReportFailed">Die Meldung ist nicht angekommen. Versuche es gleich noch einmal.</string>
-    <string name="phoneReportLead">Teile Infinitary Labs, dem Hersteller von Infinitary, mit, dass ein Modell etwas Anstößiges oder Schädliches geschrieben hat.</string>
+    <string name="phoneReportLead">Teile dem Macher von Penny mit, dass ein Modell etwas Anstößiges oder Schädliches geschrieben hat.</string>
     <string name="phoneReportMore">Wenn du mehr sagen möchtest, tippe /feedback ins Nachrichtenfeld.</string>
     <string name="phoneReportNever">Die Worte selbst, deine Arbeit, dein Name und alles andere, was dich erkennbar macht</string>
     <string name="phoneReportNeverHeading">Nie gesendet</string>
     <string name="phoneReportNowhere">Infinitary auf %1$s hat keine Adresse, an die es Meldungen senden kann.</string>
-    <string name="phoneReportOff">Deine Organisation hat das Senden an Infinitary Labs von %1$s ausgeschaltet.</string>
+    <string name="phoneReportOff">Deine Organisation hat das Senden an den Macher von Penny von %1$s ausgeschaltet.</string>
     <string name="phoneReportOffensive">Beleidigend oder hasserfüllt</string>
     <string name="phoneReportOther">Etwas anderes</string>
     <string name="phoneReportOutOfReach">%1$s ist außer Reichweite. Du kannst diese Meldung senden, sobald er wieder erreichbar ist.</string>
     <string name="phoneReportReply">Diese Antwort melden</string>
     <string name="phoneReportSample">Das ist das Beispiel, daher wurde nichts gesendet.</string>
     <string name="phoneReportSend">Meldung senden</string>
-    <string name="phoneReportSent">Meldung an Infinitary Labs gesendet. Danke.</string>
+    <string name="phoneReportSent">Meldung an den Macher von Penny gesendet. Danke.</string>
     <string name="phoneReportSexual">Sexuell</string>
     <string name="phoneReportUpdate">Aktualisiere Infinitary auf %1$s, um Meldungen zu senden.</string>
     <string name="phoneReportViolent">Gewalttätig oder gefährlich</string>
@@ -8014,7 +8012,7 @@
     <string name="settingsRunbookComputerCleanupName">Computer aufräumen</string>
     <string name="settingsRunbookDeliveryDescription">Wie Crewmitglieder Prüfungen, Reparaturen und die Bereitschaft zum Mergen beurteilen.</string>
     <string name="settingsRunbookDeliveryName">Lieferurteil</string>
-    <string name="settingsRunbookFeedbackDescription">Macht aus /feedback ein Issue für den Hersteller von Infinitary, das du prüfst, bevor es veröffentlicht wird.</string>
+    <string name="settingsRunbookFeedbackDescription">Macht aus /feedback ein Issue für den Hersteller von Penny, das du prüfst, bevor es veröffentlicht wird.</string>
     <string name="settingsRunbookFeedbackName">Feedback</string>
     <string name="settingsRunbookFormalVerificationDescription">Prüfe maschinell über viele Fälle jede Regel, die eine Änderung aufstellt und die in jedem Fall gelten muss. Experimentell.</string>
     <string name="settingsRunbookFormalVerificationName">Formale Verifikation</string>
@@ -8274,7 +8272,7 @@
     <string name="settingsSharingReportNoCard">Dieser Computer hat keine solche Karte.</string>
     <string name="settingsSharingReportOnlyPhone">Nur ein verbundenes Telefon sendet eine Meldung zu den Worten eines Modells.</string>
     <string name="settingsSharingTerms">Die Bedingungen</string>
-    <string name="settingsSharingUpdateCheck">Unabhängig von Diagnose teilt die Suche nach Updates Infinitary Labs außerdem mit, ob Infinitary auf diesem Computer heute und in diesem Monat schon gesucht hat, damit Infinitary Labs zählen kann, wie viele Computer die App nutzen. Sie enthält keine ID.</string>
+    <string name="settingsSharingUpdateCheck">Unabhängig von Diagnose teilt die Suche nach Updates auch GitHub, wo die Updates von Penny liegen, mit, ob dieser Computer heute und in diesem Monat schon gesucht hat. Sie enthält keine ID.</string>
     <string name="settingsSharingWhatWouldLeave">Was %1$s verlassen würde</string>
     <string name="settingsSoundAmbientMusic">Ambient-Musik</string>
     <string name="settingsSoundAmbientMusicDescription">Ruhige Musik, prozedural auf deinem Computer erzeugt, während sie läuft, darum wiederholt sie sich nie. Die Musik folgt der Crew und lässt ein Glockenspiel erklingen, wenn etwas auf dich wartet.</string>

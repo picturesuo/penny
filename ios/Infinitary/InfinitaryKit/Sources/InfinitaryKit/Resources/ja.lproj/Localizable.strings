@@ -1489,7 +1489,7 @@
 "composerFilesBudget" = "1 件のメッセージに付けられるファイルは合計 %1$@ MB までです。";
 "composerFolderNotProject" = "そのフォルダをプロジェクトとして追加できませんでした。";
 "composerFolderProject" = "そのフォルダはすでにプロジェクトに入っています。";
-"composerHintFeedback" = "%1$@：Infinitary の開発者に問題やアイデアを伝えます";
+"composerHintFeedback" = "%1$@：Penny の開発者に問題やアイデアを伝えます";
 "composerHintReplaces" = "置き換え ·";
 "composerHintSendsAsNew" = "新しく送信";
 "composerPictureOpen" = "%1$@ を開く";
@@ -2233,7 +2233,7 @@
 "feedbackStripIdea" = "新しいアイデア";
 "feedbackStripNoAccount" = "クリックするまで何も送信されません。あなたの GitHub アカウントで投稿されます。";
 "feedbackSubmitButton" = "フィードバックを送信";
-"feedbackTaskTitle" = "Infinitary の開発者へのフィードバック";
+"feedbackTaskTitle" = "Penny の開発者へのフィードバック";
 "fileAdd" = "ファイルを追加";
 "fileCancel" = "%1$@ の準備を取り消す";
 "fileDropHere" = "ドロップしてファイルを追加";
@@ -2251,8 +2251,6 @@
 "firstCrewmateNowWorks" = "乗組員が作業中";
 "firstCrewmatePutAway" = "このカードはしまって大丈夫です。作業は続きますし、その間にほかのことを頼むこともできます。";
 "firstCrewmateTitle" = "乗組員が取りかかりました";
-"followOnXLead" = "Infinitary は X にいます。リリースの合間のニュースは ";
-"followOnXTail" = " をフォローしてください。";
 "fseventsdAfter" = "ファイル変更サービスのメモリ使用量は %2$@ から %1$@ になりました。Infinitary は影響を受けた Claude Code セッションを次のターンで開き直します。";
 "fseventsdAsking" = "この Mac に表示される macOS の確認画面で再起動を承認してください。";
 "fseventsdAutoAfter" = "サービスが %2$@ を使用していたため、この Mac が診断サンプルを保存してから自動で再起動しました。新しいプロセスの使用量は %1$@ です。Infinitary は影響を受けた Claude Code セッションを次のターンで開き直します。";
@@ -3810,19 +3808,19 @@
 "phoneReportFactReason" = "選んだ理由";
 "phoneReportFactReply" = "あなたのメッセージへの返信だったこと";
 "phoneReportFailed" = "報告を送信できませんでした。少し待ってからもう一度お試しください。";
-"phoneReportLead" = "モデルが不快または有害なことを書いたと、Infinitary を作っている Infinitary Labs に伝えます。";
+"phoneReportLead" = "モデルが不快または有害なことを書いたと、Penny の開発者に伝えます。";
 "phoneReportMore" = "詳しく伝えるには、メッセージ欄に /feedback と入力してください。";
 "phoneReportNever" = "書かれた言葉そのもの、あなたの作業、名前など、あなたを特定できるもの";
 "phoneReportNeverHeading" = "送信されないもの";
 "phoneReportNowhere" = "%1$@ の Infinitary には報告の送信先がありません。";
-"phoneReportOff" = "組織の設定により、%1$@ から Infinitary Labs への送信はオフになっています。";
+"phoneReportOff" = "組織の設定により、%1$@ から Penny の開発者への送信はオフになっています。";
 "phoneReportOffensive" = "不快または差別的";
 "phoneReportOther" = "その他";
 "phoneReportOutOfReach" = "%1$@ と連絡がつきません。連絡がついたらこの報告を送信できます。";
 "phoneReportReply" = "この返信を報告";
 "phoneReportSample" = "これはサンプルなので、何も送信されていません。";
 "phoneReportSend" = "報告を送信";
-"phoneReportSent" = "Infinitary Labs に報告を送信しました。ありがとうございます。";
+"phoneReportSent" = "Penny の開発者に報告を送信しました。ありがとうございます。";
 "phoneReportSexual" = "性的";
 "phoneReportUpdate" = "報告を送信するには %1$@ の Infinitary をアップデートしてください。";
 "phoneReportViolent" = "暴力的または危険";
@@ -6955,7 +6953,7 @@
 "settingsRunbookComputerCleanupName" = "コンピューターの片付け";
 "settingsRunbookDeliveryDescription" = "乗組員がチェック、修復、マージの準備ができたかをどう判断するか。";
 "settingsRunbookDeliveryName" = "届け方の判断";
-"settingsRunbookFeedbackDescription" = "/feedback を Infinitary の作り手への Issue にし、公開前にあなたが確認します。";
+"settingsRunbookFeedbackDescription" = "/feedback を Penny の作り手への Issue にし、公開前にあなたが確認します。";
 "settingsRunbookFeedbackName" = "フィードバック";
 "settingsRunbookFormalVerificationDescription" = "変更が定める、どの場合にも成り立つべき規則を、機械で多くの場合にわたって確かめます。試験的な機能です。";
 "settingsRunbookFormalVerificationName" = "形式検証";
@@ -7211,7 +7209,7 @@
 "settingsSharingReportNoCard" = "このコンピューターにはそのカードがありません。";
 "settingsSharingReportOnlyPhone" = "モデルの言葉の報告を送れるのは、ペアリングしたスマートフォンだけです。";
 "settingsSharingTerms" = "規約";
-"settingsSharingUpdateCheck" = "診断の設定にかかわらず、アップデートの確認では、このコンピューターの Infinitary が今日と今月すでに確認したかどうかも Infinitary Labs に伝わります。Infinitary を使っているコンピューターの台数を数えるためで、ID は含まれません。";
+"settingsSharingUpdateCheck" = "診断の設定にかかわらず、アップデートの確認では、このコンピューターが今日と今月すでに確認したかどうかも、Penny のアップデートを置いている GitHub に伝わります。ID は含まれません。";
 "settingsSharingWhatWouldLeave" = "%1$@ から送られる内容";
 "settingsSoundAmbientMusic" = "アンビエント音楽";
 "settingsSoundAmbientMusicDescription" = "あなたのコンピューターで再生しながらプロシージャル生成する穏やかな音楽なので、ループしません。乗組員の動きに合わせて変わり、あなたを待つものがあるとチャイムが鳴ります。";

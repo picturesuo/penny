@@ -119,7 +119,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | exempt (from a host's rule set) | zwolniony | "zwolnione z zestawu reguł"; the rule set applies none of its rules to that sign-in. |
 | extra usage (Claude's credits past the allowance) | dodatkowe użycie | |
 | feed / activity | Aktywność | |
-| feedback (/feedback, to Infinitary's maker) | opinia | "Wyślij opinię". |
+| feedback (/feedback, to Penny's maker) | opinia | "Wyślij opinię". |
 | file (to the backlog) | dodać do backlogu | "Dlaczego trafiło do backlogu". |
 | file change service (fseventsd) | usługa zmian plików | |
 | file picker (the computer's own) | okno wyboru plików | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |

@@ -250,7 +250,7 @@ It runs `pnpm install --frozen-lockfile` when the lockfile, `package.json`, `pnp
 A commit whose packages do not install, whose `predev` fails or whose app ends before its main process runs moves the copy back to the commit before, installs and prepares that one again, and starts it; the app then says why it went back.
 An app that crashes after its main process ran is not moved back.
 A clean starter run names its commit in the build's identity (`readSelfSource`), still mutable, since the copy can change.
-Every other run from source, journeys among them, keeps the simulated update; `INFINITARY_SIMULATE_UPDATE=1` gives a starter run the simulated one too.
+Every other run from source offers nothing, since no published build updates it; `INFINITARY_SIMULATE_UPDATE=1` shows a made-up update for looking at the panel, as the journeys' launcher does, and gives a starter run the same.
 
 ## Casks and update targets
 
@@ -998,7 +998,7 @@ Reuse neither waives an installed check nor establishes a new signed pass until 
 ## The alpha notice
 
 `packaging/alpha-notice.txt` remains the one home of the alpha notice and appears on every release's notes.
-Its Diagnostics disclosure and opt-out remain unchanged (`docs/sharing.md`).
+It says what a build sends and to whom, and changes with `docs/sharing.md`.
 A reviewed wording change reaches new releases; historical releases are never silently rewritten.
 
 ## Versions

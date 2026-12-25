@@ -232,7 +232,7 @@ describe("the working copies a computer that runs work keeps", () => {
       expect(made.branch).toBe("inf/named-by-home");
       // The crewmate moves the task's mark onto main in the shared repository.
       const repo = await git(made.dir, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
-      await git(repo, ["config", "branch.main.infinitaryTask", "t-named"]);
+      await git(repo, ["config", "branch.main.pennyTask", "t-named"]);
       await git(made.dir, ["checkout", "--quiet", "-B", "main"]);
       expect(await copies.branchOf("t-named")).toBe("inf/named-by-home");
       expect(await copies.workingBranchesOf("git.example.test", "octo/site.git")).toEqual([

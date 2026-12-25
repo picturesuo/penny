@@ -29,9 +29,9 @@ public enum PhoneContract {
     public static let phonePushWithdraw = "phone-push-withdraw"
     public static let phoneTailscale = "phone-tailscale"
     public static let pushRelay = "https://push.getinfinitary.com/v1/push"
-    public static let privacyPolicyPage = "https://getinfinitary.com/privacy/"
-    public static let downloadsPage = "https://getinfinitary.com/downloads/"
-    public static let appStorePage = "https://apps.apple.com/app/infinitary/id6838484382"
+    public static let privacyPolicyPage: String? = nil
+    public static let downloadsPage = "https://github.com/picturesuo/penny"
+    public static let appStorePage: String? = nil
     public static let googlePlayPage: String? = nil
     public static let messagesWhileReading = "messages-while-reading"
     public static let homeUpdate = "home-update"

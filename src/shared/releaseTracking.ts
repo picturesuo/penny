@@ -58,9 +58,6 @@ export type StarAskRecord = z.infer<typeof starAskRecordSchema>;
 export const STAR_PROJECT = "picturesuo/penny";
 /** The project's page, where the person stars it themselves. */
 export const STAR_PAGE_URL = `https://github.com/${STAR_PROJECT}`;
-/** The project's account on X, which a note that lists changes closes on. */
-export const X_HANDLE = "@getinfinitary";
-export const X_PAGE_URL = "https://x.com/getinfinitary";
 export const STAR_ASKS_MAX = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const STAR_ASK_SPACING_MS = 30 * DAY_MS;

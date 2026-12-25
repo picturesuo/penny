@@ -388,7 +388,7 @@ export class BatchRebuilds {
       defaultTip = await fetchDefault({
         ...git,
         defaultBranch,
-        ref: "refs/infinitary/batch/excluded-default",
+        ref: "refs/penny/batch/excluded-default",
       }).catch(() => undefined);
       if (!defaultTip) return;
     }
