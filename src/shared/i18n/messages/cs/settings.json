@@ -2621,7 +2621,7 @@
   "settingsSharingReportNoCard": "Tento počítač takovou kartu neuchovává.",
   "settingsSharingReportOnlyPhone": "Nahlášení slov modelu odesílá jen spárovaný telefon.",
   "settingsSharingTerms": "Podmínky",
-  "settingsSharingUpdateCheck": "Bez ohledu na Diagnostiku sděluje kontrola aktualizací také GitHubu, který hostuje aktualizace aplikace Penny, zda tento počítač už dnes a tento měsíc kontrolu provedl. Nenese žádné ID.",
+  "settingsSharingUpdateCheck": "Bez ohledu na Diagnostiku hledá Penny aktualizace na GitHubu, který je hostuje. Tato kontrola nenese žádné ID.",
   "settingsSharingWhatWouldLeave": "Co by opustilo {place}",
   "settingsSoundAmbientMusic": "Ambientní hudba",
   "settingsSoundAmbientMusicDescription": "Klidná hudba, kterou váš počítač procedurálně generuje přímo při přehrávání, takže se nikdy neopakuje. Sleduje dění v posádce a zazvoní, když na vás něco čeká.",

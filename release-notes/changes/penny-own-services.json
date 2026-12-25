@@ -6,11 +6,7 @@
       "area": "settings",
       "title": "Penny gets its updates only from Penny",
       "body": "Updates, builds for your other computers and starting models come from Penny's own releases, never from Infinitary. Privacy and feedback lines name who gets your data, and links to pages Penny does not have are gone. Penny run from source no longer offers a made-up update. Your own command is now penny-axi, so it works beside Infinitary's.",
-      "picture": {
-        "dark": "penny-own-services-dark.webp",
-        "light": "penny-own-services-light.webp",
-        "alt": "Sharing in Settings → General: under Diagnostics, one line says the update check tells GitHub, which hosts Penny's updates, whether this computer already checked today and this month."
-      },
+      "noPicture": "The Sharing section it changed is pictured with the note on update checks.",
       "noDocsSite": "The docs site still describes Infinitary, whose downloads, pages and command stay as its pages say.",
       "provenance": {
         "origin": "change"

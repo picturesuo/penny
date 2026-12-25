@@ -8802,7 +8802,7 @@
     <string name="settingsSharingReportNoCard">Tento počítač takovou kartu neuchovává.</string>
     <string name="settingsSharingReportOnlyPhone">Nahlášení slov modelu odesílá jen spárovaný telefon.</string>
     <string name="settingsSharingTerms">Podmínky</string>
-    <string name="settingsSharingUpdateCheck">Bez ohledu na Diagnostiku sděluje kontrola aktualizací také GitHubu, který hostuje aktualizace aplikace Penny, zda tento počítač už dnes a tento měsíc kontrolu provedl. Nenese žádné ID.</string>
+    <string name="settingsSharingUpdateCheck">Bez ohledu na Diagnostiku hledá Penny aktualizace na GitHubu, který je hostuje. Tato kontrola nenese žádné ID.</string>
     <string name="settingsSharingWhatWouldLeave">Co by opustilo %1$s</string>
     <string name="settingsSoundAmbientMusic">Ambientní hudba</string>
     <string name="settingsSoundAmbientMusicDescription">Klidná hudba, kterou váš počítač procedurálně generuje přímo při přehrávání, takže se nikdy neopakuje. Sleduje dění v posádce a zazvoní, když na vás něco čeká.</string>

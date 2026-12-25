@@ -8007,7 +8007,7 @@
     <string name="settingsSharingReportNoCard">這台電腦沒有這張卡片。</string>
     <string name="settingsSharingReportOnlyPhone">只有已配對的手機可以傳送對模型文字的檢舉。</string>
     <string name="settingsSharingTerms">條款</string>
-    <string name="settingsSharingUpdateCheck">無論診斷是否開啟，檢查更新時也會告訴託管 Penny 更新的 GitHub：這台電腦今天和本月是否已經檢查過。其中不含任何 ID。</string>
+    <string name="settingsSharingUpdateCheck">無論診斷是否開啟，Penny 都會在託管其更新的 GitHub 上檢查更新。檢查時不含任何 ID。</string>
     <string name="settingsSharingWhatWouldLeave">會離開 %1$s 的內容</string>
     <string name="settingsSoundAmbientMusic">環境音樂</string>
     <string name="settingsSoundAmbientMusicDescription">在你的電腦上邊播放邊程序化生成的舒緩音樂，因此從不循環。它隨船員的工作變化，有事等你時會輕聲提示。</string>

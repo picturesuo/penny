@@ -238246,37 +238246,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSharingUpdateCheck() {
     switch (currentLanguage()) {
       case "ar":
-        return `أيًّا كان إعداد التشخيص، يُخبر التحقق من وجود تحديثات GitHub أيضًا، حيث تُستضاف تحديثات Penny، بما إذا كان هذا الحاسوب قد تحقّق اليوم وهذا الشهر. ولا يحمل أي معرّف.`;
+        return `أيًّا كان إعداد التشخيص، تتحقق Penny من وجود تحديثات على GitHub، حيث تُستضاف تحديثاتها. ولا يحمل هذا التحقق أي معرّف.`;
       case "cs":
-        return `Bez ohledu na Diagnostiku sděluje kontrola aktualizací také GitHubu, který hostuje aktualizace aplikace Penny, zda tento počítač už dnes a tento měsíc kontrolu provedl. Nenese žádné ID.`;
+        return `Bez ohledu na Diagnostiku hledá Penny aktualizace na GitHubu, který je hostuje. Tato kontrola nenese žádné ID.`;
       case "de":
-        return `Unabhängig von Diagnose teilt die Suche nach Updates auch GitHub, wo die Updates von Penny liegen, mit, ob dieser Computer heute und in diesem Monat schon gesucht hat. Sie enthält keine ID.`;
+        return `Unabhängig von Diagnose sucht Penny auf GitHub nach Updates, wo sie liegen. Diese Suche enthält keine ID.`;
       case "es":
-        return `Diga lo que diga Diagnósticos, la búsqueda de actualizaciones también le indica a GitHub, que aloja las actualizaciones de Penny, si esta computadora ya buscó hoy y este mes. No lleva ningún ID.`;
+        return `Diga lo que diga Diagnósticos, Penny busca actualizaciones en GitHub, que las aloja. Esa búsqueda no lleva ningún ID.`;
       case "fr":
-        return `Quel que soit le réglage de Diagnostics, la recherche de mises à jour indique aussi à GitHub, qui héberge les mises à jour de Penny, si cet ordinateur a déjà vérifié aujourd’hui et ce mois-ci. Elle ne contient aucun identifiant.`;
+        return `Quel que soit le réglage de Diagnostics, Penny recherche ses mises à jour sur GitHub, qui les héberge. Cette recherche ne contient aucun identifiant.`;
       case "ja":
-        return `診断の設定にかかわらず、アップデートの確認では、このコンピューターが今日と今月すでに確認したかどうかも、Penny のアップデートを置いている GitHub に伝わります。ID は含まれません。`;
+        return `診断の設定にかかわらず、Penny はアップデートを置いている GitHub で新しいバージョンを確認します。この確認に ID は含まれません。`;
       case "ko":
-        return `진단 설정과 관계없이, 업데이트 확인은 이 컴퓨터가 오늘과 이번 달에 이미 확인했는지도 Penny의 업데이트를 호스팅하는 GitHub에 알려요. ID는 담기지 않아요.`;
+        return `진단 설정과 관계없이, Penny는 업데이트를 호스팅하는 GitHub에서 새 버전을 확인해요. 이 확인에는 ID가 담기지 않아요.`;
       case "pl":
-        return `Niezależnie od ustawienia Diagnostyki sprawdzanie aktualizacji informuje też GitHub, na którym znajdują się aktualizacje Penny, czy ten komputer sprawdzał już aktualizacje dzisiaj i w tym miesiącu. Nie zawiera żadnego identyfikatora.`;
+        return `Niezależnie od ustawienia Diagnostyki Penny sprawdza aktualizacje na GitHubie, na którym się znajdują. To sprawdzenie nie zawiera żadnego identyfikatora.`;
       case "pt-BR":
-        return `Seja qual for o Diagnóstico, a verificação de atualizações também informa ao GitHub, que hospeda as atualizações do Penny, se este computador já verificou hoje e neste mês. Ela não leva nenhum ID.`;
+        return `Seja qual for o Diagnóstico, o Penny verifica se há atualizações no GitHub, que as hospeda. Essa verificação não leva nenhum ID.`;
       case "ru":
-        return `Независимо от «Диагностики», проверка обновлений также сообщает GitHub, где размещены обновления Penny, проверял ли этот компьютер обновления сегодня и в этом месяце. Идентификатора она не передаёт.`;
+        return `Независимо от «Диагностики», Penny проверяет обновления на GitHub, где они размещены. Идентификатора эта проверка не передаёт.`;
       case "vi":
-        return `Dù Chẩn đoán đang bật hay tắt, lần kiểm tra cập nhật vẫn cho GitHub, nơi lưu trữ các bản cập nhật của Penny, biết máy tính này đã kiểm tra trong hôm nay và trong tháng này hay chưa. Lần kiểm tra này không kèm mã nào.`;
+        return `Dù Chẩn đoán đang bật hay tắt, Penny vẫn kiểm tra bản cập nhật trên GitHub, nơi lưu trữ chúng. Lần kiểm tra này không kèm mã nào.`;
       case "zh-Hans":
-        return `无论诊断是否开启，检查更新时也会告诉托管 Penny 更新的 GitHub：这台电脑今天和本月是否已经检查过。其中不含任何 ID。`;
+        return `无论诊断是否开启，Penny 都会在托管其更新的 GitHub 上检查更新。检查时不含任何 ID。`;
       case "zh-Hant":
-        return `無論診斷是否開啟，檢查更新時也會告訴託管 Penny 更新的 GitHub：這台電腦今天和本月是否已經檢查過。其中不含任何 ID。`;
+        return `無論診斷是否開啟，Penny 都會在託管其更新的 GitHub 上檢查更新。檢查時不含任何 ID。`;
       case "en-XA":
-        return `[Ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, ţĥé ûþðáţé çĥéçķ áļšö ţéļļš ĜîţĤûƀ, ŵĥîçĥ ĥöšţš Þéññý'š ûþðáţéš, ŵĥéţĥéŕ ţĥîš çöɱþûţéŕ áļŕéáðý çĥéçķéð ţöðáý áñð ţĥîš ɱöñţĥ. Îţ çáŕŕîéš ñö ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, Þéññý çĥéçķš ƒöŕ ûþðáţéš öñ ĜîţĤûƀ, ŵĥîçĥ ĥöšţš ţĥéɱ. Ţĥáţ çĥéçķ çáŕŕîéš ñö ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Whatever Diagnostics says, the update check also tells GitHub, which hosts Penny's updates, whether this computer already checked today and this month. It carries no ID.‬`;
+        return `‮Whatever Diagnostics says, Penny checks for updates on GitHub, which hosts them. That check carries no ID.‬`;
     }
-    return `Whatever Diagnostics says, the update check also tells GitHub, which hosts Penny's updates, whether this computer already checked today and this month. It carries no ID.`;
+    return `Whatever Diagnostics says, Penny checks for updates on GitHub, which hosts them. That check carries no ID.`;
   }
   function settingsSharingWhatWouldLeave(input2) {
     const place = input2.place;

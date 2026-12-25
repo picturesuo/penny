@@ -6585,7 +6585,7 @@
   {"said":{"m":"settingsSharingReportNoCard"},"words":"This computer keeps no such card."},
   {"said":{"m":"settingsSharingReportOnlyPhone"},"words":"Only a paired phone sends a report of a model’s words."},
   {"said":{"m":"settingsSharingTerms"},"words":"The terms"},
-  {"said":{"m":"settingsSharingUpdateCheck"},"words":"Whatever Diagnostics says, the update check also tells GitHub, which hosts Penny's updates, whether this computer already checked today and this month. It carries no ID."},
+  {"said":{"m":"settingsSharingUpdateCheck"},"words":"Whatever Diagnostics says, Penny checks for updates on GitHub, which hosts them. That check carries no ID."},
   {"said":{"m":"settingsSharingWhatWouldLeave","a":{"place":"‹place›"}},"words":"What would leave ‹place›"},
   {"said":{"m":"settingsSoundAmbientMusic"},"words":"Ambient music"},
   {"said":{"m":"settingsSoundAmbientMusicDescription"},"words":"Calm music, procedurally generated on your computer as it plays, so it never loops. It follows the crew and chimes when something waits for you."},

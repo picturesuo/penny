@@ -19,7 +19,7 @@ import { firstCopyOnTrial } from "../helper/firstCopyTrial";
 import type { HostAppInfo } from "../host";
 import { hostEnv } from "../hostEnv";
 import { thisDeviceSystem } from "../platform";
-import { ACTIVE_MARK_HEADER, type ActiveMarks, createActiveMarks } from "./activeMark";
+import { ACTIVE_MARK_HEADER, type ActiveMarks } from "./activeMark";
 import { type ChannelPolicy, lockedChannel } from "./channelLock";
 import { DEV_STARTER_SETTING, readStarterSession } from "./devStarter";
 import {
@@ -236,6 +236,7 @@ export type CreateUpdateCheckerOptions = {
   /**
    * The daily and monthly mark an installed Linux or Windows copy's read of
    * the builds file carries (`src/core/update/activeMark.ts`); absent, none.
+   * Penny passes none: GitHub hosts its releases, so nobody counts a mark.
    */
   activeMarks?: ActiveMarks;
   /**
@@ -1070,8 +1071,6 @@ export function createInstalledUpdateChecker(
       openExternal: options.openExternal,
       saving,
       ...(policy ? { policy } : {}),
-      // An installed copy marks its feed reads; a development or source run sends nothing new.
-      ...(app.packaged ? { activeMarks: createActiveMarks(app.userDataDir) } : {}),
     });
   }
   // An installed Linux app knows which package it came from; a run from
@@ -1202,9 +1201,6 @@ export function createInstalledUpdateChecker(
     ...(windows ? { windows } : {}),
     ...(windowsHandOver ? { windowsHandOverProblem: windowsHandOverProblem(windowsHandOver) } : {}),
     ...(overrides.buildsUrl ? { buildsUrl: overrides.buildsUrl } : {}),
-    ...((linux || windows) && app.packaged
-      ? { activeMarks: createActiveMarks(app.userDataDir) }
-      : {}),
     // A copy that takes its channel's newest from its own window offers
     // Stable or Alpha in Settings, as a direct Mac copy does; Homebrew, Arch
     // and NixOS copies follow the channel their package manager installs.

@@ -7209,7 +7209,7 @@
 "settingsSharingReportNoCard" = "Esta computadora no guarda esa tarjeta.";
 "settingsSharingReportOnlyPhone" = "Solo un teléfono vinculado envía una denuncia sobre las palabras de un modelo.";
 "settingsSharingTerms" = "Las condiciones";
-"settingsSharingUpdateCheck" = "Diga lo que diga Diagnósticos, la búsqueda de actualizaciones también le indica a GitHub, que aloja las actualizaciones de Penny, si esta computadora ya buscó hoy y este mes. No lleva ningún ID.";
+"settingsSharingUpdateCheck" = "Diga lo que diga Diagnósticos, Penny busca actualizaciones en GitHub, que las aloja. Esa búsqueda no lleva ningún ID.";
 "settingsSharingWhatWouldLeave" = "Lo que saldría de %1$@";
 "settingsSoundAmbientMusic" = "Música ambiental";
 "settingsSoundAmbientMusicDescription" = "Música tranquila, generada de forma procedural en tu computadora mientras suena, así que nunca se repite. Sigue a la tripulación y suena una campanilla cuando algo te espera.";

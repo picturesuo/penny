@@ -2729,7 +2729,7 @@
   "settingsSharingReportNoCard": "لا يحتفظ هذا الحاسوب بهذه البطاقة.",
   "settingsSharingReportOnlyPhone": "لا يرسل البلاغ عن كلمات نموذج إلا هاتف مقترن.",
   "settingsSharingTerms": "الشروط",
-  "settingsSharingUpdateCheck": "أيًّا كان إعداد التشخيص، يُخبر التحقق من وجود تحديثات GitHub أيضًا، حيث تُستضاف تحديثات Penny، بما إذا كان هذا الحاسوب قد تحقّق اليوم وهذا الشهر. ولا يحمل أي معرّف.",
+  "settingsSharingUpdateCheck": "أيًّا كان إعداد التشخيص، تتحقق Penny من وجود تحديثات على GitHub، حيث تُستضاف تحديثاتها. ولا يحمل هذا التحقق أي معرّف.",
   "settingsSharingWhatWouldLeave": "ما الذي سيخرج من {place}",
   "settingsSoundAmbientMusic": "موسيقى هادئة",
   "settingsSoundAmbientMusicDescription": "موسيقى هادئة تُولَّد إجرائيًا على حاسوبك أثناء تشغيلها، فلا تتكرر أبدًا. تتبع الطاقم وترن نغمة عندما ينتظرك شيء.",

@@ -2567,7 +2567,7 @@
   "settingsSharingReportNoCard": "Este computador não guarda esse cartão.",
   "settingsSharingReportOnlyPhone": "Só um celular pareado envia uma denúncia sobre as palavras de um modelo.",
   "settingsSharingTerms": "Os termos",
-  "settingsSharingUpdateCheck": "Seja qual for o Diagnóstico, a verificação de atualizações também informa ao GitHub, que hospeda as atualizações do Penny, se este computador já verificou hoje e neste mês. Ela não leva nenhum ID.",
+  "settingsSharingUpdateCheck": "Seja qual for o Diagnóstico, o Penny verifica se há atualizações no GitHub, que as hospeda. Essa verificação não leva nenhum ID.",
   "settingsSharingWhatWouldLeave": "O que sairia de {place}",
   "settingsSoundAmbientMusic": "Música ambiente",
   "settingsSoundAmbientMusicDescription": "Música tranquila, gerada proceduralmente no seu computador enquanto toca, então nunca se repete. A música acompanha a tripulação e toca um sino quando algo espera por você.",

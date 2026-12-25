@@ -152,9 +152,9 @@ describe("SharingSectionView", () => {
     expect(render({ ...OFF, diagnosticsDestination: null }, null)).toContain("nothing leaves");
   });
 
-  // INF-4956's approved plan, piece 3: the update check's daily and monthly
-  // mark leaves whatever the switches say, so the section says so beside them.
-  it("says the update check marks this computer's first check of a day and month, with Diagnostics on or off", () => {
+  // PENN-59's goal: the update check reaches GitHub whatever the switches say,
+  // so the section says so beside them.
+  it("says the update check reaches GitHub, with Diagnostics on or off", () => {
     for (const view of [OFF, ON, null]) {
       const html = render(view, null);
       expect(html).toContain("data-sharing-update-check");

@@ -2513,7 +2513,7 @@
   "settingsSharingReportNoCard": "Dieser Computer hat keine solche Karte.",
   "settingsSharingReportOnlyPhone": "Nur ein verbundenes Telefon sendet eine Meldung zu den Worten eines Modells.",
   "settingsSharingTerms": "Die Bedingungen",
-  "settingsSharingUpdateCheck": "Unabhängig von Diagnose teilt die Suche nach Updates auch GitHub, wo die Updates von Penny liegen, mit, ob dieser Computer heute und in diesem Monat schon gesucht hat. Sie enthält keine ID.",
+  "settingsSharingUpdateCheck": "Unabhängig von Diagnose sucht Penny auf GitHub nach Updates, wo sie liegen. Diese Suche enthält keine ID.",
   "settingsSharingWhatWouldLeave": "Was {place} verlassen würde",
   "settingsSoundAmbientMusic": "Ambient-Musik",
   "settingsSoundAmbientMusicDescription": "Ruhige Musik, prozedural auf deinem Computer erzeugt, während sie läuft, darum wiederholt sie sich nie. Die Musik folgt der Crew und lässt ein Glockenspiel erklingen, wenn etwas auf dich wartet.",
