@@ -1,5 +1,4 @@
 import { rmSync } from "node:fs";
-import { join } from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { IDEA_TREE_PANEL, IDEA_TREE_RUNBOOK } from "../../penny/tree/ideaTree";
 import { createIdeaTreeTool, ideaTreeDelegate } from "../../penny/tree/ideaTreeTool";
@@ -27,16 +26,62 @@ afterEach(async () => {
   rmSync(userData, { recursive: true, force: true });
 });
 
-/**
- * The bug (docs/idea-tree.md, "Saved data"): Settings' Purge task data says
- * projects and settings stay, yet it deleted every idea tree in every project.
- */
-it("keeps every idea tree through Purge task data, while tasks and other panels' data go", async () => {
+/** The first mate's tool, on the running home's own record. */
+const firstmateTree = () => {
   const { recordDatabase, runbooks, tasks } = core.services;
   const personalStore = new PersonalStore(recordDatabase);
   const tool = createIdeaTreeTool(ideaTreeDelegate(personalStore, runbooks, tasks));
   const ideaTree = async (action: string, fields: object) =>
     (await tool.run({ action, fields })).text;
+  return { personalStore, ideaTree };
+};
+
+/** Turns a copy on as Settings does, and answers the save calls its card makes. */
+const open = async (builtin: string, copyId: string) => {
+  await core.dispatch("inf:settings:runbooks:set", [copyId, true]);
+  await core.services.personal.refresh();
+  const panel = core.services.personal
+    .snapshot()
+    .extensions.find((extension) => extension.runbook === copyId);
+  expect(panel?.id).toBe(`${builtin}-panel`);
+  const extensionId = `${builtin}-panel`;
+  return {
+    save: async (entries: Record<string, StoreValue>) => {
+      for (const [key, value] of Object.entries(entries))
+        await core.dispatch("inf:plugins:db", [{ op: "set", extensionId, key, value }]);
+    },
+    saved: async () =>
+      Object.fromEntries(
+        ((await core.dispatch("inf:plugins:db", [{ op: "list", extensionId }])).entries ?? []).map(
+          ({ key, value }) => [key, value],
+        ),
+      ),
+  };
+};
+const copy = (builtin: string, copyId: string, name: string) =>
+  core.dispatch("inf:settings:runbooks:copy", [builtin, copyId, name]);
+const row = (level: string, title: string, parent: string | null = null) => ({
+  level,
+  title,
+  parent,
+  order: 0,
+  review: "unreviewed",
+  mark: "said",
+});
+
+const cooking = {
+  top: "a1b2c3d4",
+  "row:a1b2c3d4": row("world", "Every home cook plans a week in a minute"),
+  "row:b2c3d4e5": row("secret", "People cook what they can already see", "a1b2c3d4"),
+};
+
+/**
+ * The bug (docs/idea-tree.md, "Saved data"): Settings' Purge task data says
+ * projects and settings stay, yet it deleted every idea tree in every project.
+ */
+it("keeps every idea tree through Purge task data, while tasks and other panels' data go", async () => {
+  const { tasks } = core.services;
+  const { personalStore, ideaTree } = firstmateTree();
   await ideaTree("add", {
     outline:
       "World: Anyone can build what they can explain\n  Secret: Most ideas die between steps",
@@ -60,47 +105,11 @@ it("keeps every idea tree through Purge task data, while tasks and other panels'
 }, 30_000);
 
 /**
- * The same bug for a person who made the Idea tree runbook their own: the
- * copy's card saves apart from the built-in's, and the purge deleted that.
+ * The same bug for a person who made the Idea tree runbook their own: a copy
+ * once saved apart from the built-in, as the deleted garden did, and the purge
+ * deleted that.
  */
 it("keeps the trees each copy of the Idea tree runbook saved, on or deleted, while another runbook's data goes", async () => {
-  /** Turns a copy on as Settings does, and answers the save calls its card makes. */
-  const open = async (builtin: string, copyId: string) => {
-    await core.dispatch("inf:settings:runbooks:set", [copyId, true]);
-    await core.services.personal.refresh();
-    const panel = core.services.personal
-      .snapshot()
-      .extensions.find((extension) => extension.runbook === copyId);
-    expect(panel?.id).toBe(`${builtin}-panel`);
-    const extensionId = `${builtin}-panel`;
-    return {
-      save: async (entries: Record<string, StoreValue>) => {
-        for (const [key, value] of Object.entries(entries))
-          await core.dispatch("inf:plugins:db", [{ op: "set", extensionId, key, value }]);
-      },
-      saved: async () =>
-        Object.fromEntries(
-          (
-            (await core.dispatch("inf:plugins:db", [{ op: "list", extensionId }])).entries ?? []
-          ).map(({ key, value }) => [key, value]),
-        ),
-    };
-  };
-  const copy = (builtin: string, copyId: string, name: string) =>
-    core.dispatch("inf:settings:runbooks:copy", [builtin, copyId, name]);
-  const row = (level: string, title: string, parent: string | null = null) => ({
-    level,
-    title,
-    parent,
-    order: 0,
-    review: "unreviewed",
-    mark: "said",
-  });
-  const cooking = {
-    top: "a1b2c3d4",
-    "row:a1b2c3d4": row("world", "Every home cook plans a week in a minute"),
-    "row:b2c3d4e5": row("secret", "People cook what they can already see", "a1b2c3d4"),
-  };
   // A person who renamed the levels in their copy saves names the built-in does not know.
   const garden = {
     top: "c3d4e5f6",
@@ -108,10 +117,8 @@ it("keeps the trees each copy of the Idea tree runbook saved, on or deleted, whi
   };
   await copy("batches", "my-batches", "My batches");
   await (await open("batches", "my-batches")).save({ seen: ["batch-12"] });
-  await copy(IDEA_TREE_RUNBOOK, "my-garden", "My garden");
-  await (await open(IDEA_TREE_RUNBOOK, "my-garden")).save(garden);
-  await core.dispatch("inf:settings:runbooks:set", ["my-garden", false]);
-  rmSync(join(core.services.runbooks.personalFolder(), "my-garden"), { recursive: true });
+  for (const [key, value] of Object.entries(garden))
+    firstmateTree().personalStore.set("my-garden:panel", key, value);
   await copy(IDEA_TREE_RUNBOOK, "my-tree", "My tree");
   const myTree = await open(IDEA_TREE_RUNBOOK, "my-tree");
   await myTree.save(cooking);
@@ -121,6 +128,53 @@ it("keeps the trees each copy of the Idea tree runbook saved, on or deleted, whi
   expect(await myTree.saved()).toEqual(cooking);
   await core.dispatch("inf:settings:runbooks:set", ["my-tree", false]);
   await copy(IDEA_TREE_RUNBOOK, "my-garden", "My garden");
-  expect(await (await open(IDEA_TREE_RUNBOOK, "my-garden")).saved()).toEqual(garden);
+  expect(await (await open(IDEA_TREE_RUNBOOK, "my-garden")).saved()).toEqual({
+    ...garden,
+    ...cooking,
+  });
   expect(await (await open("batches", "my-batches")).saved()).toEqual({});
+}, 60_000);
+
+/**
+ * The bug (docs/idea-tree.md, "Saved data"): a person who made the Idea tree
+ * runbook their own opened it on no trees, the first mate was told the runbook
+ * was off, and ideas typed there were gone once the built-in was back on.
+ */
+it("shows a copy of the Idea tree runbook the trees there were, and the first mate and the built-in what it adds", async () => {
+  const { ideaTree } = firstmateTree();
+  await ideaTree("add", { outline: "World: Anyone can build what they can explain" });
+  await copy(IDEA_TREE_RUNBOOK, "my-tree", "My tree");
+  const card = await open(IDEA_TREE_RUNBOOK, "my-tree");
+  expect(JSON.stringify(await card.saved())).toContain("Anyone can build what they can explain");
+
+  await card.save(cooking);
+  await ideaTree("add", { row: "b2c3d4e5", outline: "Who: Parents who cook on weeknights" });
+  const saved = await card.saved();
+  expect(JSON.stringify(saved)).toContain("Parents who cook on weeknights");
+  const read = await ideaTree("read", {});
+  expect(read).toContain("People cook what they can already see");
+
+  await core.dispatch("inf:settings:runbooks:set", ["my-tree", false]);
+  await core.dispatch("inf:settings:runbooks:set", [IDEA_TREE_RUNBOOK, true]);
+  await core.services.personal.refresh();
+  expect(await card.saved()).toEqual(saved);
+  expect(await ideaTree("read", {})).toBe(read);
+}, 60_000);
+
+/** What a copy saved apart, before copies saved where the built-in does. */
+it("brings the trees a copy saved apart in with the built-in's when the app starts", async () => {
+  const { personalStore, ideaTree } = firstmateTree();
+  await ideaTree("add", { outline: "World: Anyone can build what they can explain" });
+  await copy(IDEA_TREE_RUNBOOK, "my-tree", "My tree");
+  for (const [key, value] of Object.entries(cooking))
+    personalStore.set("my-tree:panel", key, value);
+
+  await core.dispose();
+  core = await startCore(fakeHost(userData).host);
+
+  const started = firstmateTree();
+  expect(await started.ideaTree("read", {})).toContain("Every home cook plans a week in a minute");
+  expect(await started.ideaTree("read", { row: "b2c3d4e5" })).toContain(
+    "People cook what they can already see",
+  );
 }, 60_000);

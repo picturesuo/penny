@@ -54,10 +54,10 @@ export const IDEA_TREE_RUNBOOK = "penny-tree";
 export const IDEA_TREE_PANEL = `${IDEA_TREE_RUNBOOK}-panel`;
 
 /**
- * Whether a panel's saved data holds idea trees, so that Purge task data keeps it. A person's own
- * copy of the runbook saves under a name of its own, and its folder may be edited, broken or gone
- * by the time of a purge, so the saved rows say it, not the runbook. A level may be any word,
- * since a copy can rename the levels.
+ * Whether a panel's saved data holds idea trees, so that Purge task data keeps it. A copy of the
+ * runbook once saved under a name of its own, and one added from elsewhere still does; its folder
+ * may be edited, broken or gone by the time of a purge, so the saved rows say it, not the runbook.
+ * A level may be any word, since a copy can rename the levels.
  */
 export function holdsIdeaTree(panel: string, slice: StoreSlice): boolean {
   if (panel === IDEA_TREE_PANEL) return true;

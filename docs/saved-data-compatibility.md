@@ -1389,7 +1389,10 @@ The format revision stays at 1.
 ## The idea tree
 
 The idea tree (`docs/idea-tree.md`) is kept in the panel store, `plugin_kv`, under the id `penny-tree-panel`: `top` names the World row of the tree a card opens on, each row is `row:<id>`, each choice the crew made alone is `choice:<id>`, and `view` holds the focused and selected rows.
-A person's own copy of the runbook keeps the same keys under `<copy id>:<panel folder>`, and Purge task data finds its trees by them.
+A person's own copy of the runbook reads and writes the same place.
+A build from before then kept each copy's trees under `<copy id>:panel`; a start moves those keys to `penny-tree-panel` and leaves a row or choice behind only where the two hold different ones under one id.
+Going back to such a build, the built-in shows every tree and the copy opens empty; what is typed there is moved at the next start of a newer build.
+A runbook added from elsewhere keeps the same keys under `<runbook id>:<panel folder>`, and Purge task data finds its trees by them.
 They are new keys in a table every build has, so no migration adds them, and turning the runbook off or on leaves them in place.
 A build without the idea tree never reads them, and a row or choice whose value does not parse is left out of the tree and kept as saved.
 A row whose parent is gone is not drawn and is not deleted.

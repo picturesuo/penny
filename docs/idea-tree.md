@@ -14,6 +14,7 @@ While it is off, its panel, its card, its command and its guidance are gone, and
 | The outline text and what the first mate may write | `penny/tree/outline.ts`, `penny/tree/ideaTree.ts` |
 | The first mate's `idea_tree` tool | `penny/tree/ideaTreeTool.ts` |
 | Telling the first mate a Piece was asked to become a task | `penny/tree/pieceTask.ts` |
+| Where a copy of the runbook keeps its trees | `penny/tree/copiedTrees.ts` |
 | The review colors | `src/renderer/src/design/review.css` |
 | Unit tests | `tests/penny/` |
 | The journeys | `tests/e2e/idea-tree.spec.ts`, `tests/e2e/idea-tree-kept.spec.ts` |
@@ -210,7 +211,7 @@ The first mate reaches the tree through one tool, `idea_tree`, with five actions
 `choice` takes the kind of thing chosen and refuses a merge, a payment, a sign-in and a public post, in words that say what does pass (`recordChoice`).
 A call is an `action` and one open `fields` object holding everything that action takes, the row's id included: the guide spells both and the tool alone checks them, so the first mate's fixed prompt, sent with every request, carries none of it (`docs/orchestrator-contract.md`, "The fixed-context budget").
 A refusal names the line, the row or the field and what fits, with the limit a long one broke, so the first mate can correct the call.
-While the runbook is off the tool answers that it is off and writes nothing.
+While neither the runbook nor a copy of your own is on, the tool answers that it is off and writes nothing.
 
 ## The outline
 
@@ -251,8 +252,11 @@ There it is worked by touch alone ("Touch").
 ## Saved data
 
 The trees are kept together in the panel store under the panel's id, `penny-tree-panel` (`docs/saved-data-compatibility.md`, "The idea tree").
-A copy of the runbook made your own (`docs/runbooks.md`, "Making a built-in yours") keeps its trees apart, under the copy's id and folder.
-Purge task data in Settings keeps the trees of both, whether the copy is on, off or gone (`holdsIdeaTree`, `penny/tree/ideaTree.ts`), and Reset deletes them with everything else.
+A copy of the runbook made your own (`docs/runbooks.md`, "Making a built-in yours") keeps its trees in that same place, so turning on either shows them all, and the first mate's tool works with both (`panelSlice`, `penny/tree/copiedTrees.ts`).
+A copy whose files name other levels counts the rows it cannot read, as the built-in counts that copy's.
+A runbook added from elsewhere that replaces the built-in keeps its trees apart, under its own id and folder, and the tool never reads them.
+Copies once kept their trees apart too: each start, and each change to the runbooks, moves those in with the rest (`gatherCopiedTrees`), and the card opens where one was open last.
+Purge task data in Settings keeps every tree, in either kind of place (`holdsIdeaTree`, `penny/tree/ideaTree.ts`), and Reset deletes them with everything else.
 A Piece whose task the purge deleted keeps that task's key, which then opens nothing.
 Each row and each choice is its own key, so a write redraws one row and two writers never overwrite each other's rows.
 The store holds 1 MiB for a panel, about five thousand rows; a write past it is refused, the card says "not saved" and the tool says how far it got.

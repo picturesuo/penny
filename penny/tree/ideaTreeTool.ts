@@ -2,9 +2,10 @@ import { randomUUID } from "node:crypto";
 import { Type } from "typebox";
 import { z } from "zod";
 import { REACH, UNDO } from "../../resources/runbooks/penny-tree/panel/model";
-import type { StoreSlice } from "../../src/core/personal/personalStore";
+import type { PersonalStore, StoreSlice } from "../../src/core/personal/personalStore";
 import { boundTool } from "../../src/core/session/tools";
 import { zodRefusal } from "../../src/shared/zodRefusal";
+import { gatherCopiedTrees } from "./copiedTrees";
 import {
   addRows,
   CHOICE_KINDS,
@@ -22,8 +23,9 @@ import {
 /**
  * The first mate's `idea_tree` tool (docs/idea-tree.md, "What the first mate
  * writes"): its whole reach into the idea tree. The Idea tree runbook's guide
- * says when to use it; while that runbook is off the tool answers that it is
- * off, since the tree's card is gone with it.
+ * says when to use it; while neither that runbook nor a copy of the person's
+ * own is on the tool answers that it is off, since the tree's card is gone
+ * with it.
  */
 export type IdeaTreeDelegate = {
   slice: () => StoreSlice;
@@ -42,7 +44,7 @@ type SavedProject = Omit<KeyedProject, "archived"> & { kind: string; archivedAt:
 
 export function ideaTreeDelegate(
   store: { forExtension(id: string): StoreSlice },
-  runbooks: { isOn(id: string): boolean },
+  runbooks: { isOn(id: string): boolean; panels(): readonly { slice: string }[] },
   tasks: {
     projects: { list(): readonly SavedProject[] };
     byKey(key: string): { key: string } | undefined;
@@ -50,7 +52,9 @@ export function ideaTreeDelegate(
 ): IdeaTreeDelegate {
   return {
     slice: () => store.forExtension(IDEA_TREE_PANEL),
-    isOn: () => runbooks.isOn(IDEA_TREE_RUNBOOK),
+    isOn: () =>
+      runbooks.isOn(IDEA_TREE_RUNBOOK) ||
+      runbooks.panels().some(({ slice }) => slice === IDEA_TREE_PANEL),
     newId: () => randomUUID().slice(0, 8),
     now: Date.now,
     taskKey: (key) => tasks.byKey(key)?.key,
@@ -60,6 +64,16 @@ export function ideaTreeDelegate(
         .filter((project) => project.kind !== "scratch")
         .map(({ id, key, name, archivedAt }) => ({ id, key, name, archived: archivedAt !== null })),
   };
+}
+
+/** The idea tree on a starting home: every copy's trees brought in, and the tool's reach into them. */
+export function startIdeaTree(
+  store: PersonalStore,
+  runbooks: Parameters<typeof gatherCopiedTrees>[1] & Parameters<typeof ideaTreeDelegate>[1],
+  tasks: Parameters<typeof ideaTreeDelegate>[2],
+): IdeaTreeDelegate {
+  gatherCopiedTrees(store, runbooks);
+  return ideaTreeDelegate(store, runbooks, tasks);
 }
 
 type Params = { action?: string; fields?: unknown };

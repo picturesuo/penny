@@ -6,7 +6,7 @@ import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
-import { ideaTreeDelegate } from "../../penny/tree/ideaTreeTool";
+import { startIdeaTree } from "../../penny/tree/ideaTreeTool";
 import { watchPieceAsks } from "../../penny/tree/pieceTask";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
@@ -1289,7 +1289,7 @@ export async function createServices(
     repos,
   });
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
-  const ideaTree = ideaTreeDelegate(personalStore, runbooks, tasks);
+  const ideaTree = startIdeaTree(personalStore, runbooks, tasks);
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
     step,
