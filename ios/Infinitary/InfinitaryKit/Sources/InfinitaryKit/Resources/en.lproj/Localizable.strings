@@ -7209,7 +7209,7 @@
 "settingsSharingReportNoCard" = "This computer keeps no such card.";
 "settingsSharingReportOnlyPhone" = "Only a paired phone sends a report of a model’s words.";
 "settingsSharingTerms" = "The terms";
-"settingsSharingUpdateCheck" = "Whatever Diagnostics says, the update check also tells GitHub, which hosts Penny's updates, whether this computer already checked today and this month. It carries no ID.";
+"settingsSharingUpdateCheck" = "Whatever Diagnostics says, Penny checks for updates on GitHub, which hosts them. That check carries no ID.";
 "settingsSharingWhatWouldLeave" = "What would leave %1$@";
 "settingsSoundAmbientMusic" = "Ambient music";
 "settingsSoundAmbientMusicDescription" = "Calm music, procedurally generated on your computer as it plays, so it never loops. It follows the crew and chimes when something waits for you.";

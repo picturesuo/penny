@@ -3,8 +3,9 @@
 Roadmap 1.4.
 Diagnostics was turned on by default by the captain's decision of 2026-09-22 ("on from the first cask ... opt-out, disclosed in the notice") and, the same day, widened from one anonymous daily count to the event set below with a random install ID (captain: "i need accurate accounting for user funnel and retention").
 This page is the one home for what may leave this machine for us, and the code that keeps the promise.
-Penny has no privacy policy of its own yet, and [Infinitary’s](https://getinfinitary.com/privacy/) does not cover Penny, so nothing in Penny links one (`PRIVACY_POLICY_PAGE` in `src/shared/sitePages.ts`).
-Once there is a page, Settings → General → Sharing on the computer and Settings → This phone → About on the phone link it.
+Penny's privacy page is `penny/docs-site/pages/privacy.md`, and [Infinitary’s](https://getinfinitary.com/privacy/) does not cover Penny.
+The page is not online yet, so nothing in Penny links it (`PRIVACY_POLICY_PAGE` in `src/shared/sitePages.ts`).
+Once it is, Settings → General → Sharing on the computer and Settings → This phone → About on the phone link it.
 Contribution stays hidden and off until approved terms are published.
 Until then this page and the alpha notice (`packaging/alpha-notice.txt`) are what describe the build.
 
@@ -17,7 +18,7 @@ Two switches on Settings → General → Sharing are the only switches that send
 | Diagnostics | **On** - the switch is the opt-out | The allowlisted events below, each with the app version and a random install ID, and nothing else | Nowhere: Penny’s builds name no endpoint, and no build falls back to Infinitary Labs’ (`resolveTelemetryConfig`) |
 | Contribution | Off | Redacted records of the first mate's own decisions: the R2 `decided` task events, in the shapes the corpus export packages, run through the same redaction | Nowhere yet. The switch is absent from every build until the terms are published (`DATA_TERMS.published`), and there is no sender - the seam is `contributionSender` on the service |
 
-Whatever the switches say, the update check an installed copy already makes carries a yes/no active mark ("The update check's active mark" below), and the section says so in a line under them.
+Whatever the switches say, an installed copy checks for updates on GitHub, which hosts them, with no identifier and no mark ("The update check's active mark" below), and the section says so in a line under them.
 Two other things reach a service of ours.
 One is a card notification for a paired phone that turned them on, sealed under that phone's key so we cannot read it, through the push relay (`docs/phone-push.md`, and the draft terms' section 2).
 The other is a card the person shares as a link, which leaves only on their press of Create link or Update link, sealed under the link's own key so we cannot read it, to the share service, and ending the link deletes it (`docs/card-links.md`, "Sharing from the app").
@@ -44,16 +45,18 @@ Three rules:
    A random (version 4) UUID from `crypto.randomUUID`, minted at boot the first time Diagnostics is on, derived from nothing about the person or the machine.
    Turning Diagnostics off drops it (and everything waiting); turning it back on mints a new, unrelated one.
    It is what lets daily and weekly actives, the first-run funnel and retention count per install.
-   The update check reads the release feed whatever the switches say, and carries no identifier: the Mac updater library's own per-install ID is neither sent nor kept (`docs/alpha.md`, "Update channels"), and its active mark (below) is a yes/no, not an ID.
+   The update check reads the release feed whatever the switches say, and carries no identifier: the Mac updater library's own per-install ID is neither sent nor kept (`docs/alpha.md`, "Update channels"), and Penny sends no active mark (below).
 
 The check is `diagnosticDataViolation`; `buildDiagnosticBody` refuses to build anything that fails it, and the wire client re-checks every body it is handed against the whole shape (`diagnosticBodyViolation` in `src/core/telemetry.ts`), so nothing outside the policy leaves even through a caller that builds its own.
 Widening what leaves is an edit to the allowlist, reviewed, and moves `diagnostics.test.ts`'s expectation, the alpha notice and this page together.
 
 ### The update check's active mark
 
+Penny sends no mark: its release feed is on GitHub Pages, where nobody could count one, so `createInstalledUpdateChecker` hands its checkers no `activeMarks`.
+Infinitary's code for it stays, unwoken, for the weekly pull, and the rest of this section describes Infinitary.
+
 The first answered read of the release feed each Pacific day carries one header, `Infinitary-Active: day`, and the first of each Pacific month `Infinitary-Active: day, month`, whatever the Diagnostics switch says.
-In Infinitary it lets Infinitary Labs count the copies in use when Diagnostics is off.
-Penny's release feed is on GitHub Pages, so GitHub receives Penny's mark and nobody counts it; Settings → Diagnostics names GitHub (`settingsSharingUpdateCheck`).
+It lets Infinitary Labs count the copies in use when Diagnostics is off.
 Days and months are Pacific, the stats page's own day, so a copy counts at most once a day there.
 
 - `src/core/update/activeMark.ts` owns it: `createActiveMarks(dataRoot)` answers the mark the next read carries, or none once the day is marked.
@@ -67,7 +70,7 @@ Days and months are Pacific, the stats page's own day, so a copy counts at most 
   So does a journey's emulated installed build (`launchApp`'s `packaged` launch in `tests/e2e/launch.ts`, through `tests/helpers/activeMark.ts`), which reads the real builds file as a Linux copy on any computer.
 - `src/core/update/activeMark.test.ts`, `src/core/update/updateChecker.test.ts` and `src/main/host/macUpdateFeed.test.ts` hold the days, the months, the read it rides and the reads it never rides.
 
-Settings → General → Sharing says it in a line under the switches, and the alpha notice says it too.
+In Penny, Settings → General → Sharing and the alpha notice say the check carries no ID.
 
 ### The events
 
@@ -200,7 +203,7 @@ The address a request comes from is the endpoint's configuration to drop, not th
    Off, `record` builds and keeps nothing, the install ID is gone and what waited is dropped.
    A row someone wrote "off" stays off across upgrades and relaunches, and a `sharing` row that exists but cannot be read counts as off, never as the default (`SettingsStore.getSharing`).
    Setting `INFINITARY_TELEMETRY` to `0`, `false` or `off` in the app's environment (`resolveTelemetryConfig` in `src/core/telemetry.ts`) also empties the destination, so nothing is built or sent whatever the switch says; this is the opt-out for a person who wants it fixed before the first launch, and a build with no destination keeps nothing either.
-   It does not stop the update check's active mark, which has no switch ("The update check's active mark"), or a report a person sends from a phone, which is not Diagnostics ("A report of a model's words"); the environment opt-out stops a report too, since it empties the destination.
+   It does not stop a report a person sends from a phone, which is not Diagnostics ("A report of a model's words"); the environment opt-out stops a report too, since it empties the destination.
 4. **The switch is the core's.**
    The `sharing` settings row is written only by `SharingService` (`src/core/sharing/sharingService.ts`) and pushed whole as `inf:sharing` on every write, the way the captain's preferences travel.
    A relaunch reads the row; a fresh window profile cannot forget it.

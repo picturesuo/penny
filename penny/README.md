@@ -30,6 +30,27 @@ Infinitary's stage keeps its code, so the weekly pull still merges, and its inhe
 The test files that read that stage are listed once, in `tests/helpers/infinitaryStage.ts`, and both the journeys and the browser tests open it for them.
 Every other test runs on Penny's home, and `tests/e2e/penny-first-open.spec.ts` covers it.
 
+## The docs site
+
+`docs-site/` stays Infinitary's, so the weekly pull meets no conflict there; Penny's site is built from its English pages.
+`docs-site/stage.ts` here gives them Penny's name, makes the edits in `docs-site/facts.ts`, and lays Penny's own pages in `docs-site/pages/` over them: home, install, first launch, the idea tree, privacy, updating and help.
+The site is in English only, in Penny's colors, and loads nothing from another site.
+
+```sh
+pnpm --dir docs-site install
+node penny/docs-site/stage.ts                                  # writes docs-site/.penny/, which Git ignores
+(cd docs-site/.penny && ../node_modules/.bin/astro build)      # builds docs-site/.penny/dist/
+```
+
+`tests/penny/docsSite.test.ts` checks every link, and that no page still says Infinitary where it means Penny.
+When a pull changes words that `facts.ts` edits, that test names the page: read the new words, then fix or drop the edit.
+A new Infinitary page joins the site by itself; add it to the sidebar in `docs-site/site/astro.config.mjs`, or to `LEFT_OUT`.
+A change to what leaves a person's computer updates `docs-site/pages/privacy.md` in the same pull request.
+
+The site is not online.
+`penny-docs.yml` builds it when someone starts it, and publishes it to `https://picturesuo.github.io/penny/` only from `main` with `publish` ticked and GitHub Pages turned on for the project.
+Once it is online, point `PRIVACY_POLICY_PAGE`, `DOCS_SITE` and `docsPage` in `src/shared/sitePages.ts` at it.
+
 ## GitHub workflows
 
 Penny leaves out the Infinitary workflows it has no use for:
@@ -41,6 +62,8 @@ Penny leaves out the Infinitary workflows it has no use for:
 - `contributors.yml`, `contributor-stop.yml`, `careful-review-check.yml`, `check-file-flag.yml`, `failed-checks.yml`, `intake-shadow.yml`, `triage-mark.yml` and `waiting-on-author.yml` run Infinitary's intake of outside pull requests.
 
 Infinitary's scripts, comments and pages in `docs/` still name them, so the weekly pull meets fewer conflicts; read those parts as Infinitary's.
+
+`penny-docs.yml` is Penny's own ("The docs site").
 
 Four stay although they look unused:
 
@@ -99,6 +122,7 @@ The rename lives in a few places, so a conflict usually lands in one of them: `s
 Four more names keep one app from acting on the other, so a conflict there keeps Penny's:
 
 - **Updates, builds and starting models** come from Penny's feed alone (`src/core/update/updateChecker.ts`, `src/core/devices/publishedBuilds.ts` and `STARTERS_URL` in `src/core/update/releaseSource.ts`): never bring back a fallback to Infinitary's Homebrew tap.
+  The update check carries no daily mark: `updateChecker.ts` passes no `activeMarks`, so a conflict there keeps it out.
 - **The installed program on another computer** is `penny-for-your-thoughts` (`UBUNTU_PACKAGE` in `src/core/devices/ubuntuPackage.ts`, `LINUX_APP_FILE` in `farSystems.ts`), and the account made there is `penny` (`HOME_ACCOUNT` in `farHome.ts`).
 - **What the app writes into a person's git project** says `penny`: the task branch mark (`src/core/workspace/taskBranches.ts`), the batch and practice refs (`src/core/batches/`) and the `[penny]` settings (`src/core/workspace/git.ts`).
 - **The person's own command** is `penny-axi` (`src/shared/through.ts` and `resources/axi-bin/`); Infinitary's comments and pages still say `infinitary-axi`.

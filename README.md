@@ -26,7 +26,7 @@ You need Node 24, pnpm 11 and, for Claude, your own copy of Claude Code. Penny k
 
 ## What leaves your computer
 
-Your work goes to the model provider you chose, and to GitHub or GitLab for a project that lives there. Penny sends no usage events and no reports, to Infinitary Labs or anyone else.
+Your work goes to the model provider you chose, and to GitHub or GitLab for a project that lives there. Penny sends no usage events and no reports, to Infinitary Labs or anyone else. [Privacy](penny/docs-site/pages/privacy.md) lists everything that leaves, and where it goes.
 
 ## Contributing
 

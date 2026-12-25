@@ -2453,7 +2453,7 @@
   "settingsSharingReportNoCard": "이 컴퓨터에는 그런 카드가 없어요.",
   "settingsSharingReportOnlyPhone": "모델이 쓴 말에 대한 신고는 페어링된 휴대폰에서만 보낼 수 있어요.",
   "settingsSharingTerms": "약관",
-  "settingsSharingUpdateCheck": "진단 설정과 관계없이, 업데이트 확인은 이 컴퓨터가 오늘과 이번 달에 이미 확인했는지도 Penny의 업데이트를 호스팅하는 GitHub에 알려요. ID는 담기지 않아요.",
+  "settingsSharingUpdateCheck": "진단 설정과 관계없이, Penny는 업데이트를 호스팅하는 GitHub에서 새 버전을 확인해요. 이 확인에는 ID가 담기지 않아요.",
   "settingsSharingWhatWouldLeave": "{place}에서 나가게 될 내용",
   "settingsSoundAmbientMusic": "앰비언트 음악",
   "settingsSoundAmbientMusicDescription": "이 컴퓨터에서 재생하는 동안 절차적으로 생성하는 잔잔한 음악이라 반복되지 않아요. 선원들의 작업을 따라 바뀌고, 선장님을 기다리는 일이 있으면 차임이 울려요.",

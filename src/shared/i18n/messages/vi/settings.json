@@ -2459,7 +2459,7 @@
   "settingsSharingReportNoCard": "Máy tính này không có thẻ đó.",
   "settingsSharingReportOnlyPhone": "Chỉ điện thoại đã ghép nối mới gửi được báo cáo về lời của một mô hình.",
   "settingsSharingTerms": "Điều khoản",
-  "settingsSharingUpdateCheck": "Dù Chẩn đoán đang bật hay tắt, lần kiểm tra cập nhật vẫn cho GitHub, nơi lưu trữ các bản cập nhật của Penny, biết máy tính này đã kiểm tra trong hôm nay và trong tháng này hay chưa. Lần kiểm tra này không kèm mã nào.",
+  "settingsSharingUpdateCheck": "Dù Chẩn đoán đang bật hay tắt, Penny vẫn kiểm tra bản cập nhật trên GitHub, nơi lưu trữ chúng. Lần kiểm tra này không kèm mã nào.",
   "settingsSharingWhatWouldLeave": "Những gì sẽ rời khỏi {place}",
   "settingsSoundAmbientMusic": "Nhạc nền",
   "settingsSoundAmbientMusicDescription": "Nhạc dịu nhẹ, được tạo trực tiếp theo thuật toán trên máy tính của bạn khi phát nên không bao giờ lặp lại. Nhạc đi theo nhịp thủy thủ đoàn và ngân chuông khi có việc chờ bạn.",

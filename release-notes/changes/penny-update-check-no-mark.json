@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "id": "penny-update-check-no-mark",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Penny's update check says nothing about you",
+      "body": "Penny no longer tells GitHub whether your computer already checked for updates today or this month. Updates work as before.",
+      "picture": {
+        "dark": "penny-update-check-no-mark-dark.webp",
+        "light": "penny-update-check-no-mark-light.webp",
+        "alt": "Sharing in Settings → General: under Diagnostics, one line says Penny checks for updates on GitHub, which hosts them, and that the check carries no ID."
+      },
+      "noDocsSite": "Penny's own site says this on its privacy page; Infinitary's page still describes Infinitary's mark.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "penny-docs-site",
+      "reason": "Repository only: Penny's docs site and privacy page are written and built here but not online yet, and nothing in the app links them."
+    }
+  ]
+}

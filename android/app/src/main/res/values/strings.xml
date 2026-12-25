@@ -8272,7 +8272,7 @@
     <string name="settingsSharingReportNoCard">This computer keeps no such card.</string>
     <string name="settingsSharingReportOnlyPhone">Only a paired phone sends a report of a model’s words.</string>
     <string name="settingsSharingTerms">The terms</string>
-    <string name="settingsSharingUpdateCheck">Whatever Diagnostics says, the update check also tells GitHub, which hosts Penny\'s updates, whether this computer already checked today and this month. It carries no ID.</string>
+    <string name="settingsSharingUpdateCheck">Whatever Diagnostics says, Penny checks for updates on GitHub, which hosts them. That check carries no ID.</string>
     <string name="settingsSharingWhatWouldLeave">What would leave %1$s</string>
     <string name="settingsSoundAmbientMusic">Ambient music</string>
     <string name="settingsSoundAmbientMusicDescription">Calm music, procedurally generated on your computer as it plays, so it never loops. It follows the crew and chimes when something waits for you.</string>

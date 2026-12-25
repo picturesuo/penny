@@ -1,0 +1,94 @@
+/* Penny's own colors (`penny` in src/shared/colorThemes.ts), in the visitor's own font, as the app starts. */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --sl-font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --sl-color-accent-low: #dfe7fc;
+  --sl-color-accent: #204fda;
+  --sl-color-accent-high: #1a3fae;
+  --sl-color-text-accent: #204fda;
+  --sl-color-text-invert: #f8faff;
+  --sl-color-white: #142750;
+  --sl-color-gray-1: #142750;
+  --sl-color-gray-2: #2c3f69;
+  --sl-color-gray-3: #475a86;
+  --sl-color-gray-4: #5a6c95;
+  --sl-color-gray-5: #cdd7ee;
+  --sl-color-gray-6: #e6ecf9;
+  --sl-color-gray-7: #f0f4fd;
+  --sl-color-black: #f8faff;
+  --sl-color-bg: #f8faff;
+  --sl-color-bg-nav: #f8faff;
+  --sl-color-bg-sidebar: #f8faff;
+  --sl-color-bg-inline-code: #e9effc;
+  --sl-color-hairline: #dbe3f5;
+  --sl-color-hairline-light: #dbe3f5;
+  --sl-color-hairline-shade: #cdd7ee;
+}
+
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent);
+}
+
+/* The app icon without its paper tile. */
+.site-title {
+  gap: 0.25rem;
+}
+.site-title img {
+  clip-path: circle(39%);
+}
+
+/* The line that parts the links from the theme choice, which this site leaves out. */
+.social-icons::after {
+  display: none;
+}
+
+#starlight__search input:focus {
+  outline: 2px solid var(--sl-color-accent);
+}
+
+.sl-markdown-content img {
+  margin-inline: auto;
+}
+
+/* The task marks on Tasks and crewmates, in the colors the app gives them. */
+.task-mark {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  color: #2c3f69;
+}
+li:has(> .task-mark:first-child) {
+  position: relative;
+  list-style: none;
+}
+li > .task-mark:first-child {
+  position: absolute;
+  inset-inline-start: -1.5em;
+  top: calc((1lh - 1em) / 2);
+  margin: 0;
+}
+.task-mark-hot {
+  color: #e8520a;
+}
+.task-mark-calm {
+  color: #204fda;
+}
+.task-mark-ok {
+  color: #1c7c4a;
+}
+.task-mark-lava {
+  color: #b3122f;
+}
+.task-mark-dim {
+  color: #5a6c95;
+}
+.task-mark-ring {
+  stroke: #204fda;
+}
+.task-mark-track {
+  stroke: #cdd7ee;
+}

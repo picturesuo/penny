@@ -889,12 +889,9 @@ describe("updates with no password on a deb", () => {
   });
 });
 
-// INF-4956's approved plan, piece 3: an installed copy's first answered feed
-// read of each Pacific day carries the active mark, so the download server can
-// count copies with no identifier, whatever Diagnostics says. Only a read of
-// the download server carries it: never a Homebrew copy's tap or a development
-// run.
-describe("the update check's active mark", () => {
+// PENN-59's goal: GitHub hosts Penny's releases and nobody counts copies there, so no
+// copy sends Infinitary's daily active mark (INF-4956), and every check still reads its feed.
+describe("an update check without the active mark", () => {
   type Sent = { url: string; mark: string | null };
   function linuxCopy(packaged: boolean, builds: () => Response | Error) {
     const resourcesDir = scratchDir("inf-linux-resources-");
@@ -926,18 +923,18 @@ describe("the update check's active mark", () => {
   }
   const answered = () => Response.json({ schemaVersion: 1, channels: {} });
 
-  it("marks a Linux copy's first answered read of the builds file, and no later one", async () => {
+  it("reads the builds file from a Linux copy unmarked", async () => {
     const f = linuxCopy(true, answered);
     await f.updates.checkNow();
     await f.updates.checkNow();
     expect(f.sent).toEqual([
-      { url: publicBuildsUrl, mark: "day, month" },
+      { url: publicBuildsUrl, mark: null },
       { url: publicBuildsUrl, mark: null },
     ]);
   });
 
   // PENN-42's fault 8: a failed or missing read used to go on to Infinitary's tap, which offered Infinitary.
-  it("asks no one but Penny's own server, and spends the mark only once it answers", async () => {
+  it("asks no one but Penny's own server, whether or not it answers", async () => {
     let builds: () => Response | Error = () => new Error("offline");
     const f = linuxCopy(true, () => builds());
     await f.updates.checkNow();
@@ -947,17 +944,14 @@ describe("the update check's active mark", () => {
     await f.updates.checkNow();
     await f.updates.checkNow();
     expect(f.sent).toEqual([
-      { url: publicBuildsUrl, mark: "day, month" },
-      { url: publicBuildsUrl, mark: "day, month" },
-      { url: publicBuildsUrl, mark: "day, month" },
+      { url: publicBuildsUrl, mark: null },
+      { url: publicBuildsUrl, mark: null },
+      { url: publicBuildsUrl, mark: null },
       { url: publicBuildsUrl, mark: null },
     ]);
   });
 
-  // INF-14569's answer, piece 1 ("Start counting Windows"): a packaged
-  // Windows copy reads the same builds file as Linux, so its read names its
-  // system and the download server counts it apart.
-  it("marks a Windows copy's first answered read of the builds file, named as Windows, and no later one", async () => {
+  it("reads the builds file from a Windows copy unmarked", async () => {
     const sent: Sent[] = [];
     let builds: () => Response | Error = () => new Error("offline");
     const updates = createInstalledUpdateChecker({
@@ -981,8 +975,8 @@ describe("the update check's active mark", () => {
     await updates.checkNow();
     await updates.checkNow();
     expect(sent).toEqual([
-      { url: windowsBuildsUrl, mark: "day, month" },
-      { url: windowsBuildsUrl, mark: "day, month" },
+      { url: windowsBuildsUrl, mark: null },
+      { url: windowsBuildsUrl, mark: null },
       { url: windowsBuildsUrl, mark: null },
     ]);
   });
@@ -1021,14 +1015,14 @@ describe("the update check's active mark", () => {
     return { updates, marks, feed, sent };
   }
 
-  it("hands a direct Mac copy's feed read the mark until the feed answered", async () => {
+  it("reads a direct Mac copy's feed unmarked", async () => {
     const f = macCopy(true, { kind: "direct" });
     f.feed.offline = true;
     await f.updates.checkNow();
     f.feed.offline = false;
     await f.updates.checkNow();
     await f.updates.checkNow();
-    expect(f.marks).toEqual(["day, month", "day, month", null]);
+    expect(f.marks).toEqual([null, null, null]);
   });
 
   it("sends nothing new from a Mac development run or a Homebrew copy", async () => {
