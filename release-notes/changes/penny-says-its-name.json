@@ -9,7 +9,7 @@
       "picture": {
         "dark": "penny-says-its-name-dark.webp",
         "light": "penny-says-its-name-light.webp",
-        "alt": "Settings → General: the row Reset Penny, with the line Takes Penny on this computer back to how it was just installed, and a Reset button."
+        "alt": "Settings, General: under Keep a closed task's working files and Purge task data, the row Reset Penny, with the line Takes Penny on this computer back to how it was just installed, and a Reset button."
       },
       "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and Penny has no docs site of its own yet.",
       "provenance": {
