@@ -17,7 +17,7 @@ const filesIn = (folder: string, name: RegExp) =>
 
 // Pull request 22 edited penny/tree/ideaTree.ts and its branch check ran no
 // journey. All of penny/'s code counts, not only penny/tree/.
-it("requests every idea tree journeys for every code file of Penny's idea tree", () => {
+it("requests every idea tree journey for every code file of Penny's idea tree", () => {
   const files = [
     ...filesIn("penny/", /\.tsx?$/),
     ...filesIn("resources/runbooks/penny-tree/", /\.\w+$/),
