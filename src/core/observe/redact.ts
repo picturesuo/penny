@@ -1,5 +1,6 @@
 import { KEY_FORMATS } from "../../shared/keyFormats.ts";
 
+// i18n-exempt: served to a model, never shown to a person
 const SYSTEM_PROMPT_MARKERS = [
   "You are the first mate aboard Penny, the user's calm desktop first officer",
   "You are a crewmate: a background worker aboard Penny",
