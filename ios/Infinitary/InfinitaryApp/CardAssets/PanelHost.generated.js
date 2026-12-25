@@ -117031,72 +117031,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function pennyDecisionOffReads() {
     switch (currentLanguage()) {
       case "ar":
-        return `حين تكتب ما لا يبدو صحيحًا في شجرة أفكارك، يختار نموذج السبب الأرجح من بين قطعك، لا من تلك التي تطابقها كلماتك فقط. يقرأ ما كتبته وأسماء القطع مع الجزء والحاجة فوقها.`;
+        return `حين تقول ما لا يبدو صحيحًا في ما تبنيه، يختار نموذج السبب الأرجح من بين قطعك، لا من تلك التي تطابقها كلماتك فقط. يقرأ ما قلته وأسماء القطع مع الجزء والحاجة فوقها.`;
       case "cs":
-        return `Když ve stromu nápadů napíšete, co nesedí, model vybere nejpravděpodobnější příčinu ze všech vašich dílků, nejen z těch, jejichž slova odpovídají. Čte, co jste napsali, a názvy dílků s částí a potřebou nad nimi.`;
+        return `Když řeknete, co nesedí na tom, co tvoříte, model vybere nejpravděpodobnější příčinu ze všech vašich dílků, nejen z těch, jejichž slova odpovídají. Čte, co jste řekli, a názvy dílků s částí a potřebou nad nimi.`;
       case "de":
-        return `Wenn du in deinem Ideenbaum eingibst, was sich falsch anfühlt, wählt ein Modell die wahrscheinlichste Ursache unter deinen Stücken, nicht nur unter denen, deren Wörter passen. Gelesen werden deine Eingabe und die Namen der Stücke mit dem Teil und dem Bedarf darüber.`;
+        return `Wenn du sagst, was sich an deinem Vorhaben falsch anfühlt, wählt ein Modell die wahrscheinlichste Ursache unter deinen Stücken, nicht nur unter denen, deren Wörter passen. Gelesen werden deine Worte und die Namen der Stücke mit dem Teil und dem Bedarf darüber.`;
       case "es":
-        return `Cuando escribes en tu árbol de ideas lo que no encaja, un modelo elige la causa más probable entre tus piezas, no solo entre aquellas cuyas palabras coinciden. Lee lo que escribiste y los nombres de las piezas con la parte y la necesidad que tienen encima.`;
+        return `Cuando dices lo que no encaja en lo que estás creando, un modelo elige la causa más probable entre tus piezas, no solo entre aquellas cuyas palabras coinciden. Lee lo que dijiste y los nombres de las piezas con la parte y la necesidad que tienen encima.`;
       case "fr":
-        return `Quand vous écrivez ce qui cloche dans votre arbre d’idées, un modèle choisit la cause la plus probable parmi vos morceaux, pas seulement ceux dont les mots correspondent. Il lit ce que vous avez écrit et les noms des morceaux avec la partie et le besoin au-dessus.`;
+        return `Quand vous dites ce qui cloche dans ce que vous créez, un modèle choisit la cause la plus probable parmi vos morceaux, pas seulement ceux dont les mots correspondent. Il lit ce que vous avez dit et les noms des morceaux avec la partie et le besoin au-dessus.`;
       case "ja":
-        return `アイデアツリーにしっくりこない点を入力すると、言葉が一致するものに限らず、あなたのピースの中から最も可能性の高い原因をモデルが選びます。入力した内容と、ピースの名前およびその上のパートと要件を読みます。`;
+        return `作っているもののしっくりこない点を伝えると、言葉が一致するものに限らず、あなたのピースの中から最も可能性の高い原因をモデルが選びます。伝えた内容と、ピースの名前およびその上のパートと要件を読みます。`;
       case "ko":
-        return `아이디어 트리에 이상하게 느껴지는 점을 입력하면, 단어가 맞는 조각만이 아니라 내 조각 전체에서 모델이 가장 가능성 높은 원인을 고릅니다. 입력한 내용과 조각들의 이름, 그 위의 부분과 필요를 읽습니다.`;
+        return `만들고 있는 것에서 이상하게 느껴지는 점을 말하면, 단어가 맞는 조각만이 아니라 내 조각 전체에서 모델이 가장 가능성 높은 원인을 고릅니다. 말한 내용과 조각들의 이름, 그 위의 부분과 필요를 읽습니다.`;
       case "pl":
-        return `Gdy wpiszesz w drzewie pomysłów, co nie gra, model wybiera najbardziej prawdopodobną przyczynę spośród twoich kawałków, nie tylko tych, których słowa pasują. Odczytuje to, co wpiszesz, i nazwy kawałków z częścią i wymogiem nad nimi.`;
+        return `Gdy powiesz, co nie gra w tym, co tworzysz, model wybiera najbardziej prawdopodobną przyczynę spośród twoich kawałków, nie tylko tych, których słowa pasują. Odczytuje to, co powiesz, i nazwy kawałków z częścią i wymogiem nad nimi.`;
       case "pt-BR":
-        return `Quando você escreve na árvore de ideias o que está estranho, um modelo escolhe a causa mais provável entre as suas peças, não só entre aquelas cujas palavras combinam. Lê o que você escreveu e os nomes das peças com a parte e a demanda acima delas.`;
+        return `Quando você diz o que está estranho no que está criando, um modelo escolhe a causa mais provável entre as suas peças, não só entre aquelas cujas palavras combinam. Lê o que você disse e os nomes das peças com a parte e a demanda acima delas.`;
       case "ru":
-        return `Когда вы пишете в дереве идей, что не так, модель выбирает самую вероятную причину среди ваших кусков, а не только среди тех, чьи слова совпали. Читает то, что вы написали, и названия кусков с частью и потребностью над ними.`;
+        return `Когда вы говорите, что не так в том, что вы создаёте, модель выбирает самую вероятную причину среди ваших кусков, а не только среди тех, чьи слова совпали. Читает то, что вы сказали, и названия кусков с частью и потребностью над ними.`;
       case "vi":
-        return `Khi bạn nhập điều chưa ổn trong cây ý tưởng, một mô hình chọn nguyên nhân có khả năng nhất trong các mảnh của bạn, không chỉ những mảnh có từ ngữ khớp. Nó đọc điều bạn nhập và tên các mảnh cùng phần và nhu cầu phía trên.`;
+        return `Khi bạn nói điều chưa ổn trong thứ bạn đang xây dựng, một mô hình chọn nguyên nhân có khả năng nhất trong các mảnh của bạn, không chỉ những mảnh có từ ngữ khớp. Nó đọc điều bạn nói và tên các mảnh cùng phần và nhu cầu phía trên.`;
       case "zh-Hans":
-        return `你在想法树中输入哪里不对劲时，模型会从你的小块中选出最可能的原因，不只看词语相符的小块。它读取你输入的内容，以及小块的名称和它们上方的部分与需求。`;
+        return `你说出正在做的东西哪里不对劲时，模型会从你的小块中选出最可能的原因，不只看词语相符的小块。它读取你说的内容，以及小块的名称和它们上方的部分与需求。`;
       case "zh-Hant":
-        return `你在想法樹中輸入哪裡不對勁時，模型會從你的小塊中選出最可能的原因，不只看詞語相符的小塊。它讀取你輸入的內容，以及小塊的名稱和它們上方的部分與需求。`;
+        return `你說出正在做的東西哪裡不對勁時，模型會從你的小塊中選出最可能的原因，不只看詞語相符的小塊。它讀取你說的內容，以及小塊的名稱和它們上方的部分與需求。`;
       case "en-XA":
-        return `[Ŵĥéñ ýöû ţýþé ŵĥáţ ƒééļš öƒƒ îñ ýöûŕ îðéá ţŕéé, á ɱöðéļ þîçķš ţĥé ļîķéļîéšţ çáûšé áɱöñĝ ýöûŕ þîéçéš, ñöţ öñļý ţĥöšé ŵĥöšé ŵöŕðš ɱáţçĥ. Îţ ŕéáðš ŵĥáţ ýöû ţýþéð áñð ţĥé þîéçéš' ñáɱéš ŵîţĥ ţĥé þáŕţ áñð ñééð áƀöṽé ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ ýöû šáý ŵĥáţ ƒééļš öƒƒ îñ ŵĥáţ ýöû áŕé ƀûîļðîñĝ, á ɱöðéļ þîçķš ţĥé ļîķéļîéšţ çáûšé áɱöñĝ ýöûŕ þîéçéš, ñöţ öñļý ţĥöšé ŵĥöšé ŵöŕðš ɱáţçĥ. Îţ ŕéáðš ŵĥáţ ýöû šáîð áñð ţĥé þîéçéš' ñáɱéš ŵîţĥ ţĥé þáŕţ áñð ñééð áƀöṽé ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When you type what feels off in your idea tree, a model picks the likeliest cause among your pieces, not only those whose words match. It reads what you typed and the pieces' names with the part and need above them.‬`;
+        return `‮When you say what feels off in what you are building, a model picks the likeliest cause among your pieces, not only those whose words match. It reads what you said and the pieces' names with the part and need above them.‬`;
     }
-    return `When you type what feels off in your idea tree, a model picks the likeliest cause among your pieces, not only those whose words match. It reads what you typed and the pieces' names with the part and need above them.`;
+    return `When you say what feels off in what you are building, a model picks the likeliest cause among your pieces, not only those whose words match. It reads what you said and the pieces' names with the part and need above them.`;
   }
   function pennyDecisionOffShared() {
     switch (currentLanguage()) {
       case "ar":
-        return `يذهب ما كتبته وأسماء ما يصل إلى 100 قطعة من أشجار أفكارك، مع الجزء والحاجة فوقها، إلى النموذج الذي يجيب عن القرارات.`;
+        return `يذهب ما قلته وأسماء ما يصل إلى 100 قطعة من أشجار أفكارك، مع الجزء والحاجة فوقها، إلى النموذج الذي يجيب عن القرارات.`;
       case "cs":
-        return `To, co jste napsali, a názvy až 100 dílků z vašich stromů nápadů s částí a potřebou nad nimi jdou modelu, který odpovídá na rozhodnutí.`;
+        return `To, co jste řekli, a názvy až 100 dílků z vašich stromů nápadů s částí a potřebou nad nimi jdou modelu, který odpovídá na rozhodnutí.`;
       case "de":
-        return `Deine Eingabe und die Namen von bis zu 100 Stücken deiner Ideenbäume mit dem Teil und dem Bedarf darüber gehen an das Modell, das Entscheidungen beantwortet.`;
+        return `Deine Worte und die Namen von bis zu 100 Stücken deiner Ideenbäume mit dem Teil und dem Bedarf darüber gehen an das Modell, das Entscheidungen beantwortet.`;
       case "es":
-        return `Lo que escribiste y los nombres de hasta 100 piezas de tus árboles de ideas, con la parte y la necesidad que tienen encima, van al modelo que responde las decisiones.`;
+        return `Lo que dijiste y los nombres de hasta 100 piezas de tus árboles de ideas, con la parte y la necesidad que tienen encima, van al modelo que responde las decisiones.`;
       case "fr":
-        return `Ce que vous avez écrit et les noms de 100 morceaux au plus de vos arbres d’idées, avec la partie et le besoin au-dessus, vont au modèle qui répond aux décisions.`;
+        return `Ce que vous avez dit et les noms de 100 morceaux au plus de vos arbres d’idées, avec la partie et le besoin au-dessus, vont au modèle qui répond aux décisions.`;
       case "ja":
-        return `入力した内容と、アイデアツリーのピース最大100個の名前およびその上のパートと要件が、判断に答えるモデルに送られます。`;
+        return `伝えた内容と、アイデアツリーのピース最大100個の名前およびその上のパートと要件が、判断に答えるモデルに送られます。`;
       case "ko":
-        return `입력한 내용과 아이디어 트리에 있는 조각 최대 100개의 이름, 그 위의 부분과 필요가 결정에 답하는 모델로 가요.`;
+        return `말한 내용과 아이디어 트리에 있는 조각 최대 100개의 이름, 그 위의 부분과 필요가 결정에 답하는 모델로 가요.`;
       case "pl":
-        return `To, co wpiszesz, i nazwy maksymalnie 100 kawałków z twoich drzew pomysłów z częścią i wymogiem nad nimi trafiają do modelu odpowiadającego na decyzje.`;
+        return `To, co powiesz, i nazwy maksymalnie 100 kawałków z twoich drzew pomysłów z częścią i wymogiem nad nimi trafiają do modelu odpowiadającego na decyzje.`;
       case "pt-BR":
-        return `O que você escreveu e os nomes de até 100 peças das suas árvores de ideias, com a parte e a demanda acima delas, vão para o modelo que responde às decisões.`;
+        return `O que você disse e os nomes de até 100 peças das suas árvores de ideias, com a parte e a demanda acima delas, vão para o modelo que responde às decisões.`;
       case "ru":
-        return `То, что вы написали, и названия до 100 кусков ваших деревьев идей с частью и потребностью над ними передаются модели, отвечающей на решения.`;
+        return `То, что вы сказали, и названия до 100 кусков ваших деревьев идей с частью и потребностью над ними передаются модели, отвечающей на решения.`;
       case "vi":
-        return `Điều bạn nhập và tên của tối đa 100 mảnh trong các cây ý tưởng của bạn, cùng phần và nhu cầu phía trên, sẽ được gửi tới mô hình trả lời quyết định.`;
+        return `Điều bạn nói và tên của tối đa 100 mảnh trong các cây ý tưởng của bạn, cùng phần và nhu cầu phía trên, sẽ được gửi tới mô hình trả lời quyết định.`;
       case "zh-Hans":
-        return `你输入的内容，以及你的想法树中最多 100 个小块的名称和它们上方的部分与需求，会发送给回答判断的模型。`;
+        return `你说的内容，以及你的想法树中最多 100 个小块的名称和它们上方的部分与需求，会发送给回答判断的模型。`;
       case "zh-Hant":
-        return `你輸入的內容，以及你的想法樹中最多 100 個小塊的名稱和它們上方的部分與需求，會傳送給回答判斷的模型。`;
+        return `你說的內容，以及你的想法樹中最多 100 個小塊的名稱和它們上方的部分與需求，會傳送給回答判斷的模型。`;
       case "en-XA":
-        return `[Ŵĥáţ ýöû ţýþéð áñð ţĥé ñáɱéš öƒ ûþ ţö 100 þîéçéš öƒ ýöûŕ îðéá ţŕééš, ŵîţĥ ţĥé þáŕţ áñð ñééð áƀöṽé ţĥéɱ, ĝö ţö ţĥé ɱöðéļ áñšŵéŕîñĝ ðéçîšîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ ýöû šáîð áñð ţĥé ñáɱéš öƒ ûþ ţö 100 þîéçéš öƒ ýöûŕ îðéá ţŕééš, ŵîţĥ ţĥé þáŕţ áñð ñééð áƀöṽé ţĥéɱ, ĝö ţö ţĥé ɱöðéļ áñšŵéŕîñĝ ðéçîšîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮What you typed and the names of up to 100 pieces of your idea trees, with the part and need above them, go to the model answering decisions.‬`;
+        return `‮What you said and the names of up to 100 pieces of your idea trees, with the part and need above them, go to the model answering decisions.‬`;
     }
-    return `What you typed and the names of up to 100 pieces of your idea trees, with the part and need above them, go to the model answering decisions.`;
+    return `What you said and the names of up to 100 pieces of your idea trees, with the part and need above them, go to the model answering decisions.`;
   }
   function pennyOpenAsk() {
     switch (currentLanguage()) {
