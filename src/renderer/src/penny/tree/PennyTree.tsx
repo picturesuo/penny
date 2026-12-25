@@ -1,11 +1,10 @@
-import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { type KeyboardEvent, useEffect, useLayoutEffect, useRef } from "react";
 import { SAID_MAX, TYPED_TITLE_MAX } from "../../../../../penny/tree/model";
 import { focusWithRing } from "../../design";
 import { treeHold, treeReady } from "./hold";
 import { holdKeys, treeComing } from "./openTree";
-import { LEVEL_WORDS, Reading, STATE_WORDS, whyOf } from "./Reading";
+import { holdsRows, LEVEL_WORDS, leavesUnder, Reading, STATE_WORDS, whyOf } from "./Reading";
 import { TreePicture } from "./TreePicture";
 import { type IdeaTree, useIdeaTree } from "./useIdeaTree";
 import "./tree.css";
@@ -94,18 +93,13 @@ function Rows({ idea, rows }: { idea: IdeaTree; rows: { current: HTMLDivElement 
           title: line.title,
           words: [line.title, line.small].filter(Boolean).join(", "),
         }))
-      : layout.spots.map(({ row, count, depth }) => ({
+      : layout.spots.map(({ row, depth }) => ({
           id: row.id,
           title: row.title,
           depth,
           words: [
             `${LEVEL_WORDS[row.level]()}: ${row.title}`,
-            tree.kids(row.id).some((kid) => kid.cut !== "cut")
-              ? m.pennyTreeLeavesCount({
-                  count: Math.max(count, 1),
-                  built: formatNumber(idea.builtUnder(row.id)),
-                })
-              : STATE_WORDS[idea.stateOf(row)](),
+            holdsRows(tree, row) ? leavesUnder(idea, row) : STATE_WORDS[idea.stateOf(row)](),
             ...whyOf(idea, row),
           ].join(", "),
         }));
@@ -263,6 +257,7 @@ function useKeysHeld(
     if (treeHold.on() && document.activeElement === document.body && rows.current)
       focusWithRing(rows.current);
   });
+  // The tree can go from under the keyboard, as when its runbook is switched off elsewhere.
   // Settings takes the home away and not the tree, so the command that opens it stays on there.
-  useEffect(() => () => treeHold.set(false), []);
+  useEffect(() => (ready ? () => treeHold.set(false) : undefined), [ready]);
 }

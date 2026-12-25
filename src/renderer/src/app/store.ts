@@ -4,6 +4,7 @@ import type { ThisMac } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
 import type { FirstMatesView, ShowFirstMateRefusal } from "@shared/firstMates";
 import type { CrewWord, FirstRunView } from "@shared/firstRun";
+import * as m from "@shared/i18n/messages.generated";
 import type { LastRound, LastTurn } from "@shared/lastTurn";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import type { TaskBoard } from "@shared/tasks";
@@ -737,14 +738,27 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   applyEvent: (event) => {
     // The shared show-card door (inf:cards:show-past): Firstmate's pointing
     // and the shell's own gestures open the same held past-card entry.
-    if (event.type === "past_card_shown") get().openPastCard(event.cardId);
-    if (event.type === "open_card_shown") get().focusCard(event.cardId);
+    // Each waits while the keyboard is in the idea tree (docs/idea-tree.md, "A card that arrives").
+    if (event.type === "past_card_shown") {
+      const open = () => get().openPastCard(event.cardId);
+      const id = `past:${event.cardId}`;
+      if (!treeHold.keep({ id, title: m.cardPastMeta(), open })) open();
+    }
+    if (event.type === "open_card_shown") {
+      const { cardId: id } = event;
+      const title = get().cards.find((card) => card.id === id)?.title;
+      // Coming up later by itself, it leaves the keyboard where the person has since put it.
+      const open = (chosen: boolean) => void get().focusCard(id, chosen ? undefined : -1);
+      if (title === undefined || !treeHold.keep({ id, title, open })) get().focusCard(id);
+    }
     // The first mate's show-task and show-settings point as a panel's
     // `point.openRecord` and `point.openSettings` do (primitives/app-actions.md).
     if (event.type === "task_record_shown") {
       beginPointing();
       if (get().view !== "home") get().setView("home");
-      get().openRecord(event.taskId);
+      const open = () => get().openRecord(event.taskId);
+      const id = `record:${event.taskId}`;
+      if (!treeHold.keep({ id, title: m.uiCardTaskRecord(), open })) open();
     }
     if (event.type === "settings_shown") {
       // The check a panel's point.openSettings meets: a section this window

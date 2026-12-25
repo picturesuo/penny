@@ -1,10 +1,11 @@
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
 import {
   automateOpen,
   type Choice,
   type Level,
+  leavesOf,
   meterOf,
   needOf,
   OPTIONS_MAX,
@@ -12,11 +13,14 @@ import {
   reasonFor,
   stepsOf,
   type TaskState,
+  type Tree,
   whyMissing,
 } from "../../../../../penny/tree/model";
 import { focusHoldsBack } from "../../app/projectFocus";
 import { useShellStore } from "../../app/store";
 import { prefersReducedMotion } from "../../character/reducedMotion";
+import { treeHold } from "./hold";
+import { openWaiting } from "./openTree";
 import type { IdeaTree, LeafState } from "./useIdeaTree";
 
 /** From this many cut rows on, the add-back meter says whether enough came back. */
@@ -117,20 +121,22 @@ export function Reading({ idea, away }: { idea: IdeaTree; away: boolean }) {
   );
 }
 
-/** A card the tree holds back while the keyboard is in it (./hold.ts), named on one line. */
+/** What the tree holds back while the keyboard is in it (./hold.ts), the newest thing the app brought up first, named on one line. */
 function WaitingCard({ away }: { away: boolean }) {
   const card = useShellStore((s) => {
     const held = away ? [] : s.heldBackCardIds;
     return s.cards.find((entry) => held.includes(entry.id) && !focusHoldsBack(entry)) ?? null;
   });
-  if (!card) return null;
+  const kept = useSyncExternalStore(treeHold.subscribe, treeHold.waiting).at(-1);
+  const waiting = away ? null : (kept ?? card);
+  if (!waiting) return null;
   return (
     <div className="penny-waiting" data-penny-waiting="" role="status">
       <span>
         <small>{m.pennyTreeWaiting()}</small>
-        {card.title}
+        {waiting.title}
       </span>
-      <Link act="open-card" press={() => useShellStore.getState().focusCard(card.id)}>
+      <Link act="open-card" press={() => openWaiting(waiting.id)}>
         {m.pennyTreeOpenCard()}
       </Link>
     </div>
@@ -191,24 +197,12 @@ function Said({ idea }: { idea: IdeaTree }) {
       </>
     );
   if (pointed) {
-    const { row, count } = pointed;
-    const folded = tree.kids(row.id).some((kid) => kid.cut !== "cut");
-    const leaves = folded ? count || countUnder(idea, row) : 0;
+    const { row } = pointed;
     return (
       <>
         <h2 data-penny-title="">{row.title}</h2>
         <Why
-          lines={[
-            ...(leaves > 0
-              ? [
-                  m.pennyTreeLeavesCount({
-                    count: leaves,
-                    built: formatNumber(idea.builtUnder(row.id)),
-                  }),
-                ]
-              : []),
-            ...whyOf(idea, row),
-          ]}
+          lines={[...(holdsRows(tree, row) ? [leavesUnder(idea, row)] : []), ...whyOf(idea, row)]}
         />
       </>
     );
@@ -226,15 +220,16 @@ function Said({ idea }: { idea: IdeaTree }) {
   );
 }
 
-const countUnder = (idea: IdeaTree, row: Row): number =>
-  idea.layout.spots
-    .filter((spot) => spot.count > 0 && spot.row.id !== row.id)
-    .filter((spot) => {
-      for (let up = spot.parent; up; up = idea.tree.byId.get(up)?.parent ?? null)
-        if (up === row.id) return true;
-      return false;
-    })
-    .reduce((sum, spot) => sum + spot.count, 0);
+/** Whether a row is a branch: something uncut stands under it. */
+export const holdsRows = ({ kids }: Tree, row: Row): boolean =>
+  kids(row.id).some((kid) => kid.cut !== "cut");
+
+/** How many leaves a branch holds and how many of them are built, however many dots draw them. */
+export const leavesUnder = ({ tree, stateOf }: IdeaTree, row: Row): string => {
+  const leaves = leavesOf(tree, row.id);
+  const built = leaves.filter((leaf) => stateOf(leaf) === "built").length;
+  return m.pennyTreeLeavesCount({ count: leaves.length, built: formatNumber(built) });
+};
 
 /** How many leaves, climbing one level at a time while the tree first grows. */
 function Count({ idea }: { idea: IdeaTree }) {

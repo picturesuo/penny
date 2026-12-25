@@ -37,6 +37,8 @@ import { pressKey, runFromSearch } from "./windowKeys";
 export const WINDOW = { width: 1280, height: 900 };
 
 export const MERGE_TASK = "task-week-board";
+/** A card of the same task that was answered before the merge card came. */
+export const PAST_CARD = "card-shift-rows";
 const MERGE_TITLE = "The week board is ready to merge";
 
 /** The rows under the World row as the first mate wrote them, top down. */
@@ -87,7 +89,7 @@ export function mergeCard(): Parameters<CardStore["upsert"]>[0] {
  * The planner's tree, written before the app starts as the first mate writes
  * it: the outline, five options on the Week board row, and with `choices`
  * the three choices the crew made alone. `waitingMerge` adds a finished task
- * whose merge card waits for the captain, and `projects` adds a project of
+ * whose merge card waits for the captain after an answered one, and `projects` adds a project of
  * each name, none with a tree of its own. `finished` puts a Piece under the
  * Print view row whose task was done a month ago, past the task board's week,
  * and `dropped` one whose task was dropped.
@@ -190,7 +192,15 @@ export function seedPlanner(
         prUrl: "https://github.com/octo/weekplanner/pull/12",
         ci: "green",
       });
-      new CardStore(db).upsert(mergeCard());
+      const cards = new CardStore(db);
+      cards.upsert({
+        ...mergeCard(),
+        id: PAST_CARD,
+        title: "How a shift is saved",
+        actions: [{ id: "keep", label: "Keep it" }],
+      });
+      cards.resolve(PAST_CARD, "keep");
+      cards.upsert(mergeCard());
     }
     if (full) fillStore(slice);
   } finally {

@@ -38,6 +38,13 @@ export function holdKeys(): void {
   treeHold.set(true);
 }
 
+/** Brings up what the window names beside the tree, as the person's own press. */
+export function openWaiting(id: string): void {
+  const [kept] = treeHold.drop((entry) => entry.id === id);
+  if (kept) kept.open(true);
+  else useShellStore.getState().focusCard(id);
+}
+
 /** The window shows once the cards over it are gone, a frame or two later, and takes focus only then. */
 function focusRows(frames: number): void {
   const rows = document.querySelector<HTMLElement>(TREE_ROWS);

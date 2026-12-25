@@ -77,7 +77,7 @@ The picture stands at the start of the window (`layoutOf` in `penny/tree/layout.
 - The names are the branches off the fork; one that would cover another, or the words beside the tree, hides until its branch is pointed at.
 - A press on a branch opens it as the whole tree, and Escape or Whole tree goes back out; a press on a leaf, or on a row of the trunk, opens that row.
 
-A tree made while the window is open grows one level at a time, once; a tree that was there already draws at once, and so does every tree under reduced motion.
+A tree made while the window is open grows one level at a time, once, its count climbing with it; a tree that was there already draws at once, and so does every tree under reduced motion.
 
 Beside the picture is the one place to read (`Reading.tsx`), which shows the first of these that there is:
 
@@ -106,11 +106,14 @@ A screen reader reads the same rows as a plain list (`Rows` in `PennyTree.tsx`):
 
 In a window too narrow for two columns, the picture stands over the words.
 
+A linked phone does not show the idea tree: Penny ships no phone app, and the panel Infinitary's app drew on one is gone.
+
 ### A card that arrives
 
 While the keyboard is in the tree, no card comes up over it (`treeHold`, read by `holdOf` in `src/renderer/src/app/stackActions.ts`), so no card takes a key meant for the tree.
-The window names the card on one line, Waiting for you, and Open brings it up.
-The hold ends when the person moves the keyboard elsewhere, such as into the message box, and the card comes up then.
+The same goes for whatever else the app brings up by itself: a card, a past card or a task record the first mate shows, a panel's own card, and the one that says Secrets is locked (`treeHold.keep`, `src/renderer/src/penny/tree/hold.ts`).
+The window names the newest on one line, Waiting for you, and Open brings it up.
+The hold ends when the person moves the keyboard elsewhere, such as into the message box, or when the tree itself goes, and what waited comes up then, behind anything the person has just opened.
 The window losing focus to another app ends nothing.
 Merges, payments and sign-ins stay cards of their own.
 
@@ -280,7 +283,7 @@ A copy of the runbook made your own (`docs/runbooks.md`, "Making a built-in your
 A copy whose files name other levels counts the rows it cannot read, as the built-in counts that copy's.
 A copy made while the runbook still had a panel keeps its old card on the rail, over the same trees; the window shows beside it.
 A runbook added from elsewhere that replaces the built-in keeps its trees apart, under its own id and folder, and the tool never reads them.
-Copies once kept their trees apart too: each start, and each change to the runbooks, moves those in with the rest (`gatherCopiedTrees`), and the window opens where one was open last.
+Copies once kept their trees apart too: each start, and each change to the runbooks, moves those in with the rest (`gatherCopiedTrees`), leaving every other runbook's rows where they are, and the window opens where one was open last.
 Purge task data in Settings keeps every tree, in either kind of place (`holdsIdeaTree`, `penny/tree/ideaTree.ts`), and Reset deletes them with everything else.
 The purge deletes the vault's file, which the next search builds again from what is left.
 A Piece whose task the purge deleted keeps that task's key, which then opens nothing.

@@ -1,12 +1,12 @@
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
-import { shownEntry } from "../../app/stack";
+import { shownEntry, stackOf } from "../../app/stack";
 import { useShellStore } from "../../app/store";
 import { card, DECIDE, resetShell } from "../../app/storeTestKit";
 import { treeHold } from "./hold";
-import { holdKeys } from "./openTree";
+import { openTree, openWaiting } from "./openTree";
 
 /** Every order of up to this many events is tried. */
-const LONGEST = 6;
+const LONGEST = 5;
 
 const CARDS = [
   card({
@@ -21,6 +21,9 @@ const CARDS = [
 let stop = () => {};
 beforeAll(() => {
   vi.stubGlobal("window", { infinitary: { cards: { markSeen: async () => {} } } });
+  // No window is drawn here, so the tree's command finds no rows to put the keyboard on.
+  vi.stubGlobal("document", { querySelector: () => null });
+  vi.stubGlobal("requestAnimationFrame", () => 0);
   // As the store does once the window starts (app/store.ts).
   stop = treeHold.subscribe(() => useShellStore.getState().applyHold());
 });
@@ -35,31 +38,62 @@ beforeEach(() => {
 
 /**
  * docs/idea-tree.md, "A card that arrives": while the keyboard is in the tree,
- * no card stands where a key would answer it, short of one the person opened
- * since the keyboard went there.
+ * nothing the app brings up stands where a key would answer it, short of what
+ * the person opened since the keyboard went there; and nothing is lost by it.
  */
-it("shows no card over the tree while the keyboard is in it, in every order of events", () => {
+it("shows nothing over the tree while the keyboard is in it, in every order of events", () => {
   const shell = () => useShellStore.getState();
   let waiting: typeof CARDS = [];
+  /** What the app brought up since the keyboard went into the tree, or before it. */
+  let brought = new Set<string>();
   let opened = new Set<string>();
-  const without = (id: string) => waiting.filter((entry) => entry.id !== id);
+  let locks = 0;
   const flip = (entry: (typeof CARDS)[number]) => () => {
-    waiting = waiting.includes(entry) ? without(entry.id) : [...waiting, entry];
+    waiting = waiting.includes(entry)
+      ? waiting.filter((one) => one !== entry)
+      : [...waiting, entry];
     shell().applyCards(waiting);
   };
   const events: Record<string, () => void> = {
     "the keyboard goes into the tree": () => {
-      if (!treeHold.on()) opened = new Set();
-      holdKeys();
+      if (treeHold.on()) return;
+      // The command closes what the person opened over the tree themselves.
+      opened = new Set();
+      brought = new Set();
+      openTree();
     },
-    "the keyboard leaves the tree": () => treeHold.set(false),
+    "the keyboard leaves the tree": () => {
+      const up = shownEntry(shell())?.id;
+      treeHold.set(false);
+      if (up && shownEntry(shell())?.id !== up) throw new Error(`Leaving the tree took ${up} away`);
+    },
     "the merge card comes or goes": flip(CARDS[0] as (typeof CARDS)[number]),
     "the bill comes or goes": flip(CARDS[1] as (typeof CARDS)[number]),
-    "the person opens the card named beside the tree": () => {
-      const id = shell().heldBackCardIds[0];
+    "the first mate shows the merge card": () =>
+      shell().applyEvent({ type: "open_card_shown", cardId: "merge" }),
+    "the first mate shows a past card": () => {
+      brought.add("past:plan");
+      shell().applyEvent({ type: "past_card_shown", cardId: "plan" });
+    },
+    "a panel puts up a card by itself": () => {
+      brought.add("panel-card:desk/note");
+      shell().emitPanelCard("desk", { id: "note", view: "note", title: "Shop hours" }, false);
+    },
+    "Secrets locks or opens again": () => {
+      const locked = [...brought].find((id) => id.startsWith("restart-lock:"));
+      if (locked) brought.delete(locked);
+      else brought.add(`restart-lock:${++locks}`);
+      shell().showRestartLock(
+        locked ? undefined : { id: String(locks), computer: "Studio", takesPassword: true },
+      );
+    },
+    "the person opens what is named beside the tree": () => {
+      const id = treeHold.waiting().at(-1)?.id ?? shell().heldBackCardIds[0];
       if (!id) return;
-      opened.add(id);
-      shell().focusCard(id);
+      openWaiting(id);
+      const up = shownEntry(shell())?.id ?? "nothing";
+      if (!up.startsWith(id)) throw new Error(`Opening ${id} brought up ${up}`);
+      opened.add(up);
     },
   };
   const names = Object.keys(events);
@@ -71,6 +105,7 @@ it("shows no card over the tree while the keyboard is in it, in every order of e
     resetShell();
     waiting = [];
     opened = new Set();
+    brought = new Set();
     shell().applyCards([]);
     const order: string[] = [];
     for (let step = 0, rest = code; step < LONGEST; step++) {
@@ -81,17 +116,19 @@ it("shows no card over the tree while the keyboard is in it, in every order of e
       const up = shownEntry(shell());
       if (up) shown += 1;
       if (!treeHold.on()) {
-        // Nothing is lost by the hold: once it ends, a card that waits is up.
-        if (waiting.length > 0 && !up) throw new Error(`No card is up after: ${order.join(", ")}`);
+        const there = new Set(stackOf(shell()).map(({ id }) => id));
+        const lost = [...waiting.map(({ id }) => id), ...brought].filter((id) => !there.has(id));
+        if (lost.length > 0) throw new Error(`${lost} never came up after: ${order.join(", ")}`);
+        if (there.size > 0 && !up) throw new Error(`Nothing is up after: ${order.join(", ")}`);
         continue;
       }
-      heldBack += shell().heldBackCardIds.length;
+      heldBack += shell().heldBackCardIds.length + treeHold.waiting().length;
       if (up && !opened.has(up.id))
         throw new Error(`${up.id} is over the tree after: ${order.join(", ")}`);
     }
     tried += 1;
   }
-  expect(tried).toBe(15_625);
+  expect(tried).toBe(59_049);
   expect(heldBack).toBeGreaterThan(0);
   expect(shown).toBeGreaterThan(0);
-});
+}, 60_000);

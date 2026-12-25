@@ -1,4 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
+import { IDEA_TREE_PANEL } from "../../penny/tree/ideaTree";
+import { HIDDEN_KEY } from "../../penny/tree/model";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import {
   act,
@@ -9,10 +12,11 @@ import {
   pressOn,
   savedTree,
   selectedRow,
+  tree,
   treeHoldsKeys,
   waitingCard,
 } from "./ideaTree";
-import { key, mergeCard, openTree, picture, seedPlanner } from "./ideaTreePlanner";
+import { key, mergeCard, openTree, PAST_CARD, picture, seedPlanner } from "./ideaTreePlanner";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { pushCards, SHOWN_ENTRY, shownCard, shownEntry } from "./stack";
@@ -102,6 +106,18 @@ test("a merge card arriving between two keys waits as one line, each key still a
       await expect(shownEntry(page)).toHaveCount(0);
     });
 
+    await test.step("a card the app shows by itself waits on the same line, and Open brings that one up", async () => {
+      await page.evaluate((id) => window.infinitary.cards.showPast(id), PAST_CARD);
+      await expect(waitingCard(page)).toContainText(m.cardPastMeta());
+      await expect(shownEntry(page)).toHaveCount(0);
+      expect(await treeHoldsKeys(page)).toBe(true);
+      await pressOn(page, act(page, "open-card"));
+      await expect(shownEntry(page)).toBeVisible();
+      await expect(shownCard(page, first.title)).toHaveCount(0);
+      await openTree(launched);
+      await expect(waitingCard(page)).toContainText(first.title);
+    });
+
     await test.step("leaving the tree brings the card up, and nothing answered it", async () => {
       await focusOn(promptInput(page));
       await expect(shownCard(page, first.title)).toBeVisible();
@@ -116,6 +132,18 @@ test("a merge card arriving between two keys waits as one line, each key still a
       await keyboard.press("Enter");
       await expect(shownCard(page, first.title)).toBeVisible();
       expect((await cards()).find(({ id }) => id === first.id)?.status).toBe("ready");
+    });
+
+    await test.step("a tree that goes from under the keyboard, its runbook switched off on another computer, lets the card up", async () => {
+      await openTree(launched);
+      await expect(waitingCard(page)).toContainText(first.title);
+      await page.evaluate(
+        ([extensionId, at]) =>
+          window.infinitary.plugins.db.request({ op: "set", extensionId, key: at, value: true }),
+        [IDEA_TREE_PANEL, HIDDEN_KEY] as const,
+      );
+      await expect(tree(page)).toHaveCount(0);
+      await expect(shownCard(page, first.title)).toBeVisible();
     });
   } finally {
     await launched.close();
