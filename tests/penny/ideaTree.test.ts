@@ -513,8 +513,8 @@ describe("a Piece that becomes a task", () => {
     ].join("\n");
     addRows(slice, "r3", limits, newId);
     addRows(slice, "r5", "Piece: One key a row", newId);
-    setRow(slice, "r5", { relies: ["r9", "r11"] });
-    setRow(slice, "r6", { relies: ["r9", "r10", "r12"] });
+    setRow(slice, "r5", { relies: ["r9", "r10", "r11"] });
+    setRow(slice, "r6", { relies: ["r10", "r12"] });
     ask(slice, byTitle(slice, "One line a row"), 5_000);
     expect(told[0]?.facts.limits).toEqual([
       {
