@@ -1,0 +1,84 @@
+name: tmp note picture
+on:
+  push:
+    branches: ["tmp/penny-names-note-picture"]
+permissions:
+  contents: read
+concurrency:
+  group: tmp-note-picture
+  cancel-in-progress: true
+jobs:
+  linux:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [hero]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - if: matrix.name != 'hero'
+        run: git checkout -q HEAD~1 && git log --oneline -1
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./.github/actions/node-headers
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      - if: matrix.name == 'hero'
+        uses: ./.github/actions/linux-desktop
+      - if: matrix.name == 'hero'
+        shell: bash --noprofile --norc {0}
+        env:
+          SCREEN: 2560x1600x24
+          PENN_PICTURES: ${{ github.workspace }}/pictures
+        run: |
+          pnpm build > build.log 2>&1; echo "RESULT build exit code: $?"; tail -3 build.log
+          timeout 25m scripts/on-screen.sh pnpm exec playwright test tests/e2e/zz-penny-hero.spec.ts --no-deps --retries=0 --reporter=list
+          echo "RESULT hero exit code: $?"
+          exit 0
+      - if: matrix.name == 'hero'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hero
+          path: pictures
+          if-no-files-found: ignore
+          retention-days: 3
+      - if: matrix.name == 'check'
+        shell: bash --noprofile --norc {0}
+        run: |
+          pnpm check; echo "RESULT check exit code: $?"
+          for g in $(node -e 'import("./scripts/batch-regenerate.ts").then(m=>console.log(m.BATCH_GENERATORS.join(" ")))'); do
+            a=""; [ "$g" = scripts/generate-messages.ts ] && a=--phone
+            node $g $a > gen.log 2>&1 || { echo "RESULT $g failed"; tail -20 gen.log; }
+          done
+          rm -f gen.log; git status --short | head -20; git diff --quiet; echo "RESULT generated files agree exit code: $?"
+          exit 0
+      - if: matrix.name == 'typecheck'
+        shell: bash --noprofile --norc {0}
+        run: |
+          pnpm typecheck; echo "RESULT typecheck exit code: $?"
+          exit 0
+      - if: startsWith(matrix.name, 'unit') || startsWith(matrix.name, 'probes')
+        uses: ./.github/actions/linux-test-tools
+      - if: startsWith(matrix.name, 'unit') || startsWith(matrix.name, 'probes')
+        shell: bash --noprofile --norc {0}
+        env:
+          NAME: ${{ matrix.name }}
+        run: |
+          case "$NAME" in
+            unit-*) set -- --project pure --project unit --project unit-isolated --shard="${NAME#unit-}/3" ;;
+            probes-*) set -- --project probe --shard="${NAME#probes-}/2" ;;
+          esac
+          pnpm test "$@" > out.log 2>&1; code=$?
+          grep -aE "FAIL |Test Files  |Tests  " out.log | cut -c1-300 | sort -u | tail -90
+          [ $code = 0 ] || tail -c 40000 out.log
+          echo "RESULT $NAME exit code: $code"
+          exit 0
