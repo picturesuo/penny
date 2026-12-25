@@ -382,7 +382,7 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     // Penny's code lives outside src/, which the rules above read as the product.
     // All of it counts, so a new file there never waits for a row of its own.
     paths: ["penny/*.ts", "penny/*.tsx", "resources/runbooks/penny-tree/"],
-    specs: ["idea-tree.spec.ts", "idea-tree-kept.spec.ts"],
+    specs: ["idea-tree.spec.ts", "idea-tree-kept.spec.ts", "idea-tree-feels-off.spec.ts"],
     request: true,
   },
 ];

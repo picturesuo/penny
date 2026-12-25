@@ -94,6 +94,7 @@ export function mergeCard(): Parameters<CardStore["upsert"]>[0] {
  * each name, none with a tree of its own. `finished` puts a Piece under the
  * Print view row whose task was done a month ago, past the task board's week,
  * and `dropped` one whose task was dropped.
+ * `relies` has the tablet need rely on the Print view row, and that on the colours.
  * `longOptions` gives the tablet need options of the longest kind, and `full`
  * leaves the store no room for one more row.
  *
@@ -107,6 +108,7 @@ export function seedPlanner(
     projects = [],
     finished = false,
     dropped = false,
+    relies = false,
     longOptions = false,
     full = false,
   }: {
@@ -115,6 +117,7 @@ export function seedPlanner(
     projects?: readonly string[];
     finished?: boolean;
     dropped?: boolean;
+    relies?: boolean;
     longOptions?: boolean;
     full?: boolean;
   } = {},
@@ -135,6 +138,10 @@ export function seedPlanner(
     };
     must(setRow(slice, idOf(PLANNER.board), { options: [...BOARD_OPTIONS] }));
     if (longOptions) must(setRow(slice, idOf(PLANNER.tablet), { options: LONG_OPTIONS }));
+    if (relies) {
+      must(setRow(slice, idOf(PLANNER.print), { relies: [idOf(PLANNER.colour)] }));
+      must(setRow(slice, idOf(PLANNER.tablet), { relies: [idOf(PLANNER.print)] }));
+    }
     if (choices) {
       for (const { on, ...choice } of Object.values(CHOICES)) {
         must(

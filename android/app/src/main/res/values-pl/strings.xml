@@ -4084,6 +4084,12 @@
     <string name="pastedFileMeta">plik · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">Usuń plik, %1$s</string>
     <string name="pastedFileRemoveNamed">Usuń plik %1$s</string>
+    <string name="pennyDecisionOffChoice">Możesz to wyłączyć w każdej chwili, a wyszukiwanie znów będzie kierować się tylko słowami.</string>
+    <string name="pennyDecisionOffCost">Jedno krótkie pytanie na wyszukiwanie. Gdy odpowiedź nie nadchodzi, pierwszy jest kawałek o najbliższych słowach.</string>
+    <string name="pennyDecisionOffName">Znajdź, co nie gra</string>
+    <string name="pennyDecisionOffPicked">wybrano najbardziej prawdopodobny kawałek</string>
+    <string name="pennyDecisionOffReads">Gdy powiesz, co nie gra w tym, co tworzysz, model wybiera najbardziej prawdopodobną przyczynę spośród twoich kawałków, nie tylko tych, których słowa pasują. Odczytuje to, co powiesz, i nazwy kawałków z częścią i wymogiem nad nimi.</string>
+    <string name="pennyDecisionOffShared">To, co powiesz, i nazwy maksymalnie 100 kawałków z twoich drzew pomysłów z częścią i wymogiem nad nimi trafiają do modelu odpowiadającego na decyzje.</string>
     <string name="pennyOpenAsk">Co chcesz stworzyć?</string>
     <string name="pennyOpenEdit">Edytuj pomysł</string>
     <string name="pennyOpenElsewhere">Użyj innego komputera</string>
@@ -4111,6 +4117,14 @@
     <string name="pennyPanelNext">dalej</string>
     <string name="pennyPanelNoProject">bez projektu</string>
     <string name="pennyPanelNotSaved">nie zapisano</string>
+    <string name="pennyPanelOffAlone">nic więcej się nie zmienia</string>
+    <string name="pennyPanelOffAlso">zmienia się też: %1$s</string>
+    <string name="pennyPanelOffAsk">Co nie gra?</string>
+    <string name="pennyPanelOffFailed">nie udało się wyszukać, spróbuj ponownie</string>
+    <string name="pennyPanelOffKey">coś nie gra?</string>
+    <string name="pennyPanelOffLooking">wyszukiwanie</string>
+    <string name="pennyPanelOffNothing">nic w twoich drzewach nie pasuje</string>
+    <string name="pennyPanelOffWhere">Gdzie to zauważasz?</string>
     <string name="pennyPanelOpenTask">Otwórz zadanie %1$s</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">współtwórcy</string>

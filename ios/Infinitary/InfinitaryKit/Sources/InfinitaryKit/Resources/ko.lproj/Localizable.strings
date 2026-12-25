@@ -3301,6 +3301,12 @@
 "pastedFileMeta" = "파일 · %2$@ · %1$@ KB";
 "pastedFileRemove" = "파일 제거, %1$@";
 "pastedFileRemoveNamed" = "%1$@ 제거";
+"pennyDecisionOffChoice" = "언제든 끌 수 있고, 끄면 검색은 다시 단어만으로 찾아요.";
+"pennyDecisionOffCost" = "검색마다 짧은 질문 하나를 해요. 답이 오지 않으면 단어가 가장 가까운 조각이 맨 앞에 와요.";
+"pennyDecisionOffName" = "이상한 점의 원인 찾기";
+"pennyDecisionOffPicked" = "가장 가능성 높은 조각을 고름";
+"pennyDecisionOffReads" = "만들고 있는 것에서 이상하게 느껴지는 점을 말하면, 단어가 맞는 조각만이 아니라 내 조각 전체에서 모델이 가장 가능성 높은 원인을 고릅니다. 말한 내용과 조각들의 이름, 그 위의 부분과 필요를 읽습니다.";
+"pennyDecisionOffShared" = "말한 내용과 아이디어 트리에 있는 조각 최대 100개의 이름, 그 위의 부분과 필요가 결정에 답하는 모델로 가요.";
 "pennyOpenAsk" = "무엇을 만들고 싶으세요?";
 "pennyOpenEdit" = "아이디어 편집";
 "pennyOpenElsewhere" = "다른 컴퓨터 사용";
@@ -3328,6 +3334,14 @@
 "pennyPanelNext" = "다음";
 "pennyPanelNoProject" = "프로젝트 없음";
 "pennyPanelNotSaved" = "저장 안 됨";
+"pennyPanelOffAlone" = "다른 것은 바뀌지 않음";
+"pennyPanelOffAlso" = "함께 바뀜: %1$@";
+"pennyPanelOffAsk" = "무엇이 이상한가요?";
+"pennyPanelOffFailed" = "검색하지 못했어요. 다시 시도하세요";
+"pennyPanelOffKey" = "뭔가 이상해요?";
+"pennyPanelOffLooking" = "검색 중";
+"pennyPanelOffNothing" = "트리에 맞는 것이 없음";
+"pennyPanelOffWhere" = "어디에서 느껴지나요?";
 "pennyPanelOpenTask" = "%1$@ 열기";
 "pennyPanelPercent" = "%1$@%%";
 "pennyPanelReachContributors" = "기여자";

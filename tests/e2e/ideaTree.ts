@@ -201,6 +201,19 @@ export function ideaField(page: Page): Locator {
   return tree(page).locator("#fm-penny-tree-say");
 }
 
+/** The top line's press that has the field take what feels off. */
+export function feelsOff(page: Page): Locator {
+  return tree(page).locator("[data-penny-feels-off]");
+}
+
+/** What became of a search that answers no leaf: under way, the question back, or nothing. */
+export const offNote = (page: Page) => tree(page).locator("[data-penny-off-note]");
+
+/** The leaves that could cause what feels off, likeliest first. */
+export const leaves = (page: Page) => tree(page).locator("[data-penny-leaf]");
+export const leafFrom = (leaf: Locator) => leaf.locator("[data-penny-from]");
+export const leafAlso = (leaf: Locator) => leaf.locator("[data-penny-also]");
+
 /** How many choices wait for triage, as the top line counts them. */
 export function triageCount(page: Page): Locator {
   return tree(page).locator("[data-penny-triage]");

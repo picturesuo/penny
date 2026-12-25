@@ -1018,6 +1018,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       await services.firstmate.reset();
       services.activity.clear();
       services.knowledge?.purge();
+      services.ideaTree.forget();
       await services.personal.purge();
       // The captain's purge answer on INF-8658: kept working files go with the tasks.
       await services.keptFiles.removeAll();

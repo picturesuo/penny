@@ -3954,6 +3954,12 @@
     <string name="pastedFileMeta">fichier · %2$s · %1$s Ko</string>
     <string name="pastedFileRemove">Retirer le fichier, %1$s</string>
     <string name="pastedFileRemoveNamed">Retirer %1$s</string>
+    <string name="pennyDecisionOffChoice">Désactivez-le à tout moment et la recherche ne se fie de nouveau qu’aux mots.</string>
+    <string name="pennyDecisionOffCost">Une courte question par recherche. Quand aucune réponse ne vient, le morceau aux mots les plus proches reste en tête.</string>
+    <string name="pennyDecisionOffName">Trouver ce qui cloche</string>
+    <string name="pennyDecisionOffPicked">a choisi le morceau le plus probable</string>
+    <string name="pennyDecisionOffReads">Quand vous dites ce qui cloche dans ce que vous créez, un modèle choisit la cause la plus probable parmi vos morceaux, pas seulement ceux dont les mots correspondent. Il lit ce que vous avez dit et les noms des morceaux avec la partie et le besoin au-dessus.</string>
+    <string name="pennyDecisionOffShared">Ce que vous avez dit et les noms de 100 morceaux au plus de vos arbres d’idées, avec la partie et le besoin au-dessus, vont au modèle qui répond aux décisions.</string>
     <string name="pennyOpenAsk">Que voulez-vous créer ?</string>
     <string name="pennyOpenEdit">Modifier l’idée</string>
     <string name="pennyOpenElsewhere">Utiliser un autre ordinateur</string>
@@ -3981,6 +3987,14 @@
     <string name="pennyPanelNext">suivant</string>
     <string name="pennyPanelNoProject">aucun projet</string>
     <string name="pennyPanelNotSaved">non enregistré</string>
+    <string name="pennyPanelOffAlone">rien d’autre ne change</string>
+    <string name="pennyPanelOffAlso">change aussi : %1$s</string>
+    <string name="pennyPanelOffAsk">Qu’est-ce qui cloche ?</string>
+    <string name="pennyPanelOffFailed">recherche impossible, réessayez</string>
+    <string name="pennyPanelOffKey">ça cloche ?</string>
+    <string name="pennyPanelOffLooking">recherche</string>
+    <string name="pennyPanelOffNothing">rien ne correspond dans vos arbres</string>
+    <string name="pennyPanelOffWhere">Où le remarquez-vous ?</string>
     <string name="pennyPanelOpenTask">Ouvrir %1$s</string>
     <string name="pennyPanelPercent">%1$s %%</string>
     <string name="pennyPanelReachContributors">contributeurs</string>

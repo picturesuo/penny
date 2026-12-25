@@ -3954,6 +3954,12 @@
     <string name="pastedFileMeta">arquivo · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">Remover arquivo, %1$s</string>
     <string name="pastedFileRemoveNamed">Remover %1$s</string>
+    <string name="pennyDecisionOffChoice">Desative quando quiser e a busca volta a se guiar só pelas palavras.</string>
+    <string name="pennyDecisionOffCost">Uma pergunta curta por busca. Quando nenhuma resposta chega, a peça com as palavras mais próximas vem primeiro.</string>
+    <string name="pennyDecisionOffName">Encontrar o que está estranho</string>
+    <string name="pennyDecisionOffPicked">escolheu a peça mais provável</string>
+    <string name="pennyDecisionOffReads">Quando você diz o que está estranho no que está criando, um modelo escolhe a causa mais provável entre as suas peças, não só entre aquelas cujas palavras combinam. Lê o que você disse e os nomes das peças com a parte e a demanda acima delas.</string>
+    <string name="pennyDecisionOffShared">O que você disse e os nomes de até 100 peças das suas árvores de ideias, com a parte e a demanda acima delas, vão para o modelo que responde às decisões.</string>
     <string name="pennyOpenAsk">O que você quer criar?</string>
     <string name="pennyOpenEdit">Editar a ideia</string>
     <string name="pennyOpenElsewhere">Usar outro computador</string>
@@ -3981,6 +3987,14 @@
     <string name="pennyPanelNext">próximo</string>
     <string name="pennyPanelNoProject">sem projeto</string>
     <string name="pennyPanelNotSaved">não salvo</string>
+    <string name="pennyPanelOffAlone">nada mais muda</string>
+    <string name="pennyPanelOffAlso">também muda: %1$s</string>
+    <string name="pennyPanelOffAsk">O que está estranho?</string>
+    <string name="pennyPanelOffFailed">não foi possível buscar, tente de novo</string>
+    <string name="pennyPanelOffKey">algo estranho?</string>
+    <string name="pennyPanelOffLooking">buscando</string>
+    <string name="pennyPanelOffNothing">nada nas suas árvores combina</string>
+    <string name="pennyPanelOffWhere">Onde você percebe isso?</string>
     <string name="pennyPanelOpenTask">Abrir %1$s</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">contribuidores</string>

@@ -13,6 +13,7 @@ It was last changed on December 25, 2026.
 | What leaves | Who gets it | When |
 | --- | --- | --- |
 | Your messages and what the crew reads for a task | The AI provider you signed in to | Whenever your first mate or crew works |
+| What you say feels off, and names from your idea trees | The model answering decisions | Only once you turn on **Find what feels off** |
 | Your project's branches and pull requests | Where the project lives, such as GitHub | When the crew delivers work there |
 | A request for the newest version, with no ID | GitHub | Every few hours, in a downloaded copy |
 | A card you share as a link, sealed | Infinitary Labs' share service | When you press **Create link** |
@@ -91,6 +92,12 @@ Settings → **Intelligence** → **Models** → **Decisions** can let a model y
 A question can hold task details, your replies, nearby conversation and code, and goes to that maker with your key.
 On a Google AI Studio free-tier key, Google may use what is sent to improve its products, and people may read it.
 Each is off until you add a key and accept its approval screen.
+
+One more question waits for its own approval, **Find what feels off** in the same place.
+Once you turn it on and say what feels off in what you are building, in the idea tree or to your first mate, your words and the names of up to 100 pieces of your idea trees, with the part and need above them, go to the model answering decisions.
+That is a provider you signed in to, or a decision model you added.
+Turned off, the search asks no model and goes by your words alone.
+See [The idea tree](/idea-tree/#what-feels-off).
 
 ## Calls with your first mate
 

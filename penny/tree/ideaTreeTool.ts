@@ -1,10 +1,15 @@
 import { randomUUID } from "node:crypto";
+import { join } from "node:path";
 import { Type } from "typebox";
 import { z } from "zod";
-import { REACH, UNDO } from "../../resources/runbooks/penny-tree/panel/model";
+import { REACH, SAID_MAX, UNDO } from "../../resources/runbooks/penny-tree/panel/model";
+import type { EventScreenModels } from "../../src/core/decisions/eventScreen";
 import type { PersonalStore, StoreSlice } from "../../src/core/personal/personalStore";
 import { boundTool } from "../../src/core/session/tools";
 import { zodRefusal } from "../../src/shared/zodRefusal";
+import type { TaskRecordReads } from "../vault/leaves";
+import { findOff, watchWhatIsOff } from "../vault/search";
+import { Vault } from "../vault/vault";
 import { gatherCopiedTrees } from "./copiedTrees";
 import {
   addRows,
@@ -36,6 +41,10 @@ export type IdeaTreeDelegate = {
   projects: () => readonly KeyedProject[];
   /** The key of the task that has this one, as the task record writes it. */
   taskKey: (key: string) => string | undefined;
+  /** The leaves that could cause what a person says feels off. */
+  find: (said: string) => Promise<TreeAnswer>;
+  /** Takes what the search keeps of the task record off the disk, for the purge of task data. */
+  forget: () => void;
   /** Called after a write that changed the tree. */
   wrote?: () => void;
 };
@@ -49,8 +58,10 @@ export function ideaTreeDelegate(
     projects: { list(): readonly SavedProject[] };
     byKey(key: string): { key: string } | undefined;
   },
+  search: Pick<IdeaTreeDelegate, "find" | "forget">,
 ): IdeaTreeDelegate {
   return {
+    ...search,
     slice: () => store.forExtension(IDEA_TREE_PANEL),
     isOn: () =>
       runbooks.isOn(IDEA_TREE_RUNBOOK) ||
@@ -66,17 +77,32 @@ export function ideaTreeDelegate(
   };
 }
 
-/** The idea tree on a starting home: every copy's trees brought in, and the tool's reach into them. */
+/**
+ * The idea tree on a starting home: every copy's trees brought in, the tool's
+ * reach into them, and the search of what feels off, for the tool and the card.
+ */
 export function startIdeaTree(
   store: PersonalStore,
   runbooks: Parameters<typeof gatherCopiedTrees>[1] & Parameters<typeof ideaTreeDelegate>[1],
-  tasks: Parameters<typeof ideaTreeDelegate>[2],
+  tasks: Parameters<typeof ideaTreeDelegate>[2] & TaskRecordReads,
+  { pennyDir }: { pennyDir: string },
+  models: EventScreenModels,
 ): IdeaTreeDelegate {
   gatherCopiedTrees(store, runbooks);
-  return ideaTreeDelegate(store, runbooks, tasks);
+  const vault = new Vault(join(pennyDir, "vault.db"));
+  const reach = { vault, tasks, models, slice: () => store.forExtension(IDEA_TREE_PANEL) };
+  const delegate = ideaTreeDelegate(store, runbooks, tasks, {
+    find: (said) => findOff(reach, said),
+    forget: () => vault.forget(),
+  });
+  watchWhatIsOff(store, { ...reach, isOn: delegate.isOn });
+  return delegate;
 }
 
 type Params = { action?: string; fields?: unknown };
+
+/** The longest complaint `find` takes, their words and their answer to one question back together. */
+const TEXT_MAX = SAID_MAX * 2;
 
 /** What each action takes in `fields`, as the guide spells it. */
 const READ = z.strictObject({ row: z.string().optional(), project: z.string().optional() });
@@ -96,7 +122,10 @@ const SET = z.strictObject({
   cut: z.enum(["cut", "back"]).optional(),
   project: z.string().optional(),
   task: z.string().optional(),
+  relies: z.array(z.string()).optional(),
 });
+
+const FIND = z.strictObject({ text: z.string().trim().min(1).max(TEXT_MAX) });
 
 const CHOICE = z.strictObject({
   row: z.string(),
@@ -123,9 +152,9 @@ export function createIdeaTreeTool(delegate: IdeaTreeDelegate | undefined) {
       action: Type.Optional(Type.String()),
       fields: Type.Optional(Type.Unsafe<Record<string, unknown>>({ type: "object" })),
     }),
-    run: (params) => {
-      const answer = run(delegate, params);
-      if (answer.ok && params.action !== "read") delegate?.wrote?.();
+    run: async (params) => {
+      const answer = await run(delegate, params);
+      if (answer.ok && params.action !== "read" && params.action !== "find") delegate?.wrote?.();
       return { text: answer.text };
     },
   });
@@ -144,7 +173,10 @@ const ROW_OR_PROJECT: TreeAnswer = {
   text: "fields takes row or project, not both: a row already names its tree.",
 };
 
-function run(delegate: IdeaTreeDelegate | undefined, params: Params): TreeAnswer {
+function run(
+  delegate: IdeaTreeDelegate | undefined,
+  params: Params,
+): TreeAnswer | Promise<TreeAnswer> {
   if (!delegate) return { ok: false, text: "The idea tree is not connected." };
   if (!delegate.isOn()) {
     return {
@@ -164,6 +196,11 @@ function run(delegate: IdeaTreeDelegate | undefined, params: Params): TreeAnswer
       if (project && "ok" in project) return project;
       return readTree(slice, fields.row, { ...(project ? { project } : {}), projects });
     }
+    case "find": {
+      const fields = read(FIND, params.fields);
+      if (typeof fields === "string") return { ok: false, text: fields };
+      return delegate.find(fields.text);
+    }
     case "add": {
       const fields = read(ADD, params.fields);
       if (typeof fields === "string") return { ok: false, text: fields };
@@ -179,7 +216,7 @@ function run(delegate: IdeaTreeDelegate | undefined, params: Params): TreeAnswer
       if (name === undefined && taskKey === undefined && Object.keys(patch).length === 0) {
         return {
           ok: false,
-          text: "set needs something to change in fields: title, owner, source, options, cut, project or task.",
+          text: "set needs something to change in fields: title, owner, source, options, cut, project, task or relies.",
         };
       }
       const project = name?.trim() === "" ? null : named(name);
@@ -206,6 +243,6 @@ function run(delegate: IdeaTreeDelegate | undefined, params: Params): TreeAnswer
       return markUndone(slice, fields.choice);
     }
     default:
-      return { ok: false, text: "action is one of read, add, set, choice or undone." };
+      return { ok: false, text: "action is one of read, find, add, set, choice or undone." };
   }
 }

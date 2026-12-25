@@ -26,6 +26,7 @@ import type {
   UsageConnectionView,
 } from "@shared/usageConnection";
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
+import type { IdeaTreeDelegate } from "../../penny/tree/ideaTreeTool";
 import type { AxiChannel } from "./axi/channel";
 import type { Batches } from "./batches/batches";
 import type { Calls } from "./call/calls";
@@ -128,6 +129,8 @@ import type { WorkspaceService } from "./workspace/workspaceService";
  */
 export type CoreServices = {
   runbooks: Runbooks;
+  /** Penny's idea trees and the search of them, whose own file the purge deletes (docs/idea-tree.md). */
+  ideaTree: IdeaTreeDelegate;
   /**
    * Runs work as a named step for the freeze recorder (docs/freeze-recorder.md,
    * "Work outside the pass"); with no recorder, or absent, the work only runs.

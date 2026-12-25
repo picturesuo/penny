@@ -3694,6 +3694,12 @@
     <string name="pastedFileMeta">tệp · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">Gỡ tệp, %1$s</string>
     <string name="pastedFileRemoveNamed">Gỡ %1$s</string>
+    <string name="pennyDecisionOffChoice">Tắt bất cứ lúc nào để việc tìm kiếm lại chỉ dựa vào từ ngữ.</string>
+    <string name="pennyDecisionOffCost">Một câu hỏi ngắn cho mỗi lần tìm. Khi không có câu trả lời, mảnh có từ ngữ gần nhất đứng đầu.</string>
+    <string name="pennyDecisionOffName">Tìm điều chưa ổn</string>
+    <string name="pennyDecisionOffPicked">đã chọn mảnh có khả năng nhất</string>
+    <string name="pennyDecisionOffReads">Khi bạn nói điều chưa ổn trong thứ bạn đang xây dựng, một mô hình chọn nguyên nhân có khả năng nhất trong các mảnh của bạn, không chỉ những mảnh có từ ngữ khớp. Nó đọc điều bạn nói và tên các mảnh cùng phần và nhu cầu phía trên.</string>
+    <string name="pennyDecisionOffShared">Điều bạn nói và tên của tối đa 100 mảnh trong các cây ý tưởng của bạn, cùng phần và nhu cầu phía trên, sẽ được gửi tới mô hình trả lời quyết định.</string>
     <string name="pennyOpenAsk">Bạn muốn làm gì?</string>
     <string name="pennyOpenEdit">Sửa ý tưởng</string>
     <string name="pennyOpenElsewhere">Dùng máy tính khác</string>
@@ -3721,6 +3727,14 @@
     <string name="pennyPanelNext">tiếp theo</string>
     <string name="pennyPanelNoProject">chưa có dự án</string>
     <string name="pennyPanelNotSaved">chưa lưu</string>
+    <string name="pennyPanelOffAlone">không có gì khác thay đổi</string>
+    <string name="pennyPanelOffAlso">cũng thay đổi: %1$s</string>
+    <string name="pennyPanelOffAsk">Điều gì chưa ổn?</string>
+    <string name="pennyPanelOffFailed">không tìm được, hãy thử lại</string>
+    <string name="pennyPanelOffKey">có gì chưa ổn?</string>
+    <string name="pennyPanelOffLooking">đang tìm</string>
+    <string name="pennyPanelOffNothing">không có gì khớp trong các cây của bạn</string>
+    <string name="pennyPanelOffWhere">Bạn nhận thấy điều đó ở đâu?</string>
     <string name="pennyPanelOpenTask">Mở %1$s</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">người đóng góp</string>

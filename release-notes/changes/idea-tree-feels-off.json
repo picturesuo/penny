@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "idea-tree-feels-off",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Say what feels off and see what could cause it",
+      "body": "Press F in the idea tree and type what feels off in your own words. Up to three pieces of what you are building that could cause it come up, each with who asked for it, why, and what else changes with it. The search runs on your computer; a decision model picks the likeliest only once you allow it in Settings → Intelligence. And when you tell the first mate what you want to make, it now works backward from the end: the change you want, who badly wants it, and the small pieces that get there.",
+      "picture": {
+        "dark": "idea-tree-feels-off-dark.webp",
+        "light": "idea-tree-feels-off-light.webp",
+        "alt": "The idea tree of a week planner after typing that nobody can tell which person has which colour: the piece that could cause it, with who asked, why and what else changes with it"
+      },
+      "noDocsSite": "No page under docs-site/ covers the idea tree, which Infinitary does not have; Penny's own pages for it and for privacy, in penny/docs-site/pages/, change with this one.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

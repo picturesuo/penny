@@ -3430,6 +3430,12 @@ pastEndingYouChose	label
 pastedFileMeta	kilobytes,lines	
 pastedFileRemove	lines	
 pastedFileRemoveNamed	name	
+pennyDecisionOffChoice		
+pennyDecisionOffCost		
+pennyDecisionOffName		
+pennyDecisionOffPicked		
+pennyDecisionOffReads		
+pennyDecisionOffShared		
 pennyOpenAsk		
 pennyOpenEdit		
 pennyOpenElsewhere		
@@ -3457,6 +3463,14 @@ pennyPanelNewIdea
 pennyPanelNext		
 pennyPanelNoProject		
 pennyPanelNotSaved		
+pennyPanelOffAlone		
+pennyPanelOffAlso	titles	
+pennyPanelOffAsk		
+pennyPanelOffFailed		
+pennyPanelOffKey		
+pennyPanelOffLooking		
+pennyPanelOffNothing		
+pennyPanelOffWhere		
 pennyPanelOpenTask	key	
 pennyPanelPercent	percent	
 pennyPanelReachContributors		

@@ -32,6 +32,12 @@ export const SOURCE_MAX = 120;
 export const WHY_MAX = 240;
 /** A replaced source with the owner who gave it, as `owner · source`. */
 const WORDS_MAX = NAME_MAX + 3 + SOURCE_MAX;
+/** How many rows one row can name as those it relies on. */
+export const RELIES_MAX = 20;
+/** The most leaves a search for what feels off answers. */
+export const FOUND_MAX = 3;
+/** One line of what feels off, as a person types it. */
+export const SAID_MAX = 200;
 
 /** Names the World row of the tree a card opens on. */
 export const TOP_KEY = "top";
@@ -40,6 +46,8 @@ export const VIEW_KEY = "view";
 export const PRESSES_KEY = "presses";
 export const ROW_PREFIX = "row:";
 export const CHOICE_PREFIX = "choice:";
+/** What a person says feels off, one key an ask: a card writes it, the home adds its answer and the card takes it away. */
+export const OFF_PREFIX = "off:";
 
 export type Row = {
   id: string;
@@ -66,6 +74,8 @@ export type Row = {
   asked?: number;
   /** What the first mate's rewording replaced, oldest first: a title the captain typed, or a reason. */
   words?: string[];
+  /** The rows this one relies on, by id: a change to one of them can change this row too. */
+  relies?: string[];
   later?: Later;
 };
 
@@ -136,6 +146,7 @@ const ROW_FIELDS: Record<Exclude<keyof Row, "id" | "later">, true> = {
   task: true,
   asked: true,
   words: true,
+  relies: true,
 };
 
 const CHOICE_FIELDS: Record<Exclude<keyof Choice, "id" | "later">, true> = {
@@ -182,6 +193,7 @@ export function rowOf(id: string, value: unknown): Row | null {
       : undefined;
   const options = linesOf(value.options, TYPED_TITLE_MAX).slice(0, OPTIONS_MAX);
   const words = linesOf(value.words, WORDS_MAX);
+  const relies = linesOf(value.relies, NAME_MAX).slice(0, RELIES_MAX);
   const steps = Array.isArray(value.steps) ? stepsFrom(value.steps) : undefined;
   return {
     id,
@@ -201,6 +213,7 @@ export function rowOf(id: string, value: unknown): Row | null {
     ...(task ? { task } : {}),
     ...(asked === undefined ? {} : { asked }),
     ...(words.length > 0 ? { words } : {}),
+    ...(relies.length > 0 ? { relies } : {}),
     ...laterOf(value, ROW_FIELDS),
   };
 }
@@ -319,6 +332,80 @@ export function pathTo(tree: Tree, id: string): Row[] {
     path.unshift(row);
   }
   return path;
+}
+
+/**
+ * The leaves at or under a row: each ends its branch, with nothing uncut under
+ * it. A cut row and all under it are out, and a World row is the tree itself.
+ */
+export function leavesOf(tree: Tree, id: string): Row[] {
+  if (pathTo(tree, id).some((row) => row.cut === "cut")) return [];
+  const out: Row[] = [];
+  const walk = (row: Row) => {
+    const kids = tree.kids(row.id).filter((kid) => kid.cut !== "cut");
+    if (kids.length === 0 && row.level !== "world") out.push(row);
+    for (const kid of kids) walk(kid);
+  };
+  const start = tree.byId.get(id);
+  if (start) walk(start);
+  return out;
+}
+
+/** The row that says who asked for `id` and why: the nearest one with either, up to the Need it serves. */
+export function reasonFor(tree: Tree, id: string): Row | null {
+  const path = pathTo(tree, id);
+  const need = path.findLastIndex((row) => row.level === "need");
+  return path.slice(Math.max(0, need)).findLast((row) => row.owner || row.source) ?? null;
+}
+
+/**
+ * The leaves that can change when `id` does: each that relies on it, on a row
+ * above it, or on another leaf that changes with it. Relying on a row means
+ * relying on every leaf under it, so naming a Part holds once it is broken down.
+ */
+export function changesWith(tree: Tree, id: string): Row[] {
+  const reliedOnBy = new Map<string, Row[]>();
+  for (const row of tree.byId.values())
+    for (const on of row.relies ?? []) reliedOnBy.set(on, [...(reliedOnBy.get(on) ?? []), row]);
+  const found = new Map<string, Row>();
+  const seen = new Set<string>();
+  const line = [id];
+  for (let next = line.shift(); next !== undefined; next = line.shift()) {
+    for (const above of pathTo(tree, next)) {
+      if (seen.has(above.id)) continue;
+      seen.add(above.id);
+      for (const row of reliedOnBy.get(above.id) ?? [])
+        for (const leaf of leavesOf(tree, row.id)) {
+          if (leaf.id === id || found.has(leaf.id)) continue;
+          found.set(leaf.id, leaf);
+          line.push(leaf.id);
+        }
+    }
+  }
+  return [...found.values()];
+}
+
+/** What a person said feels off, and the home's answer once it has one. */
+export type Off = {
+  /** What they typed: the complaint, then their answer to the one question back. */
+  said: string[];
+  /** The leaves that could cause it, likeliest first; none when nothing matched. */
+  found?: string[];
+  /** The search itself did not work. */
+  failed?: boolean;
+};
+
+export function offOf(value: unknown): Off | null {
+  if (!isJson(value)) return null;
+  const said = linesOf(value.said, SAID_MAX).slice(0, 2);
+  if (said.length === 0) return null;
+  return {
+    said,
+    ...(Array.isArray(value.found)
+      ? { found: linesOf(value.found, NAME_MAX).slice(0, FOUND_MAX) }
+      : {}),
+    ...(value.failed === true ? { failed: true } : {}),
+  };
 }
 
 /** The World row of the tree `id` is in. */

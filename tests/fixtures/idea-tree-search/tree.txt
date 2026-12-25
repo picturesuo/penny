@@ -1,0 +1,81 @@
+World: Home bakers keep baking because no order gets lost and nobody has to beg to be paid
+  Secret: The losses happen between the message and the bake, not in the baking
+    Who: Bakers selling from home who take orders in chat, starting with Ines
+      Need: Orders get from WhatsApp to one list without copying  [Ines, home baker · Your message Dec 25: "every Friday night she copies orders out of WhatsApp messages into a notebook"]
+        Part: Bring a message in
+          Piece: Share a WhatsApp message straight into the app
+          Piece: Paste copied text as a new order
+          Piece: Type an order by hand when a message will not do
+        Part: Turn the message into an order
+          Piece: Pick out items and how many
+          Piece: Pick out the day it is wanted
+          Piece: Match the sender to a customer already known
+          Piece: Mark anything it could not read, for her to fill
+          Piece: Show the original message beside the order before saving
+        Part: Her short menu
+          Piece: Add an item with its name and price
+          Piece: Teach it the other names customers use for an item
+          Piece: Turn an item off when she is not baking it
+        Part: Changes after the order
+          Piece: Change or cancel an order from a later message
+          Piece: Warn when a new order looks like one already saved
+      Need: She bakes what was ordered, no more and no less  [Ines, home baker · Your message Dec 25: "last month she baked eleven loaves nobody had ordered"]
+        Part: The bake list
+          Piece: Total each item for one bake day
+          Piece: Open the names behind any total
+          Piece: Tick a batch off as it goes in the oven
+          Piece: Flag an order changed or cancelled since she last looked
+        x Part: Extras on purpose
+        Part: Handing over
+          Piece: List who collects what on the day
+          Piece: Tick an order as collected
+          x Piece: Show orders nobody has collected yet
+      Need: A cake with a date is never missed  [Ines, home baker · Your message Dec 25: "if she loses one more cake she'll stop doing it"]
+        Part: Dates she can trust
+          Piece: Refuse to save an order without a wanted day
+          Piece: Show the weekday and date back before saving
+          Piece: Coming days at a glance, cakes marked out
+          Piece: Keep a cake's words, flavour and collection time on its order
+        Part: Reminders before it is too late
+          Piece: Remind her the day before a cake must be baked
+          Piece: Remind her the morning it is collected
+          x Piece: Warn when a day already has as many cakes as she can do
+        Part: Nothing slips before it is saved
+          Piece: Keep a waiting list of shared messages not yet made into orders
+          Piece: Nudge her on bake eve if messages are still waiting
+        Part: Orders are not lost with the phone
+          Piece: Back up orders automatically
+          Piece: Restore everything on a new phone
+      Need: A customer knows their order went through  [You, for Ines's customers · Your message Dec 25: "never know if their order went through so they message twice"]
+        Part: The reply
+          Piece: Write a confirmation with items, day and price
+          Piece: Open it in the same WhatsApp chat, ready to send
+          Piece: Show which orders have not been confirmed
+        Part: When something changes
+          Piece: Write an updated confirmation after a change
+          x Piece: Write a kind "sorry, full that day" reply
+          x Piece: Write a "ready to collect" message
+      Need: Money comes in without her chasing anyone  [Ines and three market bakers · Your message Dec 25: "she hates chasing people for money, she says it feels like begging"]
+        Part: Say it once, up front
+          Piece: Put the total and how to pay in the confirmation
+          Piece: Set when payment is due, at order or at collection
+          x Piece: Ask a deposit for a cake
+        Part: Know who has paid
+          Piece: Mark an order paid with one tap
+          Piece: Mark a part payment
+          Piece: Show what is owed beside each name at handover
+        Part: A reminder that is not begging
+          Piece: Write a neutral note from the order, not from her
+          Piece: Offer the note once, on the day it falls due
+          Piece: Let her let one go, so it stops showing
+        x Part: Extra ideas
+      Need: It is calm and quick with flour on her hands  [You, for Ines · Your message Dec 25: "I want it to be calm and quick, she has flour on her hands"]
+        Part: Few touches
+          Piece: Open on today's bake list
+          Piece: Big targets for every tick
+          Piece: Undo any tick with one tap
+          Piece: Keep the screen awake while she bakes
+        Part: Quiet
+          Piece: Gather reminders into one a day, apart from cake alerts
+          Piece: Plain screen with nothing to promote or count up
+        x Part: Extra ideas

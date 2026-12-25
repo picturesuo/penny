@@ -3436,6 +3436,12 @@ public enum PhoneMessages {
     public static func `pastedFileMeta`(`kilobytes`: String, `lines`: String) -> String { PhoneWords.format("pastedFileMeta", [`kilobytes`, `lines`]) }
     public static func `pastedFileRemove`(`lines`: String) -> String { PhoneWords.format("pastedFileRemove", [`lines`]) }
     public static func `pastedFileRemoveNamed`(`name`: String) -> String { PhoneWords.format("pastedFileRemoveNamed", [`name`]) }
+    public static func `pennyDecisionOffChoice`() -> String { PhoneWords.format("pennyDecisionOffChoice", []) }
+    public static func `pennyDecisionOffCost`() -> String { PhoneWords.format("pennyDecisionOffCost", []) }
+    public static func `pennyDecisionOffName`() -> String { PhoneWords.format("pennyDecisionOffName", []) }
+    public static func `pennyDecisionOffPicked`() -> String { PhoneWords.format("pennyDecisionOffPicked", []) }
+    public static func `pennyDecisionOffReads`() -> String { PhoneWords.format("pennyDecisionOffReads", []) }
+    public static func `pennyDecisionOffShared`() -> String { PhoneWords.format("pennyDecisionOffShared", []) }
     public static func `pennyOpenAsk`() -> String { PhoneWords.format("pennyOpenAsk", []) }
     public static func `pennyOpenEdit`() -> String { PhoneWords.format("pennyOpenEdit", []) }
     public static func `pennyOpenElsewhere`() -> String { PhoneWords.format("pennyOpenElsewhere", []) }
@@ -3463,6 +3469,14 @@ public enum PhoneMessages {
     public static func `pennyPanelNext`() -> String { PhoneWords.format("pennyPanelNext", []) }
     public static func `pennyPanelNoProject`() -> String { PhoneWords.format("pennyPanelNoProject", []) }
     public static func `pennyPanelNotSaved`() -> String { PhoneWords.format("pennyPanelNotSaved", []) }
+    public static func `pennyPanelOffAlone`() -> String { PhoneWords.format("pennyPanelOffAlone", []) }
+    public static func `pennyPanelOffAlso`(`titles`: String) -> String { PhoneWords.format("pennyPanelOffAlso", [`titles`]) }
+    public static func `pennyPanelOffAsk`() -> String { PhoneWords.format("pennyPanelOffAsk", []) }
+    public static func `pennyPanelOffFailed`() -> String { PhoneWords.format("pennyPanelOffFailed", []) }
+    public static func `pennyPanelOffKey`() -> String { PhoneWords.format("pennyPanelOffKey", []) }
+    public static func `pennyPanelOffLooking`() -> String { PhoneWords.format("pennyPanelOffLooking", []) }
+    public static func `pennyPanelOffNothing`() -> String { PhoneWords.format("pennyPanelOffNothing", []) }
+    public static func `pennyPanelOffWhere`() -> String { PhoneWords.format("pennyPanelOffWhere", []) }
     public static func `pennyPanelOpenTask`(`key`: String) -> String { PhoneWords.format("pennyPanelOpenTask", [`key`]) }
     public static func `pennyPanelPercent`(`percent`: String) -> String { PhoneWords.format("pennyPanelPercent", [`percent`]) }
     public static func `pennyPanelReachContributors`() -> String { PhoneWords.format("pennyPanelReachContributors", []) }
@@ -12376,6 +12390,12 @@ extension PhoneWords {
         "pastedFileMeta": ["kilobytes", "lines"],
         "pastedFileRemove": ["lines"],
         "pastedFileRemoveNamed": ["name"],
+        "pennyDecisionOffChoice": [],
+        "pennyDecisionOffCost": [],
+        "pennyDecisionOffName": [],
+        "pennyDecisionOffPicked": [],
+        "pennyDecisionOffReads": [],
+        "pennyDecisionOffShared": [],
         "pennyOpenAsk": [],
         "pennyOpenEdit": [],
         "pennyOpenElsewhere": [],
@@ -12403,6 +12423,14 @@ extension PhoneWords {
         "pennyPanelNext": [],
         "pennyPanelNoProject": [],
         "pennyPanelNotSaved": [],
+        "pennyPanelOffAlone": [],
+        "pennyPanelOffAlso": ["titles"],
+        "pennyPanelOffAsk": [],
+        "pennyPanelOffFailed": [],
+        "pennyPanelOffKey": [],
+        "pennyPanelOffLooking": [],
+        "pennyPanelOffNothing": [],
+        "pennyPanelOffWhere": [],
         "pennyPanelOpenTask": ["key"],
         "pennyPanelPercent": ["percent"],
         "pennyPanelReachContributors": [],

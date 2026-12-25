@@ -4084,6 +4084,12 @@
     <string name="pastedFileMeta">soubor · %2$s · %1$s kB</string>
     <string name="pastedFileRemove">Odebrat soubor, %1$s</string>
     <string name="pastedFileRemoveNamed">Odebrat soubor %1$s</string>
+    <string name="pennyDecisionOffChoice">Můžete to kdykoli vypnout a hledání se pak znovu řídí jen slovy.</string>
+    <string name="pennyDecisionOffCost">Jedna krátká otázka na hledání. Když žádná odpověď nepřijde, první je dílek s nejbližšími slovy.</string>
+    <string name="pennyDecisionOffName">Najít, co nesedí</string>
+    <string name="pennyDecisionOffPicked">vybral nejpravděpodobnější dílek</string>
+    <string name="pennyDecisionOffReads">Když řeknete, co nesedí na tom, co tvoříte, model vybere nejpravděpodobnější příčinu ze všech vašich dílků, nejen z těch, jejichž slova odpovídají. Čte, co jste řekli, a názvy dílků s částí a potřebou nad nimi.</string>
+    <string name="pennyDecisionOffShared">To, co jste řekli, a názvy až 100 dílků z vašich stromů nápadů s částí a potřebou nad nimi jdou modelu, který odpovídá na rozhodnutí.</string>
     <string name="pennyOpenAsk">Co chcete vytvořit?</string>
     <string name="pennyOpenEdit">Upravit nápad</string>
     <string name="pennyOpenElsewhere">Použít jiný počítač</string>
@@ -4111,6 +4117,14 @@
     <string name="pennyPanelNext">další</string>
     <string name="pennyPanelNoProject">bez projektu</string>
     <string name="pennyPanelNotSaved">neuloženo</string>
+    <string name="pennyPanelOffAlone">nic dalšího se nezmění</string>
+    <string name="pennyPanelOffAlso">změní se také: %1$s</string>
+    <string name="pennyPanelOffAsk">Co nesedí?</string>
+    <string name="pennyPanelOffFailed">hledání se nepovedlo, zkuste to znovu</string>
+    <string name="pennyPanelOffKey">něco nesedí?</string>
+    <string name="pennyPanelOffLooking">hledá se</string>
+    <string name="pennyPanelOffNothing">ve vašich stromech nic neodpovídá</string>
+    <string name="pennyPanelOffWhere">Kde si toho všímáte?</string>
     <string name="pennyPanelOpenTask">Otevřít úkol %1$s</string>
     <string name="pennyPanelPercent">%1$s %%</string>
     <string name="pennyPanelReachContributors">přispěvatelé</string>

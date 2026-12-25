@@ -3824,6 +3824,12 @@
     <string name="pastedFileMeta">file · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">Remove file, %1$s</string>
     <string name="pastedFileRemoveNamed">Remove %1$s</string>
+    <string name="pennyDecisionOffChoice">Turn this off at any time and the search goes by its words alone again.</string>
+    <string name="pennyDecisionOffCost">One short question per search. When no answer comes, the closest words stand first.</string>
+    <string name="pennyDecisionOffName">Find what feels off</string>
+    <string name="pennyDecisionOffPicked">picked the likeliest piece</string>
+    <string name="pennyDecisionOffReads">When you say what feels off in what you are building, a model picks the likeliest cause among your pieces, not only those whose words match. It reads what you said and the pieces\' names with the part and need above them.</string>
+    <string name="pennyDecisionOffShared">What you said and the names of up to 100 pieces of your idea trees, with the part and need above them, go to the model answering decisions.</string>
     <string name="pennyOpenAsk">What do you want to make?</string>
     <string name="pennyOpenEdit">Edit idea</string>
     <string name="pennyOpenElsewhere">Use another computer</string>
@@ -3851,6 +3857,14 @@
     <string name="pennyPanelNext">next</string>
     <string name="pennyPanelNoProject">no project</string>
     <string name="pennyPanelNotSaved">not saved</string>
+    <string name="pennyPanelOffAlone">nothing else changes</string>
+    <string name="pennyPanelOffAlso">also changes: %1$s</string>
+    <string name="pennyPanelOffAsk">What feels off?</string>
+    <string name="pennyPanelOffFailed">could not search, try again</string>
+    <string name="pennyPanelOffKey">feels off?</string>
+    <string name="pennyPanelOffLooking">searching</string>
+    <string name="pennyPanelOffNothing">nothing in your trees matches</string>
+    <string name="pennyPanelOffWhere">Where do you notice it?</string>
     <string name="pennyPanelOpenTask">Open %1$s</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">contributors</string>

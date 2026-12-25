@@ -1289,7 +1289,7 @@ export async function createServices(
     repos,
   });
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
-  const ideaTree = startIdeaTree(personalStore, runbooks, tasks);
+  const ideaTree = startIdeaTree(personalStore, runbooks, tasks, paths, decisions);
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
     step,
@@ -1349,11 +1349,7 @@ export async function createServices(
   firstmateForSeat = firstmate;
   notifyFirstmate = (wake, origin) => firstmate.notifyOp(wake, origin);
   homePersonal.attachFirstmate((wake) => firstmate.notifyOp(wake, "agent"));
-  watchPieceAsks({
-    ...ideaTree,
-    store: personalStore,
-    tell: (wake) => firstmate.notifyOp(wake, "agent"),
-  });
+  watchPieceAsks(personalStore, ideaTree, (wake) => firstmate.notifyOp(wake, "agent"));
   // A call with the first mate (docs/live-voice.md): its voice, its key and its bridge to the turn.
   const { liveVoice, calls } = openHomeCalls({
     build: host.app,
@@ -1669,6 +1665,7 @@ export async function createServices(
     eventScreenOffer,
     corrections,
     tagging,
+    ideaTree,
     stopLivenessSweep: () => {
       awake.stop();
       stopPolicyPush();

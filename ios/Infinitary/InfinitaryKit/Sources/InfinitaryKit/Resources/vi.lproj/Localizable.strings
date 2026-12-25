@@ -3301,6 +3301,12 @@
 "pastedFileMeta" = "tệp · %2$@ · %1$@ KB";
 "pastedFileRemove" = "Gỡ tệp, %1$@";
 "pastedFileRemoveNamed" = "Gỡ %1$@";
+"pennyDecisionOffChoice" = "Tắt bất cứ lúc nào để việc tìm kiếm lại chỉ dựa vào từ ngữ.";
+"pennyDecisionOffCost" = "Một câu hỏi ngắn cho mỗi lần tìm. Khi không có câu trả lời, mảnh có từ ngữ gần nhất đứng đầu.";
+"pennyDecisionOffName" = "Tìm điều chưa ổn";
+"pennyDecisionOffPicked" = "đã chọn mảnh có khả năng nhất";
+"pennyDecisionOffReads" = "Khi bạn nói điều chưa ổn trong thứ bạn đang xây dựng, một mô hình chọn nguyên nhân có khả năng nhất trong các mảnh của bạn, không chỉ những mảnh có từ ngữ khớp. Nó đọc điều bạn nói và tên các mảnh cùng phần và nhu cầu phía trên.";
+"pennyDecisionOffShared" = "Điều bạn nói và tên của tối đa 100 mảnh trong các cây ý tưởng của bạn, cùng phần và nhu cầu phía trên, sẽ được gửi tới mô hình trả lời quyết định.";
 "pennyOpenAsk" = "Bạn muốn làm gì?";
 "pennyOpenEdit" = "Sửa ý tưởng";
 "pennyOpenElsewhere" = "Dùng máy tính khác";
@@ -3328,6 +3334,14 @@
 "pennyPanelNext" = "tiếp theo";
 "pennyPanelNoProject" = "chưa có dự án";
 "pennyPanelNotSaved" = "chưa lưu";
+"pennyPanelOffAlone" = "không có gì khác thay đổi";
+"pennyPanelOffAlso" = "cũng thay đổi: %1$@";
+"pennyPanelOffAsk" = "Điều gì chưa ổn?";
+"pennyPanelOffFailed" = "không tìm được, hãy thử lại";
+"pennyPanelOffKey" = "có gì chưa ổn?";
+"pennyPanelOffLooking" = "đang tìm";
+"pennyPanelOffNothing" = "không có gì khớp trong các cây của bạn";
+"pennyPanelOffWhere" = "Bạn nhận thấy điều đó ở đâu?";
 "pennyPanelOpenTask" = "Mở %1$@";
 "pennyPanelPercent" = "%1$@%%";
 "pennyPanelReachContributors" = "người đóng góp";

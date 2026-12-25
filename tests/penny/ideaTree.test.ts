@@ -119,6 +119,24 @@ describe("the first mate's writes to the idea tree", () => {
     expect(byTitle(slice, "Idea tree card").review).toBe("unreviewed");
   });
 
+  // The brief: "A leaf can name the leaves it relies on, from the crew's report", which names tasks by key.
+  it("names the rows one relies on by id or by a task's key, and refuses itself, a row above it and one that is not there", () => {
+    const { slice } = tree();
+    const piece = byTitle(slice, "One line a row");
+    const need = byTitle(slice, "Nothing merges without a yes");
+    const part = byTitle(slice, "Idea tree");
+    setRow(slice, piece.id, { task: "PENN-7" });
+    review(slice, need);
+    expect(setRow(slice, need.id, { relies: ["penn-7", `#${piece.id}`] }).ok).toBe(true);
+    expect(byTitle(slice, need.title)).toMatchObject({ relies: [piece.id], review: "reviewed" });
+    expect(readTree(slice).text).toContain(`relies on #${piece.id}`);
+    for (const wrong of [piece.id, part.id, "PENN-9"])
+      expect(setRow(slice, piece.id, { relies: [wrong] }).ok).toBe(false);
+    expect(byTitle(slice, piece.title).relies).toBeUndefined();
+    setRow(slice, need.id, { relies: [] });
+    expect(byTitle(slice, need.title).relies).toBeUndefined();
+  });
+
   it("keeps a row reviewed when the first mate only gives it options", () => {
     const { slice } = tree();
     const part = byTitle(slice, "Idea tree");
@@ -443,12 +461,9 @@ describe("a Piece that becomes a task", () => {
     const made = tree();
     setRow(made.slice, "r1", { project: PENNY });
     const told: PieceTaskWake[] = [];
-    watchPieceAsks({
-      store: made.store,
-      isOn: () => on,
-      projects: () => [PENNY],
-      tell: (wake) => told.push(wake),
-    });
+    watchPieceAsks(made.store, { isOn: () => on, projects: () => [PENNY] }, (wake) =>
+      told.push(wake),
+    );
     return { ...made, told };
   }
 
@@ -745,6 +760,9 @@ describe("the idea_tree tool", () => {
     { id: "p-old", key: "OLD", name: "Crescent", kind: "repo", archivedAt: 900 },
   ];
 
+  /** The search has tests of its own (vault.test.ts). */
+  const NO_SEARCH = { find: async () => ({ ok: true, text: "" }), forget: () => {} };
+
   function tool(on: boolean) {
     const store = new PersonalStore(openInMemoryDatabase(), () => 1_000);
     const wrote: string[] = [];
@@ -757,6 +775,7 @@ describe("the idea_tree tool", () => {
           // As the task record finds a key: whatever case it is typed in.
           byKey: (key) => (key.toUpperCase() === "LOON-7" ? { key: "LOON-7" } : undefined),
         },
+        NO_SEARCH,
       ),
       wrote: () => wrote.push("wrote"),
     });
@@ -841,11 +860,11 @@ describe("the idea_tree tool", () => {
       'fields.undo is "maybe"; use one of: "easy", "medium", "hard". fields.reach is required; use one of: "you", "contributors", "everyone". fields.kind is required; use one of: "ordinary", "merge", "payment", "sign-in", "public-post".',
     );
     expect(await run({ action: "set", fields: { row: top } })).toBe(
-      "set needs something to change in fields: title, owner, source, options, cut, project or task.",
+      "set needs something to change in fields: title, owner, source, options, cut, project, task or relies.",
     );
     expect(await run({ action: "undone" })).toBe("fields.choice is required (text).");
     expect(await run({ fields: { row: top } })).toBe(
-      "action is one of read, add, set, choice or undone.",
+      "action is one of read, find, add, set, choice or undone.",
     );
     expect(store.list(IDEA_TREE_PANEL, CHOICE_PREFIX)).toEqual([]);
     expect(wrote).toEqual(["wrote"]);

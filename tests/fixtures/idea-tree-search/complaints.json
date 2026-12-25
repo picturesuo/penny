@@ -1,0 +1,207 @@
+[
+  {
+    "said": "two sourdoughs were missing on Saturday",
+    "leaves": ["Total each item for one bake day", "Pick out items and how many"]
+  },
+  {
+    "said": "she copied what the customer wrote and there was nowhere to put it",
+    "leaves": ["Paste copied text as a new order"]
+  },
+  {
+    "said": "someone rang her up and she had no way to get that order in",
+    "leaves": ["Type an order by hand when a message will not do"]
+  },
+  {
+    "said": "it said 1 brownie but the woman asked for a dozen",
+    "leaves": ["Pick out items and how many"]
+  },
+  {
+    "said": "Maria is in there three times now",
+    "leaves": ["Match the sender to a customer already known"]
+  },
+  {
+    "said": "it just guessed when the message was garbled and she didn't notice",
+    "leaves": ["Mark anything it could not read, for her to fill"]
+  },
+  {
+    "said": "she couldn't check what the customer actually said without going back to whatsapp",
+    "leaves": ["Show the original message beside the order before saving"]
+  },
+  {
+    "said": "she put her prices up and it's still charging the old ones",
+    "leaves": ["Add an item with its name and price"]
+  },
+  {
+    "said": "people say \"the seedy one\" and it has no idea what they mean",
+    "leaves": ["Teach it the other names customers use for an item"]
+  },
+  {
+    "said": "still taking cinnamon buns even though she's stopped doing them for the summer",
+    "leaves": ["Turn an item off when she is not baking it"]
+  },
+  {
+    "said": "customer wrote back \"make it 3 not 2\" and it's still 2",
+    "leaves": ["Change or cancel an order from a later message"]
+  },
+  {
+    "said": "same order is in there twice, she baked both",
+    "leaves": ["Warn when a new order looks like one already saved"]
+  },
+  {
+    "said": "she can see 14 loaves but not who they're for",
+    "leaves": ["Open the names behind any total"]
+  },
+  {
+    "said": "lost track of which trays had already gone in",
+    "leaves": ["Tick a batch off as it goes in the oven"]
+  },
+  {
+    "said": "someone pulled out on thursday and she only found out after baking it",
+    "leaves": [
+      "Flag an order changed or cancelled since she last looked",
+      "Change or cancel an order from a later message"
+    ]
+  },
+  {
+    "said": "people at the door and she's scrolling to find what's theirs",
+    "leaves": ["List who collects what on the day"]
+  },
+  {
+    "said": "gave the same bag out twice because nothing showed the first one had gone",
+    "leaves": ["Tick an order as collected"]
+  },
+  {
+    "said": "there's an order in there with no date on it at all",
+    "leaves": ["Refuse to save an order without a wanted day"]
+  },
+  {
+    "said": "she thought it was the 14th, it was the 15th, nobody noticed until too late",
+    "leaves": ["Show the weekday and date back before saving", "Pick out the day it is wanted"]
+  },
+  {
+    "said": "she had no idea there was a birthday cake next week until I mentioned it",
+    "leaves": ["Coming days at a glance, cakes marked out"]
+  },
+  {
+    "said": "the cake was meant to be lemon and say happy 40th, that's gone",
+    "leaves": ["Keep a cake's words, flavour and collection time on its order"]
+  },
+  {
+    "said": "found out about the wedding cake at 7am the same day",
+    "leaves": ["Remind her the day before a cake must be baked"]
+  },
+  {
+    "said": "lady came for her cake at 10 and Ines had forgotten she was coming",
+    "leaves": ["Remind her the morning it is collected"]
+  },
+  {
+    "said": "a message she sent over on Tuesday just vanished, never became anything",
+    "leaves": ["Keep a waiting list of shared messages not yet made into orders"]
+  },
+  {
+    "said": "friday night and there were still three she hadn't dealt with, nobody told her",
+    "leaves": ["Nudge her on bake eve if messages are still waiting"]
+  },
+  {
+    "said": "dropped her phone in the sink and everything's gone",
+    "leaves": ["Back up orders automatically", "Restore everything on a new phone"]
+  },
+  {
+    "said": "got the new phone set up and it's all empty",
+    "leaves": ["Restore everything on a new phone"]
+  },
+  {
+    "said": "customers still asking \"did you get my message?\"",
+    "leaves": [
+      "Write a confirmation with items, day and price",
+      "Open it in the same WhatsApp chat, ready to send",
+      "Show which orders have not been confirmed"
+    ]
+  },
+  {
+    "said": "have to go and find the person again in whatsapp to send it",
+    "leaves": ["Open it in the same WhatsApp chat, ready to send"]
+  },
+  {
+    "said": "can't tell who she's replied to and who she hasn't",
+    "leaves": ["Show which orders have not been confirmed"]
+  },
+  {
+    "said": "he changed his order and never heard back so he asked again",
+    "leaves": ["Write an updated confirmation after a change"]
+  },
+  {
+    "said": "people keep asking how much and where to send the money",
+    "leaves": ["Put the total and how to pay in the confirmation"]
+  },
+  {
+    "said": "it's nagging a customer who always pays when she picks up",
+    "leaves": ["Set when payment is due, at order or at collection"]
+  },
+  {
+    "said": "she has to go through about four screens just to say someone's paid",
+    "leaves": ["Mark an order paid with one tap"]
+  },
+  {
+    "said": "she gave her a tenner towards it and it still says she owes the lot",
+    "leaves": ["Mark a part payment"]
+  },
+  {
+    "said": "he walked off with his bread and she didn't realise he hadn't paid",
+    "leaves": ["Show what is owed beside each name at handover"]
+  },
+  {
+    "said": "the money message sounds a bit cold, or like she's begging, not sure which",
+    "leaves": ["Write a neutral note from the order, not from her"]
+  },
+  {
+    "said": "it asked about the same eight euros three days running",
+    "leaves": ["Offer the note once, on the day it falls due"]
+  },
+  {
+    "said": "she told it to forget about her sister's loaf and it's still there every time",
+    "leaves": ["Let her let one go, so it stops showing"]
+  },
+  {
+    "said": "have to dig around every morning before I can see what to bake",
+    "leaves": ["Open on today's bake list"]
+  },
+  {
+    "said": "keeps hitting the wrong one with doughy fingers",
+    "leaves": ["Big targets for every tick"]
+  },
+  {
+    "said": "pressed done on the wrong loaf and couldn't get it back",
+    "leaves": ["Undo any tick with one tap"]
+  },
+  {
+    "said": "phone keeps going black halfway through kneading",
+    "leaves": ["Keep the screen awake while she bakes"]
+  },
+  {
+    "said": "it's a bit much",
+    "leaves": [
+      "Gather reminders into one a day, apart from cake alerts",
+      "Plain screen with nothing to promote or count up"
+    ]
+  },
+  {
+    "said": "buzzing all day long, she's turned the sound off",
+    "leaves": ["Gather reminders into one a day, apart from cake alerts"]
+  },
+  {
+    "said": "feels like it's trying to sell her something",
+    "leaves": ["Plain screen with nothing to promote or count up"]
+  },
+  {
+    "said": "she doesn't really trust it yet",
+    "leaves": [
+      "Show the original message beside the order before saving",
+      "Show the weekday and date back before saving"
+    ]
+  },
+  {
+    "said": "it's more faff than the notebook was",
+    "leaves": ["Share a WhatsApp message straight into the app", "Open on today's bake list"]
+  }
+]

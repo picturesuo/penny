@@ -1004,6 +1004,15 @@ const USE_WORDS: Record<
     name: m.settingsDecisionUseReviewerName,
     reads: m.settingsDecisionUseReviewerReads,
   },
+  "whats-off": {
+    name: m.pennyDecisionOffName,
+    reads: m.pennyDecisionOffReads,
+    disclosure: () => [
+      m.pennyDecisionOffShared(),
+      m.pennyDecisionOffChoice(),
+      m.pennyDecisionOffCost(),
+    ],
+  },
   "event-screen": {
     name: m.settingsDecisionUseEventScreenName,
     reads: m.settingsDecisionUseEventScreenReads,

@@ -30,20 +30,14 @@ export type PieceTaskWake = { facts: PieceTaskFacts; once: string };
  * Tells of each ask one time: every later write to the row sees the same ask,
  * and its `once` name, the row and the moment, keeps it from being told again.
  */
-export function watchPieceAsks({
-  store,
-  isOn,
-  projects,
-  tell,
-}: {
+export function watchPieceAsks(
   store: {
     forExtension(id: string): StoreSlice;
     subscribe(listener: (extensionId: string, key: string) => void): () => void;
-  };
-  isOn: () => boolean;
-  projects: () => readonly KeyedProject[];
-  tell: (wake: PieceTaskWake) => void;
-}): () => void {
+  },
+  { isOn, projects }: { isOn: () => boolean; projects: () => readonly KeyedProject[] },
+  tell: (wake: PieceTaskWake) => void,
+): () => void {
   return store.subscribe((panel, key) => {
     if (panel !== IDEA_TREE_PANEL || !key.startsWith(ROW_PREFIX) || !isOn()) return;
     const slice = store.forExtension(panel);

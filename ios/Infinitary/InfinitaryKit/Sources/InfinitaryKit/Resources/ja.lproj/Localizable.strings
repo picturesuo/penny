@@ -3301,6 +3301,12 @@
 "pastedFileMeta" = "ファイル · %2$@ · %1$@ KB";
 "pastedFileRemove" = "ファイルを削除（%1$@）";
 "pastedFileRemoveNamed" = "%1$@ を削除";
+"pennyDecisionOffChoice" = "いつでもオフにでき、そうすると検索は再び言葉だけで行われます。";
+"pennyDecisionOffCost" = "検索ごとに、短い質問を1つ行います。答えが来ないときは、言葉が最も近いピースが先頭になります。";
+"pennyDecisionOffName" = "しっくりこない原因を探す";
+"pennyDecisionOffPicked" = "最も可能性の高いピースを選択";
+"pennyDecisionOffReads" = "作っているもののしっくりこない点を伝えると、言葉が一致するものに限らず、あなたのピースの中から最も可能性の高い原因をモデルが選びます。伝えた内容と、ピースの名前およびその上のパートと要件を読みます。";
+"pennyDecisionOffShared" = "伝えた内容と、アイデアツリーのピース最大100個の名前およびその上のパートと要件が、判断に答えるモデルに送られます。";
 "pennyOpenAsk" = "何を作りたいですか？";
 "pennyOpenEdit" = "アイデアを編集";
 "pennyOpenElsewhere" = "別のコンピューターを使う";
@@ -3328,6 +3334,14 @@
 "pennyPanelNext" = "次へ";
 "pennyPanelNoProject" = "プロジェクトなし";
 "pennyPanelNotSaved" = "未保存";
+"pennyPanelOffAlone" = "ほかに変わるものはありません";
+"pennyPanelOffAlso" = "一緒に変わるもの：%1$@";
+"pennyPanelOffAsk" = "何がしっくりきませんか？";
+"pennyPanelOffFailed" = "検索できませんでした。もう一度お試しください";
+"pennyPanelOffKey" = "違和感がある？";
+"pennyPanelOffLooking" = "検索中";
+"pennyPanelOffNothing" = "ツリーに一致するものがありません";
+"pennyPanelOffWhere" = "どこで気づきますか？";
 "pennyPanelOpenTask" = "%1$@ を開く";
 "pennyPanelPercent" = "%1$@%%";
 "pennyPanelReachContributors" = "コントリビューター";

@@ -15,9 +15,10 @@ While it is off, its panel, its card, its command and its guidance are gone, and
 | The first mate's `idea_tree` tool | `penny/tree/ideaTreeTool.ts` |
 | Telling the first mate a Piece was asked to become a task | `penny/tree/pieceTask.ts` |
 | Where a copy of the runbook keeps its trees | `penny/tree/copiedTrees.ts` |
+| The search of what feels off, and the index behind it | `penny/vault/` |
 | The review colors | `src/renderer/src/design/review.css` |
 | Unit tests | `tests/penny/` |
-| The journeys | `tests/e2e/idea-tree.spec.ts`, `tests/e2e/idea-tree-kept.spec.ts` |
+| The journeys | `tests/e2e/idea-tree.spec.ts`, `tests/e2e/idea-tree-kept.spec.ts`, `tests/e2e/idea-tree-feels-off.spec.ts` |
 
 The panel is an ordinary built-in runbook panel (`docs/runbooks.md`, "Built-in panels"), so the phone draws it from the same code.
 Infinitary's own files name the idea tree only where a list has to: the built-in panel and runbook lists, the first mate's tool list, its wakes, the message catalog and the frame stylesheet.
@@ -112,6 +113,7 @@ A card its key or command search put up takes the keyboard on its rows, or on th
 | T | On a Piece, ask for a task, or open the task it became; one that was dropped is asked for again |
 | P | List the trees, or go back to the one drawn; in the list ↑ ↓, or K J, move and ⏎ opens |
 | N | Open the next choice card |
+| F | Say what feels off, or go back to the tree ("What feels off") |
 | K, R | Keep or reverse the open choice, while its own row is selected; on any other row K moves up and R is the app's key |
 | U | Take back the last press that changed the tree ("Taking back a press") |
 
@@ -139,6 +141,30 @@ A picked option or a typed idea goes away only while its row still reads as the 
 Undo is gone from the top line while the last press is past taking back, and never offers an older one in its place: the crew undid the reversal, rows or a choice hang on the added row, or the row was changed again since, such as a Piece given its task.
 A task the first mate is already filing when its ask is taken back is still filed; it waits and starts nothing.
 A tree saved before its presses were offers its newest Keep or Reverse until the next press.
+
+### What feels off
+
+F, or a press on feels off? in the top line, turns the idea field into one that takes a complaint, in the person's own words.
+Its answer stands in the rows' place: up to three leaves that could cause it, likeliest first, from every tree.
+A leaf is a row with nothing uncut under it, other than a World row; each one found shows its title, who asked and why, and the other leaves that change with it.
+Who asked and why come from the nearest row that says either, from the leaf up to its Need (`reasonFor`).
+The arrows, or K J, move, ⏎ or a tap opens the leaf in its tree, and ⌫ or F goes back.
+
+Where nothing is found, the card asks one question back, where they notice it or what they were doing, and searches once more with both answers; it never asks a second.
+The search changes no row.
+
+A leaf can name the rows it relies on (`relies`), as the crew's report said; relying on a row means relying on every leaf under it.
+What changes with a leaf is each leaf that relies on it, on a row above it, or on another leaf that changes with it (`changesWith` in `panel/model.ts`).
+
+The search has two steps (`penny/vault/search.ts`):
+
+1. Plain text, on this computer, over each leaf's title, its reason, the rows above it, its choices, and its task and that task's reports.
+2. One question to a decision model, which picks the likeliest leaf, whether or not a word of it matched, and puts it first.
+   It names 100 leaves at most, the ones the text found first, each by its Need, its Part and itself, and no other row above it.
+   It is the use `whats-off`, off until the person allows it, since the names of what they are building leave the computer (`docs/decision-models.md`, "The uses").
+   Off, unsure or failed, the text's own order stands.
+
+A panel cannot call the home, so the card saves what was typed in the trees' own store under `off:<id>`, the home saves its answer there, and the card takes both away once it has them.
 
 ### Touch
 
@@ -197,13 +223,14 @@ The top line's second count is the tasks waiting on the captain, as the task boa
 
 ## What the first mate writes
 
-The first mate reaches the tree through one tool, `idea_tree`, with five actions:
+The first mate reaches the tree through one tool, `idea_tree`, with six actions:
 
 | Action | Does |
 | --- | --- |
 | `read` | Answers a tree's outline, each row with its id: the one a card opens on, or `project`'s. Without a project or a row it adds a line for each other tree. Then what waits: the selected row without options, each choice recorded on the rows read, with the task that made it and the captain's answer, the count of choices to triage in every tree, each reversed choice still to undo in any tree, each Piece the captain asked a task from, and how many saved rows are in no tree. A row's marks name its ticked steps, the task it became and, with rows under it, its branch's add-back count and percent, and the words it had before it was reworded. A cut row's own rows are counted, not listed, until `read` names that row |
+| `find` | Answers up to three leaves that could cause what `text` says feels off, each with who asked, why, what changes with it, and the keys of its task, choices, reports and conversations; with none, the one question to ask ("What feels off") |
 | `add` | Adds an outline's rows under a row; with no row it starts a tree, `project`'s when it names one, from an outline whose first line is `World:` |
-| `set` | Edits one row: its title, owner, source, options, or cut and add back, but never a cut World row; on a World row also the `project` its tree belongs to, and on a Piece the `task` it became, by a key the task record has; an empty one takes it off |
+| `set` | Edits one row: its title, owner, source, options, or cut and add back, but never a cut World row; on a World row also the `project` its tree belongs to, and on a Piece the `task` it became, by a key the task record has; an empty one takes it off; and `relies`, the rows it relies on, each by its id or its task's key |
 | `choice` | Records a choice the crew already made alone, and the task that made it; one the row already has, in the same words, is refused with the answer it got |
 | `undone` | Marks a reversed choice undone |
 
@@ -237,8 +264,9 @@ So a title in an outline never ends in a bracket of its own, such as `Sync [beta
 ## What the first mate is told
 
 The runbook's guide (`guide.md`) is served as one index line and read whole when the captain explains what they are building or a report names a choice made alone.
-It says what each `idea_tree` action takes, how to break an idea down, how long each part may be, to find the real reason for a need before asking and keep it in the person's own words, to write options, the order of the five steps, to propose more cuts under 10%, how a Piece becomes a task, and how to record and undo choices.
-The crew's section (`crew.md`) asks each crewmate, whatever its work or project, to name the choices it made alone in its report.
+It says what each `idea_tree` action takes, how to break an idea down, how long each part may be, to find the real reason for a need before asking and keep it in the person's own words, to write options, the order of the five steps, to propose more cuts under 10%, how a Piece becomes a task, what to do when something feels off, and how to record and undo choices.
+Its Backtrack section turns one prompt into a whole tree, from the end backward: the World it makes, the Secret and who badly wants it, then the needs, parts and leaves, each leaf one task; it cuts a leaf with no person and no reason, and asks the captain only the choices it cannot settle, one at a time.
+The crew's section (`crew.md`) asks each crewmate, whatever its work or project, to name the choices it made alone in its report, and the tasks or parts its work relies on.
 It says a merge, a payment, a sign-in and a public post are never such choices: each keeps the card and the consent it has.
 What a model does with that guidance is its own judgment; the code holds only the typed rules above.
 
@@ -249,6 +277,21 @@ It takes no room until there is a tree; when rows are saved and no tree can be d
 A phone draws the row on its Panels tab and the card on Home, from this same code (`docs/ios.md`, "Panels").
 There it is worked by touch alone ("Touch").
 
+## The vault
+
+The vault is one database file of Penny's own, `penny/vault.db` in the data folder, with text search (`penny/vault/vault.ts`).
+It is an index and never a copy: it holds each leaf's id, the keys of the task, choices, reports and conversations behind it, and which words it can be found by, and no text can be read back from it as written.
+The host alone writes it, and no model does.
+Every search first brings it level with the trees and the task record, so it is never behind them, and a missing, damaged or older file is built again from them.
+Words are matched by their stem in English and by pairs of letters in Chinese, Japanese, Korean and Thai, which put no spaces between words (`penny/vault/words.ts`).
+
+### How well it finds
+
+`node penny/vault/measure.ts` tries the complaints in `tests/fixtures/idea-tree-search/` on the made-up tree beside them, by plain text alone, and prints how often a right leaf is among the three and every complaint it missed.
+It asks no decision model, so it says nothing of how often a model's pick is right.
+A Claude model wrote the tree, and another, without seeing the search, wrote the complaints and their right answers, so a real tree may come out lower.
+For a real tree, name its record and a list of complaints, each with the titles of the leaves that would be right: `node penny/vault/measure.ts <data folder>/firstmate.db <complaints.json>`; it reads the record and writes nothing to it.
+
 ## Saved data
 
 The trees are kept together in the panel store under the panel's id, `penny-tree-panel` (`docs/saved-data-compatibility.md`, "The idea tree").
@@ -257,6 +300,7 @@ A copy whose files name other levels counts the rows it cannot read, as the buil
 A runbook added from elsewhere that replaces the built-in keeps its trees apart, under its own id and folder, and the tool never reads them.
 Copies once kept their trees apart too: each start, and each change to the runbooks, moves those in with the rest (`gatherCopiedTrees`), and the card opens where one was open last.
 Purge task data in Settings keeps every tree, in either kind of place (`holdsIdeaTree`, `penny/tree/ideaTree.ts`), and Reset deletes them with everything else.
+The purge deletes the vault's file, which the next search builds again from what is left.
 A Piece whose task the purge deleted keeps that task's key, which then opens nothing.
 Each row and each choice is its own key, so a write redraws one row and two writers never overwrite each other's rows.
 The store holds 1 MiB for a panel, about five thousand rows; a write past it is refused, the card says "not saved" and the tool says how far it got.

@@ -2,6 +2,8 @@ import { decisionAnswerWords } from "@shared/decisionAnswerWords";
 import type { DecisionQuestion } from "@shared/decisions";
 import { DECISION_USE_IDS, type DecisionUseId } from "@shared/decisionUses";
 import { describe, expect, it } from "vitest";
+import { likeliestQuestion } from "../../../penny/vault/search";
+import { treeOf } from "../../../resources/runbooks/penny-tree/panel/model";
 import { SAVED_RESET_QUESTION } from "../codex/autoSavedResets";
 import { INSIDE_JOB_QUESTION } from "../integrations/insideJob";
 import {
@@ -70,6 +72,21 @@ const models: ReviewerChoiceModel[] = [
   },
 ];
 
+/** A leaf of a small shop's week planner, which the question names. */
+const leaves = treeOf(
+  [
+    {
+      id: "colour",
+      parent: null,
+      order: 0,
+      level: "world",
+      title: "Colour by person",
+      review: "unreviewed",
+    },
+  ],
+  "colour",
+);
+
 /**
  * Each use's question sets by the ids its own code asks them under. A
  * decision model that fills the row is asked the computer question's `cc13`
@@ -81,6 +98,7 @@ const ASKED: Record<DecisionUseId, Record<string, DecisionQuestion>[]> = {
   computer: [computerChoiceQuestions(computers)],
   awake: [awakeQuestions(awake)],
   reviewer: [reviewerChoiceQuestions(models), reviewerChoiceQuestions(models, "Critique on Sol")],
+  "whats-off": [{ likeliest: likeliestQuestion(leaves, ["colour"]) }],
   "event-screen": [{ screen: EVENT_SCREEN_QUESTION }],
   "card-reader": [CARD_READINGS],
   "saved-reset": [{ reset: SAVED_RESET_QUESTION }],

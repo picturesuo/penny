@@ -3694,6 +3694,12 @@
     <string name="pastedFileMeta">파일 · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">파일 제거, %1$s</string>
     <string name="pastedFileRemoveNamed">%1$s 제거</string>
+    <string name="pennyDecisionOffChoice">언제든 끌 수 있고, 끄면 검색은 다시 단어만으로 찾아요.</string>
+    <string name="pennyDecisionOffCost">검색마다 짧은 질문 하나를 해요. 답이 오지 않으면 단어가 가장 가까운 조각이 맨 앞에 와요.</string>
+    <string name="pennyDecisionOffName">이상한 점의 원인 찾기</string>
+    <string name="pennyDecisionOffPicked">가장 가능성 높은 조각을 고름</string>
+    <string name="pennyDecisionOffReads">만들고 있는 것에서 이상하게 느껴지는 점을 말하면, 단어가 맞는 조각만이 아니라 내 조각 전체에서 모델이 가장 가능성 높은 원인을 고릅니다. 말한 내용과 조각들의 이름, 그 위의 부분과 필요를 읽습니다.</string>
+    <string name="pennyDecisionOffShared">말한 내용과 아이디어 트리에 있는 조각 최대 100개의 이름, 그 위의 부분과 필요가 결정에 답하는 모델로 가요.</string>
     <string name="pennyOpenAsk">무엇을 만들고 싶으세요?</string>
     <string name="pennyOpenEdit">아이디어 편집</string>
     <string name="pennyOpenElsewhere">다른 컴퓨터 사용</string>
@@ -3721,6 +3727,14 @@
     <string name="pennyPanelNext">다음</string>
     <string name="pennyPanelNoProject">프로젝트 없음</string>
     <string name="pennyPanelNotSaved">저장 안 됨</string>
+    <string name="pennyPanelOffAlone">다른 것은 바뀌지 않음</string>
+    <string name="pennyPanelOffAlso">함께 바뀜: %1$s</string>
+    <string name="pennyPanelOffAsk">무엇이 이상한가요?</string>
+    <string name="pennyPanelOffFailed">검색하지 못했어요. 다시 시도하세요</string>
+    <string name="pennyPanelOffKey">뭔가 이상해요?</string>
+    <string name="pennyPanelOffLooking">검색 중</string>
+    <string name="pennyPanelOffNothing">트리에 맞는 것이 없음</string>
+    <string name="pennyPanelOffWhere">어디에서 느껴지나요?</string>
     <string name="pennyPanelOpenTask">%1$s 열기</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">기여자</string>

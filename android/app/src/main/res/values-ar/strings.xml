@@ -4344,6 +4344,12 @@
     <string name="pastedFileMeta">ملف · %2$s · %1$s ك.ب</string>
     <string name="pastedFileRemove">إزالة الملف، %1$s</string>
     <string name="pastedFileRemoveNamed">إزالة %1$s</string>
+    <string name="pennyDecisionOffChoice">أوقف هذا متى شئت فيعود البحث إلى الاعتماد على الكلمات وحدها.</string>
+    <string name="pennyDecisionOffCost">سؤال قصير واحد لكل بحث. وحين لا يصل جواب، تأتي الكلمات الأقرب أولًا.</string>
+    <string name="pennyDecisionOffName">العثور على ما لا يبدو صحيحًا</string>
+    <string name="pennyDecisionOffPicked">اختار القطعة الأرجح</string>
+    <string name="pennyDecisionOffReads">حين تقول ما لا يبدو صحيحًا في ما تبنيه، يختار نموذج السبب الأرجح من بين قطعك، لا من تلك التي تطابقها كلماتك فقط. يقرأ ما قلته وأسماء القطع مع الجزء والحاجة فوقها.</string>
+    <string name="pennyDecisionOffShared">يذهب ما قلته وأسماء ما يصل إلى 100 قطعة من أشجار أفكارك، مع الجزء والحاجة فوقها، إلى النموذج الذي يجيب عن القرارات.</string>
     <string name="pennyOpenAsk">ماذا تريد أن تصنع؟</string>
     <string name="pennyOpenEdit">تعديل الفكرة</string>
     <string name="pennyOpenElsewhere">استخدام حاسوب آخر</string>
@@ -4371,6 +4377,14 @@
     <string name="pennyPanelNext">التالي</string>
     <string name="pennyPanelNoProject">بلا مشروع</string>
     <string name="pennyPanelNotSaved">لم يُحفظ</string>
+    <string name="pennyPanelOffAlone">لا يتغير شيء آخر</string>
+    <string name="pennyPanelOffAlso">يتغير معه أيضًا: %1$s</string>
+    <string name="pennyPanelOffAsk">ما الذي لا يبدو صحيحًا؟</string>
+    <string name="pennyPanelOffFailed">تعذّر البحث، حاول مرة أخرى</string>
+    <string name="pennyPanelOffKey">شيء غير صحيح؟</string>
+    <string name="pennyPanelOffLooking">جارٍ البحث</string>
+    <string name="pennyPanelOffNothing">لا شيء مطابق في أشجارك</string>
+    <string name="pennyPanelOffWhere">أين تلاحظ ذلك؟</string>
     <string name="pennyPanelOpenTask">فتح %1$s</string>
     <string name="pennyPanelPercent">%1$s%%</string>
     <string name="pennyPanelReachContributors">المساهمون</string>

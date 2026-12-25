@@ -51,6 +51,7 @@ export const DECISION_USE_IDS = [
   "inside-job",
   "action-review",
   "merge",
+  "whats-off",
 ] as const;
 export type DecisionUseId = (typeof DECISION_USE_IDS)[number];
 
@@ -205,6 +206,24 @@ export const DECISION_USES: readonly DecisionUse[] = [
     // OpenRouter answerer reviews only once its current screen, which names
     // task details, replies, conversation and code, was approved.
     approval: DECISION_APPROVAL_VERSION,
+  },
+  {
+    id: "whats-off",
+    // The window shows the catalog's words in the person's language (DecisionsGroup).
+    name: englishOf(said("pennyDecisionOffName")),
+    reads: englishOf(said("pennyDecisionOffReads")),
+    // The names of what a person is building leave the computer, so it waits
+    // for their OK (docs/idea-tree.md, "What feels off").
+    kind: "needs-ok",
+    approval: DECISION_APPROVAL_VERSION,
+    disclosure: {
+      version: 1,
+      text: [
+        englishOf(said("pennyDecisionOffShared")),
+        englishOf(said("pennyDecisionOffChoice")),
+        englishOf(said("pennyDecisionOffCost")),
+      ],
+    },
   },
 ];
 
