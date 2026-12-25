@@ -70,7 +70,7 @@ if (fs.readFileSync(${JSON.stringify(signature)}, 'utf8') === 'hold') {
   const sha256 = createHash("sha256").update(bytes).digest("hex");
   const asset = `Infinitary-${version}-universal.zip`;
   const publicUrl = buildDownloadUrl(version, asset, PUBLIC_RELEASE_NAMES);
-  const tag = publicTagFor(version);
+  const tag = publicTagFor(version, PUBLIC_RELEASE_NAMES);
   if (!tag) throw new Error("The fixture version is not publishable.");
   const folder = join(dir, tag);
   mkdirSync(folder);

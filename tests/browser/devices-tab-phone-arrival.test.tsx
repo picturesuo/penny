@@ -1,6 +1,6 @@
 import type { DeviceInvite, DeviceInviteRequest, DeviceView } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import { ADDRESSES, AIR, openDevices, refusedAs, shown } from "./devicesTab";
@@ -12,8 +12,17 @@ import { openSize, openWindow } from "./window";
  * (docs/devices.md, "Asking the first mate"; docs/ios.md, "Joining and
  * trust"): its click opens the phone panel by + A phone's rule, so a first
  * phone gets the app before any link exists and a listed phone goes straight
- * to Join, which makes the link.
+ * to Join, which makes the link. It runs as with a listed app, which Penny
+ * does not have yet; devices-tab-phone-link.test.tsx draws the panel without one.
  */
+
+vi.mock("@shared/sitePages", async (original) => {
+  const pages = await original<typeof import("@shared/sitePages")>();
+  return {
+    ...pages,
+    phoneAppStores: () => pages.phoneAppStores(null, "https://apps.apple.com/app/id1"),
+  };
+});
 
 const PHONE: DeviceView = { ...AIR, id: "pocket", name: "Pocket phone", system: "ios" };
 const LINK = `infinitary://join?as=mac&at=192.168.1.20%3A47623&key=${"K".repeat(43)}&code=${"1".repeat(43)}`;
