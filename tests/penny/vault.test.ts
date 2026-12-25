@@ -156,7 +156,7 @@ describe("what feels off", () => {
     expect(decide).not.toHaveBeenCalled();
 
     allowed.on = true;
-    decide.mockResolvedValueOnce(answered("pieceb"));
+    decide.mockResolvedValueOnce(answered("piece-b"));
     expect(await titles(said)).toEqual([byWords[1], byWords[0], ...byWords.slice(2)]);
 
     // It can pick a leaf none of the words match.
@@ -206,6 +206,8 @@ describe("what feels off", () => {
     expect(options.map((option) => parseOption(`The answer is ${option}.`, options))).toEqual(
       options,
     );
+    // A model that finds none likelier may say so in a sentence, which picks none.
+    expect(parseOption("None of the pieces is likelier than the others.", options)).toBeUndefined();
   });
 
   // The brief: with nothing found, one question is asked, and its answer narrows the search.
@@ -252,7 +254,7 @@ describe("the answer on the card", () => {
     asked.slice.set(`${OFF_PREFIX}a`, { said: ["the week does not fit the page"] });
     await vi.waitFor(() => expect(asked.decide).toHaveBeenCalled());
     asked.slice.delete(`${OFF_PREFIX}a`);
-    answer(answered("piecea"));
+    answer(answered("piece-a"));
     await new Promise((resolve) => setImmediate(resolve));
     expect(asked.slice.get(`${OFF_PREFIX}a`)).toBeUndefined();
   });

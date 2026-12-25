@@ -44,8 +44,11 @@ const sentNames = (tree: Tree, leaf: string) =>
     .map(({ title }) => title)
     .join(" > ");
 
-/** Letters only, since `parseOption` reads a chat model's one-word answer without its digits. */
-const optionFor = (index: number) => `piece${letters(index)}`;
+/**
+ * No digits, since `parseOption` reads a chat model's answer without them, and
+ * a hyphen, since the 19th would otherwise be the ordinary word "pieces".
+ */
+const optionFor = (index: number) => `piece-${letters(index)}`;
 
 /** The question over these leaves, each an option by its place among them. */
 export function likeliestQuestion(tree: Tree, leaves: readonly string[]): DecisionQuestion {
