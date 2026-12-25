@@ -71097,37 +71097,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function devicesHomeAccountAsk() {
     switch (currentLanguage()) {
       case "ar":
-        return `أأنشئ هناك حسابًا باسم infinitary لنائب القبطان؟`;
+        return `أأنشئ هناك حسابًا باسم penny لنائب القبطان؟`;
       case "cs":
-        return `Vytvořit tam pro vašeho prvního důstojníka účet s názvem infinitary?`;
+        return `Vytvořit tam pro vašeho prvního důstojníka účet s názvem penny?`;
       case "de":
-        return `Dort ein Konto namens infinitary für deinen ersten Offizier anlegen?`;
+        return `Dort ein Konto namens penny für deinen ersten Offizier anlegen?`;
       case "es":
-        return `¿Crear allí una cuenta llamada infinitary para tu primer oficial?`;
+        return `¿Crear allí una cuenta llamada penny para tu primer oficial?`;
       case "fr":
-        return `Créer là-bas un compte nommé infinitary pour votre second ?`;
+        return `Créer là-bas un compte nommé penny pour votre second ?`;
       case "ja":
-        return `一等航海士用に、そちらに infinitary という名前のアカウントを作りますか？`;
+        return `一等航海士用に、そちらに penny という名前のアカウントを作りますか？`;
       case "ko":
-        return `일등항해사를 위해 그곳에 infinitary라는 계정을 만들까요?`;
+        return `일등항해사를 위해 그곳에 penny라는 계정을 만들까요?`;
       case "pl":
-        return `Utworzyć tam konto o nazwie infinitary dla twojego pierwszego oficera?`;
+        return `Utworzyć tam konto o nazwie penny dla twojego pierwszego oficera?`;
       case "pt-BR":
-        return `Criar lá uma conta chamada infinitary para o seu imediato?`;
+        return `Criar lá uma conta chamada penny para o seu imediato?`;
       case "ru":
-        return `Создать там для старпома аккаунт с именем infinitary?`;
+        return `Создать там для старпома аккаунт с именем penny?`;
       case "vi":
-        return `Tạo một tài khoản tên infinitary ở đó cho thuyền phó của bạn?`;
+        return `Tạo một tài khoản tên penny ở đó cho thuyền phó của bạn?`;
       case "zh-Hans":
-        return `要在那里为你的大副建一个名为 infinitary 的账户吗？`;
+        return `要在那里为你的大副建一个名为 penny 的账户吗？`;
       case "zh-Hant":
-        return `要在那裡為你的大副建立一個名為 infinitary 的帳號嗎？`;
+        return `要在那裡為你的大副建立一個名為 penny 的帳號嗎？`;
       case "en-XA":
-        return `[Ṁáķé áñ áççöûñţ ñáɱéð îñƒîñîţáŕý ţĥéŕé ƒöŕ ýöûŕ ƒîŕšţ ɱáţé? ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁáķé áñ áççöûñţ ñáɱéð þéññý ţĥéŕé ƒöŕ ýöûŕ ƒîŕšţ ɱáţé? ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Make an account named infinitary there for your first mate?‬`;
+        return `‮Make an account named penny there for your first mate?‬`;
     }
-    return `Make an account named infinitary there for your first mate?`;
+    return `Make an account named penny there for your first mate?`;
   }
   function devicesHomeAccountMake() {
     switch (currentLanguage()) {
@@ -267294,37 +267294,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const path = input2.path;
     switch (currentLanguage()) {
       case "ar":
-        return `على حاسوب Mac، اكتب ${path} بدلًا من infinitary.`;
+        return `على حاسوب Mac، اكتب ${path} بدلًا من penny-for-your-thoughts.`;
       case "cs":
-        return `Na macOS zadejte ${path} místo infinitary.`;
+        return `Na macOS zadejte ${path} místo penny-for-your-thoughts.`;
       case "de":
-        return `Auf einem Mac tippst du ${path} statt infinitary.`;
+        return `Auf einem Mac tippst du ${path} statt penny-for-your-thoughts.`;
       case "es":
-        return `En una Mac, escribe ${path} en lugar de infinitary.`;
+        return `En una Mac, escribe ${path} en lugar de penny-for-your-thoughts.`;
       case "fr":
-        return `Sur un Mac, tapez ${path} à la place de infinitary.`;
+        return `Sur un Mac, tapez ${path} à la place de penny-for-your-thoughts.`;
       case "ja":
-        return `Mac では infinitary の代わりに ${path} と入力します。`;
+        return `Mac では penny-for-your-thoughts の代わりに ${path} と入力します。`;
       case "ko":
-        return `Mac에서는 infinitary 대신 ${path}를 입력하세요.`;
+        return `Mac에서는 penny-for-your-thoughts 대신 ${path}를 입력하세요.`;
       case "pl":
-        return `Na Macu wpisz ${path} zamiast infinitary.`;
+        return `Na Macu wpisz ${path} zamiast penny-for-your-thoughts.`;
       case "pt-BR":
-        return `Em um Mac, digite ${path} no lugar de infinitary.`;
+        return `Em um Mac, digite ${path} no lugar de penny-for-your-thoughts.`;
       case "ru":
-        return `На Mac введите ${path} вместо infinitary.`;
+        return `На Mac введите ${path} вместо penny-for-your-thoughts.`;
       case "vi":
-        return `Trên Mac, nhập ${path} thay cho infinitary.`;
+        return `Trên Mac, nhập ${path} thay cho penny-for-your-thoughts.`;
       case "zh-Hans":
-        return `在 Mac 上，输入 ${path} 代替 infinitary。`;
+        return `在 Mac 上，输入 ${path} 代替 penny-for-your-thoughts。`;
       case "zh-Hant":
-        return `在 Mac 上，輸入 ${path} 代替 infinitary。`;
+        return `在 Mac 上，輸入 ${path} 代替 penny-for-your-thoughts。`;
       case "en-XA":
-        return `[Öñ á Ṁáç, ţýþé ${path} îñ þļáçé öƒ îñƒîñîţáŕý. ~~~~~~~~~~~~~]`;
+        return `[Öñ á Ṁáç, ţýþé ${path} îñ þļáçé öƒ þéññý-ƒöŕ-ýöûŕ-ţĥöûĝĥţš. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮On a Mac, type ‬${path}‮ in place of infinitary.‬`;
+        return `‮On a Mac, type ‬${path}‮ in place of penny-for-your-thoughts.‬`;
     }
-    return `On a Mac, type ${path} in place of infinitary.`;
+    return `On a Mac, type ${path} in place of penny-for-your-thoughts.`;
   }
   function shellGateCommandsPaste() {
     switch (currentLanguage()) {
