@@ -85,6 +85,7 @@ Infinitary's language files, release notes, comments and pages in `docs/` keep i
 - **The language files.** `scripts/generate-messages.ts` puts Penny's name into every message as it compiles them, for the desktop and both phone apps.
   The name takes its sentence's grammar with it: an Infinitary becomes a Penny, d’Infinitary becomes de Penny, and Infinitarys becomes Pennys.
   `names.ts` holds that rule for each language, and the two messages that keep Infinitary's name because they are about its share page.
+  The Android tests read the language files through `writeWords.ts`, which writes them out with Penny's name, so those tests need Node.
 - **Words typed in code** say Penny where they stand.
   `node penny/nameCheck.ts`, a step of `pnpm check`, refuses a line that calls the app Infinitary, or that tells a person to type `infinitary run` where Penny's command is `penny-for-your-thoughts`.
   A name another program reads, such as a published file's, stays Infinitary's through `KEPT` there, with its reason.
