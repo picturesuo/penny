@@ -72,6 +72,7 @@ const INFINITARY_STAGE_FILES: ReadonlySet<string> = new Set([
   "still-character.spec.ts",
   "task-record-stack.spec.ts",
   "task-wait-reason.spec.ts",
+  "ui-kit-panel.spec.ts",
   "waiting-crewmate.spec.ts",
   "window-size.spec.ts",
   "work-posture.spec.ts",
