@@ -4348,8 +4348,8 @@
     <string name="pennyDecisionOffCost">سؤال قصير واحد لكل بحث. وحين لا يصل جواب، تأتي الكلمات الأقرب أولًا.</string>
     <string name="pennyDecisionOffName">العثور على ما لا يبدو صحيحًا</string>
     <string name="pennyDecisionOffPicked">اختار القطعة الأرجح</string>
-    <string name="pennyDecisionOffReads">حين تكتب ما لا يبدو صحيحًا في شجرة أفكارك، يختار نموذج السبب الأرجح من بين قطعك، لا من تلك التي تطابقها كلماتك فقط. يقرأ ما كتبته وأسماء القطع مع الجزء والحاجة فوقها.</string>
-    <string name="pennyDecisionOffShared">يذهب ما كتبته وأسماء ما يصل إلى 100 قطعة من أشجار أفكارك، مع الجزء والحاجة فوقها، إلى النموذج الذي يجيب عن القرارات.</string>
+    <string name="pennyDecisionOffReads">حين تقول ما لا يبدو صحيحًا في ما تبنيه، يختار نموذج السبب الأرجح من بين قطعك، لا من تلك التي تطابقها كلماتك فقط. يقرأ ما قلته وأسماء القطع مع الجزء والحاجة فوقها.</string>
+    <string name="pennyDecisionOffShared">يذهب ما قلته وأسماء ما يصل إلى 100 قطعة من أشجار أفكارك، مع الجزء والحاجة فوقها، إلى النموذج الذي يجيب عن القرارات.</string>
     <string name="pennyOpenAsk">ماذا تريد أن تصنع؟</string>
     <string name="pennyOpenEdit">تعديل الفكرة</string>
     <string name="pennyOpenElsewhere">استخدام حاسوب آخر</string>

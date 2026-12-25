@@ -3958,8 +3958,8 @@
     <string name="pennyDecisionOffCost">Una pregunta breve por cada búsqueda. Cuando no llega respuesta, va primero la pieza con las palabras más cercanas.</string>
     <string name="pennyDecisionOffName">Encontrar lo que no encaja</string>
     <string name="pennyDecisionOffPicked">eligió la pieza más probable</string>
-    <string name="pennyDecisionOffReads">Cuando escribes en tu árbol de ideas lo que no encaja, un modelo elige la causa más probable entre tus piezas, no solo entre aquellas cuyas palabras coinciden. Lee lo que escribiste y los nombres de las piezas con la parte y la necesidad que tienen encima.</string>
-    <string name="pennyDecisionOffShared">Lo que escribiste y los nombres de hasta 100 piezas de tus árboles de ideas, con la parte y la necesidad que tienen encima, van al modelo que responde las decisiones.</string>
+    <string name="pennyDecisionOffReads">Cuando dices lo que no encaja en lo que estás creando, un modelo elige la causa más probable entre tus piezas, no solo entre aquellas cuyas palabras coinciden. Lee lo que dijiste y los nombres de las piezas con la parte y la necesidad que tienen encima.</string>
+    <string name="pennyDecisionOffShared">Lo que dijiste y los nombres de hasta 100 piezas de tus árboles de ideas, con la parte y la necesidad que tienen encima, van al modelo que responde las decisiones.</string>
     <string name="pennyOpenAsk">¿Qué quieres crear?</string>
     <string name="pennyOpenEdit">Editar la idea</string>
     <string name="pennyOpenElsewhere">Usar otra computadora</string>

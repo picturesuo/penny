@@ -3305,8 +3305,8 @@
 "pennyDecisionOffCost" = "One short question per search. When no answer comes, the closest words stand first.";
 "pennyDecisionOffName" = "Find what feels off";
 "pennyDecisionOffPicked" = "picked the likeliest piece";
-"pennyDecisionOffReads" = "When you type what feels off in your idea tree, a model picks the likeliest cause among your pieces, not only those whose words match. It reads what you typed and the pieces' names with the part and need above them.";
-"pennyDecisionOffShared" = "What you typed and the names of up to 100 pieces of your idea trees, with the part and need above them, go to the model answering decisions.";
+"pennyDecisionOffReads" = "When you say what feels off in what you are building, a model picks the likeliest cause among your pieces, not only those whose words match. It reads what you said and the pieces' names with the part and need above them.";
+"pennyDecisionOffShared" = "What you said and the names of up to 100 pieces of your idea trees, with the part and need above them, go to the model answering decisions.";
 "pennyOpenAsk" = "What do you want to make?";
 "pennyOpenEdit" = "Edit idea";
 "pennyOpenElsewhere" = "Use another computer";

@@ -3828,8 +3828,8 @@
     <string name="pennyDecisionOffCost">One short question per search. When no answer comes, the closest words stand first.</string>
     <string name="pennyDecisionOffName">Find what feels off</string>
     <string name="pennyDecisionOffPicked">picked the likeliest piece</string>
-    <string name="pennyDecisionOffReads">When you type what feels off in your idea tree, a model picks the likeliest cause among your pieces, not only those whose words match. It reads what you typed and the pieces\' names with the part and need above them.</string>
-    <string name="pennyDecisionOffShared">What you typed and the names of up to 100 pieces of your idea trees, with the part and need above them, go to the model answering decisions.</string>
+    <string name="pennyDecisionOffReads">When you say what feels off in what you are building, a model picks the likeliest cause among your pieces, not only those whose words match. It reads what you said and the pieces\' names with the part and need above them.</string>
+    <string name="pennyDecisionOffShared">What you said and the names of up to 100 pieces of your idea trees, with the part and need above them, go to the model answering decisions.</string>
     <string name="pennyOpenAsk">What do you want to make?</string>
     <string name="pennyOpenEdit">Edit idea</string>
     <string name="pennyOpenElsewhere">Use another computer</string>

@@ -3698,8 +3698,8 @@
     <string name="pennyDecisionOffCost">每次搜尋會提一個簡短問題。沒有答案時，詞語最接近的小塊排在最前。</string>
     <string name="pennyDecisionOffName">找出不對勁的原因</string>
     <string name="pennyDecisionOffPicked">選出了最可能的小塊</string>
-    <string name="pennyDecisionOffReads">你在想法樹中輸入哪裡不對勁時，模型會從你的小塊中選出最可能的原因，不只看詞語相符的小塊。它讀取你輸入的內容，以及小塊的名稱和它們上方的部分與需求。</string>
-    <string name="pennyDecisionOffShared">你輸入的內容，以及你的想法樹中最多 100 個小塊的名稱和它們上方的部分與需求，會傳送給回答判斷的模型。</string>
+    <string name="pennyDecisionOffReads">你說出正在做的東西哪裡不對勁時，模型會從你的小塊中選出最可能的原因，不只看詞語相符的小塊。它讀取你說的內容，以及小塊的名稱和它們上方的部分與需求。</string>
+    <string name="pennyDecisionOffShared">你說的內容，以及你的想法樹中最多 100 個小塊的名稱和它們上方的部分與需求，會傳送給回答判斷的模型。</string>
     <string name="pennyOpenAsk">你想做什麼？</string>
     <string name="pennyOpenEdit">編輯想法</string>
     <string name="pennyOpenElsewhere">使用另一台電腦</string>

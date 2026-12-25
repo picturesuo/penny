@@ -4088,8 +4088,8 @@
     <string name="pennyDecisionOffCost">Jedno krótkie pytanie na wyszukiwanie. Gdy odpowiedź nie nadchodzi, pierwszy jest kawałek o najbliższych słowach.</string>
     <string name="pennyDecisionOffName">Znajdź, co nie gra</string>
     <string name="pennyDecisionOffPicked">wybrano najbardziej prawdopodobny kawałek</string>
-    <string name="pennyDecisionOffReads">Gdy wpiszesz w drzewie pomysłów, co nie gra, model wybiera najbardziej prawdopodobną przyczynę spośród twoich kawałków, nie tylko tych, których słowa pasują. Odczytuje to, co wpiszesz, i nazwy kawałków z częścią i wymogiem nad nimi.</string>
-    <string name="pennyDecisionOffShared">To, co wpiszesz, i nazwy maksymalnie 100 kawałków z twoich drzew pomysłów z częścią i wymogiem nad nimi trafiają do modelu odpowiadającego na decyzje.</string>
+    <string name="pennyDecisionOffReads">Gdy powiesz, co nie gra w tym, co tworzysz, model wybiera najbardziej prawdopodobną przyczynę spośród twoich kawałków, nie tylko tych, których słowa pasują. Odczytuje to, co powiesz, i nazwy kawałków z częścią i wymogiem nad nimi.</string>
+    <string name="pennyDecisionOffShared">To, co powiesz, i nazwy maksymalnie 100 kawałków z twoich drzew pomysłów z częścią i wymogiem nad nimi trafiają do modelu odpowiadającego na decyzje.</string>
     <string name="pennyOpenAsk">Co chcesz stworzyć?</string>
     <string name="pennyOpenEdit">Edytuj pomysł</string>
     <string name="pennyOpenElsewhere">Użyj innego komputera</string>

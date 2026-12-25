@@ -3305,8 +3305,8 @@
 "pennyDecisionOffCost" = "Una pregunta breve por cada búsqueda. Cuando no llega respuesta, va primero la pieza con las palabras más cercanas.";
 "pennyDecisionOffName" = "Encontrar lo que no encaja";
 "pennyDecisionOffPicked" = "eligió la pieza más probable";
-"pennyDecisionOffReads" = "Cuando escribes en tu árbol de ideas lo que no encaja, un modelo elige la causa más probable entre tus piezas, no solo entre aquellas cuyas palabras coinciden. Lee lo que escribiste y los nombres de las piezas con la parte y la necesidad que tienen encima.";
-"pennyDecisionOffShared" = "Lo que escribiste y los nombres de hasta 100 piezas de tus árboles de ideas, con la parte y la necesidad que tienen encima, van al modelo que responde las decisiones.";
+"pennyDecisionOffReads" = "Cuando dices lo que no encaja en lo que estás creando, un modelo elige la causa más probable entre tus piezas, no solo entre aquellas cuyas palabras coinciden. Lee lo que dijiste y los nombres de las piezas con la parte y la necesidad que tienen encima.";
+"pennyDecisionOffShared" = "Lo que dijiste y los nombres de hasta 100 piezas de tus árboles de ideas, con la parte y la necesidad que tienen encima, van al modelo que responde las decisiones.";
 "pennyOpenAsk" = "¿Qué quieres crear?";
 "pennyOpenEdit" = "Editar la idea";
 "pennyOpenElsewhere" = "Usar otra computadora";

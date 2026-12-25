@@ -3305,8 +3305,8 @@
 "pennyDecisionOffCost" = "Jedno krótkie pytanie na wyszukiwanie. Gdy odpowiedź nie nadchodzi, pierwszy jest kawałek o najbliższych słowach.";
 "pennyDecisionOffName" = "Znajdź, co nie gra";
 "pennyDecisionOffPicked" = "wybrano najbardziej prawdopodobny kawałek";
-"pennyDecisionOffReads" = "Gdy wpiszesz w drzewie pomysłów, co nie gra, model wybiera najbardziej prawdopodobną przyczynę spośród twoich kawałków, nie tylko tych, których słowa pasują. Odczytuje to, co wpiszesz, i nazwy kawałków z częścią i wymogiem nad nimi.";
-"pennyDecisionOffShared" = "To, co wpiszesz, i nazwy maksymalnie 100 kawałków z twoich drzew pomysłów z częścią i wymogiem nad nimi trafiają do modelu odpowiadającego na decyzje.";
+"pennyDecisionOffReads" = "Gdy powiesz, co nie gra w tym, co tworzysz, model wybiera najbardziej prawdopodobną przyczynę spośród twoich kawałków, nie tylko tych, których słowa pasują. Odczytuje to, co powiesz, i nazwy kawałków z częścią i wymogiem nad nimi.";
+"pennyDecisionOffShared" = "To, co powiesz, i nazwy maksymalnie 100 kawałków z twoich drzew pomysłów z częścią i wymogiem nad nimi trafiają do modelu odpowiadającego na decyzje.";
 "pennyOpenAsk" = "Co chcesz stworzyć?";
 "pennyOpenEdit" = "Edytuj pomysł";
 "pennyOpenElsewhere" = "Użyj innego komputera";

@@ -3305,8 +3305,8 @@
 "pennyDecisionOffCost" = "Một câu hỏi ngắn cho mỗi lần tìm. Khi không có câu trả lời, mảnh có từ ngữ gần nhất đứng đầu.";
 "pennyDecisionOffName" = "Tìm điều chưa ổn";
 "pennyDecisionOffPicked" = "đã chọn mảnh có khả năng nhất";
-"pennyDecisionOffReads" = "Khi bạn nhập điều chưa ổn trong cây ý tưởng, một mô hình chọn nguyên nhân có khả năng nhất trong các mảnh của bạn, không chỉ những mảnh có từ ngữ khớp. Nó đọc điều bạn nhập và tên các mảnh cùng phần và nhu cầu phía trên.";
-"pennyDecisionOffShared" = "Điều bạn nhập và tên của tối đa 100 mảnh trong các cây ý tưởng của bạn, cùng phần và nhu cầu phía trên, sẽ được gửi tới mô hình trả lời quyết định.";
+"pennyDecisionOffReads" = "Khi bạn nói điều chưa ổn trong thứ bạn đang xây dựng, một mô hình chọn nguyên nhân có khả năng nhất trong các mảnh của bạn, không chỉ những mảnh có từ ngữ khớp. Nó đọc điều bạn nói và tên các mảnh cùng phần và nhu cầu phía trên.";
+"pennyDecisionOffShared" = "Điều bạn nói và tên của tối đa 100 mảnh trong các cây ý tưởng của bạn, cùng phần và nhu cầu phía trên, sẽ được gửi tới mô hình trả lời quyết định.";
 "pennyOpenAsk" = "Bạn muốn làm gì?";
 "pennyOpenEdit" = "Sửa ý tưởng";
 "pennyOpenElsewhere" = "Dùng máy tính khác";

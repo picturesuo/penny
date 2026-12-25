@@ -3305,8 +3305,8 @@
 "pennyDecisionOffCost" = "Uma pergunta curta por busca. Quando nenhuma resposta chega, a peça com as palavras mais próximas vem primeiro.";
 "pennyDecisionOffName" = "Encontrar o que está estranho";
 "pennyDecisionOffPicked" = "escolheu a peça mais provável";
-"pennyDecisionOffReads" = "Quando você escreve na árvore de ideias o que está estranho, um modelo escolhe a causa mais provável entre as suas peças, não só entre aquelas cujas palavras combinam. Lê o que você escreveu e os nomes das peças com a parte e a demanda acima delas.";
-"pennyDecisionOffShared" = "O que você escreveu e os nomes de até 100 peças das suas árvores de ideias, com a parte e a demanda acima delas, vão para o modelo que responde às decisões.";
+"pennyDecisionOffReads" = "Quando você diz o que está estranho no que está criando, um modelo escolhe a causa mais provável entre as suas peças, não só entre aquelas cujas palavras combinam. Lê o que você disse e os nomes das peças com a parte e a demanda acima delas.";
+"pennyDecisionOffShared" = "O que você disse e os nomes de até 100 peças das suas árvores de ideias, com a parte e a demanda acima delas, vão para o modelo que responde às decisões.";
 "pennyOpenAsk" = "O que você quer criar?";
 "pennyOpenEdit" = "Editar a ideia";
 "pennyOpenElsewhere" = "Usar outro computador";

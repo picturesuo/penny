@@ -4088,8 +4088,8 @@
     <string name="pennyDecisionOffCost">Jedna krátká otázka na hledání. Když žádná odpověď nepřijde, první je dílek s nejbližšími slovy.</string>
     <string name="pennyDecisionOffName">Najít, co nesedí</string>
     <string name="pennyDecisionOffPicked">vybral nejpravděpodobnější dílek</string>
-    <string name="pennyDecisionOffReads">Když ve stromu nápadů napíšete, co nesedí, model vybere nejpravděpodobnější příčinu ze všech vašich dílků, nejen z těch, jejichž slova odpovídají. Čte, co jste napsali, a názvy dílků s částí a potřebou nad nimi.</string>
-    <string name="pennyDecisionOffShared">To, co jste napsali, a názvy až 100 dílků z vašich stromů nápadů s částí a potřebou nad nimi jdou modelu, který odpovídá na rozhodnutí.</string>
+    <string name="pennyDecisionOffReads">Když řeknete, co nesedí na tom, co tvoříte, model vybere nejpravděpodobnější příčinu ze všech vašich dílků, nejen z těch, jejichž slova odpovídají. Čte, co jste řekli, a názvy dílků s částí a potřebou nad nimi.</string>
+    <string name="pennyDecisionOffShared">To, co jste řekli, a názvy až 100 dílků z vašich stromů nápadů s částí a potřebou nad nimi jdou modelu, který odpovídá na rozhodnutí.</string>
     <string name="pennyOpenAsk">Co chcete vytvořit?</string>
     <string name="pennyOpenEdit">Upravit nápad</string>
     <string name="pennyOpenElsewhere">Použít jiný počítač</string>
