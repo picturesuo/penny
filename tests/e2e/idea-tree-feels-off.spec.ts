@@ -15,6 +15,7 @@ import {
   leaves,
   offNote,
   pressIn,
+  rows as rowList,
   rowTitle,
   savedTree,
   selectedRow,
@@ -25,6 +26,7 @@ import { evidenceDir, key, openTree, picture, seedPlanner } from "./ideaTreePlan
 import { launchApp } from "./launch";
 import { modelsSection } from "./modelsBoard";
 import { heroShot, regionShot } from "./pictures";
+import { seedQuotaFixture } from "./quotaFixtures";
 import { shownEntry } from "./stack";
 import { PLANNER, WEEK_REASON } from "./weekPlanner";
 import { pressKey, typeInto, untilFocused } from "./windowKeys";
@@ -103,7 +105,8 @@ test("typing what feels off answers the leaves that could cause it, each with wh
     });
 
     await test.step("a second miss says so and asks no more", async () => {
-      await key(page, "f");
+      await pressKey(list(page), "f");
+      await untilFocused(rowList(page));
       await key(page, "f");
       await say(page, "it gets on everyone's nerves");
       await expect(offNote(page)).toHaveText(m.pennyPanelOffWhere());
@@ -125,6 +128,30 @@ test("typing what feels off answers the leaves that could cause it, each with wh
     await launched.close();
   }
 });
+
+/** A signed-in account's reading: Settings lists Decisions only where a model can be placed. */
+const accountReading = () =>
+  seedQuotaFixture(
+    scratchDir("infinitary-idea-tree-off-quota-"),
+    {
+      generatedAt: new Date().toISOString(),
+      providers: [
+        {
+          provider: "codex",
+          label: "Codex",
+          accountId: "acct_codex_off",
+          accountLabel: "Personal",
+          status: "ok",
+          stale: false,
+          windows: [{ id: "weekly", label: "weekly", percentRemaining: 62 }],
+        },
+      ],
+    },
+    {
+      generatedAt: new Date().toISOString(),
+      models: [{ provider: "codex", id: "gpt-5.5", label: "gpt-5.5" }],
+    },
+  );
 
 // The question sends leaf names to a model, so it waits for the person's own yes.
 test("the names of leaves reach the decision model only after the person agrees in Settings, and its pick then stands first", async () => {
@@ -161,7 +188,10 @@ test("the names of leaves reach the decision model only after the person agrees 
   const launched = await launchApp({
     userDataDir,
     withMockProvider: true,
-    env: { INFINITARY_JEV_URL: `http://127.0.0.1:${port}/v1/systemone` },
+    env: {
+      INFINITARY_JEV_URL: `http://127.0.0.1:${port}/v1/systemone`,
+      INFINITARY_QUOTA_FIXTURE_DIR: accountReading(),
+    },
   });
   try {
     const { page } = launched;

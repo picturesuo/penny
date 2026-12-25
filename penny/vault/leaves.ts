@@ -10,7 +10,7 @@ import type { LeafFacts, Tie } from "./vault";
 
 /** What the vault reads of the task record. */
 export type TaskRecordReads = {
-  byKey(key: string): { id: string; key: string; title: string; goal: string } | undefined;
+  byKey(key: string): { id: string; key: string; title: string; goal: string | null } | undefined;
   eventsOfKindBetween(
     id: string,
     kind: "report",
@@ -25,7 +25,8 @@ export function leafFacts(
   { tree, choices }: { tree: Tree; choices: readonly Choice[] },
   tasks: TaskRecordReads,
 ): LeafFacts[] {
-  const onRow = Map.groupBy(choices, (choice) => choice.row);
+  const onRow = new Map<string, Choice[]>();
+  for (const choice of choices) onRow.set(choice.row, [...(onRow.get(choice.row) ?? []), choice]);
   return tree.worlds
     .flatMap((world) => leavesOf(tree, world.id))
     .map((leaf) => {
@@ -54,7 +55,7 @@ function behindTask(key: string, tasks: TaskRecordReads): Pick<LeafFacts, "recor
   if (!task) return { record: [], ties: [{ kind: "task", key }] };
   const reports = tasks.eventsOfKindBetween(task.id, "report", 0, Number.MAX_SAFE_INTEGER);
   return {
-    record: [task.title, task.goal, ...reports.map(({ text }) => text)],
+    record: [task.title, task.goal ?? "", ...reports.map(({ text }) => text)],
     ties: [
       { kind: "task", key: task.key },
       ...reports.map(({ id }): Tie => ({ kind: "report", key: String(id) })),

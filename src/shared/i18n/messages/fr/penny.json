@@ -1,10 +1,10 @@
 {
   "pennyDecisionOffChoice": "Désactivez-le à tout moment et la recherche ne se fie de nouveau qu’aux mots.",
-  "pennyDecisionOffCost": "Une courte question par recherche qui trouve plus d’un morceau. Quand aucune réponse ne vient, le morceau aux mots les plus proches reste en tête.",
+  "pennyDecisionOffCost": "Une courte question par recherche. Quand aucune réponse ne vient, le morceau aux mots les plus proches reste en tête.",
   "pennyDecisionOffName": "Trouver ce qui cloche",
   "pennyDecisionOffPicked": "a choisi le morceau le plus probable",
-  "pennyDecisionOffReads": "Quand vous écrivez ce qui cloche dans votre arbre d’idées, un modèle choisit la cause la plus probable parmi les morceaux dont les mots correspondent. Il lit ce que vous avez écrit et les noms de ces morceaux avec les lignes au-dessus.",
-  "pennyDecisionOffShared": "Ce que vous avez écrit et les noms de 12 morceaux au plus de vos arbres d’idées, avec les lignes au-dessus, vont au modèle qui répond aux décisions.",
+  "pennyDecisionOffReads": "Quand vous écrivez ce qui cloche dans votre arbre d’idées, un modèle choisit la cause la plus probable parmi vos morceaux, pas seulement ceux dont les mots correspondent. Il lit ce que vous avez écrit et les noms des morceaux avec la partie et le besoin au-dessus.",
+  "pennyDecisionOffShared": "Ce que vous avez écrit et les noms de 100 morceaux au plus de vos arbres d’idées, avec la partie et le besoin au-dessus, vont au modèle qui répond aux décisions.",
   "pennyOpenAsk": "Que voulez-vous créer ?",
   "pennyOpenEdit": "Modifier l’idée",
   "pennyOpenElsewhere": "Utiliser un autre ordinateur",

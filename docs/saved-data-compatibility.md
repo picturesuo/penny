@@ -1404,6 +1404,9 @@ A build from before then draws the tree `top` names and leaves the others as sav
 On a Piece, `task` is the key of the task it became and `asked` the time the captain asked for one; rows saved before have neither, and an older build leaves both off a row it writes, which unlinks the row and changes no task.
 `presses` holds the captain's newest presses, 20 at most, for U (`docs/idea-tree.md`, "Taking back a press"); a tree saved before has none, a damaged one is left out, and a build from before never reads them, so what is pressed there is not among them.
 A source holds 120 characters; a build from when it held 40 shows the first 40 of a longer one, and shortens the saved one only if it writes that row.
+`relies` on a row holds the ids of the rows it relies on; rows saved before have none, and an older build carries it as any field it does not know.
+`off:<id>` holds what a person just typed as feeling off and the home's answer, until the card takes it away; a start clears an answered one, and an older build never reads them.
+`penny/vault.db` in the data folder is the search's own index, built again from the trees and the task record whenever it is missing, damaged or from another version, so it needs no migration and an older build ignores it.
 The format revision therefore stays at 1.
 
 ## Several accounts on one code host

@@ -116888,6 +116888,216 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Remove ${name}`;
   }
+  function pennyDecisionOffChoice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوقف هذا متى شئت فيعود البحث إلى الاعتماد على الكلمات وحدها.`;
+      case "cs":
+        return `Můžete to kdykoli vypnout a hledání se pak znovu řídí jen slovy.`;
+      case "de":
+        return `Schalte das jederzeit aus, dann richtet sich die Suche wieder nur nach den Wörtern.`;
+      case "es":
+        return `Desactívalo cuando quieras y la búsqueda volverá a guiarse solo por las palabras.`;
+      case "fr":
+        return `Désactivez-le à tout moment et la recherche ne se fie de nouveau qu’aux mots.`;
+      case "ja":
+        return `いつでもオフにでき、そうすると検索は再び言葉だけで行われます。`;
+      case "ko":
+        return `언제든 끌 수 있고, 끄면 검색은 다시 단어만으로 찾아요.`;
+      case "pl":
+        return `Możesz to wyłączyć w każdej chwili, a wyszukiwanie znów będzie kierować się tylko słowami.`;
+      case "pt-BR":
+        return `Desative quando quiser e a busca volta a se guiar só pelas palavras.`;
+      case "ru":
+        return `Это можно выключить в любой момент, и тогда поиск снова будет идти только по словам.`;
+      case "vi":
+        return `Tắt bất cứ lúc nào để việc tìm kiếm lại chỉ dựa vào từ ngữ.`;
+      case "zh-Hans":
+        return `你随时可以关闭它，搜索就会重新只按词语进行。`;
+      case "zh-Hant":
+        return `你隨時可以關閉它，搜尋就會重新只按詞語進行。`;
+      case "en-XA":
+        return `[Ţûŕñ ţĥîš öƒƒ áţ áñý ţîɱé áñð ţĥé šéáŕçĥ ĝöéš ƀý îţš ŵöŕðš áļöñé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn this off at any time and the search goes by its words alone again.‬`;
+    }
+    return `Turn this off at any time and the search goes by its words alone again.`;
+  }
+  function pennyDecisionOffCost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سؤال قصير واحد لكل بحث. وحين لا يصل جواب، تأتي الكلمات الأقرب أولًا.`;
+      case "cs":
+        return `Jedna krátká otázka na hledání. Když žádná odpověď nepřijde, první je dílek s nejbližšími slovy.`;
+      case "de":
+        return `Eine kurze Frage pro Suche. Kommt keine Antwort, steht das Stück mit den ähnlichsten Wörtern vorn.`;
+      case "es":
+        return `Una pregunta breve por cada búsqueda. Cuando no llega respuesta, va primero la pieza con las palabras más cercanas.`;
+      case "fr":
+        return `Une courte question par recherche. Quand aucune réponse ne vient, le morceau aux mots les plus proches reste en tête.`;
+      case "ja":
+        return `検索ごとに、短い質問を1つ行います。答えが来ないときは、言葉が最も近いピースが先頭になります。`;
+      case "ko":
+        return `검색마다 짧은 질문 하나를 해요. 답이 오지 않으면 단어가 가장 가까운 조각이 맨 앞에 와요.`;
+      case "pl":
+        return `Jedno krótkie pytanie na wyszukiwanie. Gdy odpowiedź nie nadchodzi, pierwszy jest kawałek o najbliższych słowach.`;
+      case "pt-BR":
+        return `Uma pergunta curta por busca. Quando nenhuma resposta chega, a peça com as palavras mais próximas vem primeiro.`;
+      case "ru":
+        return `Один короткий вопрос на поиск. Если ответа нет, первым стоит кусок с самыми близкими словами.`;
+      case "vi":
+        return `Một câu hỏi ngắn cho mỗi lần tìm. Khi không có câu trả lời, mảnh có từ ngữ gần nhất đứng đầu.`;
+      case "zh-Hans":
+        return `每次搜索会提一个简短问题。没有答案时，词语最接近的小块排在最前。`;
+      case "zh-Hant":
+        return `每次搜尋會提一個簡短問題。沒有答案時，詞語最接近的小塊排在最前。`;
+      case "en-XA":
+        return `[Öñé šĥöŕţ ǫûéšţîöñ þéŕ šéáŕçĥ. Ŵĥéñ ñö áñšŵéŕ çöɱéš, ţĥé çļöšéšţ ŵöŕðš šţáñð ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One short question per search. When no answer comes, the closest words stand first.‬`;
+    }
+    return `One short question per search. When no answer comes, the closest words stand first.`;
+  }
+  function pennyDecisionOffName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العثور على ما لا يبدو صحيحًا`;
+      case "cs":
+        return `Najít, co nesedí`;
+      case "de":
+        return `Finden, was nicht stimmt`;
+      case "es":
+        return `Encontrar lo que no encaja`;
+      case "fr":
+        return `Trouver ce qui cloche`;
+      case "ja":
+        return `しっくりこない原因を探す`;
+      case "ko":
+        return `이상한 점의 원인 찾기`;
+      case "pl":
+        return `Znajdź, co nie gra`;
+      case "pt-BR":
+        return `Encontrar o que está estranho`;
+      case "ru":
+        return `Найти, что не так`;
+      case "vi":
+        return `Tìm điều chưa ổn`;
+      case "zh-Hans":
+        return `找出不对劲的原因`;
+      case "zh-Hant":
+        return `找出不對勁的原因`;
+      case "en-XA":
+        return `[Ƒîñð ŵĥáţ ƒééļš öƒƒ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Find what feels off‬`;
+    }
+    return `Find what feels off`;
+  }
+  function pennyDecisionOffPicked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختار القطعة الأرجح`;
+      case "cs":
+        return `vybral nejpravděpodobnější dílek`;
+      case "de":
+        return `hat das wahrscheinlichste Stück gewählt`;
+      case "es":
+        return `eligió la pieza más probable`;
+      case "fr":
+        return `a choisi le morceau le plus probable`;
+      case "ja":
+        return `最も可能性の高いピースを選択`;
+      case "ko":
+        return `가장 가능성 높은 조각을 고름`;
+      case "pl":
+        return `wybrano najbardziej prawdopodobny kawałek`;
+      case "pt-BR":
+        return `escolheu a peça mais provável`;
+      case "ru":
+        return `выбран самый вероятный кусок`;
+      case "vi":
+        return `đã chọn mảnh có khả năng nhất`;
+      case "zh-Hans":
+        return `选出了最可能的小块`;
+      case "zh-Hant":
+        return `選出了最可能的小塊`;
+      case "en-XA":
+        return `[þîçķéð ţĥé ļîķéļîéšţ þîéçé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮picked the likeliest piece‬`;
+    }
+    return `picked the likeliest piece`;
+  }
+  function pennyDecisionOffReads() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حين تكتب ما لا يبدو صحيحًا في شجرة أفكارك، يختار نموذج السبب الأرجح من بين قطعك، لا من تلك التي تطابقها كلماتك فقط. يقرأ ما كتبته وأسماء القطع مع الجزء والحاجة فوقها.`;
+      case "cs":
+        return `Když ve stromu nápadů napíšete, co nesedí, model vybere nejpravděpodobnější příčinu ze všech vašich dílků, nejen z těch, jejichž slova odpovídají. Čte, co jste napsali, a názvy dílků s částí a potřebou nad nimi.`;
+      case "de":
+        return `Wenn du in deinem Ideenbaum eingibst, was sich falsch anfühlt, wählt ein Modell die wahrscheinlichste Ursache unter deinen Stücken, nicht nur unter denen, deren Wörter passen. Gelesen werden deine Eingabe und die Namen der Stücke mit dem Teil und dem Bedarf darüber.`;
+      case "es":
+        return `Cuando escribes en tu árbol de ideas lo que no encaja, un modelo elige la causa más probable entre tus piezas, no solo entre aquellas cuyas palabras coinciden. Lee lo que escribiste y los nombres de las piezas con la parte y la necesidad que tienen encima.`;
+      case "fr":
+        return `Quand vous écrivez ce qui cloche dans votre arbre d’idées, un modèle choisit la cause la plus probable parmi vos morceaux, pas seulement ceux dont les mots correspondent. Il lit ce que vous avez écrit et les noms des morceaux avec la partie et le besoin au-dessus.`;
+      case "ja":
+        return `アイデアツリーにしっくりこない点を入力すると、言葉が一致するものに限らず、あなたのピースの中から最も可能性の高い原因をモデルが選びます。入力した内容と、ピースの名前およびその上のパートと要件を読みます。`;
+      case "ko":
+        return `아이디어 트리에 이상하게 느껴지는 점을 입력하면, 단어가 맞는 조각만이 아니라 내 조각 전체에서 모델이 가장 가능성 높은 원인을 고릅니다. 입력한 내용과 조각들의 이름, 그 위의 부분과 필요를 읽습니다.`;
+      case "pl":
+        return `Gdy wpiszesz w drzewie pomysłów, co nie gra, model wybiera najbardziej prawdopodobną przyczynę spośród twoich kawałków, nie tylko tych, których słowa pasują. Odczytuje to, co wpiszesz, i nazwy kawałków z częścią i wymogiem nad nimi.`;
+      case "pt-BR":
+        return `Quando você escreve na árvore de ideias o que está estranho, um modelo escolhe a causa mais provável entre as suas peças, não só entre aquelas cujas palavras combinam. Lê o que você escreveu e os nomes das peças com a parte e a demanda acima delas.`;
+      case "ru":
+        return `Когда вы пишете в дереве идей, что не так, модель выбирает самую вероятную причину среди ваших кусков, а не только среди тех, чьи слова совпали. Читает то, что вы написали, и названия кусков с частью и потребностью над ними.`;
+      case "vi":
+        return `Khi bạn nhập điều chưa ổn trong cây ý tưởng, một mô hình chọn nguyên nhân có khả năng nhất trong các mảnh của bạn, không chỉ những mảnh có từ ngữ khớp. Nó đọc điều bạn nhập và tên các mảnh cùng phần và nhu cầu phía trên.`;
+      case "zh-Hans":
+        return `你在想法树中输入哪里不对劲时，模型会从你的小块中选出最可能的原因，不只看词语相符的小块。它读取你输入的内容，以及小块的名称和它们上方的部分与需求。`;
+      case "zh-Hant":
+        return `你在想法樹中輸入哪裡不對勁時，模型會從你的小塊中選出最可能的原因，不只看詞語相符的小塊。它讀取你輸入的內容，以及小塊的名稱和它們上方的部分與需求。`;
+      case "en-XA":
+        return `[Ŵĥéñ ýöû ţýþé ŵĥáţ ƒééļš öƒƒ îñ ýöûŕ îðéá ţŕéé, á ɱöðéļ þîçķš ţĥé ļîķéļîéšţ çáûšé áɱöñĝ ýöûŕ þîéçéš, ñöţ öñļý ţĥöšé ŵĥöšé ŵöŕðš ɱáţçĥ. Îţ ŕéáðš ŵĥáţ ýöû ţýþéð áñð ţĥé þîéçéš' ñáɱéš ŵîţĥ ţĥé þáŕţ áñð ñééð áƀöṽé ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When you type what feels off in your idea tree, a model picks the likeliest cause among your pieces, not only those whose words match. It reads what you typed and the pieces' names with the part and need above them.‬`;
+    }
+    return `When you type what feels off in your idea tree, a model picks the likeliest cause among your pieces, not only those whose words match. It reads what you typed and the pieces' names with the part and need above them.`;
+  }
+  function pennyDecisionOffShared() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يذهب ما كتبته وأسماء ما يصل إلى 100 قطعة من أشجار أفكارك، مع الجزء والحاجة فوقها، إلى النموذج الذي يجيب عن القرارات.`;
+      case "cs":
+        return `To, co jste napsali, a názvy až 100 dílků z vašich stromů nápadů s částí a potřebou nad nimi jdou modelu, který odpovídá na rozhodnutí.`;
+      case "de":
+        return `Deine Eingabe und die Namen von bis zu 100 Stücken deiner Ideenbäume mit dem Teil und dem Bedarf darüber gehen an das Modell, das Entscheidungen beantwortet.`;
+      case "es":
+        return `Lo que escribiste y los nombres de hasta 100 piezas de tus árboles de ideas, con la parte y la necesidad que tienen encima, van al modelo que responde las decisiones.`;
+      case "fr":
+        return `Ce que vous avez écrit et les noms de 100 morceaux au plus de vos arbres d’idées, avec la partie et le besoin au-dessus, vont au modèle qui répond aux décisions.`;
+      case "ja":
+        return `入力した内容と、アイデアツリーのピース最大100個の名前およびその上のパートと要件が、判断に答えるモデルに送られます。`;
+      case "ko":
+        return `입력한 내용과 아이디어 트리에 있는 조각 최대 100개의 이름, 그 위의 부분과 필요가 결정에 답하는 모델로 가요.`;
+      case "pl":
+        return `To, co wpiszesz, i nazwy maksymalnie 100 kawałków z twoich drzew pomysłów z częścią i wymogiem nad nimi trafiają do modelu odpowiadającego na decyzje.`;
+      case "pt-BR":
+        return `O que você escreveu e os nomes de até 100 peças das suas árvores de ideias, com a parte e a demanda acima delas, vão para o modelo que responde às decisões.`;
+      case "ru":
+        return `То, что вы написали, и названия до 100 кусков ваших деревьев идей с частью и потребностью над ними передаются модели, отвечающей на решения.`;
+      case "vi":
+        return `Điều bạn nhập và tên của tối đa 100 mảnh trong các cây ý tưởng của bạn, cùng phần và nhu cầu phía trên, sẽ được gửi tới mô hình trả lời quyết định.`;
+      case "zh-Hans":
+        return `你输入的内容，以及你的想法树中最多 100 个小块的名称和它们上方的部分与需求，会发送给回答判断的模型。`;
+      case "zh-Hant":
+        return `你輸入的內容，以及你的想法樹中最多 100 個小塊的名稱和它們上方的部分與需求，會傳送給回答判斷的模型。`;
+      case "en-XA":
+        return `[Ŵĥáţ ýöû ţýþéð áñð ţĥé ñáɱéš öƒ ûþ ţö 100 þîéçéš öƒ ýöûŕ îðéá ţŕééš, ŵîţĥ ţĥé þáŕţ áñð ñééð áƀöṽé ţĥéɱ, ĝö ţö ţĥé ɱöðéļ áñšŵéŕîñĝ ðéçîšîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What you typed and the names of up to 100 pieces of your idea trees, with the part and need above them, go to the model answering decisions.‬`;
+    }
+    return `What you typed and the names of up to 100 pieces of your idea trees, with the part and need above them, go to the model answering decisions.`;
+  }
   function pennyOpenAsk() {
     switch (currentLanguage()) {
       case "ar":
@@ -297640,6 +297850,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     pastedFileMeta,
     pastedFileRemove,
     pastedFileRemoveNamed,
+    pennyDecisionOffChoice,
+    pennyDecisionOffCost,
+    pennyDecisionOffName,
+    pennyDecisionOffPicked,
+    pennyDecisionOffReads,
+    pennyDecisionOffShared,
     pennyOpenAsk,
     pennyOpenEdit,
     pennyOpenElsewhere,
@@ -305133,6 +305349,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "pastedFileMeta": ["kilobytes", "lines"],
     "pastedFileRemove": ["lines"],
     "pastedFileRemoveNamed": ["name"],
+    "pennyDecisionOffChoice": [],
+    "pennyDecisionOffCost": [],
+    "pennyDecisionOffName": [],
+    "pennyDecisionOffPicked": [],
+    "pennyDecisionOffReads": [],
+    "pennyDecisionOffShared": [],
     "pennyOpenAsk": [],
     "pennyOpenEdit": [],
     "pennyOpenElsewhere": [],

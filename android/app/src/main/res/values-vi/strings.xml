@@ -3695,11 +3695,11 @@
     <string name="pastedFileRemove">Gỡ tệp, %1$s</string>
     <string name="pastedFileRemoveNamed">Gỡ %1$s</string>
     <string name="pennyDecisionOffChoice">Tắt bất cứ lúc nào để việc tìm kiếm lại chỉ dựa vào từ ngữ.</string>
-    <string name="pennyDecisionOffCost">Một câu hỏi ngắn cho mỗi lần tìm ra nhiều hơn một mảnh. Khi không có câu trả lời, mảnh có từ ngữ gần nhất đứng đầu.</string>
+    <string name="pennyDecisionOffCost">Một câu hỏi ngắn cho mỗi lần tìm. Khi không có câu trả lời, mảnh có từ ngữ gần nhất đứng đầu.</string>
     <string name="pennyDecisionOffName">Tìm điều chưa ổn</string>
     <string name="pennyDecisionOffPicked">đã chọn mảnh có khả năng nhất</string>
-    <string name="pennyDecisionOffReads">Khi bạn nhập điều chưa ổn trong cây ý tưởng, một mô hình chọn nguyên nhân có khả năng nhất trong các mảnh có từ ngữ khớp. Nó đọc điều bạn nhập và tên các mảnh đó cùng các hàng phía trên.</string>
-    <string name="pennyDecisionOffShared">Điều bạn nhập và tên của tối đa 12 mảnh trong các cây ý tưởng của bạn, cùng các hàng phía trên, sẽ được gửi tới mô hình trả lời quyết định.</string>
+    <string name="pennyDecisionOffReads">Khi bạn nhập điều chưa ổn trong cây ý tưởng, một mô hình chọn nguyên nhân có khả năng nhất trong các mảnh của bạn, không chỉ những mảnh có từ ngữ khớp. Nó đọc điều bạn nhập và tên các mảnh cùng phần và nhu cầu phía trên.</string>
+    <string name="pennyDecisionOffShared">Điều bạn nhập và tên của tối đa 100 mảnh trong các cây ý tưởng của bạn, cùng phần và nhu cầu phía trên, sẽ được gửi tới mô hình trả lời quyết định.</string>
     <string name="pennyOpenAsk">Bạn muốn làm gì?</string>
     <string name="pennyOpenEdit">Sửa ý tưởng</string>
     <string name="pennyOpenElsewhere">Dùng máy tính khác</string>

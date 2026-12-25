@@ -21,6 +21,9 @@ const FILLER = new Set(
   ).split(" "),
 );
 
+/** What is left of an English word cut at its apostrophe, as in "she's". */
+const ENDING = new Set(["s", "t", "d", "m", "ll", "re", "ve"]);
+
 /** Scripts written without spaces, or that glue endings on: read two letters at a time. */
 const UNSPACED = /[\p{scx=Han}\p{scx=Hira}\p{scx=Kana}\p{scx=Hang}\p{scx=Thai}]/u;
 const RUNS =
@@ -38,6 +41,7 @@ function wordsIn(text: string): string[] {
   return words
     .filter((word) => !FILLER.has(word.replace("’", "'")))
     .flatMap((word) => word.split(/['’]/))
+    .filter((word) => !FILLER.has(word) && !ENDING.has(word))
     .flatMap((word) =>
       (word.match(RUNS) ?? []).flatMap((run) => (UNSPACED.test(run) ? pairs(run) : run)),
     );

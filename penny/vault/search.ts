@@ -13,12 +13,12 @@ import type { PersonalStore, StoreSlice } from "../../src/core/personal/personal
 import type { DecisionQuestion } from "../../src/shared/decisions";
 import { IDEA_TREE_PANEL, load, type TreeAnswer } from "../tree/ideaTree";
 import { leafFacts, type TaskRecordReads } from "./leaves";
-import type { Hit, Vault } from "./vault";
+import type { Hit, LeafFacts, Vault } from "./vault";
 
 /**
  * What feels off, looked up in the idea trees (docs/idea-tree.md, "What feels
- * off"): plain text first, then one question to a decision model, which only
- * moves its pick to the front. Neither writes to a tree.
+ * off"): plain text first, then one question to a decision model, whose pick
+ * stands before what the text found. Neither writes to a tree.
  */
 
 export type SearchReach = {
@@ -30,8 +30,22 @@ export type SearchReach = {
 
 const UNSURE = "unsure";
 
-/** The question over the leaves the text search found, each named by its place among them. */
-export function likeliestQuestion(tree: Tree, hits: readonly Hit[]): DecisionQuestion {
+/**
+ * The most leaves one question names, and so the most names that leave the
+ * computer, as the use's approval says (`pennyDecisionOffShared`).
+ */
+const ASKED_ABOUT = 100;
+
+const fromNeed = (path: readonly Row[]) =>
+  path.slice(
+    Math.max(
+      0,
+      path.findLastIndex(({ level }) => level === "need"),
+    ),
+  );
+
+/** The question over these leaves, each named by its place among them, from its Need down. */
+export function likeliestQuestion(tree: Tree, leaves: readonly string[]): DecisionQuestion {
   return {
     type: "choice",
     version: "wo1",
@@ -44,9 +58,9 @@ export function likeliestQuestion(tree: Tree, hits: readonly Hit[]): DecisionQue
     ].join("\n"),
     criteria: {
       ...Object.fromEntries(
-        hits.map(({ row }, index) => [
+        leaves.map((row, index) => [
           `piece-${index + 1}`,
-          pathTo(tree, row)
+          fromNeed(pathTo(tree, row))
             .map(({ title }) => title)
             .join(" > "),
         ]),
@@ -63,22 +77,30 @@ export async function whatIsOff(
   said: readonly string[],
 ): Promise<{ tree: Tree; hits: Hit[] }> {
   const { tree, choices } = load(slice());
-  const hits = vault.search(leafFacts({ tree, choices }, tasks), said);
-  if (hits.length > 1 && models.allowsUse("whats-off")) {
+  const facts = leafFacts({ tree, choices }, tasks);
+  const hits = vault.search(facts, said);
+  if (facts.length > 1 && models.allowsUse("whats-off")) {
+    // A complaint often shares no word with its cause, so the leaves the text missed are named too.
+    const leaves = [...new Set([...hits, ...facts].map(({ row }) => row))].slice(0, ASKED_ABOUT);
     const { likeliest } = await models.decide(
       { purpose: "whats-off", use: "whats-off" },
       { facts: { what_feels_off: said.join("\n") } },
-      { likeliest: likeliestQuestion(tree, hits) },
+      { likeliest: likeliestQuestion(tree, leaves) },
       new AbortController().signal,
     );
     const picked =
       likeliest?.outcome === "answered"
-        ? hits.findIndex((_, index) => likeliest.value === `piece-${index + 1}`)
-        : -1;
-    if (picked > 0) hits.unshift(...hits.splice(picked, 1));
+        ? leaves.find((_, index) => likeliest.value === `piece-${index + 1}`)
+        : undefined;
+    const leaf = facts.find(({ row }) => row === picked);
+    if (leaf)
+      return { tree, hits: firstThree([leaf, ...hits.filter(({ row }) => row !== picked)]) };
   }
-  return { tree, hits: hits.slice(0, FOUND_MAX) };
+  return { tree, hits: firstThree(hits) };
 }
+
+const firstThree = (hits: readonly (Hit | LeafFacts)[]): Hit[] =>
+  hits.slice(0, FOUND_MAX).map(({ row, ties }) => ({ row, ties }));
 
 const named = (row: Row) => `#${row.id} "${row.title}"`;
 

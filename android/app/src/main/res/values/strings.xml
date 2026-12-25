@@ -3825,11 +3825,11 @@
     <string name="pastedFileRemove">Remove file, %1$s</string>
     <string name="pastedFileRemoveNamed">Remove %1$s</string>
     <string name="pennyDecisionOffChoice">Turn this off at any time and the search goes by its words alone again.</string>
-    <string name="pennyDecisionOffCost">One short question per search that finds more than one piece. When no answer comes, the closest words stand first.</string>
+    <string name="pennyDecisionOffCost">One short question per search. When no answer comes, the closest words stand first.</string>
     <string name="pennyDecisionOffName">Find what feels off</string>
     <string name="pennyDecisionOffPicked">picked the likeliest piece</string>
-    <string name="pennyDecisionOffReads">When you type what feels off in your idea tree, a model picks the likeliest cause among the pieces whose words match. It reads what you typed and those pieces\' names with the rows above them.</string>
-    <string name="pennyDecisionOffShared">What you typed and the names of up to 12 pieces of your idea trees, with the rows above them, go to the model answering decisions.</string>
+    <string name="pennyDecisionOffReads">When you type what feels off in your idea tree, a model picks the likeliest cause among your pieces, not only those whose words match. It reads what you typed and the pieces\' names with the part and need above them.</string>
+    <string name="pennyDecisionOffShared">What you typed and the names of up to 100 pieces of your idea trees, with the part and need above them, go to the model answering decisions.</string>
     <string name="pennyOpenAsk">What do you want to make?</string>
     <string name="pennyOpenEdit">Edit idea</string>
     <string name="pennyOpenElsewhere">Use another computer</string>

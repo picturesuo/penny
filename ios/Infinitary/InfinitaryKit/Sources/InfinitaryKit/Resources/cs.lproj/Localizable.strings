@@ -3302,11 +3302,11 @@
 "pastedFileRemove" = "Odebrat soubor, %1$@";
 "pastedFileRemoveNamed" = "Odebrat soubor %1$@";
 "pennyDecisionOffChoice" = "Můžete to kdykoli vypnout a hledání se pak znovu řídí jen slovy.";
-"pennyDecisionOffCost" = "Jedna krátká otázka na hledání, které najde víc než jeden dílek. Když žádná odpověď nepřijde, první je dílek s nejbližšími slovy.";
+"pennyDecisionOffCost" = "Jedna krátká otázka na hledání. Když žádná odpověď nepřijde, první je dílek s nejbližšími slovy.";
 "pennyDecisionOffName" = "Najít, co nesedí";
 "pennyDecisionOffPicked" = "vybral nejpravděpodobnější dílek";
-"pennyDecisionOffReads" = "Když ve stromu nápadů napíšete, co nesedí, model vybere nejpravděpodobnější příčinu z dílků, jejichž slova odpovídají. Čte, co jste napsali, a názvy těchto dílků s řádky nad nimi.";
-"pennyDecisionOffShared" = "To, co jste napsali, a názvy až 12 dílků z vašich stromů nápadů s řádky nad nimi jdou modelu, který odpovídá na rozhodnutí.";
+"pennyDecisionOffReads" = "Když ve stromu nápadů napíšete, co nesedí, model vybere nejpravděpodobnější příčinu ze všech vašich dílků, nejen z těch, jejichž slova odpovídají. Čte, co jste napsali, a názvy dílků s částí a potřebou nad nimi.";
+"pennyDecisionOffShared" = "To, co jste napsali, a názvy až 100 dílků z vašich stromů nápadů s částí a potřebou nad nimi jdou modelu, který odpovídá na rozhodnutí.";
 "pennyOpenAsk" = "Co chcete vytvořit?";
 "pennyOpenEdit" = "Upravit nápad";
 "pennyOpenElsewhere" = "Použít jiný počítač";

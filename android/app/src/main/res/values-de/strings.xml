@@ -3825,11 +3825,11 @@
     <string name="pastedFileRemove">Datei entfernen, %1$s</string>
     <string name="pastedFileRemoveNamed">%1$s entfernen</string>
     <string name="pennyDecisionOffChoice">Schalte das jederzeit aus, dann richtet sich die Suche wieder nur nach den Wörtern.</string>
-    <string name="pennyDecisionOffCost">Eine kurze Frage pro Suche, die mehr als ein Stück findet. Kommt keine Antwort, steht das Stück mit den ähnlichsten Wörtern vorn.</string>
+    <string name="pennyDecisionOffCost">Eine kurze Frage pro Suche. Kommt keine Antwort, steht das Stück mit den ähnlichsten Wörtern vorn.</string>
     <string name="pennyDecisionOffName">Finden, was nicht stimmt</string>
     <string name="pennyDecisionOffPicked">hat das wahrscheinlichste Stück gewählt</string>
-    <string name="pennyDecisionOffReads">Wenn du in deinem Ideenbaum eingibst, was sich falsch anfühlt, wählt ein Modell die wahrscheinlichste Ursache unter den Stücken, deren Wörter passen. Gelesen werden deine Eingabe und die Namen dieser Stücke mit den Zeilen darüber.</string>
-    <string name="pennyDecisionOffShared">Deine Eingabe und die Namen von bis zu 12 Stücken deiner Ideenbäume mit den Zeilen darüber gehen an das Modell, das Entscheidungen beantwortet.</string>
+    <string name="pennyDecisionOffReads">Wenn du in deinem Ideenbaum eingibst, was sich falsch anfühlt, wählt ein Modell die wahrscheinlichste Ursache unter deinen Stücken, nicht nur unter denen, deren Wörter passen. Gelesen werden deine Eingabe und die Namen der Stücke mit dem Teil und dem Bedarf darüber.</string>
+    <string name="pennyDecisionOffShared">Deine Eingabe und die Namen von bis zu 100 Stücken deiner Ideenbäume mit dem Teil und dem Bedarf darüber gehen an das Modell, das Entscheidungen beantwortet.</string>
     <string name="pennyOpenAsk">Was möchtest du bauen?</string>
     <string name="pennyOpenEdit">Idee bearbeiten</string>
     <string name="pennyOpenElsewhere">Einen anderen Computer verwenden</string>

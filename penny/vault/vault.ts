@@ -33,8 +33,8 @@ export type LeafFacts = {
 /** A leaf a search found, with what stands behind it. */
 export type Hit = { row: string; ties: Tie[] };
 
-/** How many leaves a search hands on, for a decision model to pick the likeliest of. */
-export const CANDIDATES = 12;
+/** How many leaves a search hands on. */
+const CANDIDATES = 12;
 
 /** Raised with any change to the tables below or to what `indexed` answers; the file is then built anew. */
 const VERSION = 1;

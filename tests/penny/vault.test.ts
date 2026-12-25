@@ -156,6 +156,14 @@ describe("what feels off", () => {
     allowed.on = true;
     decide.mockResolvedValueOnce(answered("piece-2"));
     expect(await titles(said)).toEqual([byWords[1], byWords[0], ...byWords.slice(2)]);
+
+    // It can pick a leaf none of the words match.
+    decide.mockImplementationOnce(async (_caller, _state, { likeliest }) => {
+      const names = Object.entries(likeliest?.criteria ?? {});
+      return answered(names.find(([, name]) => name.endsWith("Colour by person"))?.[0] ?? "");
+    });
+    expect(await titles("who is who")).toEqual(["Colour by person"]);
+
     decide.mockResolvedValueOnce({
       likeliest: { value: "unsure", outcome: "failed", version: "wo1", reason: "timeout" },
     });
@@ -220,7 +228,7 @@ describe("the vault", () => {
     expect(await titles("colour of each person")).toEqual(["Colour by person"]);
     expect(slice.list()).toEqual(before);
     const bytes = readFileSync(file, "latin1").toLowerCase();
-    expect(bytes).toContain("colour");
+    expect(held(file).words).toContainEqual(expect.objectContaining({ term: "colour" }));
     const rows = [...load(slice).tree.byId.values()];
     const lines = rows
       .flatMap((row) => [row.title, row.source ?? ""])

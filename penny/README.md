@@ -4,8 +4,9 @@ Everything Penny adds on top of Infinitary lives here, so the weekly pull from I
 `assets/app-icon.svg` is the app icon: Penny's painted thought bubble, a 248-pixel picture held inside the SVG, on a paper tile.
 After it changes, run `scripts/render-app-icon.mjs` (Mac, Windows and Linux), `scripts/render-tray-icon.mjs` (the top bar) and `scripts/render-phone-icon.mjs` (iPhone, Google Play's icon and banner, and Android's icon and alert icon); each file's header says how.
 `tree/` is the idea tree's core: its outline text, what the first mate may write to it, the first mate's `idea_tree` tool, the notice that a Piece was asked to become a task, and where a copy of the runbook keeps its trees.
+`vault/` finds the leaves behind what a person says feels off, and holds the index it searches (`docs/idea-tree.md`, "The vault").
 
-A part that Infinitary only loads from a folder of its own lives in that folder under Penny's name instead: the Idea tree runbook and its panel are `resources/runbooks/penny-tree/`, its unit tests `tests/penny/`, its journeys `tests/e2e/idea-tree.spec.ts` and `tests/e2e/idea-tree-kept.spec.ts`, and its review colors `src/renderer/src/design/review.css` (`docs/idea-tree.md`, "Where its parts live").
+A part that Infinitary only loads from a folder of its own lives in that folder under Penny's name instead: the Idea tree runbook and its panel are `resources/runbooks/penny-tree/`, its unit tests `tests/penny/`, its journeys `tests/e2e/idea-tree.spec.ts`, `tests/e2e/idea-tree-kept.spec.ts` and `tests/e2e/idea-tree-feels-off.spec.ts`, and its review colors `src/renderer/src/design/review.css` (`docs/idea-tree.md`, "Where its parts live").
 
 ## Penny's own home
 
@@ -116,6 +117,7 @@ The listings still name Infinitary Labs' notification relay, since Infinitary La
 Android's shortcut tiles, `ic_launcher_background.xml` and the `shortcut_*_glyph.xml` marks, stay in the `penny` theme's colors.
 Penny's own home takes the place of Infinitary's at three points, so a conflict there keeps Penny's side: `PennyStage` in `src/renderer/src/app/App.tsx`, and `PennyGate` and `PennyGreeting` in `src/renderer/src/app/HomeScreen.tsx`.
 The first open stays up until someone signs in through `beforeSignIn` in `src/core/firstRun.ts`, which `raiseSessionFailureCard` in `src/core/orchestrator/firstmateSeat.ts` and `begin` in `src/core/firstLaunch.ts` read to keep the sign-in card off it, so a conflict there keeps those three.
+The search of what feels off is the use `whats-off` in `src/shared/decisionUses.ts`, `decisionAnswerWords.ts` and `src/renderer/src/settings/DecisionsGroup.tsx`, `pennyDir` in `src/core/paths.ts`, and `services.ideaTree.forget()` in the purge of `src/core/dispatcher.ts`, so a conflict there keeps those.
 Purge task data keeps the idea trees through `holdsIdeaTree` in `src/core/personal/personalStore.ts` (`clear`), so a conflict there keeps that check.
 A person's own copy of the Idea tree runbook shares the built-in's trees through `panelSlice` in `src/core/runbooks/runbooks.ts` (`panels`), `startIdeaTree` in `src/core/services.ts` and `moveSlice` in `personalStore.ts`, so a conflict there keeps those three.
 The rename lives in a few places, so a conflict usually lands in one of them: `src/shared/pennyIdentity.json`, `src/shared/codeNames.ts` and `src/shared/userDataFolders.ts` (name, bundle id, data folders), `electron-builder.yml`, `package.json`, `packaging/release-source.json` and `packaging/release-identity.json` (update source), `src/core/telemetry.ts` (no diagnostics), and the Keychain names in `src/main/host/nativeSecrets.ts`.

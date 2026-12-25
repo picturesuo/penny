@@ -17,7 +17,7 @@ const filesIn = (folder: string, name: RegExp) =>
 
 // Pull request 22 edited penny/tree/ideaTree.ts and its branch check ran no
 // journey. All of penny/'s code counts, not only penny/tree/.
-it("requests both idea tree journeys for every code file of Penny's idea tree", () => {
+it("requests every idea tree journeys for every code file of Penny's idea tree", () => {
   const files = [
     ...filesIn("penny/", /\.tsx?$/),
     ...filesIn("resources/runbooks/penny-tree/", /\.\w+$/),
@@ -32,7 +32,11 @@ it("requests both idea tree journeys for every code file of Penny's idea tree", 
     ]),
   );
   // Only the journeys in question: weighing every journey takes seconds a file.
-  const journeys = ["tests/e2e/idea-tree.spec.ts", "tests/e2e/idea-tree-kept.spec.ts"];
+  const journeys = [
+    "tests/e2e/idea-tree.spec.ts",
+    "tests/e2e/idea-tree-kept.spec.ts",
+    "tests/e2e/idea-tree-feels-off.spec.ts",
+  ];
   const missed = files.filter((file) => {
     const asked = requested(select({ changed: [file], sourceDiff: "", specs: journeys, read }));
     return !journeys.every((journey) => asked.has(journey));

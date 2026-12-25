@@ -863,11 +863,11 @@ describe("the idea_tree tool", () => {
       'fields.undo is "maybe"; use one of: "easy", "medium", "hard". fields.reach is required; use one of: "you", "contributors", "everyone". fields.kind is required; use one of: "ordinary", "merge", "payment", "sign-in", "public-post".',
     );
     expect(await run({ action: "set", fields: { row: top } })).toBe(
-      "set needs something to change in fields: title, owner, source, options, cut, project or task.",
+      "set needs something to change in fields: title, owner, source, options, cut, project, task or relies.",
     );
     expect(await run({ action: "undone" })).toBe("fields.choice is required (text).");
     expect(await run({ fields: { row: top } })).toBe(
-      "action is one of read, add, set, choice or undone.",
+      "action is one of read, find, add, set, choice or undone.",
     );
     expect(store.list(IDEA_TREE_PANEL, CHOICE_PREFIX)).toEqual([]);
     expect(wrote).toEqual(["wrote"]);

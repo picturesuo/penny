@@ -71,11 +71,11 @@ describe("the Idea tree runbook", () => {
   it("says in its guide what each idea_tree action does and which fields it takes", () => {
     const guide = books(true).firstmateGuide(IDEA_TREE_RUNBOOK).text;
     for (const rule of [
-      "Call idea_tree with an action and, in fields, everything that action takes, row, outline and choice included",
+      "Call idea_tree with an action and, in fields, everything that action takes, the row's id included, such as action set with fields {row, title}:",
       "with project, a project's name, that project's tree; with row, only that row's branch; with neither, the tree the captain has open and a line for each other tree.",
       "add writes an outline's rows under row, from outline; without row it starts a new tree, for project when you name one, and the outline's first line is its World row.",
-      "set edits one row, named by row; fields holds what changes: title, owner, source, options (a list), cut (cut, or back to add it back), relies (a list of the rows it relies on, each by its id or its task's key, which replaces the list it had); on a World row, project, which gives the tree to that project; on a Piece, task, the key of the task it became, empty to take it off.",
-      `fields holds what, why, undo (${oneOf(UNDO)}), reach (${oneOf(REACH)}), kind (${oneOf(CHOICE_KINDS)}) and task, the task that made it.`,
+      "set edits the row whose id is in row; beside it, what changes: title, owner, source, options (a list), cut (cut, or back to add it back), relies (a list of the rows it relies on, each by its id or its task's key, which replaces the list it had); on a World row, project, which gives the tree to that project; on a Piece, task, the key of the task it became, empty to take it off.",
+      `with what, why, undo (${oneOf(UNDO)}), reach (${oneOf(REACH)}), kind (${oneOf(CHOICE_KINDS)}) and, when a task made it, task, its key.`,
       "find answers up to three leaves that could cause what the captain says feels off, from text, their own words",
       "undone marks a reversed choice undone; choice is its id.",
       `A title holds ${TITLE_MAX} characters, an option ${TYPED_TITLE_MAX}, an owner ${NAME_MAX} and a source ${SOURCE_MAX}.`,

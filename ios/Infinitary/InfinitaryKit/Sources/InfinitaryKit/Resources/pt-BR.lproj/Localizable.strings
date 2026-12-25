@@ -3302,11 +3302,11 @@
 "pastedFileRemove" = "Remover arquivo, %1$@";
 "pastedFileRemoveNamed" = "Remover %1$@";
 "pennyDecisionOffChoice" = "Desative quando quiser e a busca volta a se guiar só pelas palavras.";
-"pennyDecisionOffCost" = "Uma pergunta curta por busca que encontra mais de uma peça. Quando nenhuma resposta chega, a peça com as palavras mais próximas vem primeiro.";
+"pennyDecisionOffCost" = "Uma pergunta curta por busca. Quando nenhuma resposta chega, a peça com as palavras mais próximas vem primeiro.";
 "pennyDecisionOffName" = "Encontrar o que está estranho";
 "pennyDecisionOffPicked" = "escolheu a peça mais provável";
-"pennyDecisionOffReads" = "Quando você escreve na árvore de ideias o que está estranho, um modelo escolhe a causa mais provável entre as peças cujas palavras combinam. Lê o que você escreveu e os nomes dessas peças com as linhas acima delas.";
-"pennyDecisionOffShared" = "O que você escreveu e os nomes de até 12 peças das suas árvores de ideias, com as linhas acima delas, vão para o modelo que responde às decisões.";
+"pennyDecisionOffReads" = "Quando você escreve na árvore de ideias o que está estranho, um modelo escolhe a causa mais provável entre as suas peças, não só entre aquelas cujas palavras combinam. Lê o que você escreveu e os nomes das peças com a parte e a demanda acima delas.";
+"pennyDecisionOffShared" = "O que você escreveu e os nomes de até 100 peças das suas árvores de ideias, com a parte e a demanda acima delas, vão para o modelo que responde às decisões.";
 "pennyOpenAsk" = "O que você quer criar?";
 "pennyOpenEdit" = "Editar a ideia";
 "pennyOpenElsewhere" = "Usar outro computador";

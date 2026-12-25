@@ -98,7 +98,7 @@ const ASKED: Record<DecisionUseId, Record<string, DecisionQuestion>[]> = {
   computer: [computerChoiceQuestions(computers)],
   awake: [awakeQuestions(awake)],
   reviewer: [reviewerChoiceQuestions(models), reviewerChoiceQuestions(models, "Critique on Sol")],
-  "whats-off": [{ likeliest: likeliestQuestion(leaves, [{ row: "colour", ties: [] }]) }],
+  "whats-off": [{ likeliest: likeliestQuestion(leaves, ["colour"]) }],
   "event-screen": [{ screen: EVENT_SCREEN_QUESTION }],
   "card-reader": [CARD_READINGS],
   "saved-reset": [{ reset: SAVED_RESET_QUESTION }],

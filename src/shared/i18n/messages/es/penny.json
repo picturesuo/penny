@@ -1,10 +1,10 @@
 {
   "pennyDecisionOffChoice": "Desactívalo cuando quieras y la búsqueda volverá a guiarse solo por las palabras.",
-  "pennyDecisionOffCost": "Una pregunta breve por cada búsqueda que encuentre más de una pieza. Cuando no llega respuesta, va primero la pieza con las palabras más cercanas.",
+  "pennyDecisionOffCost": "Una pregunta breve por cada búsqueda. Cuando no llega respuesta, va primero la pieza con las palabras más cercanas.",
   "pennyDecisionOffName": "Encontrar lo que no encaja",
   "pennyDecisionOffPicked": "eligió la pieza más probable",
-  "pennyDecisionOffReads": "Cuando escribes en tu árbol de ideas lo que no encaja, un modelo elige la causa más probable entre las piezas cuyas palabras coinciden. Lee lo que escribiste y los nombres de esas piezas con las filas que tienen encima.",
-  "pennyDecisionOffShared": "Lo que escribiste y los nombres de hasta 12 piezas de tus árboles de ideas, con las filas que tienen encima, van al modelo que responde las decisiones.",
+  "pennyDecisionOffReads": "Cuando escribes en tu árbol de ideas lo que no encaja, un modelo elige la causa más probable entre tus piezas, no solo entre aquellas cuyas palabras coinciden. Lee lo que escribiste y los nombres de las piezas con la parte y la necesidad que tienen encima.",
+  "pennyDecisionOffShared": "Lo que escribiste y los nombres de hasta 100 piezas de tus árboles de ideas, con la parte y la necesidad que tienen encima, van al modelo que responde las decisiones.",
   "pennyOpenAsk": "¿Qué quieres crear?",
   "pennyOpenEdit": "Editar la idea",
   "pennyOpenElsewhere": "Usar otra computadora",
