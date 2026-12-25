@@ -80,6 +80,8 @@ class AppIconTest {
         }
     }
 
+    // The density the picture is drawn for: at the default one its 96 pixels shrink to 24, and the mark's edges blur into its middle.
+    @Config(qualifiers = "xxxhdpi")
     @Test fun anAlertsSmallIconIsPennysMark() {
         val context = ApplicationProvider.getApplicationContext<Application>()
         val icon = requireNotNull(context.getDrawable(R.drawable.card_alert))
