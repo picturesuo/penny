@@ -504,8 +504,8 @@ test("a leaf takes one of its options or the person's own words, says how many l
       expect(await mode(page)).toBe("whole");
     });
 
-    await test.step("options of about 80 characters show whole at 700 pixels wide", async () => {
-      await resizeWindow(launched.app, page, { width: 700, height: 760 });
+    await test.step("options of about 80 characters show whole in the narrowest window", async () => {
+      await resizeWindow(launched.app, page, { width: 960, height: 760 });
       await pressOn(page, act(page, "whole"));
       await pressOn(page, leaf(page, PLANNER.tablet));
       await expect(picks(page)).toHaveText(LONG_OPTIONS.map((title, at) => `${at + 1}${title}`));

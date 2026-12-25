@@ -3,7 +3,7 @@
 
 .penny-tree {
   /* Solid, so lines that meet do not darken where they cover each other. */
-  --twig: color-mix(in srgb, var(--fg-3) 42%, var(--bg-0));
+  --twig: color-mix(in srgb, var(--accent) 38%, var(--bg-0));
 
   position: absolute;
   inset: 52px 0
@@ -51,8 +51,8 @@ html:has(.penny-tree:not([data-away])) .penny-mark {
 }
 
 .penny-dot {
-  fill: var(--fg-3);
-  stroke: var(--fg-3);
+  fill: var(--twig);
+  stroke: var(--twig);
   stroke-width: 1.6;
   transition:
     fill var(--dur-fast) var(--ease-out),
@@ -103,11 +103,6 @@ html:has(.penny-tree:not([data-away])) .penny-mark {
   box-shadow:
     0 0 0 2px var(--bg-0),
     0 0 0 4px var(--accent);
-}
-
-.penny-dot[data-trunk] {
-  fill: var(--twig);
-  stroke: var(--twig);
 }
 
 /* Where the arrow keys are, drawn only while the keyboard is in the tree. */
