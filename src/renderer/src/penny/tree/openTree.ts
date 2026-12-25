@@ -5,6 +5,14 @@ import { treeHold } from "./hold";
 
 export const TREE_ROWS = "[data-penny-rows]";
 
+let coming = false;
+
+/**
+ * The tree was asked for and has not taken the keyboard yet. The search that
+ * closes hands it to the main message first, which is not the person leaving.
+ */
+export const treeComing = (): boolean => coming;
+
 /**
  * Brings the tree up with the keyboard in it, whatever stands over it: cards
  * wait behind it, and what the person opened themselves closes.
@@ -16,6 +24,7 @@ export function openTree(): void {
   for (const record of useShellStore.getState().records)
     useShellStore.getState().closeHeldEntry(heldEntryId(record));
   holdKeys();
+  coming = true;
   focusRows(60);
 }
 
@@ -33,7 +42,10 @@ export function holdKeys(): void {
 function focusRows(frames: number): void {
   const rows = document.querySelector<HTMLElement>(TREE_ROWS);
   if (rows) focusWithRing(rows);
-  if (rows && document.activeElement === rows) return;
-  if (frames > 0) requestAnimationFrame(() => focusRows(frames - 1));
-  else treeHold.set(false);
+  if (rows && document.activeElement === rows) coming = false;
+  else if (frames > 0) requestAnimationFrame(() => focusRows(frames - 1));
+  else {
+    coming = false;
+    treeHold.set(false);
+  }
 }

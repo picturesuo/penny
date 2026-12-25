@@ -21,14 +21,13 @@ import {
   savedTree,
   selectedRow,
   total,
-  tree,
   treeHoldsKeys,
 } from "./ideaTree";
 import { evidenceDir, key, openTree, picture, seedPlanner } from "./ideaTreePlanner";
 import { launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { modelsSection } from "./modelsBoard";
-import { heroShot, regionShot } from "./pictures";
+import { regionShot } from "./pictures";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { whatsOff } from "./scenarios/whatsOff";
 import { BOARD_OPTIONS, PLANNER, WEEK_REASON } from "./weekPlanner";
@@ -79,9 +78,6 @@ test("saying what feels off lights the leaves that could cause it, picking one s
       expect(await litLeaves(page)).toEqual([...titles].sort());
       expect(await treeHoldsKeys(page)).toBe(true);
       await picture(page, "off-found");
-      if (evidenceDir()) {
-        await heroShot(launched.app, page, { region: tree(page), name: "idea-tree-window-off" });
-      }
     });
 
     await test.step("a digit opens one, with the Need's owner and reason, and all that relies on it; nothing changed yet", async () => {

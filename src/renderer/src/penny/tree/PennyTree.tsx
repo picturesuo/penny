@@ -4,7 +4,7 @@ import { type KeyboardEvent, useEffect, useLayoutEffect, useRef } from "react";
 import { SAID_MAX, TYPED_TITLE_MAX } from "../../../../../penny/tree/model";
 import { focusWithRing } from "../../design";
 import { treeHold, treeReady } from "./hold";
-import { holdKeys } from "./openTree";
+import { holdKeys, treeComing } from "./openTree";
 import { LEVEL_WORDS, Reading, STATE_WORDS, whyOf } from "./Reading";
 import { TreePicture } from "./TreePicture";
 import { type IdeaTree, useIdeaTree } from "./useIdeaTree";
@@ -237,7 +237,7 @@ function useKeysHeld(
       if (root.current?.contains(held)) {
         last.current = held;
         holdKeys();
-      } else if (document.hasFocus()) {
+      } else if (document.hasFocus() && !treeComing()) {
         last.current = null;
         treeHold.set(false);
       }
@@ -260,11 +260,6 @@ function useKeysHeld(
     if (treeHold.on() && document.activeElement === document.body && rows.current)
       focusWithRing(rows.current);
   });
-  useEffect(
-    () => () => {
-      treeHold.set(false);
-      treeReady.set(false);
-    },
-    [],
-  );
+  // Settings takes the home away and not the tree, so the command that opens it stays on there.
+  useEffect(() => () => treeHold.set(false), []);
 }

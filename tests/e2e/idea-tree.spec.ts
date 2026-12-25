@@ -266,7 +266,7 @@ test("the whole tree is in the window, pointing at a leaf shows why it is there,
       for (const [width, size] of [
         [1280, 100],
         [1000, 100],
-        [700, 140],
+        [700, 150],
       ] as const) {
         if (size !== 100) await chooseSize(app, page, size);
         await resizeWindow(app, page, { width: (width * size) / 100, height: (760 * size) / 100 });
@@ -459,6 +459,9 @@ test("a leaf takes one of its options or the person's own words, says how many l
       ).toHaveLength(1);
       await key(page, "u");
       await expect(leaf(page, BOARD_OPTIONS[0])).toHaveCount(0);
+      // Undo stays in the branch it was pressed in.
+      await key(page, "Escape");
+      await pressOn(page, act(page, "whole"));
     });
 
     await test.step("words typed on a leaf go under it as the person said them, and an empty field adds nothing", async () => {

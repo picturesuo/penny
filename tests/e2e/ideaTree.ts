@@ -98,9 +98,9 @@ export function savedTree(userDataDir: string): SavedTree {
   };
 }
 
-/** Whether the keyboard is in the tree's plain list. */
+/** Whether the keyboard is in the tree: its plain list, its field or a button. */
 export const treeHoldsKeys = (page: Page): Promise<boolean> =>
-  rows(page).evaluate((list) => document.activeElement === list);
+  tree(page).evaluate((window) => window.contains(document.activeElement));
 
 /** Rests the pointer on what is drawn, as a hand does, at its middle. */
 export async function pointAt(page: Page, target: Locator): Promise<void> {
