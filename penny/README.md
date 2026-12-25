@@ -20,6 +20,7 @@ A part that Infinitary only loads from a folder of its own lives in that folder 
   Like Infinitary's gate, it says which computer this one last left, and lets a computer that adds this one take it over.
   The sign-in steps, those two places and every later gate stay Infinitary's `FirstRunGate`, which takes the first open's heading and Back through its `opening`.
 - **The greeting.** `PennyGreeting.tsx` asks the same question over the message box until the first message is sent.
+  `penny/greeting.ts` tells the first mate what the person saw there.
 - **The look.** Penny's six colors are the `penny` theme in `src/shared/colorThemes.ts`, and `FIRST_LOOK` in `src/shared/preferences.ts` starts an app with no saved look in them, in the computer's own font.
   A saved look stays as it is.
 

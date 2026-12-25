@@ -141,7 +141,7 @@ The saved welcome card draws the folder and migration starters with `data-welcom
 Every starter press drafts through `beginDraft`, sends nothing, and is refused while the message box is held (`mainMessageRefusal`).
 Focus stays in the message box; Tab reaches each starter and Enter or Space activates it.
 The greeting fits the smallest window without clipping or overlapping the message box, and leaves immediately at the first accepted message (`markFirstTurn` / `noteCaptainTurn`).
-The first mate's context carries the stage greeting's English words (`STAGE_GREETING_TITLE`, `STAGE_GREETING_ANSWER` in `src/shared/stageGreeting.ts`) in `introduction` (`surface: "stage"`), without a composition wake.
+The first mate's context carries what Penny's own home showed, in English words (`PENNY_GREETING`, `penny/greeting.ts`), in `introduction` (`surface: "stage"`), without a composition wake.
 
 An existing profile whose How we work welcome card (`welcomeCardId`) already exists keeps that card, rendered via `appBodyOf` and `wordedTitle` (`src/shared/welcome.ts`), and never shows the stage greeting.
 On a first installation no What's new card follows it: the version is recorded quietly as the baseline once the greeting ends at the first accepted turn, or once an existing welcome card is closed (`docs/release-notes.md` "A first installation").
@@ -177,7 +177,7 @@ Captain-turn acceptance and greeting delivery run synchronously before session w
 An accepted ask first terminally skips a pending greeting; a committed stage greeting leaves the screen as soon as `firstTurnAt` is stamped.
 Never delay, rewrite or co-batch an ask for the greeting.
 Main-input and first-mate-thread turns stamp `firstTurnAt`; both end the stage greeting and the introductory hint.
-The first mate's context carries the stage greeting's title and words (`STAGE_GREETING_ANSWER`) when `greetingState` is `"stage"` (or a saved welcome card's identity and body for an existing profile), without a composition wake.
+The first mate's context carries the words of Penny's own home (`PENNY_GREETING`) when `greetingState` is `"stage"` (or a saved welcome card's identity and body for an existing profile), without a composition wake.
 Reconciliation never overwrites authored changes.
 Obsolete typed welcome inbox requests are retired before draining; unrelated work and legacy cards remain intact.
 

@@ -19,9 +19,9 @@ import { catalogEntry } from "@shared/providers";
 import { PREMIUM_SLOT, SLOTS, type Slot, servedModelKey, servedProviderOf } from "@shared/quota";
 import { opensPullRequest, type RepoView } from "@shared/repos";
 import { assignedToFirstmate } from "@shared/routingPolicy";
-import { STAGE_GREETING_ANSWER, STAGE_GREETING_TITLE } from "@shared/stageGreeting";
 import { cutText } from "@shared/textCut";
 import { encode } from "@toon-format/toon";
+import { PENNY_GREETING } from "../../../penny/greeting";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import { fromWords } from "../integrations/commandWords";
@@ -943,8 +943,7 @@ export class FirstmateContext {
           : firstRun.greetingState === "stage"
             ? {
                 surface: "stage",
-                title: STAGE_GREETING_TITLE,
-                body: STAGE_GREETING_ANSWER,
+                ...PENNY_GREETING,
                 already_created: true,
               }
             : undefined,
