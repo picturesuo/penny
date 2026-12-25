@@ -32,10 +32,22 @@ dependencies {
     testImplementation(libs.sshd.core)
 }
 
+// The language files as Penny says them, the source both modules' words tests hold the app's words to: Infinitary's files
+// keep Infinitary's name (penny/README.md, "The app's name in its words").
+val pennysWords = tasks.register<Exec>("pennysWords") {
+    description = "Writes the language files with Penny's name for the words tests."
+    val words = layout.buildDirectory.dir("pennysWords")
+    inputs.dir(rootDir.resolve("../src/shared/i18n/messages")).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(rootDir.resolve("../penny/names.ts"), rootDir.resolve("../penny/writeWords.ts")).withPathSensitivity(PathSensitivity.NAME_ONLY)
+    outputs.dir(words)
+    commandLine("node", rootDir.resolve("../penny/writeWords.ts").path, words.get().asFile.path)
+}
+
 tasks.test {
+    inputs.files(pennysWords).withPathSensitivity(PathSensitivity.RELATIVE)
     // The kit replays the fixtures the iPhone kit reads, from that kit's folder: hand-recorded ones such as home.json and
     // PhoneIntents.json live only there, and reading the generated ones there too means both kits test the same file.
-    systemProperty("infinitary.catalog", rootDir.resolve("../src/shared/i18n/messages/en").absolutePath)
+    systemProperty("infinitary.catalog", layout.buildDirectory.dir("pennysWords/en").get().asFile.path)
     systemProperty("infinitary.iosFixtures", rootDir.resolve("../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures").absolutePath)
 }
 
@@ -108,9 +120,10 @@ val releaseBuildCheck = tasks.register<JavaExec>("releaseBuildCheck") {
     val board = file("src/releaseCheck/fixtures/board-with-saved-wait.json")
     val words = rootDir.resolve("../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneWords.generated.json")
     inputs.files(board, words)
+    inputs.files(pennysWords).withPathSensitivity(PathSensitivity.RELATIVE)
     classpath = files(releaseCheckUnsigned)
     mainClass.set("com.getinfinitary.releasecheck.ReleaseBuildCheck")
-    systemProperty("infinitary.catalog", rootDir.resolve("../src/shared/i18n/messages/en").absolutePath)
+    systemProperty("infinitary.catalog", layout.buildDirectory.dir("pennysWords/en").get().asFile.path)
     args(board.path, words.path)
 }
 
