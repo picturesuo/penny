@@ -6,7 +6,8 @@ import { freshPage } from "./freshPage";
 // The browser project's setup (vitest.config.ts): before each file, a page
 // holding nothing an earlier file left, on the home the file reads.
 await freshPage();
-beforeAll((_context, suite) => {
+// biome-ignore lint/correctness/noEmptyPattern: Vitest refuses a suite hook whose first argument is not destructured.
+beforeAll(({}, suite) => {
   markStage(
     document.documentElement,
     stageArguments(

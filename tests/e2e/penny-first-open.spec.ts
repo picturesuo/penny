@@ -154,6 +154,16 @@ test("the idea is kept through sign-in and waits unsent in the message box", asy
   );
   expect(launched.mockProvider?.requests()).toBe(0);
   await windowShot(page, picture("home-with-idea"));
+
+  // A draft the app starts later goes in front of the idea, never over it.
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+  await page
+    .getByRole("button", { name: m.settingsAppearanceThemeOwnDescribe(), exact: true })
+    .click();
+  await expect(promptInput(page)).toHaveValue(
+    `${m.settingsAppearanceThemeOwnDraft()}${IDEA} and cafe`,
+  );
 });
 
 test("the example becomes the idea, and the link reaches the two other computers", async () => {
@@ -194,6 +204,22 @@ test("the first open works from the keyboard, step by step and back", async () =
   await focusOn(page.locator("[data-penny-elsewhere]"));
   await pressKey(page.locator("[data-penny-elsewhere]"), "Enter");
   await expect(page.locator('[data-gate-choice="another"]')).toBeFocused();
+
+  // Escape keeps what a join under way was given, and steps back once it is cancelled.
+  await pressKey(page.locator('[data-gate-choice="running"]'), "Enter");
+  await focusOn(page.locator("[data-join-address-chip]"));
+  await pressKey(page.locator("[data-join-address-chip]"), "Enter");
+  const join = page.locator('[data-join-another-mac="address"]');
+  const address = join.locator("input").first();
+  await typeInto(address, "100.86.12.40");
+  await page.keyboard.press("Escape");
+  await expect(address).toHaveValue("100.86.12.40");
+  await pressKey(join.getByRole("button", { name: m.devicesJoinCancel(), exact: true }), "Enter");
+  await expect(page.locator("[data-join-address-chip]")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator('[data-gate-choice="running"]')).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(idea(page)).toHaveValue(IDEA);
 });
 
 test("the home draws Penny's icon, which names the state and steps behind a card", async () => {

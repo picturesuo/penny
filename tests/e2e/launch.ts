@@ -632,6 +632,15 @@ export function hermeticEnv(input: {
   };
 }
 
+/** The journey file launching the app; empty for a launch no journey makes, where Playwright's `test.info()` throws. */
+function launchingFile(): string {
+  try {
+    return test.info().file;
+  } catch {
+    return "";
+  }
+}
+
 /**
  * Launches the built app (out/) against a throwaway userData dir and a
  * throwaway HOME so e2e runs never touch real state - and provably never
@@ -773,7 +782,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
       ...(options.env?.INFINITARY_CODEX_CLI === undefined
         ? { INFINITARY_CODEX_CLI: join(userDataDir, "no-codex-cli") }
         : {}),
-      ...(readsInfinitaryStage(test.info().file) ? { PENNY_STAGE: "infinitary" } : {}),
+      ...(readsInfinitaryStage(launchingFile()) ? { PENNY_STAGE: "infinitary" } : {}),
       ...screen?.env,
       ...options.env,
     },

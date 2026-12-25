@@ -49,7 +49,10 @@ function PennyFirstOpen() {
   useEffect(
     () => () => {
       const shell = useShellStore.getState();
-      if (shell.firstRun?.gateOpen === false && shell.inputText) shell.beginDraft(shell.inputText);
+      if (shell.firstRun?.gateOpen !== false || !shell.inputText) return;
+      shell.beginDraft(shell.inputText);
+      // The next draft of the app's own replaces the last one's words: the idea is the person's.
+      useShellStore.setState({ draftLead: null });
     },
     [],
   );
@@ -83,13 +86,25 @@ function PennyFirstOpen() {
     if (!drawn || step === "idea") return;
     const down = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
+      // A choice just opened took its own button away, and the focus with it.
+      const from = event.target as Node;
+      if (from !== document.body && !drawn.contains(from)) return;
       // A sign-in or a computer's setup keeps its own Cancel and Back.
       if (runningAdd() || drawn.querySelector("[data-sign-in-step]")) return;
+      if (step === "sign-in") {
+        event.preventDefault();
+        setStep("idea");
+        return;
+      }
+      // The gate hides its Back while a join is under way, which has its own Cancel.
+      const gateBack = drawn.querySelector<HTMLElement>("[data-gate-back]");
+      if (!gateBack) return;
       event.preventDefault();
-      setStep(step === "providers" ? "sign-in" : "idea");
+      focusWithRing(gateBack);
+      gateBack.click();
     };
-    drawn.addEventListener("keydown", down);
-    return () => drawn.removeEventListener("keydown", down);
+    document.addEventListener("keydown", down);
+    return () => document.removeEventListener("keydown", down);
   }, [step]);
 
   if (step === "providers" || step === "elsewhere") {
