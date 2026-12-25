@@ -1,4 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
+import { IDEA_TREE_PANEL } from "../../penny/tree/ideaTree";
+import { ROW_PREFIX, type Row, rowValue } from "../../penny/tree/model";
 import german from "../../src/shared/i18n/messages/de/penny.json" with { type: "json" };
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -68,6 +70,8 @@ import {
   TYPED_IDEA,
   TYPED_IDEA_PROMPT_MARKER,
   typedIdeaReason,
+  WHOLE_TREE_PROMPT_MARKER,
+  wholeTree,
 } from "./scenarios/ideaTree";
 import { shownCard, shownEntry } from "./stack";
 import { BOARD_OPTIONS, CHOICES, PLANNER, WEEK_REASON } from "./weekPlanner";
@@ -112,6 +116,14 @@ async function openBoard(page: Page, reads: string = PLANNER.board): Promise<voi
   await pressOn(page, act(page, "row"));
   await expect(heading(page)).toHaveText(reads);
 }
+
+/** Writes a row as another window does, which this one hears of from the store. */
+const writeRow = (page: Page, one: Row) =>
+  page.evaluate(
+    ([extensionId, at, value]) =>
+      window.infinitary.plugins.db.request({ op: "set", extensionId, key: at, value }),
+    [IDEA_TREE_PANEL, `${ROW_PREFIX}${one.id}`, rowValue(one)] as const,
+  );
 
 async function say(page: Page, words: string): Promise<void> {
   await focusOn(field(page));
@@ -163,6 +175,88 @@ test("told what the person is building, the first mate fills the tree, which gro
   }
 });
 
+type Growth = { grew: number; totals: string[]; moved: boolean };
+
+/** Notes from now on how often the tree grows, each total it shows while it does, and whether anything in it moves. */
+const watchGrowth = (page: Page) =>
+  page.evaluate(() => {
+    const growth: Growth = { grew: 0, totals: [], moved: false };
+    (window as { growth?: Growth }).growth = growth;
+    let growing = false;
+    const look = () => {
+      const picture = document.querySelector("[data-penny-tree] [data-grow]");
+      if (picture && !growing) growth.grew += 1;
+      growing = picture !== null;
+      if (!picture) return;
+      const total = document.querySelector("[data-penny-total]")?.textContent ?? "";
+      if (growth.totals.at(-1) !== total) growth.totals.push(total);
+      if (picture.getAnimations({ subtree: true }).some((one) => one instanceof CSSAnimation))
+        growth.moved = true;
+    };
+    look();
+    new MutationObserver(look).observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      characterData: true,
+    });
+  });
+const growthOf = (page: Page) =>
+  page.evaluate(() => (window as { growth?: Growth }).growth as Growth);
+
+// Point 9 of the approved plan: the tree grows one level at a time when first made, and reduced motion draws it at once.
+test("a tree the first mate makes grows one level at a time with its count, never again after an edit or a restart, and under reduced motion it draws at once", async () => {
+  const userDataDir = scratchDir("infinitary-idea-tree-grows-");
+  let launched = await launchApp({ userDataDir, withMockProvider: true, scenarios: [wholeTree] });
+  const grown = String(LEAVES.length);
+  try {
+    await test.step("the count climbs with the levels: the tablet, then the print view, then the board's two", async () => {
+      const { page } = launched;
+      await watchGrowth(page);
+      await askFirstmate(page, `Penny, ${WHOLE_TREE_PROMPT_MARKER}`);
+      await expect(total(page)).toHaveText(grown);
+      expect(await growthOf(page)).toEqual({
+        grew: 1,
+        totals: ["0", "1", "2", grown],
+        moved: true,
+      });
+    });
+
+    await test.step("a leaf cut later draws the tree again without growing it", async () => {
+      const { page } = launched;
+      await expect(tree(page).locator("[data-grow]")).toHaveCount(0);
+      await pressOn(page, leaf(page, PLANNER.print));
+      await key(page, "d");
+      await expect(leaf(page, PLANNER.print)).toHaveCount(0);
+      expect((await growthOf(page)).grew).toBe(1);
+    });
+
+    await launched.close();
+    launched = await launchApp({ userDataDir, withMockProvider: true });
+
+    await test.step("after a restart it is there whole at once", async () => {
+      const { page } = launched;
+      await watchGrowth(page);
+      await expect(leaves(page)).toHaveCount(LEAVES.length - 1);
+      await expect(total(page)).toHaveText(String(LEAVES.length - 1));
+      expect((await growthOf(page)).grew).toBe(0);
+    });
+  } finally {
+    await launched.close();
+  }
+
+  const calm = await launchApp({ withMockProvider: true, scenarios: [wholeTree] });
+  try {
+    await calm.page.emulateMedia({ reducedMotion: "reduce" });
+    await watchGrowth(calm.page);
+    await askFirstmate(calm.page, `Penny, ${WHOLE_TREE_PROMPT_MARKER}`);
+    await expect(leaves(calm.page)).toHaveCount(LEAVES.length);
+    expect(await growthOf(calm.page)).toEqual({ grew: 1, totals: [grown], moved: false });
+  } finally {
+    await calm.close();
+  }
+});
+
 test("the whole tree is in the window, pointing at a leaf shows why it is there, a branch opens as the tree, and the keys walk it all", async () => {
   const userDataDir = scratchDir("infinitary-idea-tree-window-");
   seedPlanner(userDataDir);
@@ -205,6 +299,8 @@ test("the whole tree is in the window, pointing at a leaf shows why it is there,
       for (const [title, words] of [
         [PLANNER.world, m.pennyTreeLevelWorld()],
         [PLANNER.week, m.pennyTreeLevelNeed()],
+        // The board's two and the print view, though no dot of its own stands for the Need.
+        [PLANNER.week, m.pennyTreeLeavesCount({ count: 3, built: "0" })],
         [PLANNER.drag, m.pennyTreeLevelPiece()],
         [PLANNER.drag, m.pennyTreeToBuild()],
         [PLANNER.colour, WEEK_REASON.source],
@@ -500,6 +596,37 @@ test("a leaf takes one of its options or the person's own words, says how many l
       await expect(act(page, "undo")).toHaveCount(0);
     });
 
+    await test.step("D does nothing on the World row, which is its tree", async () => {
+      await key(page, "ArrowDown");
+      await expect(selectedRow(page)).toHaveAttribute("data-title", PLANNER.world);
+      await key(page, "d");
+      await key(page, "Enter");
+      await expectReading(page, PLANNER.world);
+      await key(page, "d");
+      await expect(act(page, "cut")).toHaveCount(0);
+      expect(await titles(page)).toEqual(DRAWN);
+      await expect(act(page, "undo")).toHaveCount(0);
+      expect(saved(userDataDir, PLANNER.world)?.cut).toBeUndefined();
+      await key(page, "Escape");
+    });
+
+    await test.step("an idea typed on a leaf whose branch was cut meanwhile goes under the nearest row above that is not cut, and shows", async () => {
+      const board = saved(userDataDir, PLANNER.board);
+      if (!board) throw new Error("The fixture has no Week board");
+      await pressOn(page, leaf(page, PLANNER.colour));
+      await writeRow(page, { ...board, cut: "cut" });
+      await expect(leaf(page, PLANNER.colour)).toHaveCount(0);
+      await expectReading(page, PLANNER.colour);
+      await say(page, IDEA);
+      await expect.poll(() => parentOf(IDEA)).toBe(PLANNER.week);
+      await expect(leaf(page, IDEA)).toBeVisible();
+      await key(page, "u");
+      await expect.poll(() => parentOf(IDEA)).toBeUndefined();
+      await writeRow(page, board);
+      await expect(leaf(page, PLANNER.colour)).toHaveCount(1);
+      await key(page, "Escape");
+    });
+
     // docs/keyboard.md: a held key presses a control once.
     await test.step("a held digit picks once", async () => {
       await openBoard(page);
@@ -526,6 +653,18 @@ test("a leaf takes one of its options or the person's own words, says how many l
       await picture(page, "long-options");
       await key(page, "w");
       await expect.poll(() => saved(userDataDir, PLANNER.tablet)?.review).toBe("reviewed");
+    });
+
+    await test.step("a digit adds nothing on a leaf with no options, where one press drafts the ask for five", async () => {
+      await key(page, "Escape");
+      await pressOn(page, leaf(page, PLANNER.drag));
+      await expect(picks(page)).toHaveCount(0);
+      const before = savedTree(userDataDir).rows;
+      await key(page, "1");
+      await expectReading(page, PLANNER.drag);
+      await pressOn(page, act(page, "ask-options"));
+      await expect(promptInput(page)).toHaveValue(m.pennyTreeAskOptions({ title: PLANNER.drag }));
+      expect(savedTree(userDataDir).rows).toEqual(before);
     });
 
     await launched.close();
@@ -724,6 +863,12 @@ test("each project has its own tree, the words at the root list them all, and th
           };
         })
         .toEqual({ ownProject: true, opensHere: true });
+    });
+
+    await test.step("N opens the next choice whatever tree it hangs in", async () => {
+      await key(page, "n");
+      await expect(heading(page)).toHaveText(CHOICES.print.what);
+      await expect(idea(page)).toContainText(PLANNER.world);
     });
 
     await launched.close();
