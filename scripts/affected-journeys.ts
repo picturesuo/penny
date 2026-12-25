@@ -109,9 +109,13 @@ export type Reasons = Map<string, string[]>;
 // These narrow fallbacks cover breaks that do not change a hook or copied
 // words. Union them with the existing selection, never replace it. A row
 // marked `request` also runs on a task branch's request (requested()). A path
-// ending in `/` names a folder and one ending in `*` a name prefix, so a file
-// added later matches too.
+// ending in `/` names a folder and a `*` stands for any text, so a file added
+// later matches too.
 const REQUESTED_FALLBACK = "targeted fallback a request runs";
+const matchesRow = (file: string, path: string) =>
+  new RegExp(
+    `^${path.replaceAll(".", "\\.").replaceAll("*", ".*")}${path.endsWith("/") ? "" : "$"}`,
+  ).test(file);
 // The host's own cards: what it raises, threads and releases, whatever task wrote them.
 const HOST_CARD_PATHS = [
   "src/shared/cardAnswers.ts",
@@ -375,8 +379,9 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     request: true,
   },
   {
-    // Penny's idea tree lives outside src/, which the rules above read as the product.
-    paths: ["penny/tree/", "resources/runbooks/penny-tree/"],
+    // Penny's code lives outside src/, which the rules above read as the product.
+    // All of it counts, so a new file there never waits for a row of its own.
+    paths: ["penny/*.ts", "penny/*.tsx", "resources/runbooks/penny-tree/"],
     specs: ["idea-tree.spec.ts", "idea-tree-kept.spec.ts"],
     request: true,
   },
@@ -1086,13 +1091,7 @@ export function select({
     if (bySpec.size <= JOURNEY_SELECTION_CAP) for (const [spec, why] of bySpec) add(spec, why);
   const available = new Set(specs);
   for (const row of FALLBACKS) {
-    const matches = changed.filter((file) =>
-      row.paths.some((path) =>
-        path.endsWith("/") || path.endsWith("*")
-          ? file.startsWith(path.replace(/\*$/, ""))
-          : file === path,
-      ),
-    );
+    const matches = changed.filter((file) => row.paths.some((path) => matchesRow(file, path)));
     if (matches.length === 0) continue;
     for (const name of row.specs) {
       const spec = `${E2E}/${name}`;
@@ -1129,7 +1128,8 @@ export function select({
  * waits for the swept batch.
  */
 export function requested(reasons: Reasons): Reasons {
-  const helperEdit = new RegExp(`^imports (${TESTS}/\\S+), which the change edits$`);
+  // Penny's code sits outside src/, so a journey that imports it is found as a helper's reader.
+  const helperEdit = new RegExp(`^imports ((?:${TESTS}|penny)/\\S+), which the change edits$`);
   const helperReaders = new Map<string, number>();
   for (const whys of reasons.values())
     for (const helper of new Set(whys.flatMap((why) => helperEdit.exec(why)?.[1] ?? [])))

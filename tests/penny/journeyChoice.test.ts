@@ -16,8 +16,7 @@ const filesIn = (folder: string, name: RegExp) =>
     .map((file) => folder + file);
 
 // Pull request 22 edited penny/tree/ideaTree.ts and its branch check ran no
-// journey. All of penny/'s code counts, not only penny/tree/, so code in a new
-// folder there fails this until the chooser covers it.
+// journey. All of penny/'s code counts, not only penny/tree/.
 it("requests both idea tree journeys for every code file of Penny's idea tree", () => {
   const files = [
     ...filesIn("penny/", /\.tsx?$/),
@@ -39,4 +38,13 @@ it("requests both idea tree journeys for every code file of Penny's idea tree", 
     return !journeys.every((journey) => asked.has(journey));
   });
   expect(missed).toEqual([]);
+});
+
+// Pull request 33 added penny/greeting.ts, whose words this journey checks in the
+// first mate's context, and an edit to it asked for no journey.
+it("requests the first launch journey for Penny's greeting", () => {
+  const reader = "tests/e2e/first-launch.spec.ts";
+  const specs = [reader, "tests/e2e/idea-tree.spec.ts", "tests/e2e/idea-tree-kept.spec.ts"];
+  const asked = requested(select({ changed: ["penny/greeting.ts"], sourceDiff: "", specs, read }));
+  expect([...asked.keys()]).toContain(reader);
 });

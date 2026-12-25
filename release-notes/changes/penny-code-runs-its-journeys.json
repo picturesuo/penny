@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "penny-code-runs-its-journeys",
+      "reason": "Checks only: a change to any of Penny's own code now runs the app tests that cover it before it merges. People using the app notice nothing."
+    }
+  ]
+}
