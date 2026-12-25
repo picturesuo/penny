@@ -448,7 +448,6 @@
 
 .fm-penny-tree-off-note {
   flex: none;
-  min-block-size: 1lh;
   margin-block: 2px 8px;
   padding-inline: 9px 6px;
   color: var(--fg-2);

@@ -147,7 +147,8 @@ A tree saved before its presses were offers its newest Keep or Reverse until the
 F, or a press on feels off? in the top line, turns the idea field into one that takes a complaint, in the person's own words.
 Its answer stands in the rows' place: up to three leaves that could cause it, likeliest first, from every tree.
 A leaf is a row with nothing uncut under it, other than a World row; each one found shows its title, who asked and why, and the other leaves that change with it.
-Who asked and why come from the nearest row that says either, from the leaf up to its Need (`reasonFor`). ↑ ↓, or K J, move, ⏎ or a second tap opens the leaf in its tree, and ⌫ or F goes back.
+Who asked and why come from the nearest row that says either, from the leaf up to its Need (`reasonFor`).
+The arrows, or K J, move, ⏎ or a tap opens the leaf in its tree, and ⌫ or F goes back.
 
 Where nothing is found, the card asks one question back, where they notice it or what they were doing, and searches once more with both answers; it never asks a second.
 The search changes no row.
