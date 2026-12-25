@@ -1,5 +1,6 @@
 import type { KeymapSnapshot } from "@shared/keymap";
 import type { FrameLibPins } from "@shared/plugins/frameLib";
+import type { Appearance } from "@shared/preferences";
 import type { ResourceMemory, ResourceMemoryGate } from "@shared/resources";
 import type { SecretsDesktop } from "@shared/secrets";
 import type { TaskBrowserInput } from "@shared/taskBrowser";
@@ -60,6 +61,8 @@ export type HostAppInfo = {
    * version that last opened the record.
    */
   readonly sourceOnOwnData?: boolean;
+  /** The look a record with none saved opens in; absent, `DEFAULT_APPEARANCE`. */
+  readonly firstLook?: Appearance;
 };
 
 /** Native notification display. The core decides WHEN; the host decides HOW. */

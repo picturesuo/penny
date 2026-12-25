@@ -3956,6 +3956,11 @@
     <string name="pastedFileMeta">arquivo · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">Remover arquivo, %1$s</string>
     <string name="pastedFileRemoveNamed">Remover %1$s</string>
+    <string name="pennyOpenAsk">O que você quer criar?</string>
+    <string name="pennyOpenEdit">Editar a ideia</string>
+    <string name="pennyOpenElsewhere">Usar outro computador</string>
+    <string name="pennyOpenExample">um livro de receitas que aprende o que a minha família come</string>
+    <string name="pennyOpenSignIn">Entrar com a sua assinatura de IA</string>
     <string name="pennyPanelAddBack">Restaurar</string>
     <string name="pennyPanelAddedBack">restauradas %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">Depois das etapas 1 a 4</string>

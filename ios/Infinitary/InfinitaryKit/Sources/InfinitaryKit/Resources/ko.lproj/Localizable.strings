@@ -3303,6 +3303,11 @@
 "pastedFileMeta" = "파일 · %2$@ · %1$@ KB";
 "pastedFileRemove" = "파일 제거, %1$@";
 "pastedFileRemoveNamed" = "%1$@ 제거";
+"pennyOpenAsk" = "무엇을 만들고 싶으세요?";
+"pennyOpenEdit" = "아이디어 편집";
+"pennyOpenElsewhere" = "다른 컴퓨터 사용";
+"pennyOpenExample" = "우리 가족이 먹는 음식을 배우는 레시피 상자";
+"pennyOpenSignIn" = "AI 구독으로 로그인";
 "pennyPanelAddBack" = "다시 추가";
 "pennyPanelAddedBack" = "다시 추가 %1$@/%2$@";
 "pennyPanelAfterSteps" = "1~4단계를 마친 뒤";

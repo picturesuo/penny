@@ -6,7 +6,7 @@ The first mate's `theme` line takes the same choices (`src/shared/themeActions.t
 
 ## A theme is six colors
 
-Each built-in theme is six colors in `BUILT_IN_THEMES` (`src/shared/colorThemes.ts`), each a value its published source theme uses:
+Each built-in theme is six colors in `BUILT_IN_THEMES` (`src/shared/colorThemes.ts`), each a value its published source theme uses, or for Penny its approved drawing:
 
 | Color | Its job |
 | --- | --- |
@@ -20,7 +20,10 @@ Each built-in theme is six colors in `BUILT_IN_THEMES` (`src/shared/colorThemes.
 A theme keeps its maker's name in every language, since the captain chose makers' names for all.
 NOTICE credits each source theme with its MIT copyright and permission notice.
 
-The built-in themes are Rosé Pine, Rosé Pine Moon, Rosé Pine Dawn, Catppuccin Latte, Catppuccin Frappé, Catppuccin Macchiato, Catppuccin Mocha, One Dark, One Light, Dracula, Night Owl, Night Owl Light and Tokyo Night, in that order.
+The first, Penny, is this app's own: a light theme whose six colors come from the approved drawing of its first window.
+An app with no saved look starts in it (`FIRST_LOOK`, `src/shared/preferences.ts`); a saved look, plain Dark included, stays.
+
+The built-in themes are Penny, Rosé Pine, Rosé Pine Moon, Rosé Pine Dawn, Catppuccin Latte, Catppuccin Frappé, Catppuccin Macchiato, Catppuccin Mocha, One Dark, One Light, Dracula, Night Owl, Night Owl Light and Tokyo Night, in that order.
 
 ## Your own themes
 

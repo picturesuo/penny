@@ -7,6 +7,27 @@ After it changes, run `scripts/render-app-icon.mjs` (Mac, Windows and Linux), `s
 
 A part that Infinitary only loads from a folder of its own lives in that folder under Penny's name instead: the Idea tree runbook and its panel are `resources/runbooks/penny-tree/`, its unit tests `tests/penny/`, its journeys `tests/e2e/idea-tree.spec.ts` and `tests/e2e/idea-tree-kept.spec.ts`, and its review colors `src/renderer/src/design/review.css` (`docs/idea-tree.md`, "Where its parts live").
 
+## Penny's own home
+
+`src/renderer/src/penny/` draws the home Penny ships, as the approved drawing of its first window shows it.
+
+- **The icon.** `PennyMark.tsx` draws the app icon where Infinitary draws its cube face and crew.
+  It says the first mate's state to a screen reader, and hides while a card is up.
+- **The first open.** `PennyFirstOpen.tsx` shows an app nobody has signed in to one box for the idea, one example and one small link.
+  Enter, Continue or the example moves on to the ask to sign in, under the idea; Edit idea and Escape go back.
+  The idea is the main message's own text, so it outlasts every step and waits in the message box, unsent, once a sign-in works.
+  Use another computer opens the other two places a first mate can live.
+  Like Infinitary's gate, it says which computer this one last left, and lets a computer that adds this one take it over.
+  The sign-in steps, those two places and every later gate stay Infinitary's `FirstRunGate`, which takes the first open's heading and Back through its `opening`.
+- **The greeting.** `PennyGreeting.tsx` asks the same question over the message box until the first message is sent.
+- **The look.** Penny's six colors are the `penny` theme in `src/shared/colorThemes.ts`, and `FIRST_LOOK` in `src/shared/preferences.ts` starts an app with no saved look in them, in the computer's own font.
+  A saved look stays as it is.
+
+Infinitary's stage keeps its code, so the weekly pull still merges, and its inherited tests still run against it.
+`src/shared/pennyStage.ts` draws that stage, in Infinitary's own starting look, when an app that is not packaged starts with `PENNY_STAGE=infinitary`; the installed app ignores it.
+The test files that read that stage are listed once, in `tests/helpers/infinitaryStage.ts`, and both the journeys and the browser tests open it for them.
+Every other test runs on Penny's home, and `tests/e2e/penny-first-open.spec.ts` covers it.
+
 ## GitHub workflows
 
 Penny leaves out the Infinitary workflows it has no use for:
@@ -58,11 +79,13 @@ Settle the conflicts in this order:
 5. **The first mate's prompt.** Each pull brings new served text, so run `node scripts/prompt-budget.ts`.
    Over the budget, trim it in a commit of its own (`docs/orchestrator-contract.md`, "How a trim works"); the budget stays as it is.
 6. **Tests that list every panel or runbook.** A new Infinitary test may not know the idea tree: add its row to the test, or its lines to `scripts/languageSites.json`, as `tests/browser/app-panel-titles.test.tsx` does.
+7. **Tests that read Infinitary's stage.** A new Infinitary test that reads its cube face, crew figures, welcome, first-launch choices, or the Dark look and font it starts in, or its side panels or message box before sign-in, fails on Penny's home: add its file to `tests/helpers/infinitaryStage.ts`.
 
 The size headroom leaves out the lines Infinitary itself added to a large file, so never split one of its files to get a pull through.
 
 The idea tree adds one line or entry to each list Infinitary keeps of its own panels, runbooks, first mate tools and journeys, so a conflict there keeps both sides: `src/shared/plugins/frameLib.ts`, `src/shared/surfaces.ts`, `src/shared/runbookWords.ts`, `src/shared/appPanelWords.ts`, `scripts/generate-messages.ts`, `scripts/affected-journeys.ts` (`FALLBACKS`), `src/core/runbooks/runbooks.ts` (`BUILTIN_RUNBOOK_ORDER`), `src/core/session/tools.ts` (`FIRSTMATE_TOOLS`), `src/core/orchestrator/firstmateTools.ts`, `src/core/orchestrator/noticeWakes.ts`, `src/core/orchestrator/firstmateLane.ts`, `src/core/axi/seatRegistry.ts`, `scripts/dispatch-corpus/dispatchTurns.ts` and `src/renderer/src/plugins/frames/frameStylesheet.ts`.
 The icon's pictures, `scripts/render-tray-icon.mjs`, `scripts/render-phone-icon.mjs`, `scripts/render-app-linux-icons.mjs` and Android's `ic_launcher.xml` are made for Penny's icon, so a conflict there keeps Penny's side; Android's `ic_launcher_foreground.xml` stays deleted.
+Penny's own home takes the place of Infinitary's at three points, so a conflict there keeps Penny's side: `PennyStage` in `src/renderer/src/app/App.tsx`, and `PennyGate` and `PennyGreeting` in `src/renderer/src/app/HomeScreen.tsx`.
 Purge task data keeps the idea trees through `holdsIdeaTree` in `src/core/personal/personalStore.ts` (`clear`), so a conflict there keeps that check.
 The rename lives in a few places, so a conflict usually lands in one of them: `src/shared/pennyIdentity.json`, `src/shared/codeNames.ts` and `src/shared/userDataFolders.ts` (name, bundle id, data folders), `electron-builder.yml`, `package.json`, `packaging/release-source.json` and `packaging/release-identity.json` (update source), `src/core/telemetry.ts` (no diagnostics), and the Keychain names in `src/main/host/nativeSecrets.ts`.
 `pnpm test:repeats` asks for its last measured peak plus 50% (`docs/testing.md`), so a conflict in `scripts/heavy-run-place.ts` or `scripts/unit-repeats.ts` keeps `lastPeakNeeds`, `keepLastPeak` and the `peakFile` they pass along.

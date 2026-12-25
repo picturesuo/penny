@@ -4,14 +4,14 @@
 
 Penny for your thoughts exists so that anyone can turn an idea into a working product by explaining it, with every requirement questioned before anything is built.
 It serves the captain: one person with an idea bigger than their attention, technical or not.
-It owns one thing on top of Infinitary: the idea tree, where what the captain explains is broken down into smaller and smaller pieces until each piece is a task the crew can build.
+It owns two things on top of Infinitary: the idea tree, where what the captain explains is broken down into smaller and smaller pieces until each piece is a task the crew can build, and its own window, which shows the whole tree and finds the piece behind whatever feels off.
 
 ### The idea tree
 
 A tree starts from the change its idea makes in the world, worked backwards from that big vision on first principles.
 Below it sit, in order: the secret, something true that most people miss; who badly wants it, a small group with a real problem; the requirements, each with a named owner and a sourced reason; the parts; and the pieces that become tasks.
 The captain fills the tree by talking or typing to the first mate, and may pick among five options for an idea with the keys 1 to 5.
-The tree is plain text the captain can read and rewrite, not a giant graph to manage.
+The tree is drawn whole, so every branch and leaf is in view at once; the captain reads and rewrites one leaf at a time, and never arranges the drawing.
 Penny's own tree is the first one: Penny builds itself.
 
 ### Five steps, in order
@@ -56,7 +56,7 @@ Nothing the captain may need is deliberately kept from them: what is not on the 
 The fewer concepts the captain must learn, the better: a capability is first something to ask the first mate for, and a control only where the captain's standing choice is the point.
 The app does not teach itself with a tour: each feature is discoverable at the right moment and in the right place, and anything can also be found by asking.
 The main window is mostly empty when nothing needs the captain, with no cheering, no token counts, no cost figures and no finish estimates: more on the surface is information overload, and overload ends the calm.
-The first mate and crew are drawn as figures whose light and motion report real state - hot while a turn runs, cool when idle, frozen when out of reach - and never guessed activity.
+Penny's window shows on each leaf whether it is built, being built or not started; anywhere the first mate and crew are drawn, they are figures whose light and motion report real state - hot while a turn runs, cool when idle, frozen when out of reach - and never guessed activity.
 
 ### Cards are the default
 

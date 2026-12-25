@@ -1,4 +1,9 @@
 {
+  "pennyOpenAsk": "Co chcesz stworzyć?",
+  "pennyOpenEdit": "Edytuj pomysł",
+  "pennyOpenElsewhere": "Użyj innego komputera",
+  "pennyOpenExample": "zbiór przepisów, który uczy się, co je moja rodzina",
+  "pennyOpenSignIn": "Zaloguj się swoją subskrypcją AI",
   "pennyPanelAddBack": "Przywróć",
   "pennyPanelAddedBack": "przywrócono {back}/{cut}",
   "pennyPanelAfterSteps": "Po krokach od 1 do 4",

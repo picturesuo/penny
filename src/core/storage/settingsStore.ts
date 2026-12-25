@@ -324,6 +324,8 @@ export class SettingsStore {
      * `desktopConventions`). The core passes its host's.
      */
     private readonly dictationKey: DictationKey = DEFAULT_DICTATION.key,
+    /** The look while none is saved; the core passes its host's (`HostAppInfo.firstLook`). */
+    private readonly firstLook: Appearance = DEFAULT_APPEARANCE,
   ) {}
 
   private has(key: string): boolean {
@@ -628,7 +630,11 @@ export class SettingsStore {
    */
   getAppearance(): Appearance {
     const parsed = appearanceSchema.safeParse(this.get("appearance"));
-    let appearance = parsed.success ? parsed.data : DEFAULT_APPEARANCE;
+    let appearance = parsed.success
+      ? parsed.data
+      : this.has("appearance")
+        ? DEFAULT_APPEARANCE
+        : this.firstLook;
     if (parsed.success && !this.has("wash-opacity-v2")) {
       // The old slider was a percentage of 78% opacity. The old default
       // (100) now follows the accepted 20% look; preserve other deliberate

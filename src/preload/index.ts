@@ -6,6 +6,7 @@ import {
   localeFromArgv,
   textDirection,
 } from "@shared/i18n/languages";
+import { markStage } from "@shared/pennyStage";
 import {
   MAC_VERSION_ATTRIBUTE,
   macVersionFromArgv,
@@ -92,6 +93,7 @@ const markWindowMaterial = () => {
   if (macVersion !== null)
     document.documentElement?.setAttribute(MAC_VERSION_ATTRIBUTE, String(macVersion));
   if (cardOverlay) document.documentElement?.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
+  markStage(document.documentElement, process.argv);
   document.documentElement?.setAttribute("lang", language);
   document.documentElement?.setAttribute("dir", textDirection(language));
   if (computerLocale)

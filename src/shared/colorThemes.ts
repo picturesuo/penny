@@ -28,19 +28,32 @@ export type ThemeSeed = {
 export type BuiltInTheme = {
   /** Its maker's name, shown untranslated: the captain chose makers' names for all. */
   readonly name: string;
-  /** The published theme its six colors come from, as NOTICE credits it. */
+  /** The published theme its six colors come from, as NOTICE credits it; Penny's are its own. */
   readonly source: string;
   readonly seed: ThemeSeed;
 };
 
 /**
- * The built-in themes, in the order Settings lists them. Every color is a
- * value its source theme's own file uses; which six, and the job each does
+ * The built-in themes, in the order Settings lists them. Every color but
+ * Penny's is a value its source theme's own file uses; which six, and the job each does
  * here, are this table's. Rosé Pine's calm color is its foam: its rose and
  * iris sit too close to its gold and love for the distance checks below.
  */
 // i18n-exempt: makers' names and their published themes' names, shown untranslated
 export const BUILT_IN_THEMES = {
+  // Penny's own, from its approved drawing: its blue, ink and paper, and the icon's orange.
+  penny: {
+    name: "Penny",
+    source: "Penny for your thoughts",
+    seed: {
+      background: "#f8faff",
+      text: "#142750",
+      accent: "#204fda",
+      hot: "#e8520a",
+      danger: "#b3122f",
+      captain: "#7a4fc4",
+    },
+  },
   "rose-pine": {
     name: "Rosé Pine",
     source: "Rosé Pine",

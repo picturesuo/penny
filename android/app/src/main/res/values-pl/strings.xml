@@ -4086,6 +4086,11 @@
     <string name="pastedFileMeta">plik · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">Usuń plik, %1$s</string>
     <string name="pastedFileRemoveNamed">Usuń plik %1$s</string>
+    <string name="pennyOpenAsk">Co chcesz stworzyć?</string>
+    <string name="pennyOpenEdit">Edytuj pomysł</string>
+    <string name="pennyOpenElsewhere">Użyj innego komputera</string>
+    <string name="pennyOpenExample">zbiór przepisów, który uczy się, co je moja rodzina</string>
+    <string name="pennyOpenSignIn">Zaloguj się swoją subskrypcją AI</string>
     <string name="pennyPanelAddBack">Przywróć</string>
     <string name="pennyPanelAddedBack">przywrócono %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">Po krokach od 1 do 4</string>

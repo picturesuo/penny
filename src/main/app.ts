@@ -56,6 +56,7 @@ import {
   languageOverride,
   startLanguage,
 } from "@shared/i18n/start";
+import { stageArguments } from "@shared/pennyStage";
 import { macVersionArgument, majorVersion, platformArgument } from "@shared/platform";
 import { FRAME_FOCUS_BLINK_FEATURE } from "@shared/plugins/containment";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
@@ -242,6 +243,7 @@ function pageArguments(): string[] {
     languageArgument(defaultLanguage(systemLanguage)),
     ...(computerLocale ? [localeArgument(computerLocale)] : []),
     computerLanguagesArgument(computerLanguages),
+    ...stageArguments(process.env, app.isPackaged),
   ];
 }
 

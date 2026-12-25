@@ -30,6 +30,18 @@ const WORKED_OUT: Record<
     onAccent: string;
   }
 > = {
+  // Penny's own colors, from the approved drawing of its first window. Every
+  // drawn color already meets the floors, so each token is the drawn one.
+  penny: {
+    base: "light",
+    bg0: "#f8faff",
+    bg2: "#ffffff",
+    fg1: "#142750",
+    fg3: "#7089ba",
+    accent: "#204fda",
+    hot: "#e8520a",
+    onAccent: "#ffffff",
+  },
   "rose-pine": {
     base: "dark",
     bg0: "#191724",
@@ -179,8 +191,9 @@ describe("the color math", () => {
 });
 
 describe("the built-in themes", () => {
-  it("are the thirteen the captain chose, under their makers' names", () => {
+  it("are Penny's own and the thirteen the captain chose, under their makers' names", () => {
     expect(BUILT_IN_THEME_IDS).toEqual([
+      "penny",
       "rose-pine",
       "rose-pine-moon",
       "rose-pine-dawn",

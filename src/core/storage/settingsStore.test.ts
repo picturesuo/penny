@@ -1,5 +1,6 @@
 import { DEFAULT_DICTATION } from "@shared/dictation";
-import { appearanceSchema, DEFAULT_CREW_LABELS } from "@shared/preferences";
+import { COMPUTER_FONTS } from "@shared/fonts";
+import { appearanceSchema, DEFAULT_CREW_LABELS, FIRST_LOOK } from "@shared/preferences";
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "./db";
 import { SettingsStore } from "./settingsStore";
@@ -15,6 +16,28 @@ describe("SettingsStore preferences", () => {
   function store(): SettingsStore {
     return new SettingsStore(openInMemoryDatabase());
   }
+
+  // The approved drawing of Penny's first window: its colors are the look an app nobody has set
+  // starts in, and a look someone saved stays as it was, Infinitary's plain Dark included.
+  it("starts in Penny's colors and the computer's font, and keeps every look saved before", () => {
+    const db = openInMemoryDatabase();
+    const opened = () => new SettingsStore(db, undefined, FIRST_LOOK);
+    const save = db.prepare(
+      "INSERT OR REPLACE INTO settings (key, value) VALUES ('appearance', ?)",
+    );
+    expect(opened().getAppearance()).toMatchObject({
+      theme: "light",
+      colorTheme: "penny",
+      fonts: { app: COMPUTER_FONTS.app },
+    });
+    save.run(JSON.stringify({ theme: "dark" }));
+    const kept = opened().getAppearance();
+    expect(kept.theme).toBe("dark");
+    expect(kept).not.toHaveProperty("colorTheme");
+    expect(kept).not.toHaveProperty("fonts");
+    save.run(JSON.stringify({ theme: "a look from a later build" }));
+    expect(opened().getAppearance().theme).toBe("dark");
+  });
 
   // INF-6406: the sound button's on/off is the switch's, so music an older
   // build saved paused reads as off and never starts playing after the update.

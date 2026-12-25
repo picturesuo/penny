@@ -56,6 +56,18 @@ import { useShellStore } from "./store";
 import "./firstRunGate.css";
 
 /**
+ * Penny's first open (src/renderer/src/penny/) has already greeted the person
+ * and asked where the first mate lives: the gate opens on that choice, under
+ * the heading given, and its way back returns there.
+ */
+export type GateOpening = {
+  /** `here` opens the subscriptions, `ask` the other two choices. */
+  choice: "here" | "ask";
+  title: string;
+  onBack: () => void;
+};
+
+/**
  * The first-launch gate (captain decisions 2026-09-19; docs/first-launch.md).
  * While no model can answer the Firstmate, the null state carries one
  * caption under the character in the design system's reserved null-state
@@ -84,7 +96,7 @@ import "./firstRunGate.css";
  * version made), the caption names that connection and the check runs right
  * here, ahead of the chips.
  */
-export function FirstRunGate() {
+export function FirstRunGate({ opening }: { opening?: GateOpening }) {
   const firstRun = useShellStore((s) => s.firstRun);
   const loadFirstRun = useShellStore((s) => s.loadFirstRun);
   const thisMac = useShellStore((s) => s.thisMac);
@@ -92,7 +104,7 @@ export function FirstRunGate() {
   const left = thisMac?.role === "home" ? thisMac.left : null;
   const [joining, setJoining] = useState(false);
   // Where the first mate lives, as pressed: nothing until a press, and "ask" after Where I live.
-  const [picked, setPicked] = useState<GateChoice | "ask" | null>(null);
+  const [picked, setPicked] = useState<GateChoice | "ask" | null>(opening?.choice ?? null);
   // Another computer's commands end at One already running's paste box, and its
   // setup, where Infinitary already runs there, at Join by its address.
   const [joinOpens, setJoinOpens] = useState<
@@ -304,6 +316,14 @@ export function FirstRunGate() {
     setError(null);
     setPicked(next);
   };
+  // Penny's first open has introduced itself: only what a connected account still needs is said.
+  const introduces = asks && choice !== "another" && (!opening || accounts.length > 0);
+  const back =
+    opening && choice === opening.choice
+      ? opening.onBack
+      : choice !== "ask"
+        ? () => pick("ask")
+        : null;
   const leftNote = left && (
     <p className="fm-join-left" data-left-mac={left.reason}>
       {leftLine(left)}
@@ -326,9 +346,11 @@ export function FirstRunGate() {
               ? freshCheckTitle(fresh.label)
               : view
                 ? GATE_TITLE()
-                : accounts.length > 0
-                  ? gateRecoveryTitle()
-                  : gateHomeTitle()}
+                : opening
+                  ? opening.title
+                  : accounts.length > 0
+                    ? gateRecoveryTitle()
+                    : gateHomeTitle()}
           </p>
         )}
         {!connecting && view && !fresh && (
@@ -357,7 +379,7 @@ export function FirstRunGate() {
             </Button>
           </div>
         )}
-        {!connecting && !joining && asks && choice !== "another" && (
+        {!connecting && !joining && introduces && (
           <p className="fm-gate-sub" data-mac-choice="">
             {accounts.length > 0 ? (
               <>
@@ -372,24 +394,24 @@ export function FirstRunGate() {
         )}
         {!connecting && choice === "ask" && (
           <>
-            <p className="fm-gate-sub" data-gate-where="">
-              {gateWhere()}
-            </p>
-            <GateChoices onPick={pick} />
+            {!opening && (
+              <p className="fm-gate-sub" data-gate-where="">
+                {gateWhere()}
+              </p>
+            )}
+            <GateChoices
+              choices={opening ? GATE_CHOICES.filter((each) => each !== "here") : GATE_CHOICES}
+              onPick={pick}
+            />
             <p className="fm-gate-later" data-gate-later="">
               {gateMoveLater()}
             </p>
             {leftNote}
           </>
         )}
-        {!connecting && !joining && choice !== null && choice !== "ask" && (
-          <button
-            type="button"
-            className="fm-gate-back"
-            data-gate-back={choice}
-            onClick={() => pick("ask")}
-          >
-            <span aria-hidden="true">‹</span> {gateBack()}
+        {!connecting && !joining && choice !== null && back && (
+          <button type="button" className="fm-gate-back" data-gate-back={choice} onClick={back}>
+            <span aria-hidden="true">‹</span> {opening ? m.welcomeBack() : gateBack()}
           </button>
         )}
         {!connecting && !joining && !waits && (choice === null || choice === "here") && (
@@ -523,7 +545,13 @@ export function FirstRunGate() {
  * before it is pressed. Tab reaches each, the arrow keys move between them,
  * and Enter or Space opens one.
  */
-function GateChoices({ onPick }: { onPick: (choice: GateChoice) => void }) {
+function GateChoices({
+  choices,
+  onPick,
+}: {
+  choices: readonly GateChoice[];
+  onPick: (choice: GateChoice) => void;
+}) {
   const row = useRef<HTMLDivElement>(null);
   const move = (event: React.KeyboardEvent<HTMLButtonElement>) => {
     const rtl = row.current ? getComputedStyle(row.current).direction === "rtl" : false;
@@ -543,7 +571,7 @@ function GateChoices({ onPick }: { onPick: (choice: GateChoice) => void }) {
   };
   return (
     <div ref={row} className="fm-gate-choices" data-gate-choices="">
-      {GATE_CHOICES.map((choice) => {
+      {choices.map((choice) => {
         const words = gateChoiceWords(choice);
         return (
           <button

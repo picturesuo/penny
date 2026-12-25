@@ -4086,6 +4086,11 @@
     <string name="pastedFileMeta">файл · %2$s · %1$s КБ</string>
     <string name="pastedFileRemove">Удалить файл, %1$s</string>
     <string name="pastedFileRemoveNamed">Удалить %1$s</string>
+    <string name="pennyOpenAsk">Что вы хотите создать?</string>
+    <string name="pennyOpenEdit">Изменить идею</string>
+    <string name="pennyOpenElsewhere">Использовать другой компьютер</string>
+    <string name="pennyOpenExample">книга рецептов, которая узнаёт, что ест моя семья</string>
+    <string name="pennyOpenSignIn">Войти с вашей подпиской на ИИ</string>
     <string name="pennyPanelAddBack">Вернуть</string>
     <string name="pennyPanelAddedBack">возвращено %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">После шагов с 1 по 4</string>

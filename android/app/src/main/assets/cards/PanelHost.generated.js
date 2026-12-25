@@ -116958,6 +116958,181 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Remove ${name}`;
   }
+  function pennyOpenAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا تريد أن تصنع؟`;
+      case "cs":
+        return `Co chcete vytvořit?`;
+      case "de":
+        return `Was möchtest du bauen?`;
+      case "es":
+        return `¿Qué quieres crear?`;
+      case "fr":
+        return `Que voulez-vous créer ?`;
+      case "ja":
+        return `何を作りたいですか？`;
+      case "ko":
+        return `무엇을 만들고 싶으세요?`;
+      case "pl":
+        return `Co chcesz stworzyć?`;
+      case "pt-BR":
+        return `O que você quer criar?`;
+      case "ru":
+        return `Что вы хотите создать?`;
+      case "vi":
+        return `Bạn muốn làm gì?`;
+      case "zh-Hans":
+        return `你想做什么？`;
+      case "zh-Hant":
+        return `你想做什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ðö ýöû ŵáñţ ţö ɱáķé? ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What do you want to make?‬`;
+    }
+    return `What do you want to make?`;
+  }
+  function pennyOpenEdit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعديل الفكرة`;
+      case "cs":
+        return `Upravit nápad`;
+      case "de":
+        return `Idee bearbeiten`;
+      case "es":
+        return `Editar la idea`;
+      case "fr":
+        return `Modifier l’idée`;
+      case "ja":
+        return `アイデアを編集`;
+      case "ko":
+        return `아이디어 편집`;
+      case "pl":
+        return `Edytuj pomysł`;
+      case "pt-BR":
+        return `Editar a ideia`;
+      case "ru":
+        return `Изменить идею`;
+      case "vi":
+        return `Sửa ý tưởng`;
+      case "zh-Hans":
+        return `编辑想法`;
+      case "zh-Hant":
+        return `編輯想法`;
+      case "en-XA":
+        return `[Éðîţ îðéá ~~~]`;
+      case "ar-XB":
+        return `‮Edit idea‬`;
+    }
+    return `Edit idea`;
+  }
+  function pennyOpenElsewhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام حاسوب آخر`;
+      case "cs":
+        return `Použít jiný počítač`;
+      case "de":
+        return `Einen anderen Computer verwenden`;
+      case "es":
+        return `Usar otra computadora`;
+      case "fr":
+        return `Utiliser un autre ordinateur`;
+      case "ja":
+        return `別のコンピューターを使う`;
+      case "ko":
+        return `다른 컴퓨터 사용`;
+      case "pl":
+        return `Użyj innego komputera`;
+      case "pt-BR":
+        return `Usar outro computador`;
+      case "ru":
+        return `Использовать другой компьютер`;
+      case "vi":
+        return `Dùng máy tính khác`;
+      case "zh-Hans":
+        return `使用另一台电脑`;
+      case "zh-Hant":
+        return `使用另一台電腦`;
+      case "en-XA":
+        return `[Ûšé áñöţĥéŕ çöɱþûţéŕ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Use another computer‬`;
+    }
+    return `Use another computer`;
+  }
+  function pennyOpenExample() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صندوق وصفات يتعلّم ما تأكله عائلتي`;
+      case "cs":
+        return `sbírka receptů, která se učí, co jí moje rodina`;
+      case "de":
+        return `eine Rezeptsammlung, die lernt, was meine Familie isst`;
+      case "es":
+        return `un recetario que aprende lo que come mi familia`;
+      case "fr":
+        return `un carnet de recettes qui apprend ce que mange ma famille`;
+      case "ja":
+        return `家族の好みを覚えるレシピ帳`;
+      case "ko":
+        return `우리 가족이 먹는 음식을 배우는 레시피 상자`;
+      case "pl":
+        return `zbiór przepisów, który uczy się, co je moja rodzina`;
+      case "pt-BR":
+        return `um livro de receitas que aprende o que a minha família come`;
+      case "ru":
+        return `книга рецептов, которая узнаёт, что ест моя семья`;
+      case "vi":
+        return `một hộp công thức biết học món gia đình tôi hay ăn`;
+      case "zh-Hans":
+        return `一个会了解我家人爱吃什么的食谱盒`;
+      case "zh-Hant":
+        return `一個會了解我家人愛吃什麼的食譜盒`;
+      case "en-XA":
+        return `[á ŕéçîþé ƀöẋ ţĥáţ ļéáŕñš ŵĥáţ ɱý ƒáɱîļý éáţš ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮a recipe box that learns what my family eats‬`;
+    }
+    return `a recipe box that learns what my family eats`;
+  }
+  function pennyOpenSignIn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجّل الدخول باشتراكك في الذكاء الاصطناعي`;
+      case "cs":
+        return `Přihlásit se předplatným AI`;
+      case "de":
+        return `Mit deinem KI-Abo anmelden`;
+      case "es":
+        return `Inicia sesión con tu suscripción de IA`;
+      case "fr":
+        return `Se connecter avec votre abonnement d’IA`;
+      case "ja":
+        return `AI のサブスクリプションでサインイン`;
+      case "ko":
+        return `AI 구독으로 로그인`;
+      case "pl":
+        return `Zaloguj się swoją subskrypcją AI`;
+      case "pt-BR":
+        return `Entrar com a sua assinatura de IA`;
+      case "ru":
+        return `Войти с вашей подпиской на ИИ`;
+      case "vi":
+        return `Đăng nhập bằng gói đăng ký AI của bạn`;
+      case "zh-Hans":
+        return `用你的 AI 订阅登录`;
+      case "zh-Hant":
+        return `用你的 AI 訂閱方案登入`;
+      case "en-XA":
+        return `[Šîĝñ îñ ŵîţĥ ýöûŕ ÅÎ šûƀšçŕîþţîöñ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sign in with your AI subscription‬`;
+    }
+    return `Sign in with your AI subscription`;
+  }
   function pennyTreeOpen() {
     switch (currentLanguage()) {
       case "ar":
@@ -297537,6 +297712,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     pastedFileMeta,
     pastedFileRemove,
     pastedFileRemoveNamed,
+    pennyOpenAsk,
+    pennyOpenEdit,
+    pennyOpenElsewhere,
+    pennyOpenExample,
+    pennyOpenSignIn,
     pennyTreeOpen,
     pennyTreeOpenWords,
     placeAs,
@@ -305027,6 +305207,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "pastedFileMeta": ["kilobytes", "lines"],
     "pastedFileRemove": ["lines"],
     "pastedFileRemoveNamed": ["name"],
+    "pennyOpenAsk": [],
+    "pennyOpenEdit": [],
+    "pennyOpenElsewhere": [],
+    "pennyOpenExample": [],
+    "pennyOpenSignIn": [],
     "pennyTreeOpen": [],
     "pennyTreeOpenWords": [],
     "placeAs": ["user"],
@@ -332945,6 +333130,19 @@ svg { ${pinned} }
     { name: "--wire-dim", dark: "#2e6a8c", light: "#82b4cf" }
   ];
   const BUILT_IN_THEMES = {
+    // Penny's own, from its approved drawing: its blue, ink and paper, and the icon's orange.
+    penny: {
+      name: "Penny",
+      source: "Penny for your thoughts",
+      seed: {
+        background: "#f8faff",
+        text: "#142750",
+        accent: "#204fda",
+        hot: "#e8520a",
+        danger: "#b3122f",
+        captain: "#7a4fc4"
+      }
+    },
     "rose-pine": {
       name: "Rosé Pine",
       source: "Rosé Pine",

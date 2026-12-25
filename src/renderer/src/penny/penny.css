@@ -1,0 +1,257 @@
+/* Penny's own home (penny/README.md, "Penny's own home"): the icon, the first
+   open and the question over the message box, laid out as the approved drawing. */
+
+.penny-mark {
+  position: absolute;
+  inset: 36% auto auto 50%; /* physical: centred on the window, which mirrors to itself */
+  width: 76px;
+  height: 76px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    visibility 0s;
+}
+
+.penny-mark[data-behind-cards="true"] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    visibility 0s var(--dur-slow);
+}
+
+.penny-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+/* Over the whole window, as the icon is: a rail never shifts the box off it. */
+.penny-first {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.penny-first > *,
+.penny-first .fm-gate {
+  pointer-events: auto;
+}
+
+/* The first open shows nothing else: the side panels and the message box
+   stay as they are, out of sight and out of the Tab order, until it ends. */
+html:has([data-penny-first]) :is([data-rail], [data-prompt-dock]) {
+  visibility: hidden;
+}
+
+.penny-ask {
+  position: absolute;
+  inset: 52% auto auto 50%; /* physical: centred on the window */
+  width: min(80vw, 520px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.penny-ask input {
+  width: 100%;
+  padding: 8px 0 10px;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--fg-1);
+  background: none;
+  border: 0;
+  border-block-end: 1.5px solid var(--line-2);
+  border-radius: 0;
+  outline: none;
+}
+
+.penny-ask input::placeholder {
+  color: var(--fg-2);
+  opacity: 1;
+}
+
+/* The line under the box turning blue is its focus mark, as the drawing has it. */
+.penny-ask input:focus {
+  border-block-end-color: var(--accent);
+  box-shadow: none;
+}
+
+.penny-link,
+.penny-elsewhere,
+.penny-edit {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.penny-link {
+  max-width: 100%;
+  margin-block-start: 14px;
+  padding: 6px 8px;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.penny-link:hover,
+.penny-elsewhere:hover,
+.penny-edit:hover {
+  background: var(--accent-dim);
+}
+
+.penny-foot {
+  position: absolute;
+  inset: auto auto 24px 50%; /* physical: centred on the window */
+  width: min(90vw, 615px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+/* Which computer this one left, over the link that joins another. */
+.penny-foot p {
+  margin: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.penny-elsewhere {
+  padding: 6px 8px;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+/* Every step of the gate starts where the idea stood, a provider's own step
+   included, and takes the hidden message box's room. */
+.penny-first .fm-gate,
+.penny-first .fm-gate[data-sign-in-step] {
+  top: calc(36% + 62px);
+  bottom: 24px;
+  padding-block-start: 12px; /* as .penny-topic's */
+}
+
+.penny-first .fm-gate-inner,
+.penny-first .fm-gate[data-sign-in-step] .fm-gate-inner {
+  margin-block-start: 0;
+}
+
+/* This computer is not among them here, so the row holds two. */
+@media (min-width: 641px) {
+  .penny-first .fm-gate-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(480px, 100%);
+  }
+}
+
+.penny-topic {
+  position: absolute;
+  inset: calc(36% + 62px) auto auto 50%; /* physical: centred on the window */
+  width: min(80vw, 615px);
+  max-height: calc(64% - 146px);
+  padding-block-start: 12px; /* the scroll edge cuts Arabic's marks, which rise above their line */
+  overflow-y: auto;
+  transform: translateX(-50%);
+}
+
+.penny-topic-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.penny-topic h1 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(22px, 2.85vw, 29px);
+  font-weight: 620;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--fg-1);
+  overflow-wrap: anywhere;
+}
+
+/* The idea's dot, and the twig from it to the one thing to do next. */
+.penny-topic-head::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-block-start: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.penny-edit {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.penny-twig {
+  position: relative;
+  padding: 22px 4px 6px;
+  padding-inline-start: 52px;
+}
+
+.penny-twig::before {
+  content: "";
+  position: absolute;
+  inset-block: 0 calc(50% - 8px);
+  inset-inline-start: 7px;
+  width: 38px;
+  border: 2px solid var(--accent);
+  border-block-start: 0;
+  border-inline-end: 0;
+  border-end-start-radius: 22px;
+}
+
+.penny-first :focus-visible:not(input) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.penny-greeting {
+  position: fixed;
+  inset: 52% auto auto 50%; /* physical: centred on the window */
+  width: min(80vw, 520px);
+  margin: 0;
+  padding-block-start: 8px; /* the idea box's own, so the question stands where it stood */
+  transform: translateX(-50%);
+  font-size: 24px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--fg-1);
+}
+
+.penny-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .penny-mark,
+  .penny-mark[data-behind-cards="true"] {
+    transition: none;
+  }
+}

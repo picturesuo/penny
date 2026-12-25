@@ -3826,6 +3826,11 @@
     <string name="pastedFileMeta">file · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">Remove file, %1$s</string>
     <string name="pastedFileRemoveNamed">Remove %1$s</string>
+    <string name="pennyOpenAsk">What do you want to make?</string>
+    <string name="pennyOpenEdit">Edit idea</string>
+    <string name="pennyOpenElsewhere">Use another computer</string>
+    <string name="pennyOpenExample">a recipe box that learns what my family eats</string>
+    <string name="pennyOpenSignIn">Sign in with your AI subscription</string>
     <string name="pennyPanelAddBack">Add back</string>
     <string name="pennyPanelAddedBack">added back %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">After steps 1 to 4</string>

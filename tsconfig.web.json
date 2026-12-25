@@ -71,6 +71,7 @@
     "scripts/languageDebt.ts",
     // The home's drafts for one window, shared by the browser layer and the window's unit test.
     "tests/helpers/cardDraftStandIn.ts",
+    "tests/helpers/infinitaryStage.ts",
     "tests/helpers/loadClock.ts",
     "tests/helpers/architectureMap.ts",
     // The seeded generator a panel's property test draws its cases from.

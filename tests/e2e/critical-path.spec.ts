@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
-import { GATE_HOME_TITLE } from "../../src/renderer/src/app/firstRunGateWords";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { MERGE_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
 import {
@@ -89,7 +89,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
 
     await test.step("launch: a fresh install opens on the gate with the message box closed", async () => {
       await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
-      await expect(gate.locator("[data-gate-title]")).toHaveText(GATE_HOME_TITLE);
+      await expect(gate.locator("[data-gate-title]")).toHaveText(m.pennyOpenAsk());
       await expect(input).toBeDisabled();
       await windowShot(page, picture("1-launch"));
     });

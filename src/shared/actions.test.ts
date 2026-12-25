@@ -382,7 +382,7 @@ describe("action permissions and channel parity", () => {
     );
     const refused = action.value.safeParse({ theme: "solarized" });
     expect(refused.success).toBe(false);
-    expect(refused.error?.issues[0]?.message).toContain("dark, light, rose-pine,");
+    expect(refused.error?.issues[0]?.message).toContain("dark, light, penny, rose-pine,");
     expect(refused.error?.issues[0]?.message).toContain("tokyo-night");
   });
   it("composes migrated theme and panel trail wording", () => {

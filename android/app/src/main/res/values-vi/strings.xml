@@ -3696,6 +3696,11 @@
     <string name="pastedFileMeta">tệp · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">Gỡ tệp, %1$s</string>
     <string name="pastedFileRemoveNamed">Gỡ %1$s</string>
+    <string name="pennyOpenAsk">Bạn muốn làm gì?</string>
+    <string name="pennyOpenEdit">Sửa ý tưởng</string>
+    <string name="pennyOpenElsewhere">Dùng máy tính khác</string>
+    <string name="pennyOpenExample">một hộp công thức biết học món gia đình tôi hay ăn</string>
+    <string name="pennyOpenSignIn">Đăng nhập bằng gói đăng ký AI của bạn</string>
     <string name="pennyPanelAddBack">Thêm lại</string>
     <string name="pennyPanelAddedBack">thêm lại %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">Sau các bước 1 đến 4</string>

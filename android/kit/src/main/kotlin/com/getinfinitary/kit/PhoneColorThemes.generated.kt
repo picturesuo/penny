@@ -3,6 +3,7 @@ package com.getinfinitary.kit
 
 /** A built-in color theme, under its maker's name in every language, in the order Settings lists them. */
 enum class PhoneColorTheme(val raw: String, val title: String, val isDark: Boolean) {
+    `penny`("penny", "Penny", false),
     `rosePine`("rose-pine", "Rosé Pine", true),
     `rosePineMoon`("rose-pine-moon", "Rosé Pine Moon", true),
     `rosePineDawn`("rose-pine-dawn", "Rosé Pine Dawn", false),

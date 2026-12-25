@@ -6,6 +6,7 @@ import { SharePanelHost } from "../cards/share/SharePanel";
 import { markShellPainted } from "../design/reveals";
 import { CommandStoppedNotice } from "../devices/CommandStopped";
 import { ViewPill } from "../devices/RemoteControl";
+import { PennyStage } from "../penny/PennyMark";
 import { PanelDrafts } from "../personal/PanelDrafts";
 import { closePanelFile, PanelFileViewer } from "../personal/PanelFileViewer";
 import { guardFrameActivation } from "../plugins/frames/frameActivation";
@@ -22,7 +23,6 @@ import { cardReadyForCommands, cardStage } from "./cardStage";
 import { followDictationKey } from "./dictationKey";
 import { focusLanding } from "./focusLanding";
 import { guardLostFocus } from "./focusRecovery";
-import { HomeMate } from "./HomeMate";
 import { HomePrompt } from "./HomePrompt";
 import { HomeScreen } from "./HomeScreen";
 import { guardHeldPresses } from "./heldKeys";
@@ -281,7 +281,7 @@ export function App() {
       {/* A card's Share panel, over the whole window (docs/card-links.md). */}
       <SharePanelHost />
       <LinkInputPanelHost />
-      {home && <HomeMate />}
+      {home && <PennyStage />}
       <div
         data-rail-row=""
         style={{

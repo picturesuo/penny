@@ -1,4 +1,9 @@
 {
+  "pennyOpenAsk": "ماذا تريد أن تصنع؟",
+  "pennyOpenEdit": "تعديل الفكرة",
+  "pennyOpenElsewhere": "استخدام حاسوب آخر",
+  "pennyOpenExample": "صندوق وصفات يتعلّم ما تأكله عائلتي",
+  "pennyOpenSignIn": "سجّل الدخول باشتراكك في الذكاء الاصطناعي",
   "pennyPanelAddBack": "إعادة",
   "pennyPanelAddedBack": "أُعيدت {back}/{cut}",
   "pennyPanelAfterSteps": "بعد الخطوات من 1 إلى 4",

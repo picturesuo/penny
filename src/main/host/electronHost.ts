@@ -3,6 +3,8 @@ import type { HostCapabilities } from "@core/host";
 import { hostEnv } from "@core/hostEnv";
 import type { SecretClipboard } from "@core/secrets/clipboard";
 import * as m from "@shared/i18n/messages.generated";
+import { asksInfinitaryStage } from "@shared/pennyStage";
+import { DEFAULT_APPEARANCE, FIRST_LOOK } from "@shared/preferences";
 import { type BuildFlavor, userDataFolderFor } from "@shared/userDataFolders";
 import {
   app,
@@ -243,6 +245,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
         options.flavor ??
         (app.isPackaged ? packagedFlavor(readPackageJsonAt(app.getAppPath())) : "dev"),
       ...(options.sourceOnOwnData ? { sourceOnOwnData: true } : {}),
+      firstLook: asksInfinitaryStage(process.env, app.isPackaged) ? DEFAULT_APPEARANCE : FIRST_LOOK,
     },
     ...(options.frameLib ? { frameLib: options.frameLib } : {}),
     // Electron's Linux shell.openExternal resolves even when xdg-open fails or

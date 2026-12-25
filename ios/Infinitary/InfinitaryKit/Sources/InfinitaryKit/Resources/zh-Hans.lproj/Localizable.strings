@@ -3303,6 +3303,11 @@
 "pastedFileMeta" = "文件 · %2$@ · %1$@ KB";
 "pastedFileRemove" = "移除文件，%1$@";
 "pastedFileRemoveNamed" = "移除 %1$@";
+"pennyOpenAsk" = "你想做什么？";
+"pennyOpenEdit" = "编辑想法";
+"pennyOpenElsewhere" = "使用另一台电脑";
+"pennyOpenExample" = "一个会了解我家人爱吃什么的食谱盒";
+"pennyOpenSignIn" = "用你的 AI 订阅登录";
 "pennyPanelAddBack" = "加回";
 "pennyPanelAddedBack" = "已加回 %1$@/%2$@";
 "pennyPanelAfterSteps" = "完成第 1 到 4 步后";

@@ -1,4 +1,9 @@
 {
+  "pennyOpenAsk": "Was möchtest du bauen?",
+  "pennyOpenEdit": "Idee bearbeiten",
+  "pennyOpenElsewhere": "Einen anderen Computer verwenden",
+  "pennyOpenExample": "eine Rezeptsammlung, die lernt, was meine Familie isst",
+  "pennyOpenSignIn": "Mit deinem KI-Abo anmelden",
   "pennyPanelAddBack": "Zurückholen",
   "pennyPanelAddedBack": "zurückgeholt {back}/{cut}",
   "pennyPanelAfterSteps": "Nach den Schritten 1 bis 4",

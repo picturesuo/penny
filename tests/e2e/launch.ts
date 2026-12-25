@@ -7,6 +7,7 @@ import {
   _electron as electron,
   type Frame,
   type Page,
+  test,
 } from "@playwright/test";
 import { CONNECTION_PORT } from "@shared/connection";
 import type { PresetId } from "@shared/keyPresets";
@@ -15,6 +16,7 @@ import { markActiveToday } from "../helpers/activeMark";
 import { budgetTimer } from "../helpers/budgets";
 import { claimedPort } from "../helpers/claimedPort";
 import { standInDnsSd } from "../helpers/dnsSdStandIn";
+import { readsInfinitaryStage } from "../helpers/infinitaryStage";
 import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
@@ -627,7 +629,18 @@ export function hermeticEnv(input: {
     // the journeys expect (docs/i18n.md, "The language choice").
     INFINITARY_LANGUAGE: "en",
     INFINITARY_CONNECTION_LOOPBACK_PORT: loopbackPort,
+    // Here, so a command a journey starts beside its window opens in the same look.
+    ...(readsInfinitaryStage(launchingFile()) ? { PENNY_STAGE: "infinitary" } : {}),
   };
+}
+
+/** The journey file starting the app; empty for a start no journey makes, where Playwright's `test.info()` throws. */
+function launchingFile(): string {
+  try {
+    return test.info().file;
+  } catch {
+    return "";
+  }
 }
 
 /**

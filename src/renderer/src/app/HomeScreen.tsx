@@ -1,9 +1,9 @@
 import { showsStageGreeting } from "@shared/firstRun";
 import { memo, useCallback, useRef, useState } from "react";
-import { FirstRunGate } from "./FirstRunGate";
+import { PennyGate } from "../penny/PennyFirstOpen";
+import { PennyGreeting } from "../penny/PennyGreeting";
 import { useListening } from "./HomeMate";
 import { useCardUp } from "./LastTurn";
-import { StageGreeting } from "./StageGreeting";
 import { CardLayer } from "./stage/CardLayer";
 import { useShellStore } from "./store";
 
@@ -30,7 +30,7 @@ export const HomeScreen = memo(function HomeScreen() {
       style={{ position: "absolute", inset: 0, pointerEvents: showCards ? "auto" : "none" }}
     >
       {!showCards && !greetingShown && <GateLayer open={gateOpen} />}
-      {greetingShown && <StageGreeting />}
+      {greetingShown && <PennyGreeting />}
       {(showCards || layerUp) && <CardLayer onEmptied={emptied} />}
     </div>
   );
@@ -40,5 +40,5 @@ export const HomeScreen = memo(function HomeScreen() {
 function GateLayer({ open }: { open: boolean }) {
   const everOpen = useRef(open);
   if (open) everOpen.current = true;
-  return everOpen.current ? <FirstRunGate /> : null;
+  return everOpen.current ? <PennyGate /> : null;
 }

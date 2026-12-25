@@ -23,6 +23,13 @@ function obstructed(): { look: ViewLook; told: ShellPreferences[] } {
   return { look, told };
 }
 
+// The approved drawing of Penny's first window: a window on another computer's first mate
+// starts in Penny's colors too, until its own look is kept.
+it("starts in Penny's colors until a look is kept", () => {
+  const look = new ViewLook(new JoinedHome(scratchDir("view-look-")), () => {});
+  expect(look.get().appearance).toMatchObject({ theme: "light", colorTheme: "penny" });
+});
+
 // INF-8433: the controlling window kept and showed a size its local write never saved, so
 // Settings could not show its refusal and the saved look again.
 it("refuses the controlling window's appearance save when this Mac cannot write it", () => {

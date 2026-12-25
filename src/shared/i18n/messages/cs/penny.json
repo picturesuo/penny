@@ -1,4 +1,9 @@
 {
+  "pennyOpenAsk": "Co chcete vytvořit?",
+  "pennyOpenEdit": "Upravit nápad",
+  "pennyOpenElsewhere": "Použít jiný počítač",
+  "pennyOpenExample": "sbírka receptů, která se učí, co jí moje rodina",
+  "pennyOpenSignIn": "Přihlásit se předplatným AI",
   "pennyPanelAddBack": "Vrátit",
   "pennyPanelAddedBack": "vráceno {back}/{cut}",
   "pennyPanelAfterSteps": "Po krocích 1 až 4",
