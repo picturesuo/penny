@@ -2,9 +2,10 @@ import { randomUUID } from "node:crypto";
 import { Type } from "typebox";
 import { z } from "zod";
 import { REACH, UNDO } from "../../resources/runbooks/penny-tree/panel/model";
-import type { StoreSlice } from "../../src/core/personal/personalStore";
+import type { PersonalStore, StoreSlice } from "../../src/core/personal/personalStore";
 import { boundTool } from "../../src/core/session/tools";
 import { zodRefusal } from "../../src/shared/zodRefusal";
+import { gatherCopiedTrees } from "./copiedTrees";
 import {
   addRows,
   CHOICE_KINDS,
@@ -63,6 +64,16 @@ export function ideaTreeDelegate(
         .filter((project) => project.kind !== "scratch")
         .map(({ id, key, name, archivedAt }) => ({ id, key, name, archived: archivedAt !== null })),
   };
+}
+
+/** The idea tree on a starting home: every copy's trees brought in, and the tool's reach into them. */
+export function startIdeaTree(
+  store: PersonalStore,
+  runbooks: Parameters<typeof gatherCopiedTrees>[1] & Parameters<typeof ideaTreeDelegate>[1],
+  tasks: Parameters<typeof ideaTreeDelegate>[2],
+): IdeaTreeDelegate {
+  gatherCopiedTrees(store, runbooks);
+  return ideaTreeDelegate(store, runbooks, tasks);
 }
 
 type Params = { action?: string; fields?: unknown };

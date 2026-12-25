@@ -153,6 +153,7 @@ export class PersonalStore {
   moveSlice(from: string, to: string): void {
     const moved = this.db
       .prepare(
+        // i18n-exempt: SQL, never shown
         "UPDATE OR IGNORE plugin_kv SET extension_id = ? WHERE extension_id = ? RETURNING key",
       )
       .all(to, from) as { key: string }[];
