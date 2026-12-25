@@ -1,11 +1,11 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { pageAt } from "../../../../tests/helpers/docsPages";
 import { readerFormatPage } from "./AllowanceReaderSheet";
 
 /**
  * The allowance reader sheet links the section on the JSON a reader prints,
  * in the person's language: English on Penny's docs site, every other language
- * on the page Penny's own project keeps (PENN-59).
+ * on the page Penny's own project keeps (PENN-72).
  * Each language's page must keep the section: a translated heading names its id as `{#id}`, and an English
  * heading's id is its words in lowercase joined by hyphens.
  */
@@ -24,7 +24,11 @@ describe("the reader sheet's docs link", () => {
 
   it.each(LANGUAGES)("lands on a section the %s page has, which shows the JSON", (language) => {
     const address = new URL(readerFormatPage(language));
-    const page = pageAt(address);
+    // Penny's site is built from the English pages, so both addresses lead to a file here.
+    const path = address.pathname
+      .replace("/picturesuo/penny/blob/main/", "")
+      .replace(/^\/penny\/([a-z-]+)\/$/, "docs-site/src/content/docs/$1.md");
+    const page = readFileSync(new URL(`../../../../${path}`, import.meta.url), "utf8");
     const id = address.hash.slice(1);
     const headings = page.split("\n").filter((line) => line.startsWith("#"));
     const heading = headings.find(

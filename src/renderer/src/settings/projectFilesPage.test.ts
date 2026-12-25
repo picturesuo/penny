@@ -1,5 +1,5 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { pageAt } from "../../../../tests/helpers/docsPages";
 import { projectFilesPage } from "./ProjectFilesLink";
 
 /**
@@ -8,7 +8,7 @@ import { projectFilesPage } from "./ProjectFilesLink";
  * section that explains it, in the person's language (the ask: "do we
  * not have any documentation that explains to users how to use the shared
  * config files in .infinitary?"). English opens Penny's docs site and every
- * other language the page Penny's own project keeps (PENN-59).
+ * other language the page Penny's own project keeps (PENN-72).
  * A translated heading names its id as `{#id}`; an English heading's id is
  * its words in lowercase joined by hyphens.
  */
@@ -29,7 +29,11 @@ const LANGUAGES = [
 ];
 
 function sectionOf(address: URL): string | undefined {
-  const page = pageAt(address);
+  // Penny's site is built from the English pages, so both addresses lead to a file here.
+  const path = address.pathname
+    .replace("/picturesuo/penny/blob/main/", "")
+    .replace(/^\/penny\/([a-z-]+)\/$/, "docs-site/src/content/docs/$1.md");
+  const page = readFileSync(new URL(`../../../../${path}`, import.meta.url), "utf8");
   const id = address.hash.slice(1);
   const heading = page.split("\n").find(
     (line) =>
