@@ -110,10 +110,10 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const played = await asked("ambient-music", { on: true });
     // INF-6406: on true and on false turn the same switch the sound button turns.
     expect(await appearance()).toEqual({ ...off, ambientMusic: true, ambientVolume: 40 });
-    // INF-10333: the default style is named Infinitary, as the captain renamed it (INF-8184).
-    expect(played.lines).toEqual(["ambient music on, volume 40%, style Infinitary"]);
+    // INF-10333: the default style is named for the app, as the captain renamed it (INF-8184).
+    expect(played.lines).toEqual(["ambient music on, volume 40%, style Penny"]);
     expect((await asked("ambient-music", { on: false })).lines).toEqual([
-      "ambient music off, volume 40%, style Infinitary",
+      "ambient music off, volume 40%, style Penny",
     ]);
     expect((await appearance()).ambientMusic).toBe(false);
 
@@ -210,7 +210,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       const late = await asked("ambient-music", { on: false, style: ownStyleId(own.name) });
       expect(late.lines).toEqual(["ambient music off, volume 40%, style Late shift"]);
       expect(lines).toEqual([
-        "Erster Offizier · Ambient-Musik an, Lautstärke 40 %, Stil Infinitary",
+        "Erster Offizier · Ambient-Musik an, Lautstärke 40 %, Stil Penny",
         "Erster Offizier · Ambient-Musik an, Lautstärke 40 %, Stil Sternenfahrt",
         "Erster Offizier · Ambient-Musik aus, Lautstärke 40 %, Stil Late shift",
       ]);

@@ -176,7 +176,7 @@ describe("a policy report across versions", () => {
       sources: [
         {
           kind: "windows-machine",
-          location: "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Penny",
+          location: "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Infinitary",
           state: "read",
           values: { disableRemoteAccess: true },
           unknownKeys: ["Proxy Server"],
