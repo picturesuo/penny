@@ -1,0 +1,163 @@
+name: tmp third look
+on:
+  push:
+    branches: ["tmp/penny-names-second"]
+permissions:
+  contents: read
+concurrency:
+  group: tmp-second
+  cancel-in-progress: true
+jobs:
+  linux:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: check, static: check }
+          - { name: typecheck, static: typecheck }
+          - { name: unit-1, run: "--project pure --project unit --project unit-isolated --shard=1/3" }
+          - { name: unit-2, run: "--project pure --project unit --project unit-isolated --shard=2/3" }
+          - { name: unit-3, run: "--project pure --project unit --project unit-isolated --shard=3/3" }
+          - { name: integration-1, run: "--project integration --shard=1/3" }
+          - { name: integration-2, run: "--project integration --shard=2/3" }
+          - { name: integration-3, run: "--project integration --shard=3/3" }
+          - { name: probes-2, run: "--project probe --shard=2/2" }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git checkout -q HEAD~1 && git log --oneline -1
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./.github/actions/node-headers
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      - if: matrix.run
+        uses: ./.github/actions/browser-chromium
+      - if: matrix.run
+        uses: ./.github/actions/linux-test-tools
+      - if: matrix.run
+        shell: bash --noprofile --norc {0}
+        run: |
+          pnpm test ${{ matrix.run }} > out.log 2>&1; code=$?
+          grep -aE "FAIL |Test Files  |Tests  " out.log | cut -c1-300 | sort -u | tail -90
+          [ $code = 0 ] || tail -c 40000 out.log
+          echo "RESULT ${{ matrix.name }} exit code: $code"
+          exit 0
+      - if: matrix.static == 'check'
+        shell: bash --noprofile --norc {0}
+        run: |
+          pnpm check; echo "RESULT check exit code: $?"
+          for g in $(node -e 'import("./scripts/batch-regenerate.ts").then(m=>console.log(m.BATCH_GENERATORS.join(" ")))'); do
+            a=""; [ "$g" = scripts/generate-messages.ts ] && a=--phone
+            node $g $a > gen.log 2>&1 || { echo "RESULT $g failed"; tail -20 gen.log; }
+          done
+          rm -f gen.log; git status --short | head -20; git diff --quiet; echo "RESULT generated files agree exit code: $?"
+          exit 0
+      - if: matrix.static == 'typecheck'
+        shell: bash --noprofile --norc {0}
+        run: |
+          pnpm typecheck; echo "RESULT typecheck exit code: $?"
+          exit 0
+      - if: matrix.static == 'served'
+        shell: bash --noprofile --norc {0}
+        run: |
+          mkdir -p out
+          node scripts/prompt-budget.ts > out/budget.txt 2>&1; echo "RESULT budget exit code: $?"; tail -40 out/budget.txt
+          node scripts/served-sentences.ts > out/served.txt 2>&1; echo "RESULT served exit code: $?"; wc out/served.txt
+          exit 0
+      - if: matrix.static == 'served'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: served
+          path: out
+          retention-days: 3
+      - if: matrix.static == 'replay'
+        shell: bash --noprofile --norc {0}
+        run: |
+          pnpm replay:gate > out.log 2>&1; code=$?; tail -60 out.log | cut -c1-400
+          echo "RESULT replay exit code: $code"
+          exit 0
+  windows:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: voice-main, at: "origin/main", specs: "tests/e2e/live-voice-call.spec.ts", more: "--repeat-each=6" }
+          - { name: voice-mine, specs: "tests/e2e/live-voice-call.spec.ts", more: "--repeat-each=6" }
+          - { name: edited-1, more: "--repeat-each=3 --shard=1/3" }
+          - { name: edited-2, more: "--repeat-each=3 --shard=2/3" }
+          - { name: edited-3, more: "--repeat-each=3 --shard=3/3" }
+          - { name: hero, hero: true }
+    defaults:
+      run:
+        working-directory: Application Support/firstmate
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          path: Application Support/firstmate
+      - run: git checkout -q ${{ matrix.at || 'HEAD~1' }} && git log --oneline -1
+      - uses: ./Application Support/firstmate/.github/actions/pnpm
+        with:
+          working-directory: Application Support/firstmate
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./Application Support/firstmate/.github/actions/node-headers
+      - uses: ./Application Support/firstmate/.github/actions/electron-download
+        with:
+          working-directory: Application Support/firstmate
+      - run: pnpm install --frozen-lockfile
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      - uses: ./Application Support/firstmate/.github/actions/linux-desktop
+        with:
+          working-directory: Application Support/firstmate
+      - uses: ./Application Support/firstmate/.github/actions/demo-encoder
+        with:
+          working-directory: Application Support/firstmate
+      - if: "!matrix.hero"
+        shell: bash --noprofile --norc {0}
+        env:
+          SCREEN: 2560x1600x24
+          SPECS: ${{ matrix.specs }}
+        run: |
+          pnpm build > build.log 2>&1; echo "RESULT build exit code: $?"; tail -3 build.log; rm -f build.log
+          [ -n "$SPECS" ] || SPECS=$(git diff --name-only --diff-filter=AM "$(git merge-base origin/main HEAD)" HEAD -- 'tests/e2e/*.spec.ts' | tr '\n' ' ')
+          echo "$SPECS"
+          scripts/on-screen.sh pnpm exec playwright test $SPECS --no-deps --retries=0 --workers=1 --reporter=list ${{ matrix.more }} > "$RUNNER_TEMP/out.log" 2>&1; code=$?
+          grep -aE "^ *(✘|x) |[0-9]+ (passed|failed|flaky|skipped|did not run)" "$RUNNER_TEMP/out.log" | cut -c1-260 | sort -u
+          [ $code = 0 ] || grep -aE -A45 "^ *[0-9]+\) " "$RUNNER_TEMP/out.log" | cut -c1-300 | head -500
+          echo "RESULT ${{ matrix.name }} exit code: $code"
+          exit 0
+      - if: matrix.hero
+        shell: bash --noprofile --norc {0}
+        env:
+          SCREEN: 2560x1600x24
+          PENN_PICTURES: ${{ github.workspace }}/pictures
+        run: |
+          git checkout -q ${{ github.sha }}
+          pnpm build > build.log 2>&1; echo "RESULT build exit code: $?"; tail -3 build.log
+          scripts/on-screen.sh pnpm exec playwright test tests/e2e/zz-penny-hero.spec.ts --no-deps --retries=0 --reporter=list
+          echo "RESULT hero exit code: $?"
+          exit 0
+      - if: matrix.hero
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hero
+          path: pictures
+          if-no-files-found: ignore
+          retention-days: 3
