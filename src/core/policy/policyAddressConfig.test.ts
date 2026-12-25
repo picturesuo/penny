@@ -118,7 +118,7 @@ describe("a policy address named on the computer", () => {
 
   it("reads them from the Windows policy key as a string, a multi-string and a number", () => {
     const key = signingKey().publicKey;
-    const location = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Penny";
+    const location = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Infinitary";
     const object = registryObject(
       [
         location,
@@ -137,7 +137,7 @@ describe("a policy address named on the computer", () => {
   // its words in Infinitary.adml say: Group Policy deletes the address and
   // the minutes and empties the keys' list subkey, which it leaves in place.
   it("reads the Windows key the template's Disabled leaves as naming no address", () => {
-    const location = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Penny";
+    const location = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Infinitary";
     const answer = [
       "",
       location,
