@@ -273,6 +273,9 @@ test("the names of leaves reach a model only after the person agrees in Settings
           }),
         `${MOCK_PROVIDER_ID}/${MOCK_MODEL_ID}`,
       );
+      // Back to the tree, since a new search starts from its rows.
+      await pressKey(list(page), "f");
+      await untilFocused(rowList(page));
       expect(await searched()).toEqual(picked);
       expect(asked).toHaveLength(1);
     });

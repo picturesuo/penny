@@ -278,7 +278,7 @@ describe("the vault", () => {
     const report = "The colours now follow each person across the week.";
     const { id: taskId, key } = seedTask(tasks, {
       id: "task-colour",
-      title: "Give each person a colour",
+      title: "Paint each person a colour",
       status: "completed",
     });
     tasks.turns.recordReport(taskId, { text: report });
@@ -294,11 +294,11 @@ describe("the vault", () => {
     expect(slice.list()).toEqual(before);
     // The index did read each of them: a word that only it says finds the leaf.
     const terms = held(file).words.map((word) => (word as { term: string }).term);
-    expect(terms).toEqual(expect.arrayContaining(["colour", "eight", "alik", "across", "give"]));
+    expect(terms).toEqual(expect.arrayContaining(["colour", "eight", "alik", "across", "paint"]));
     const bytes = readFileSync(file, "latin1").toLowerCase();
     const lines = [...load(slice).tree.byId.values()]
       .flatMap((row) => [row.title, row.source ?? ""])
-      .concat(choice.what, choice.why, report, "Give each person a colour")
+      .concat(choice.what, choice.why, report, "Paint each person a colour")
       .filter((line) => line.includes(" "));
     expect(lines.filter((line) => bytes.includes(line.toLowerCase()))).toEqual([]);
   });
