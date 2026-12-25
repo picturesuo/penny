@@ -134,9 +134,13 @@ test("a merge card arriving between two keys waits as one line, each key still a
       expect((await cards()).find(({ id }) => id === first.id)?.status).toBe("ready");
     });
 
-    await test.step("a tree that goes from under the keyboard, its runbook switched off on another computer, lets the card up", async () => {
+    // Behind another app's window, where no focus event says the keyboard left the tree.
+    await test.step("a tree that goes from under the keyboard while its window is behind another, its runbook switched off elsewhere, lets the card up", async () => {
       await openTree(launched);
       await expect(waitingCard(page)).toContainText(first.title);
+      await page.evaluate(() =>
+        Object.defineProperty(document, "hasFocus", { configurable: true, value: () => false }),
+      );
       await page.evaluate(
         ([extensionId, at]) =>
           window.infinitary.plugins.db.request({ op: "set", extensionId, key: at, value: true }),
