@@ -192,7 +192,7 @@ function PennyFirstOpen() {
         </div>
       )}
       <div className="penny-foot">
-        {left && <p data-left-mac={left.reason}>{leftLine(left)}</p>}
+        {step === "idea" && left && <p data-left-mac={left.reason}>{leftLine(left)}</p>}
         <button
           type="button"
           className="penny-elsewhere"
