@@ -29,7 +29,7 @@ import { HIDDEN_KEY, REACH, SAID_MAX, UNDO } from "./model";
  * The first mate's `idea_tree` tool (docs/idea-tree.md, "What the first mate
  * writes"): its whole reach into the idea tree. The Idea tree runbook's guide
  * says when to use it; while neither that runbook nor a copy of the person's
- * own is on the tool answers that it is off, since the tree's card is gone
+ * own is on the tool answers that it is off, since the tree's window is gone
  * with it.
  */
 export type IdeaTreeDelegate = {

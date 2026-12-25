@@ -7,9 +7,8 @@ type NeedFacts = { title: string; owner?: string; source?: string };
 
 /**
  * A Piece the captain asked to become a task (docs/idea-tree.md, "From a
- * Piece to a task"). A panel cannot speak to the first mate, so the card
- * writes the ask on the row, from any computer or phone, and the home tells
- * the first mate here.
+ * Piece to a task"). The window writes the ask on the row, from any
+ * computer, and the home tells the first mate here.
  */
 export type PieceTaskFacts = {
   kind: "idea-tree-piece";

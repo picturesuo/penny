@@ -141,10 +141,10 @@ export async function findOff(reach: SearchReach, said: string): Promise<TreeAns
 }
 
 /**
- * Answers what a person types on the tree card. A panel cannot call the home,
- * so the card saves the ask in the panel's own store, from any computer or
- * phone, and the home saves the answer on it. At a start, an ask the home
- * stopped on is answered, and an answer whose card closed first is taken away.
+ * Answers what a person types in the tree's window, which saves the ask in the
+ * trees' own store, from any computer; the home saves the answer on it. At a
+ * start, an ask the home stopped on is answered, and an answer whose window
+ * closed first is taken away.
  */
 export function watchWhatIsOff(
   store: Pick<PersonalStore, "subscribe">,

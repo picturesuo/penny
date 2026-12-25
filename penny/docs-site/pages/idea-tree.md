@@ -6,7 +6,10 @@ description: How Penny breaks an idea into rows you can question, cut and turn i
 The idea tree is where you work on what you are building.
 Tell your first mate an idea, and it files the idea as short rows, from the biggest question down to work small enough to build.
 
-Open it with ⌘T on a Mac or Ctrl+T on Linux and Windows, or by typing "Open idea tree" in command search.
+The whole tree stands in the middle of Penny's window: the idea at its root, and each piece of it a leaf.
+Point at a leaf to read why it is there, or press ⌘T on a Mac, Ctrl+T on Linux and Windows, to walk it with the arrow keys.
+Press a branch to open it as the whole tree, and Escape to go back.
+Past 150 leaves, each part draws as one dot, larger the more it holds.
 
 ## The rows
 
@@ -22,15 +25,11 @@ Open it with ⌘T on a Mac or Ctrl+T on Linux and Windows, or by typing "Open id
 A need nobody gave a reason for reads **why: missing** until your first mate finds one.
 Each project has its own tree, and an idea with no project yet has one too.
 
-The bar at the start of a row says who stands behind it:
-
-- **White**: you reviewed it.
-- **Blue**: written by AI, and nobody reviewed it yet.
-- **Yellow**: something changed since you reviewed it.
+A leaf is filled once it is built, ringed while it is being built, and hollow before.
 
 ## The five steps
 
-Work through a branch in this order:
+Open a branch and work through it in this order:
 
 1. **Question** each requirement.
 2. **Delete** every part you can.
@@ -38,14 +37,15 @@ Work through a branch in this order:
 4. **Speed up**.
 5. **Automate**, which opens once the first four are done.
 
-Penny counts what you cut and what you added back.
-Under 10% added back, it tells you to cut more.
+What you cut leaves the tree and waits behind one line, such as **3 cut**, where a press adds it back.
+From ten cut rows on, Penny counts how many came back; under 10%, it tells you to cut more.
 
 ## What feels off
 
-When something you are building feels wrong and you cannot say which part, press F and type it in your own words, or tell your first mate.
-Up to three pieces that could cause it come up, each with who asked for it, why, and what else changes with it.
-Press Enter on one to open it in its tree.
+When something you are building feels wrong and you cannot say which part, type it in the field that asks **What feels off?**, or tell your first mate.
+Up to three leaves that could cause it light up.
+Open one to read who asked for it and why, pick another way to do it, and see what else changes with it.
+Undo takes the pick back.
 When nothing matches, Penny asks you one question and looks once more.
 
 The search runs on your computer and goes by your words.
@@ -53,33 +53,33 @@ To have a model pick the likeliest piece too, turn on **Find what feels off** in
 
 ## From a piece to a task
 
-Select a **Piece** and press T.
-Your first mate files a task for it with the need above it, and the row shows whether the task waits, runs or is done.
+Open a **Piece** and press T.
+Your first mate files a task for it with the need above it, and the piece shows whether the task waits, runs or is done.
 Filing it starts no work: tell your first mate when to start.
 
 ## Choices the crew made alone
 
-When a crewmate picks something without asking, such as a library or a name, the choice hangs on the row it serves.
-Press N to open the next one, then K to keep it or R to reverse it.
+When a crewmate picks something without asking, such as a library or a name, the choice hangs on the row it serves, and Penny asks you about it beside the tree.
+Press 1 to keep it or 2 to reverse it, and N for the next one.
 A merge, a payment, a sign-in or a public post is never decided this way: each waits for you on its own card.
+A card that arrives while you are in the tree waits on one line beside it, so it takes no key you meant for the tree.
 
 ## Keys
 
 | Key | Does |
 | --- | --- |
-| ↑ ↓ | Move between rows |
-| → ← | Open or close a row |
-| Enter | Look at one row and what is under it |
-| Backspace | Go back up |
-| 1 to 5 | Pick one of the row's options |
+| ↑ ↓ | Move out along a branch, or back |
+| ← → | Move round to the next row |
+| Enter | Open the row |
+| Esc | Go back |
+| 1 to 5 | Pick one of what is offered |
 | D | Cut the row, or add it back |
 | W | Mark the row reviewed |
 | T | Make a task from a piece, or open its task |
-| F | Say what feels off, or go back to the tree |
+| F | Say what feels off |
 | P | List the trees |
-| N | Open the next choice |
-| K, R | Keep or reverse the open choice |
+| N | Go to the next choice |
 | U | Undo your last change, up to 20 |
 
-To type an idea yourself, use the field at the bottom of the card.
+To start a tree for another idea, press the idea's words at the root, or P.
 To turn the tree off, use **Idea tree** in Settings → **Runbooks**; the trees you saved stay.

@@ -51,9 +51,9 @@ export function gatherCopiedTrees(
 }
 
 /**
- * Moves one place's trees in with the built-in's. The tree a card opens on,
+ * Moves one place's trees in with the built-in's. The tree the window opens on,
  * the row selected in it and the presses U takes back belong together, so all
- * three come from whichever place a card was open on last.
+ * three come from whichever place a tree was shown last.
  */
 export function gatherTrees(store: PersonalStore, from: string): void {
   const lastOpen = (slice: string) => store.list(slice, VIEW_KEY)[0]?.updatedAt ?? 0;

@@ -1388,7 +1388,7 @@ The format revision stays at 1.
 
 ## The idea tree
 
-The idea tree (`docs/idea-tree.md`) is kept in the panel store, `plugin_kv`, under the id `penny-tree-panel`: `top` names the World row of the tree a card opens on, each row is `row:<id>`, each choice the crew made alone is `choice:<id>`, and `view` holds the focused and selected rows.
+The idea tree (`docs/idea-tree.md`) is kept in the panel store, `plugin_kv`, under the id `penny-tree-panel`: `top` names the World row of the tree the window opens on, each row is `row:<id>`, each choice the crew made alone is `choice:<id>`, and `view` holds the focused and selected rows.
 A person's own copy of the runbook reads and writes the same place.
 A build from before then kept each copy's trees under `<copy id>:panel`; a start moves those keys to `penny-tree-panel` and leaves a row or choice behind only where the two hold different ones under one id.
 Going back to such a build, the built-in shows every tree and the copy opens empty; what is typed there is moved at the next start of a newer build.
@@ -1396,7 +1396,8 @@ A runbook added from elsewhere keeps the same keys under `<runbook id>:<panel fo
 They are new keys in a table every build has, so no migration adds them, and turning the runbook off or on leaves them in place.
 A build without the idea tree never reads them, and a row or choice whose value does not parse is left out of the tree and kept as saved.
 A row whose parent is gone is not drawn and is not deleted.
-The card and the first mate's `read` count both kinds, so a tree with saved rows never reads as an empty one.
+`hidden` is there while neither the runbook nor a copy of it is on, and the window then shows no tree; a build from before the window leaves it alone.
+The window and the first mate's `read` count both kinds, so a tree with saved rows never reads as an empty one.
 `words` on a row holds what the first mate's rewording replaced, a typed title or a reason, oldest first; rows saved before have none.
 A field a build does not know on a row or a choice is carried through every write that build makes, so a newer build finds it again; builds from before this rule drop such fields, `words` among them, from a row they write.
 Every row saved with no parent at the World level is a tree, and `project` on it is the id of the project the tree belongs to; a World row saved before there was more than one tree has none and reads as a tree with no project, its rows and review marks as they were.
