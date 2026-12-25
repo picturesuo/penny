@@ -2,6 +2,9 @@
    approved drawing: the tree on one side, one place to read and one field on the other. */
 
 .penny-tree {
+  /* Solid, so lines that meet do not darken where they cover each other. */
+  --twig: color-mix(in srgb, var(--fg-3) 42%, var(--bg-0));
+
   position: absolute;
   inset: 52px 0
     calc(var(--prompt-floor) + var(--prompt-height) + var(--prompt-rise) + var(--space-5));
@@ -41,15 +44,15 @@ html:has(.penny-tree:not([data-away])) .penny-mark {
 }
 
 .penny-twig-line {
-  stroke: var(--line-2);
+  stroke: var(--twig);
   transition:
     stroke var(--dur-fast) var(--ease-out),
     opacity var(--dur-fast) var(--ease-out);
 }
 
 .penny-dot {
-  fill: var(--line-2);
-  stroke: var(--line-2);
+  fill: var(--fg-3);
+  stroke: var(--fg-3);
   stroke-width: 1.6;
   transition:
     fill var(--dur-fast) var(--ease-out),
@@ -95,6 +98,18 @@ html:has(.penny-tree:not([data-away])) .penny-mark {
   stroke-dasharray: 1 6;
 }
 
+/* On the icon until an arrow key has gone to a row, so the keyboard is always in sight. */
+.penny-tree:has(.penny-unseen:focus):not(:has(.penny-ring)) .penny-seed img {
+  box-shadow:
+    0 0 0 2px var(--bg-0),
+    0 0 0 4px var(--accent);
+}
+
+.penny-dot[data-trunk] {
+  fill: var(--twig);
+  stroke: var(--twig);
+}
+
 /* Where the arrow keys are, drawn only while the keyboard is in the tree. */
 .penny-ring {
   stroke: var(--accent);
@@ -120,7 +135,7 @@ html:has(.penny-tree:not([data-away])) .penny-mark {
   overflow-wrap: anywhere;
   transform: translate(-50%, -50%);
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
 }
 
 .penny-name[data-crowded] {
@@ -198,12 +213,10 @@ html:has(.penny-tree:not([data-away])) .penny-mark {
   scrollbar-width: thin;
 }
 
-.penny-say > :first-child {
-  margin-top: auto;
-}
-
-.penny-say > :last-child {
-  margin-bottom: auto;
+.penny-say::before,
+.penny-say::after {
+  margin-block: auto;
+  content: "";
 }
 
 .penny-say h2 {
@@ -317,7 +330,7 @@ html:has(.penny-tree:not([data-away])) .penny-mark {
   margin-inline-start: -8px;
 }
 
-.penny-tree :is(.penny-pick, .penny-tree-link, .penny-steps button) {
+.penny-tree :where(.penny-pick, .penny-tree-link, .penny-steps button) {
   border: 0;
   background: none;
   font: inherit;

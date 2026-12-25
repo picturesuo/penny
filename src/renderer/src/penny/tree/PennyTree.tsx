@@ -1,3 +1,4 @@
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { type KeyboardEvent, useEffect, useLayoutEffect, useRef } from "react";
 import { SAID_MAX, TYPED_TITLE_MAX } from "../../../../../penny/tree/model";
@@ -22,7 +23,7 @@ export function PennyTree({ away }: { away: boolean }) {
   const focusRows = () => {
     if (rows.current) focusWithRing(rows.current);
   };
-  useKeysHeld(root, rows, !away && idea.ready);
+  useKeysHeld(root, rows, idea.ready);
 
   const { mode, leaf, emptySlot } = idea;
   // An empty place in the list of trees is waiting for an idea, so the field takes the keyboard.
@@ -99,7 +100,7 @@ function Rows({ idea, rows }: { idea: IdeaTree; rows: { current: HTMLDivElement 
             tree.kids(row.id).some((kid) => kid.cut !== "cut")
               ? m.pennyTreeLeavesCount({
                   count: Math.max(count, 1),
-                  built: String(idea.builtUnder(row.id)),
+                  built: formatNumber(idea.builtUnder(row.id)),
                 })
               : STATE_WORDS[idea.stateOf(row)](),
             ...whyOf(idea, row),
@@ -224,11 +225,11 @@ function pressKey(
 function useKeysHeld(
   root: { current: HTMLElement | null },
   rows: { current: HTMLElement | null },
-  shown: boolean,
+  ready: boolean,
 ): void {
   const last = useRef<Element | null>(null);
   useEffect(() => {
-    treeReady.set(shown || treeReady.on());
+    treeReady.set(ready);
     const settle = () => {
       const held = document.activeElement;
       if (root.current?.contains(held)) {
@@ -246,7 +247,7 @@ function useKeysHeld(
       window.removeEventListener("focusin", settle);
       window.removeEventListener("focusout", later);
     };
-  }, [root, shown]);
+  }, [root, ready]);
   useLayoutEffect(() => {
     if (!last.current || last.current.isConnected) return;
     last.current = null;

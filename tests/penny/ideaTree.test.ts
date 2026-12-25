@@ -807,7 +807,7 @@ describe("the idea_tree tool", () => {
     const bound = createIdeaTreeTool({
       ...ideaTreeDelegate(
         store,
-        { isOn: () => on, panels: () => [] },
+        { isOn: () => on, copyIsOn: () => false },
         {
           projects: { list: () => PROJECTS },
           // As the task record finds a key: whatever case it is typed in.

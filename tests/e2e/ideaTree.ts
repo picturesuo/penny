@@ -118,6 +118,17 @@ export async function pressOn(page: Page, target: Locator): Promise<void> {
 /** Every pair of the window's words, dots left out, that covers one another. */
 export async function overlaps(page: Page): Promise<string[]> {
   return page.evaluate(() => {
+    // What the reading column scrolls out of sight covers nothing.
+    const shown = (one: Element) => {
+      const own = one.getBoundingClientRect();
+      const column = one.parentElement?.closest("[data-penny-say]")?.getBoundingClientRect();
+      return {
+        left: own.left,
+        right: own.right,
+        top: Math.max(own.top, column?.top ?? own.top),
+        bottom: Math.min(own.bottom, column?.bottom ?? own.bottom),
+      };
+    };
     const root = document.querySelector("[data-penny-tree]");
     const drawn = [
       ...(root?.querySelectorAll(
@@ -134,7 +145,7 @@ export async function overlaps(page: Page): Promise<string[]> {
     for (const [at, a] of drawn.entries())
       for (const b of drawn.slice(at + 1)) {
         if (a.contains(b) || b.contains(a)) continue;
-        const [x, y] = [a.getBoundingClientRect(), b.getBoundingClientRect()];
+        const [x, y] = [shown(a), shown(b)];
         const wide = Math.min(x.right, y.right) - Math.max(x.left, y.left);
         const tall = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top);
         if (wide > 1 && tall > 1) found.push(`${a.textContent} / ${b.textContent}`);

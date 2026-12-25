@@ -1,3 +1,4 @@
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { type ReactNode, useEffect, useState } from "react";
 import {
@@ -202,7 +203,7 @@ function Said({ idea }: { idea: IdeaTree }) {
               ? [
                   m.pennyTreeLeavesCount({
                     count: leaves,
-                    built: String(idea.builtUnder(row.id)),
+                    built: formatNumber(idea.builtUnder(row.id)),
                   }),
                 ]
               : []),
@@ -265,7 +266,7 @@ function Count({ idea }: { idea: IdeaTree }) {
       <p className="penny-cap">
         {m.pennyTreeLeavesNow({
           count: reached,
-          built: String(focus ? idea.builtUnder(focus.id) : 0),
+          built: formatNumber(focus ? idea.builtUnder(focus.id) : 0),
         })}
       </p>
     </>
@@ -422,8 +423,8 @@ function CutLine({ idea, row }: { idea: IdeaTree; row: Row }) {
           data-warn={meter.warn ? "" : undefined}
           data-penny-meter={`${meter.back}/${meter.cut}`}
         >
-          {m.pennyTreeAddedBack({ back: String(meter.back), cut: String(meter.cut) })}
-          {meter.warn ? ` · ${m.pennyTreeCutMore({ percent: String(meter.percent) })}` : null}
+          {m.pennyTreeAddedBack({ back: formatNumber(meter.back), cut: formatNumber(meter.cut) })}
+          {meter.warn ? ` · ${m.pennyTreeCutMore({ percent: formatNumber(meter.percent) })}` : null}
         </p>
       ) : null}
     </>

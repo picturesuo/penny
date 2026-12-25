@@ -2,6 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import german from "../../src/shared/i18n/messages/de/penny.json" with { type: "json" };
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
+import { chooseSize } from "./captureMarkers";
 import {
   act,
   branchName,
@@ -98,13 +99,18 @@ const leafTitles = async (page: Page) =>
 const saved = (userDataDir: string, title: string) =>
   savedTree(userDataDir).rows.find((entry) => entry.title === title);
 
-/** Opens the Week board row, two branches down, as a hand does: each branch's name, then its title. */
-async function openBoard(page: Page): Promise<void> {
-  if (await act(page, "whole").count()) await pressOn(page, act(page, "whole"));
+/**
+ * Opens the Week board row, two branches down, as a hand does: Escape out to
+ * the whole tree, each branch's name, then its title. `reads` is what the
+ * window says there, the row itself or a choice that waits on it.
+ */
+async function openBoard(page: Page, reads: string = PLANNER.board): Promise<void> {
+  for (let out = 0; out < 4; out++)
+    if ((await branchName(page, PLANNER.week).count()) === 0) await key(page, "Escape");
   await pressOn(page, branchName(page, PLANNER.week));
   await pressOn(page, branchName(page, PLANNER.board));
   await pressOn(page, act(page, "row"));
-  await expect(heading(page)).toHaveText(PLANNER.board);
+  await expect(heading(page)).toHaveText(reads);
 }
 
 async function say(page: Page, words: string): Promise<void> {
@@ -131,8 +137,7 @@ test("told what the person is building, the first mate fills the tree, which gro
     await test.step("the choice that ranks first is what the window reads, and the options it gave are on their row", async () => {
       await expect(heading(page)).toHaveText(CHOICES.print.what);
       await expect(act(page, "next")).toHaveText(m.pennyTreeToTriage({ count: 3 }));
-      await openBoard(page);
-      await expect(heading(page)).toHaveText(CHOICES.storage.what);
+      await openBoard(page, CHOICES.storage.what);
       await pressOn(page, pick(page, 1));
       await openBoard(page);
       expect(await picks(page).evaluateAll((all) => all.map((one) => one.dataset.title))).toEqual([
@@ -256,9 +261,15 @@ test("the whole tree is in the window, pointing at a leaf shows why it is there,
       await expect(total(page)).toHaveText(String(LEAVES.length));
     });
 
+    // The app's window is never narrower than 960, so 700 is that window at a larger Size.
     await test.step("at 1000 and at 700 pixels wide nothing covers anything else", async () => {
-      for (const width of [1280, 1000, 700]) {
-        await resizeWindow(app, page, { width, height: 760 });
+      for (const [width, size] of [
+        [1280, 100],
+        [1000, 100],
+        [700, 140],
+      ] as const) {
+        if (size !== 100) await chooseSize(app, page, size);
+        await resizeWindow(app, page, { width: (width * size) / 100, height: (760 * size) / 100 });
         await expect.poll(() => overlaps(page), { message: `${width} wide, at rest` }).toEqual([]);
         await picture(page, `whole-${width}`);
         await openBoard(page);
@@ -298,7 +309,7 @@ test("a tree of more than 150 leaves draws each part as one dot sized by its cou
     const many = drawn.find(({ count }) => count === pieces);
     expect(many?.size).toBeGreaterThan(one?.size ?? Number.POSITIVE_INFINITY);
     await picture(page, "large");
-    for (const width of [1000, 700]) {
+    for (const width of [1000, 960]) {
       await resizeWindow(app, page, { width, height: 760 });
       await expect.poll(() => overlaps(page), { message: `${width} wide` }).toEqual([]);
     }
@@ -543,7 +554,9 @@ test("choices come by rank, Keep and Reverse answer only the tree while a merge 
       return { tasks: tasks.length, status: task?.status, waitingCardId: task?.waitingCardId };
     }, MERGE_TASK);
   const answers = () =>
-    Object.fromEntries(savedTree(userDataDir).choices.map(({ what, state }) => [what, state]));
+    Object.fromEntries(
+      savedTree(userDataDir).choices.map(({ what, state }) => [what, state ?? "open"]),
+    );
 
   let launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -821,7 +834,8 @@ test("the keys go on after a click that takes its own button away, and J and K w
   const userDataDir = scratchDir("infinitary-idea-tree-keys-");
   seedPlanner(userDataDir, { choices: true });
   const launched = await launchApp({ userDataDir, withMockProvider: true, keys: "new-profile" });
-  const open = () => savedTree(userDataDir).choices.filter(({ state }) => state === "open").length;
+  const open = () =>
+    savedTree(userDataDir).choices.filter(({ state }) => state === undefined).length;
   try {
     const { page } = launched;
     const { keyboard } = page;

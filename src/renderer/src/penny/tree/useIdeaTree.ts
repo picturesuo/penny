@@ -591,6 +591,7 @@ function useGrowth(
     const seen = known.current;
     if (!seen) {
       known.current = new Set(tree.worlds.map((world) => world.id));
+      shown.current = tree.top?.id ?? null;
       return;
     }
     if (away) return;
