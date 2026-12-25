@@ -23,6 +23,7 @@ import { useShellStore } from "../../app/store";
 import { prefersReducedMotion } from "../../character/reducedMotion";
 import { openWaiting } from "./openTree";
 import type { IdeaTree, LeafState } from "./useIdeaTree";
+import { waitingNow } from "./waiting";
 
 /** From this many cut rows on, the add-back meter says whether enough came back. */
 const METER_FROM = 10;
@@ -135,14 +136,7 @@ function WaitingCard({ away }: { away: boolean }) {
     const held = away ? [] : s.heldBackCardIds;
     return s.cards.find((entry) => held.includes(entry.id) && !focusHoldsBack(entry)) ?? null;
   });
-  // The newest first; one a card stood for that has since gone is named no more.
-  const kept = useShellStore((s) =>
-    s.records.find(
-      (held) =>
-        held.waits &&
-        !("openCardId" in held && !s.cards.some((entry) => entry.id === held.openCardId)),
-    ),
-  );
+  const kept = useShellStore((s) => waitingNow(s)[0]);
   const cards = useShellStore((s) => s.cards);
   if (away || !(kept ?? card)) return null;
   const id = kept ? heldEntryId(kept) : card?.id;

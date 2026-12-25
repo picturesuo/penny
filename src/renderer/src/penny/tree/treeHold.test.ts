@@ -5,6 +5,7 @@ import { card, DECIDE, resetShell } from "../../app/storeTestKit";
 import { openPanelCards } from "../../plugins/panelCards";
 import { treeHold } from "./hold";
 import { openTree, openWaiting } from "./openTree";
+import { waitingNow } from "./waiting";
 
 /** Every order of up to this many events is tried. */
 const LONGEST = 5;
@@ -18,6 +19,8 @@ const CARDS = [
   }),
   card({ id: "bill", status: "ready", title: "Pay the printing bill", actions: DECIDE }),
 ];
+
+const NOTE = "panel-card:desk/note";
 
 let stop = () => {};
 beforeAll(() => {
@@ -46,13 +49,15 @@ beforeEach(() => {
  */
 it("shows nothing over the tree while the keyboard is in it, in every order of events", () => {
   const shell = () => useShellStore.getState();
-  const waits = () => shell().records.flatMap((held) => (held.waits ? [heldEntryId(held)] : []));
+  const waits = () => waitingNow(shell()).map(heldEntryId);
   let waiting: typeof CARDS = [];
   /** What the app brought up since the keyboard went into the tree, or before it. */
   let brought = new Set<string>();
   let opened = new Set<string>();
   let locks = 0;
   let inTree = false;
+  /** Whether the panel's card, put up by itself, has been shown since. */
+  let noteSeen = false;
   const flip = (entry: (typeof CARDS)[number]) => () => {
     waiting = waiting.includes(entry)
       ? waiting.filter((one) => one !== entry)
@@ -70,8 +75,11 @@ it("shows nothing over the tree while the keyboard is in it, in every order of e
     },
     "the keyboard leaves the tree": () => {
       const up = shownEntry(shell())?.id;
+      const pointed = waits().some((id) => id !== NOTE);
       inTree = false;
       treeHold.set(false);
+      if (!up && pointed && shownEntry(shell())?.id === NOTE)
+        throw new Error("A panel's card came up in front of what the first mate showed");
       if (up && shownEntry(shell())?.id !== up) throw new Error(`Leaving the tree took ${up} away`);
     },
     "the merge card comes or goes": flip(CARDS[0] as (typeof CARDS)[number]),
@@ -87,7 +95,8 @@ it("shows nothing over the tree while the keyboard is in it, in every order of e
       shell().applyEvent({ type: "task_record_shown", taskId: "t1" });
     },
     "a panel puts up a card by itself": () => {
-      brought.add("panel-card:desk/note");
+      if (!brought.has(NOTE)) noteSeen = false;
+      brought.add(NOTE);
       shell().emitPanelCard("desk", { id: "note", view: "note", title: "Shop hours" }, false);
       // docs/ui-plugins.md: `cards.open()` lists the panel's open cards, one that waits among them.
       if (openPanelCards("desk")[0]?.id !== "note") throw new Error("The panel lost its own card");
@@ -129,6 +138,10 @@ it("shows nothing over the tree while the keyboard is in it, in every order of e
       events[name]?.();
       const up = shownEntry(shell());
       if (up) shown += 1;
+      // docs/ui-plugins.md: a panel's card that came by itself waits behind, marked new.
+      if (up?.id === NOTE) noteSeen = true;
+      if (brought.has(NOTE) && !noteSeen && !shell().unreadCardIds.includes(NOTE))
+        throw new Error(`The panel's card is new no more after: ${order.join(", ")}`);
       if (!inTree) {
         const there = new Set(stackOf(shell()).map(({ id }) => id));
         const lost = [...waiting.map(({ id }) => id), ...brought].filter((id) => !there.has(id));
@@ -146,3 +159,17 @@ it("shows nothing over the tree while the keyboard is in it, in every order of e
   expect(heldBack).toBeGreaterThan(0);
   expect(shown).toBeGreaterThan(0);
 }, 60_000);
+
+// docs/idea-tree.md: "Open brings it up", so a card the stack cannot show is never named.
+it("names no card that waits off the stack for its author's answer", () => {
+  const shell = () => useShellStore.getState();
+  const [merge, bill] = CARDS as [(typeof CARDS)[number], (typeof CARDS)[number]];
+  shell().applyCards([{ ...merge, awaiting: "answer" }, bill]);
+  openTree();
+  shell().applyEvent({ type: "open_card_shown", cardId: merge.id });
+  expect(waitingNow(shell())).toEqual([]);
+  shell().applyEvent({ type: "open_card_shown", cardId: bill.id });
+  expect(waitingNow(shell()).map(heldEntryId)).toEqual([bill.id]);
+  shell().applyCards([merge, { ...bill, awaiting: "answer" }]);
+  expect(waitingNow(shell())).toEqual([]);
+});
