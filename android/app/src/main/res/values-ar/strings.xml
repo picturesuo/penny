@@ -4346,6 +4346,11 @@
     <string name="pastedFileMeta">ملف · %2$s · %1$s ك.ب</string>
     <string name="pastedFileRemove">إزالة الملف، %1$s</string>
     <string name="pastedFileRemoveNamed">إزالة %1$s</string>
+    <string name="pennyOpenAsk">ماذا تريد أن تصنع؟</string>
+    <string name="pennyOpenEdit">تعديل الفكرة</string>
+    <string name="pennyOpenElsewhere">استخدام حاسوب آخر</string>
+    <string name="pennyOpenExample">صندوق وصفات يتعلّم ما تأكله عائلتي</string>
+    <string name="pennyOpenSignIn">سجّل الدخول باشتراكك في الذكاء الاصطناعي</string>
     <string name="pennyPanelAddBack">إعادة</string>
     <string name="pennyPanelAddedBack">أُعيدت %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">بعد الخطوات من 1 إلى 4</string>

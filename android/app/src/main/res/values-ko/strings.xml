@@ -3696,6 +3696,11 @@
     <string name="pastedFileMeta">파일 · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">파일 제거, %1$s</string>
     <string name="pastedFileRemoveNamed">%1$s 제거</string>
+    <string name="pennyOpenAsk">무엇을 만들고 싶으세요?</string>
+    <string name="pennyOpenEdit">아이디어 편집</string>
+    <string name="pennyOpenElsewhere">다른 컴퓨터 사용</string>
+    <string name="pennyOpenExample">우리 가족이 먹는 음식을 배우는 레시피 상자</string>
+    <string name="pennyOpenSignIn">AI 구독으로 로그인</string>
     <string name="pennyPanelAddBack">다시 추가</string>
     <string name="pennyPanelAddedBack">다시 추가 %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">1~4단계를 마친 뒤</string>

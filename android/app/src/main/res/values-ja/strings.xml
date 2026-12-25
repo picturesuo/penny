@@ -3696,6 +3696,11 @@
     <string name="pastedFileMeta">ファイル · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">ファイルを削除（%1$s）</string>
     <string name="pastedFileRemoveNamed">%1$s を削除</string>
+    <string name="pennyOpenAsk">何を作りたいですか？</string>
+    <string name="pennyOpenEdit">アイデアを編集</string>
+    <string name="pennyOpenElsewhere">別のコンピューターを使う</string>
+    <string name="pennyOpenExample">家族の好みを覚えるレシピ帳</string>
+    <string name="pennyOpenSignIn">AI のサブスクリプションでサインイン</string>
     <string name="pennyPanelAddBack">戻す</string>
     <string name="pennyPanelAddedBack">戻した行 %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">ステップ1から4の完了後</string>

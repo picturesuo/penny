@@ -3432,6 +3432,11 @@ pastEndingYouChose	label
 pastedFileMeta	kilobytes,lines	
 pastedFileRemove	lines	
 pastedFileRemoveNamed	name	
+pennyOpenAsk		
+pennyOpenEdit		
+pennyOpenElsewhere		
+pennyOpenExample		
+pennyOpenSignIn		
 pennyPanelAddBack		
 pennyPanelAddedBack	back,cut	
 pennyPanelAfterSteps		

@@ -3303,6 +3303,11 @@
 "pastedFileMeta" = "tệp · %2$@ · %1$@ KB";
 "pastedFileRemove" = "Gỡ tệp, %1$@";
 "pastedFileRemoveNamed" = "Gỡ %1$@";
+"pennyOpenAsk" = "Bạn muốn làm gì?";
+"pennyOpenEdit" = "Sửa ý tưởng";
+"pennyOpenElsewhere" = "Dùng máy tính khác";
+"pennyOpenExample" = "một hộp công thức biết học món gia đình tôi hay ăn";
+"pennyOpenSignIn" = "Đăng nhập bằng gói đăng ký AI của bạn";
 "pennyPanelAddBack" = "Thêm lại";
 "pennyPanelAddedBack" = "thêm lại %1$@/%2$@";
 "pennyPanelAfterSteps" = "Sau các bước 1 đến 4";

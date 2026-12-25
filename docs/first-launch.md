@@ -10,6 +10,9 @@ A standalone window explains that a compatible alpha or stable is needed; no nor
 Supported old/current state opens normally.
 See `docs/saved-data-compatibility.md` for the guard.
 
+Penny opens on its own first screen in place of the one below: the icon, one box for the idea and one example, then the ask to sign in (`penny/README.md`, "Penny's own home").
+The sign-in steps, the gate's rules and what follows it are the ones this page describes; the caption, the three equal cards and the starters are Infinitary's stage, which its inherited tests still draw.
+
 ## What a fresh install shows
 
 The null state is unchanged - the character greets, the pill sits below - except for one caption under the character while **no model can answer the first mate**: "Welcome aboard Infinitary, Captain", then the first mate's own line.

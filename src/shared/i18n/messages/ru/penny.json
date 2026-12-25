@@ -1,4 +1,9 @@
 {
+  "pennyOpenAsk": "Что вы хотите создать?",
+  "pennyOpenEdit": "Изменить идею",
+  "pennyOpenElsewhere": "Использовать другой компьютер",
+  "pennyOpenExample": "книга рецептов, которая узнаёт, что ест моя семья",
+  "pennyOpenSignIn": "Войти с вашей подпиской на ИИ",
   "pennyPanelAddBack": "Вернуть",
   "pennyPanelAddedBack": "возвращено {back}/{cut}",
   "pennyPanelAfterSteps": "После шагов с 1 по 4",

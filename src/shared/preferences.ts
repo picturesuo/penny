@@ -2,7 +2,7 @@ import { z } from "zod";
 import { ownStylesSchema } from "./ambientOwn";
 import { AMBIENT_STYLES, type AmbientStyle, DEFAULT_AMBIENT_STYLE } from "./ambientStyles";
 import { colorThemeSchema } from "./colorThemes";
-import { fontChoicesSchema } from "./fonts";
+import { COMPUTER_FONTS, fontChoicesSchema } from "./fonts";
 import { ownColorThemesSchema } from "./ownColorThemes";
 import { type SidePanelPlacement, sidePanelPlacementSchema } from "./plugins/manifest";
 import { usageUnitSchema } from "./usage";
@@ -319,7 +319,7 @@ export function foldAmbientPause(look: Appearance): Appearance {
   return ambientPaused && rest.ambientMusic ? { ...rest, ambientMusic: false } : rest;
 }
 
-/** Dark is the app's own look; light is the choice. */
+/** What a saved look means by each choice it leaves out; `FIRST_LOOK` is a profile's before any is saved. */
 export const DEFAULT_APPEARANCE: Appearance = {
   theme: "dark",
   size: 100,
@@ -327,6 +327,18 @@ export const DEFAULT_APPEARANCE: Appearance = {
   // (docs/translucent-window.md).
   washStrength: 40,
   showCrewModelNames: true,
+};
+
+/**
+ * Penny's own look, for a profile that has saved none: its theme on Light and
+ * the computer's own font. A saved look never gains any of it, so a Dark or a
+ * font someone picked stays.
+ */
+export const FIRST_LOOK: Appearance = {
+  ...DEFAULT_APPEARANCE,
+  theme: "light",
+  colorTheme: "penny",
+  fonts: { app: COMPUTER_FONTS.app },
 };
 
 /** A side-panel contribution id: the key every per-panel record uses. */

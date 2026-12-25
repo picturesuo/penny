@@ -3438,6 +3438,11 @@ public enum PhoneMessages {
     public static func `pastedFileMeta`(`kilobytes`: String, `lines`: String) -> String { PhoneWords.format("pastedFileMeta", [`kilobytes`, `lines`]) }
     public static func `pastedFileRemove`(`lines`: String) -> String { PhoneWords.format("pastedFileRemove", [`lines`]) }
     public static func `pastedFileRemoveNamed`(`name`: String) -> String { PhoneWords.format("pastedFileRemoveNamed", [`name`]) }
+    public static func `pennyOpenAsk`() -> String { PhoneWords.format("pennyOpenAsk", []) }
+    public static func `pennyOpenEdit`() -> String { PhoneWords.format("pennyOpenEdit", []) }
+    public static func `pennyOpenElsewhere`() -> String { PhoneWords.format("pennyOpenElsewhere", []) }
+    public static func `pennyOpenExample`() -> String { PhoneWords.format("pennyOpenExample", []) }
+    public static func `pennyOpenSignIn`() -> String { PhoneWords.format("pennyOpenSignIn", []) }
     public static func `pennyPanelAddBack`() -> String { PhoneWords.format("pennyPanelAddBack", []) }
     public static func `pennyPanelAddedBack`(`back`: String, `cut`: String) -> String { PhoneWords.format("pennyPanelAddedBack", [`back`, `cut`]) }
     public static func `pennyPanelAfterSteps`() -> String { PhoneWords.format("pennyPanelAfterSteps", []) }
@@ -12375,6 +12380,11 @@ extension PhoneWords {
         "pastedFileMeta": ["kilobytes", "lines"],
         "pastedFileRemove": ["lines"],
         "pastedFileRemoveNamed": ["name"],
+        "pennyOpenAsk": [],
+        "pennyOpenEdit": [],
+        "pennyOpenElsewhere": [],
+        "pennyOpenExample": [],
+        "pennyOpenSignIn": [],
         "pennyPanelAddBack": [],
         "pennyPanelAddedBack": ["back", "cut"],
         "pennyPanelAfterSteps": [],

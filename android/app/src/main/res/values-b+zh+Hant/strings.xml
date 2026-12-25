@@ -3696,6 +3696,11 @@
     <string name="pastedFileMeta">檔案 · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">移除檔案，%1$s</string>
     <string name="pastedFileRemoveNamed">移除 %1$s</string>
+    <string name="pennyOpenAsk">你想做什麼？</string>
+    <string name="pennyOpenEdit">編輯想法</string>
+    <string name="pennyOpenElsewhere">使用另一台電腦</string>
+    <string name="pennyOpenExample">一個會了解我家人愛吃什麼的食譜盒</string>
+    <string name="pennyOpenSignIn">用你的 AI 訂閱方案登入</string>
     <string name="pennyPanelAddBack">加回</string>
     <string name="pennyPanelAddedBack">已加回 %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">完成第 1 到 4 步後</string>

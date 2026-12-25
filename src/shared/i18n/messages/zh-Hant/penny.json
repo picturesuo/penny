@@ -1,4 +1,9 @@
 {
+  "pennyOpenAsk": "你想做什麼？",
+  "pennyOpenEdit": "編輯想法",
+  "pennyOpenElsewhere": "使用另一台電腦",
+  "pennyOpenExample": "一個會了解我家人愛吃什麼的食譜盒",
+  "pennyOpenSignIn": "用你的 AI 訂閱方案登入",
   "pennyPanelAddBack": "加回",
   "pennyPanelAddedBack": "已加回 {back}/{cut}",
   "pennyPanelAfterSteps": "完成第 1 到 4 步後",

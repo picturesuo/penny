@@ -1,0 +1,220 @@
+/* Penny's own home (penny/README.md, "Penny's own home"): the icon, the first
+   open and the question over the message box, laid out as the approved drawing. */
+
+.penny-mark {
+  position: absolute;
+  inset: 36% auto auto 50%; /* physical: centred on the window, which mirrors to itself */
+  width: 76px;
+  height: 76px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    visibility 0s;
+}
+
+.penny-mark[data-behind-cards="true"] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    visibility 0s var(--dur-slow);
+}
+
+/* The painted ball fills 775 of the icon's 1024 units: drawn larger by that
+   much and cut to the ball, it stands on the window without its paper tile. */
+.penny-mark img {
+  position: absolute;
+  inset: 50% auto auto 50%; /* physical: centred in its box */
+  width: 100.4px;
+  height: 100.4px;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  clip-path: circle(37.4% at 50% 49.8%);
+}
+
+/* Over the whole window, as the icon is: a rail never shifts the box off it. */
+.penny-first {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.penny-first > *,
+.penny-first .fm-gate {
+  pointer-events: auto;
+}
+
+/* The first open shows nothing else: the side panels and the message box
+   stay as they are, out of sight and out of the Tab order, until it ends. */
+html:has([data-penny-first]) :is([data-rail], [data-prompt-dock]) {
+  visibility: hidden;
+}
+
+.penny-ask {
+  position: absolute;
+  inset: 52% auto auto 50%; /* physical: centred on the window */
+  width: min(80vw, 520px);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.penny-ask input {
+  width: 100%;
+  padding: 8px 0 10px;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--fg-1);
+  background: none;
+  border: 0;
+  border-block-end: 1.5px solid var(--line-2);
+  border-radius: 0;
+  outline: none;
+}
+
+.penny-ask input::placeholder {
+  color: var(--fg-2);
+  opacity: 1;
+}
+
+.penny-ask input:focus {
+  border-block-end-color: var(--accent);
+}
+
+.penny-link,
+.penny-elsewhere,
+.penny-edit {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.penny-link {
+  max-width: 100%;
+  margin-block-start: 14px;
+  padding: 6px 8px;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.penny-link:hover,
+.penny-elsewhere:hover,
+.penny-edit:hover {
+  background: var(--accent-dim);
+}
+
+.penny-elsewhere {
+  position: absolute;
+  inset: auto auto 24px 50%; /* physical: centred on the window */
+  transform: translateX(-50%);
+  padding: 6px 8px;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+.penny-topic {
+  position: absolute;
+  inset: calc(36% + 74px) auto auto 50%; /* physical: centred on the window */
+  width: min(80vw, 615px);
+  max-height: calc(64% - 146px);
+  overflow-y: auto;
+  transform: translateX(-50%);
+}
+
+.penny-topic-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.penny-topic h1 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(22px, 2.85vw, 29px);
+  font-weight: 620;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--fg-1);
+  overflow-wrap: anywhere;
+}
+
+/* The idea's dot, and the twig from it to the one thing to do next. */
+.penny-topic-head::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-block-start: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.penny-edit {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.penny-twig {
+  position: relative;
+  padding: 22px 4px 6px;
+  padding-inline-start: 52px;
+}
+
+.penny-twig::before {
+  content: "";
+  position: absolute;
+  inset-block: 0 calc(50% - 8px);
+  inset-inline-start: 7px;
+  width: 38px;
+  border: 2px solid var(--accent);
+  border-block-start: 0;
+  border-inline-end: 0;
+  border-end-start-radius: 22px;
+}
+
+.penny-first :focus-visible:not(input) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.penny-greeting {
+  position: fixed;
+  inset: 52% auto auto 50%; /* physical: centred on the window */
+  width: min(80vw, 520px);
+  margin: 0;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--fg-1);
+}
+
+.penny-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .penny-mark,
+  .penny-mark[data-behind-cards="true"] {
+    transition: none;
+  }
+}

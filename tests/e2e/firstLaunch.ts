@@ -106,15 +106,28 @@ export async function putAwayFirstCrewmateNote(page: Page): Promise<void> {
   await expectNoCard(page, FIRST_CREWMATE_TITLE);
 }
 
+/** The idea a journey types on Penny's first open when its own steps name none. */
+const FIRST_IDEA = "A website for my bakery";
+
 /**
  * Presses one of the first launch's three choices of where the first mate
  * lives (docs/first-launch.md): This computer opens the subscription chips,
  * One already running the chips that join a first mate on another computer.
  * A journey reaching either from a fresh profile presses its choice first.
+ * Penny's first open asks for the idea before This computer, and keeps the
+ * other two behind its one small link.
  */
 export async function chooseWhereFirstMateLives(
   page: Page,
   choice: "here" | "another" | "running",
 ): Promise<void> {
-  await page.locator(`[data-first-run-gate="open"] [data-gate-choice="${choice}"]`).click();
+  const open = page.locator('[data-first-run-gate="open"]');
+  await open.waitFor();
+  if ((await page.locator("[data-penny-first]").count()) > 0) {
+    if (choice === "here") {
+      await page.locator("[data-penny-idea]").fill(FIRST_IDEA);
+      await page.locator("[data-penny-idea]").press("Enter");
+    } else await page.locator("[data-penny-elsewhere]").click();
+  }
+  await open.locator(`[data-gate-choice="${choice}"]`).click();
 }

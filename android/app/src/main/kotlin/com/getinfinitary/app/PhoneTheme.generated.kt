@@ -126,6 +126,34 @@ data class PhonePalette(
     )
 
         /** Each built-in theme's colors, worked out by the computer's `workOutTheme`. */
+        val Penny = PhonePalette(
+            background = Color(0.9725490196078431f, 0.9803921568627451f, 1f, 1f),
+            surface = Color(1f, 1f, 1f, 1f),
+            line = Color(0.13725490196078433f, 0.19215686274509805f, 0.35294117647058826f, 0.18f),
+            text = Color(0.0784313725490196f, 0.15294117647058825f, 0.3137254901960784f, 1f),
+            secondary = Color(0.3215686274509804f, 0.41568627450980394f, 0.596078431372549f, 1f),
+            accent = Color(0.12549019607843137f, 0.30980392156862746f, 0.8549019607843137f, 1f),
+            ok = Color(0.12549019607843137f, 0.30980392156862746f, 0.8549019607843137f, 1f),
+            warning = Color(0.9098039215686274f, 0.3215686274509804f, 0.0392156862745098f, 1f),
+            danger = Color(0.7019607843137254f, 0.07058823529411765f, 0.1843137254901961f, 1f),
+            muted = Color(0.4392156862745098f, 0.5372549019607843f, 0.7294117647058823f, 1f),
+            panel = Color(1f, 1f, 1f, 1f),
+            captain = Color(0.47843137254901963f, 0.30980392156862746f, 0.7686274509803922f, 1f),
+            wire = Color(0.07058823529411765f, 0.21568627450980393f, 0.6666666666666666f, 1f),
+            wireDim = Color(0.5411764705882353f, 0.6705882352941176f, 0.9450980392156862f, 1f),
+            wireHot = Color(0.9098039215686274f, 0.3215686274509804f, 0.0392156862745098f, 1f),
+            hot = Color(0.9098039215686274f, 0.3215686274509804f, 0.0392156862745098f, 1f),
+            lineStrong = Color(0.13725490196078433f, 0.19215686274509805f, 0.35294117647058826f, 0.26f),
+            idle = Color(0.5450980392156862f, 0.5843137254901961f, 0.6862745098039216f, 1f),
+            raised = Color(0.9490196078431372f, 0.9607843137254902f, 0.9882352941176471f, 1f),
+            accentDim = Color(0.12549019607843137f, 0.30980392156862746f, 0.8549019607843137f, 0.1f),
+            slotPremium = Color(0.7019607843137254f, 0.07058823529411765f, 0.1843137254901961f, 1f),
+            slotHigh = Color(0.9098039215686274f, 0.3215686274509804f, 0.0392156862745098f, 1f),
+            slotMedium = Color(0.12549019607843137f, 0.30980392156862746f, 0.8549019607843137f, 1f),
+            slotLow = Color(0.5529411764705883f, 0.5882352941176471f, 0.6705882352941176f, 1f),
+            onAccent = Color(1f, 1f, 1f, 1f),
+        )
+
         val RosePine = PhonePalette(
             background = Color(0.09803921568627451f, 0.09019607843137255f, 0.1411764705882353f, 1f),
             surface = Color(0.1607843137254902f, 0.13725490196078433f, 0.2549019607843137f, 1f),
@@ -529,6 +557,7 @@ data class PhonePalette(
 
 val PhoneColorTheme.palette: PhonePalette
     get() = when (this) {
+        PhoneColorTheme.`penny` -> PhonePalette.Penny
         PhoneColorTheme.`rosePine` -> PhonePalette.RosePine
         PhoneColorTheme.`rosePineMoon` -> PhonePalette.RosePineMoon
         PhoneColorTheme.`rosePineDawn` -> PhonePalette.RosePineDawn

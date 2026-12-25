@@ -4086,6 +4086,11 @@
     <string name="pastedFileMeta">soubor · %2$s · %1$s kB</string>
     <string name="pastedFileRemove">Odebrat soubor, %1$s</string>
     <string name="pastedFileRemoveNamed">Odebrat soubor %1$s</string>
+    <string name="pennyOpenAsk">Co chcete vytvořit?</string>
+    <string name="pennyOpenEdit">Upravit nápad</string>
+    <string name="pennyOpenElsewhere">Použít jiný počítač</string>
+    <string name="pennyOpenExample">sbírka receptů, která se učí, co jí moje rodina</string>
+    <string name="pennyOpenSignIn">Přihlásit se předplatným AI</string>
     <string name="pennyPanelAddBack">Vrátit</string>
     <string name="pennyPanelAddedBack">vráceno %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">Po krocích 1 až 4</string>

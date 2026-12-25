@@ -7,6 +7,7 @@ import {
   _electron as electron,
   type Frame,
   type Page,
+  test,
 } from "@playwright/test";
 import { CONNECTION_PORT } from "@shared/connection";
 import type { PresetId } from "@shared/keyPresets";
@@ -15,6 +16,7 @@ import { markActiveToday } from "../helpers/activeMark";
 import { budgetTimer } from "../helpers/budgets";
 import { claimedPort } from "../helpers/claimedPort";
 import { standInDnsSd } from "../helpers/dnsSdStandIn";
+import { readsInfinitaryStage } from "../helpers/infinitaryStage";
 import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
@@ -771,6 +773,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
       ...(options.env?.INFINITARY_CODEX_CLI === undefined
         ? { INFINITARY_CODEX_CLI: join(userDataDir, "no-codex-cli") }
         : {}),
+      ...(readsInfinitaryStage(test.info().file) ? { PENNY_STAGE: "infinitary" } : {}),
       ...screen?.env,
       ...options.env,
     },

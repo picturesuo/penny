@@ -2,6 +2,7 @@
 
 /// A built-in color theme, under its maker's name in every language, in the order Settings lists them.
 public enum PhoneColorTheme: String, CaseIterable, Sendable {
+    case penny = "penny"
     case rosePine = "rose-pine"
     case rosePineMoon = "rose-pine-moon"
     case rosePineDawn = "rose-pine-dawn"
@@ -19,6 +20,7 @@ public enum PhoneColorTheme: String, CaseIterable, Sendable {
     /// Its maker's name, shown untranslated.
     public var name: String {
         switch self {
+        case .penny: "Penny"
         case .rosePine: "Rosé Pine"
         case .rosePineMoon: "Rosé Pine Moon"
         case .rosePineDawn: "Rosé Pine Dawn"
@@ -38,6 +40,7 @@ public enum PhoneColorTheme: String, CaseIterable, Sendable {
     /// Whether it sits on Dark; otherwise it sits on Light.
     public var isDark: Bool {
         switch self {
+        case .penny: false
         case .rosePine: true
         case .rosePineMoon: true
         case .rosePineDawn: false

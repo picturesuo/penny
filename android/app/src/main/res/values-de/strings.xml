@@ -3826,6 +3826,11 @@
     <string name="pastedFileMeta">Datei · %2$s · %1$s KB</string>
     <string name="pastedFileRemove">Datei entfernen, %1$s</string>
     <string name="pastedFileRemoveNamed">%1$s entfernen</string>
+    <string name="pennyOpenAsk">Was möchtest du bauen?</string>
+    <string name="pennyOpenEdit">Idee bearbeiten</string>
+    <string name="pennyOpenElsewhere">Einen anderen Computer verwenden</string>
+    <string name="pennyOpenExample">eine Rezeptsammlung, die lernt, was meine Familie isst</string>
+    <string name="pennyOpenSignIn">Mit deinem KI-Abo anmelden</string>
     <string name="pennyPanelAddBack">Zurückholen</string>
     <string name="pennyPanelAddedBack">zurückgeholt %1$s/%2$s</string>
     <string name="pennyPanelAfterSteps">Nach den Schritten 1 bis 4</string>

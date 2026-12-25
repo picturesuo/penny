@@ -40,7 +40,11 @@ export async function startHomeRunbooks({
   knownHosts: () => KnownForgeHost[];
   startTimings: Pick<StartTimings, "mark">;
 }) {
-  const settings = new SettingsStore(db, desktopConventions(host.app.platform).dictationKey);
+  const settings = new SettingsStore(
+    db,
+    desktopConventions(host.app.platform).dictationKey,
+    host.app.firstLook,
+  );
   const pluginRecords = new PluginRecords(db, Date.now, () => policy.current());
   const runbooks = new Runbooks(
     join(runbookSource, "resources/runbooks"),

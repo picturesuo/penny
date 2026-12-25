@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "penny-first-open",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Penny opens on one question",
+      "body": "A new Penny shows its painted icon, one box that asks what you want to make, and one example. Type an idea and it asks you to sign in; your idea stays, and waits in the message box once you are signed in. Use another computer opens the other ways to set up. Penny's own light colors and your computer's font are the starting look, and a look you saved before stays. The home shows Penny's icon in place of the cube face, the crew figures and the welcome words.",
+      "picture": {
+        "dark": "penny-first-open-dark.webp",
+        "light": "penny-first-open-light.webp",
+        "alt": "Penny's first window: the painted thought bubble, a box that asks What do you want to make?, and under it one example, a recipe box that learns what my family eats."
+      },
+      "noDocsSite": "Penny has no docs site of its own yet; the docs site pages still describe Infinitary, which Penny is built on.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

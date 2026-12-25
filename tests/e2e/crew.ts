@@ -106,7 +106,9 @@ export async function waitForFirstmateIdle(page: Page, timeout = 30_000): Promis
           .getByRole("img", { name: /^First mate - /, includeHidden: true })
           .evaluateAll((nodes) =>
             nodes.map((node) => {
-              const canvas = node as HTMLCanvasElement;
+              // Penny's icon is a picture drawn whole, with no opening greet.
+              if (!(node instanceof HTMLCanvasElement)) return node.getAttribute("aria-label");
+              const canvas = node;
               const blank = document.createElement("canvas");
               blank.width = canvas.width;
               blank.height = canvas.height;

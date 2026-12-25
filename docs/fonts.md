@@ -2,7 +2,7 @@
 
 Settings → Appearance lets a person choose the font of three places, in the rows after Theme.
 They sit below the rows that must stay on screen in the smallest window, as the Language row does.
-Each is Infinitary's own font until chosen.
+Each is Infinitary's own font until chosen, but an app with no saved look starts its app font on this computer's own (`FIRST_LOOK`, `src/shared/preferences.ts`).
 
 - **App font**: the window's own words, its panels, buttons and Settings (`--font-ui`).
 - **Reading font**: what the crew writes on cards, the bodies of cards and of panels drawn from a template (`--font-text`).

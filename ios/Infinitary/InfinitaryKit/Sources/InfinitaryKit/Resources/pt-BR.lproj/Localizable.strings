@@ -3303,6 +3303,11 @@
 "pastedFileMeta" = "arquivo · %2$@ · %1$@ KB";
 "pastedFileRemove" = "Remover arquivo, %1$@";
 "pastedFileRemoveNamed" = "Remover %1$@";
+"pennyOpenAsk" = "O que você quer criar?";
+"pennyOpenEdit" = "Editar a ideia";
+"pennyOpenElsewhere" = "Usar outro computador";
+"pennyOpenExample" = "um livro de receitas que aprende o que a minha família come";
+"pennyOpenSignIn" = "Entrar com a sua assinatura de IA";
 "pennyPanelAddBack" = "Restaurar";
 "pennyPanelAddedBack" = "restauradas %1$@/%2$@";
 "pennyPanelAfterSteps" = "Depois das etapas 1 a 4";

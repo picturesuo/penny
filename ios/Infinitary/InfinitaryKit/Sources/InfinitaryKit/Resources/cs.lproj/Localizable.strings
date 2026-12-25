@@ -3303,6 +3303,11 @@
 "pastedFileMeta" = "soubor · %2$@ · %1$@ kB";
 "pastedFileRemove" = "Odebrat soubor, %1$@";
 "pastedFileRemoveNamed" = "Odebrat soubor %1$@";
+"pennyOpenAsk" = "Co chcete vytvořit?";
+"pennyOpenEdit" = "Upravit nápad";
+"pennyOpenElsewhere" = "Použít jiný počítač";
+"pennyOpenExample" = "sbírka receptů, která se učí, co jí moje rodina";
+"pennyOpenSignIn" = "Přihlásit se předplatným AI";
 "pennyPanelAddBack" = "Vrátit";
 "pennyPanelAddedBack" = "vráceno %1$@/%2$@";
 "pennyPanelAfterSteps" = "Po krocích 1 až 4";

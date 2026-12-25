@@ -3303,6 +3303,11 @@
 "pastedFileMeta" = "ملف · %2$@ · %1$@ ك.ب";
 "pastedFileRemove" = "إزالة الملف، %1$@";
 "pastedFileRemoveNamed" = "إزالة %1$@";
+"pennyOpenAsk" = "ماذا تريد أن تصنع؟";
+"pennyOpenEdit" = "تعديل الفكرة";
+"pennyOpenElsewhere" = "استخدام حاسوب آخر";
+"pennyOpenExample" = "صندوق وصفات يتعلّم ما تأكله عائلتي";
+"pennyOpenSignIn" = "سجّل الدخول باشتراكك في الذكاء الاصطناعي";
 "pennyPanelAddBack" = "إعادة";
 "pennyPanelAddedBack" = "أُعيدت %1$@/%2$@";
 "pennyPanelAfterSteps" = "بعد الخطوات من 1 إلى 4";

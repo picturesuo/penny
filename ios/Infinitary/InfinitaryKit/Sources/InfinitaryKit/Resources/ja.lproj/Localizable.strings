@@ -3303,6 +3303,11 @@
 "pastedFileMeta" = "ファイル · %2$@ · %1$@ KB";
 "pastedFileRemove" = "ファイルを削除（%1$@）";
 "pastedFileRemoveNamed" = "%1$@ を削除";
+"pennyOpenAsk" = "何を作りたいですか？";
+"pennyOpenEdit" = "アイデアを編集";
+"pennyOpenElsewhere" = "別のコンピューターを使う";
+"pennyOpenExample" = "家族の好みを覚えるレシピ帳";
+"pennyOpenSignIn" = "AI のサブスクリプションでサインイン";
 "pennyPanelAddBack" = "戻す";
 "pennyPanelAddedBack" = "戻した行 %1$@/%2$@";
 "pennyPanelAfterSteps" = "ステップ1から4の完了後";

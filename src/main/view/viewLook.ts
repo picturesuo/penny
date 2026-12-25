@@ -17,8 +17,8 @@ import {
 } from "@shared/ownList";
 import {
   type Appearance,
-  DEFAULT_APPEARANCE,
   DEFAULT_LAYOUT,
+  FIRST_LOOK,
   foldAmbientPause,
   type Layout,
   type PersonalPanels,
@@ -99,7 +99,7 @@ export class ViewLook implements PreferenceSource {
   get(): ShellPreferences {
     return {
       // A look kept or followed from before the pause retired reads off (docs/ambient-music.md).
-      appearance: foldAmbientPause(this.look?.appearance ?? DEFAULT_APPEARANCE),
+      appearance: foldAmbientPause(this.look?.appearance ?? FIRST_LOOK),
       layout: this.look?.layout ?? DEFAULT_LAYOUT,
       panels: this.panels,
     };
