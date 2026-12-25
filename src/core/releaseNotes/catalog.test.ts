@@ -509,6 +509,27 @@ describe("membership and the catalog", () => {
     expect(catalog?.entries.map((item) => item.id)).toEqual(["a-first", "b-second"]);
   });
 
+  // The maintainer's ask: everything a person reads in Penny's windows names Penny (penny/README.md,
+  // "The app's name in its words"). What's New reads this catalog, and most notes are Infinitary's own.
+  it("ships Infinitary's notes under Penny's name, and Penny's own as written", () => {
+    const own = "Updates come from Penny's own releases, never from Infinitary.";
+    const { catalog } = buildCatalog({
+      target: manifest("0.1.28-alpha.10", 3, ["a-first", "b-second"]),
+      entries: [
+        entry("a-first", [1], {
+          title: "Start Infinitary at login",
+          body: "An Infinitary window opens when you sign in.",
+        }),
+        entry("b-second", [2], { body: own }),
+      ],
+      releases: [],
+    });
+    expect(catalog?.entries.map(({ title, body }) => [title, body])).toEqual([
+      ["Start Penny at login", "A Penny window opens when you sign in."],
+      ["Title of b-second", own],
+    ]);
+  });
+
   it("leaves the docs site declaration out of the packaged catalog", () => {
     const { catalog } = buildCatalog({
       target: manifest("0.1.28-alpha.10", 3, ["a-first", "b-second"]),
