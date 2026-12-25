@@ -6,6 +6,7 @@ import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
+import { gatherCopiedTrees } from "../../penny/tree/copiedTrees";
 import { ideaTreeDelegate } from "../../penny/tree/ideaTreeTool";
 import { watchPieceAsks } from "../../penny/tree/pieceTask";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
@@ -710,6 +711,7 @@ export async function createServices(
   });
   // The panels' own saved data (one plugin vehicle, Phase A) and how long each holds outside words.
   const personalStore = new PersonalStore(db);
+  gatherCopiedTrees(personalStore, runbooks);
   const panelOutside = new PanelOutsideData(paths.integrationsDir, personalStore);
   // The app's own task commands, the inbox's among them (docs/axi-commands.md).
   const axiBinDir = host.app.packaged

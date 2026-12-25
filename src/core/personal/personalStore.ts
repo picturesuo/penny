@@ -146,6 +146,19 @@ export class PersonalStore {
     })();
   }
 
+  /**
+   * Moves into slice `to`, in one write, each key of slice `from` that `to` has
+   * not. A key both hold stays as it is in each, so nothing saved is lost.
+   */
+  moveSlice(from: string, to: string): void {
+    const moved = this.db
+      .prepare(
+        "UPDATE OR IGNORE plugin_kv SET extension_id = ? WHERE extension_id = ? RETURNING key",
+      )
+      .all(to, from) as { key: string }[];
+    for (const { key } of moved) this.notify(to, key);
+  }
+
   slices(): string[] {
     return (
       this.db

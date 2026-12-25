@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "idea-tree-copy-shows-trees",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Your own copy of the Idea tree runbook shows your trees",
+      "body": "If you made the Idea tree runbook your own, turning your copy on opened it with none of the trees you had, and the first mate said the idea tree was off. Your copy now shows every tree, the first mate reads and writes them there, and what you add stays when you switch back to the built-in. Trees an earlier version saved in your copy are brought in with the rest.",
+      "noPicture": "Your copy draws the same card as the built-in, so there is nothing new to picture; it opens on your trees where it opened empty.",
+      "noDocsSite": "The docs site still describes Infinitary, which Penny is built on, and has no pages of Penny's own yet; the idea tree is described in the repository's docs/idea-tree.md.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -1,5 +1,4 @@
 import { rmSync } from "node:fs";
-import { join } from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { IDEA_TREE_PANEL, IDEA_TREE_RUNBOOK } from "../../penny/tree/ideaTree";
 import { createIdeaTreeTool, ideaTreeDelegate } from "../../penny/tree/ideaTreeTool";
@@ -53,9 +52,9 @@ const open = async (builtin: string, copyId: string) => {
     },
     saved: async () =>
       Object.fromEntries(
-        (
-          (await core.dispatch("inf:plugins:db", [{ op: "list", extensionId }])).entries ?? []
-        ).map(({ key, value }) => [key, value]),
+        ((await core.dispatch("inf:plugins:db", [{ op: "list", extensionId }])).entries ?? []).map(
+          ({ key, value }) => [key, value],
+        ),
       ),
   };
 };

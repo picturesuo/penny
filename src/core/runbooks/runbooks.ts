@@ -25,6 +25,7 @@ import {
 } from "@shared/managedPolicy";
 import { type RunbookRule, runbookRuleId } from "@shared/runbookRules";
 import { runbookName } from "@shared/runbookWords";
+import { panelSlice } from "../../../penny/tree/copiedTrees";
 import {
   crewSectionsOf,
   projectRunbookOf,
@@ -37,7 +38,6 @@ import {
   runbookManifestSchema,
   runbookMatches,
   runbookPanelId,
-  runbookPanelSlice,
   type ServedRunbook,
 } from "../../shared/runbooks";
 import { renderAppToolMentions } from "../axi/appToolWords";
@@ -163,7 +163,7 @@ export type RunbookPanel = {
   id: string;
   /** The folder as the runbook's manifest names it. */
   folder: string;
-  /** Where its saved data is kept (`runbookPanelSlice`). */
+  /** Where its saved data is kept (`panelSlice`). */
   slice: string;
   dir: string;
   runbook: { id: string; name: string; source: "installed" | "personal" };
@@ -327,7 +327,7 @@ export class Runbooks {
         : (manifest.panels ?? []).map((folder) => ({
             id: runbookPanelId(manifest, folder),
             folder,
-            slice: runbookPanelSlice(manifest.id, folder),
+            slice: panelSlice(source, manifest, folder),
             dir: contained(dir, folder),
             runbook: { id: manifest.id, name: manifest.name, source },
           })),

@@ -292,7 +292,8 @@ export function runbookPanelId(
  * Where a runbook's panel keeps its saved data: its own runbook's id and
  * folder, never the id it shows under, so a panel holding that id, or a copy
  * of the same runbook, never reads or loses another's data. The colon is
- * outside every panel id.
+ * outside every panel id. A person's own copy of the Idea tree runbook alone
+ * shares its built-in's place (`panelSlice`, penny/tree/copiedTrees.ts).
  */
 export function runbookPanelSlice(runbookId: string, folder: string): string {
   return `${runbookId}:${folder}`;

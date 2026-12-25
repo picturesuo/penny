@@ -53,7 +53,7 @@ export type InstalledRoot = {
  */
 export type RunbookPanelEntry = {
   id: string;
-  /** Where its saved data is kept: its runbook's, never its shown id (`runbookPanelSlice`). */
+  /** Where its saved data is kept (`panelSlice`, penny/tree/copiedTrees.ts). */
   slice: string;
   dir: string;
   /** Its runbook, or for a project's own panel its project, whose name is its owner word. */
