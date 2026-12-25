@@ -7,6 +7,10 @@ import { useCardUp } from "../app/LastTurn";
 import { useShellStore } from "../app/store";
 import "./penny.css";
 
+// The painted ball alone, without the icon's paper tile. The file has no size of
+// its own, so CSS cannot crop it (object-view-box does nothing); its address can.
+const BALL = `${appIcon}#svgView(viewBox(127,127,766,766))`;
+
 /**
  * Penny's icon at the head of the home, where Infinitary's stage draws the
  * first mate and its crew. It still says the first mate's state to a screen
@@ -29,7 +33,7 @@ function PennyMark() {
       role="img"
       aria-label={m.crewFirstmateLabel({ state })}
     >
-      <img src={appIcon} alt="" draggable={false} />
+      <img src={BALL} alt="" draggable={false} />
     </div>
   );
 }

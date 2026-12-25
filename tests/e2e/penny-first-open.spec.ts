@@ -139,8 +139,13 @@ test("the idea is kept through sign-in and waits unsent in the message box", asy
 
   await signIn(page).click();
   await expect(heading).toHaveText(`${IDEA} and cafe`);
-  // A provider's step opened and left alone drops nothing.
+  // A provider's step opened and left alone drops nothing, and the idea holds its place over it.
+  const top = async () => (await heading.boundingBox())?.y;
+  const stood = await top();
+  expect(stood).toBeGreaterThan(0);
   await chip(page).click();
+  await expect(page.locator("[data-first-run-gate][data-sign-in-step]")).toBeVisible();
+  await expect.poll(top).toBe(stood);
   await page.locator("[data-connect-method]").getByRole("button", { name: "API key" }).click();
   await page.locator("[data-connect-aside]").getByRole("button", { name: "Cancel" }).click();
   await expect(heading).toHaveText(`${IDEA} and cafe`);

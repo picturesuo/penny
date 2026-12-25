@@ -21,13 +21,10 @@
     visibility 0s var(--dur-slow);
 }
 
-/* The painted ball fills 775 of the icon's 1024 units: only that part is
-   drawn, cut round, so it stands on the window without its paper tile. */
 .penny-mark img {
   display: block;
   width: 100%;
   height: 100%;
-  object-view-box: inset(12.4% 12.6% 12.8%);
   border-radius: 50%;
 }
 
@@ -119,14 +116,16 @@ html:has([data-penny-first]) :is([data-rail], [data-prompt-dock]) {
   white-space: nowrap;
 }
 
-/* The gate's steps start where the idea stood, and take the hidden message
-   box's room, so they fit the smallest window without scrolling. */
-.penny-first .fm-gate {
+/* Every step of the gate starts where the idea stood, a provider's own step
+   included, and takes the hidden message box's room. */
+.penny-first .fm-gate,
+.penny-first .fm-gate[data-sign-in-step] {
   top: calc(36% + 74px);
   bottom: 24px;
 }
 
-.penny-first .fm-gate-inner {
+.penny-first .fm-gate-inner,
+.penny-first .fm-gate[data-sign-in-step] .fm-gate-inner {
   margin-block-start: 0;
 }
 
