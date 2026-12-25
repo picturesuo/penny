@@ -112,7 +112,7 @@ describe("checking a person's own theme", () => {
       /Give background and accent, or like a built-in theme\./,
     );
     expect(refusal({ name: "Sol", like: "solarized", colors: {} })).toMatch(
-      /No built-in theme solarized\. Built-in: rose-pine,/,
+      /No built-in theme solarized\. Built-in: penny, rose-pine,/,
     );
   });
 });
@@ -179,7 +179,7 @@ describe("the first mate's own color themes", () => {
       colorTheme: "own-old-terminal",
     });
     expect(() => wear({ theme: "own-nothing" }, look)).toThrow(
-      /^No theme own-nothing\. Themes: dark, light, rose-pine, .*, tokyo-night, own-old-terminal\.$/,
+      /^No theme own-nothing\. Themes: dark, light, penny, rose-pine, .*, tokyo-night, own-old-terminal\.$/,
     );
     // Activity names an own theme as the person said it, never by its id.
     const worn = wear({ theme: "own-old-terminal" }, look);
