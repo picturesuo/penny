@@ -1,28 +1,7 @@
-import { mkdirSync } from "node:fs";
-import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import {
-  addRows,
-  IDEA_TREE_PANEL,
-  recordChoice,
-  setRow,
-  type TreeAnswer,
-} from "../../penny/tree/ideaTree";
 import * as m from "../../resources/runbooks/penny-tree/panel/messages.generated";
-import { ROW_PREFIX, rowOf } from "../../resources/runbooks/penny-tree/panel/model";
-import {
-  PersonalStore,
-  PersonalStoreError,
-  type StoreSlice,
-} from "../../src/core/personal/personalStore";
-import { CardStore } from "../../src/core/storage/cardStore";
-import { openDatabase } from "../../src/core/storage/db";
-import { seedTask } from "../../src/core/tasks/seedTask";
-import { TaskService } from "../../src/core/tasks/taskService";
-import type { Card } from "../../src/shared/cards";
 import german from "../../src/shared/i18n/messages/de/penny.json" with { type: "json" };
 import { scratchDir } from "../helpers/scratchDirs";
-import { seedDelivery } from "../helpers/taskDelivery";
 import {
   askForOptions,
   badges,
@@ -32,7 +11,6 @@ import {
   cutButton,
   cutOptions,
   cutTitles,
-  drawsRing,
   everyRow,
   fillOver,
   focusHead,
@@ -42,7 +20,6 @@ import {
   keepButton,
   meter,
   meterTrack,
-  OPEN_IDEA_TREE,
   openMark,
   optionStrip,
   options,
@@ -50,7 +27,6 @@ import {
   pressIn,
   railRow,
   reasonLine,
-  replacedWords,
   reverseButton,
   reviewBar,
   reviewButton,
@@ -79,48 +55,45 @@ import {
   treeSlot,
   triageCount,
   undoLast,
-  unshownCount,
   waitingCount,
 } from "./ideaTree";
+import {
+  evidenceDir,
+  FINISHED_PIECE,
+  handKeysBack,
+  key,
+  LONG_OPTIONS,
+  MERGE_TASK,
+  mergeCard,
+  openTree,
+  PLANNER_ROWS,
+  picture,
+  seedPlanner,
+  WINDOW,
+} from "./ideaTreePlanner";
 import { askFirstmate } from "./lastTurn";
-import { type LaunchedApp, launchApp } from "./launch";
+import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
-import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
-import { heroShot, regionShot } from "./pictures";
-import { seedProject } from "./projectSeed";
+import { heroShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { recordCard } from "./rails";
 import {
   BAKERY,
   BAKERY_PROMPT_MARKER,
-  BOARD_OPTIONS,
   bakeryTree,
-  CHOICES,
   IDEA_TREE_PROMPT_MARKER,
   ideaTree,
   MERGE_AS_CHOICE,
   MISSING_ROW,
   PIECE_TASK_GOAL,
-  PLANNER,
-  PLANNER_OUTLINE,
   pieceTask,
-  TIDIED,
-  TIDY_PROMPT_MARKER,
   TYPED_IDEA,
   TYPED_IDEA_PROMPT_MARKER,
-  tidyWords,
   typedIdeaReason,
-  WEEK_REASON,
 } from "./scenarios/ideaTree";
 import { shownEntry } from "./stack";
-import {
-  focusOn,
-  pressKey,
-  pressWindowKey,
-  runFromSearch,
-  typeInto,
-  untilFocused,
-} from "./windowKeys";
+import { BOARD_OPTIONS, CHOICES, PLANNER, WEEK_REASON } from "./weekPlanner";
+import { focusOn, pressKey, pressWindowKey, typeInto, untilFocused } from "./windowKeys";
 
 /**
  * The idea tree (docs/idea-tree.md; STRATEGY.md, "The idea tree"), in the
@@ -142,196 +115,6 @@ const YELLOW_LIGHT = "rgb(176, 138, 0)";
 /** Two fills this far apart, of 255, are told apart at a glance. */
 const SEEN = 12;
 
-/** Tall enough that a choice card opens under its row with the rows above it still whole. */
-const WINDOW = { width: 1280, height: 900 };
-
-const MERGE_TASK = "task-week-board";
-const MERGE_TITLE = "The week board is ready to merge";
-
-/** The rows under the World row as the first mate wrote them, top down. */
-const PLANNER_ROWS = [
-  PLANNER.secret,
-  PLANNER.who,
-  PLANNER.week,
-  PLANNER.board,
-  PLANNER.drag,
-  PLANNER.colour,
-  PLANNER.print,
-  ...PLANNER.cut,
-  PLANNER.tablet,
-];
-
-function must(answer: TreeAnswer): void {
-  if (!answer.ok) throw new Error(`The idea tree refused the fixture: ${answer.text}`);
-}
-
-/** A merge the app asks the captain about on a card of its own. */
-function mergeCard(): Card {
-  return {
-    id: "card-week-board",
-    taskId: MERGE_TASK,
-    author: "crewmate",
-    meta: "crewmate",
-    priority: 30,
-    title: MERGE_TITLE,
-    body: "<h2>Why</h2><p>The week board draws a shift on the wrong day.</p>",
-    status: "ready",
-    createdAt: Date.now(),
-    actions: [
-      {
-        id: "merge",
-        label: "Merge the pull request",
-        default: true,
-        effect: { kind: "merge", after: "close" },
-      },
-      { id: "discard", label: "Discard", effect: { kind: "settle", mode: "discard" } },
-    ],
-  };
-}
-
-/**
- * The planner's tree, written before the app starts as the first mate writes
- * it: the outline, five options on the Week board row, and with `choices`
- * the three choices the crew made alone. `waitingMerge` adds a finished task
- * whose merge card waits for the captain, and `projects` adds a project of
- * each name, none with a tree of its own. `finished` puts a Piece under the
- * Print view row whose task was done a month ago, past the task board's week,
- * and `dropped` one whose task was dropped.
- * `longOptions` gives the tablet need options of the longest kind, and `full`
- * leaves the store no room for one more row.
- */
-function seedPlanner(
-  userDataDir: string,
-  {
-    choices = false,
-    waitingMerge = false,
-    projects = [],
-    finished = false,
-    dropped = false,
-    longOptions = false,
-    full = false,
-  }: {
-    choices?: boolean;
-    waitingMerge?: boolean;
-    projects?: readonly string[];
-    finished?: boolean;
-    dropped?: boolean;
-    longOptions?: boolean;
-    full?: boolean;
-  } = {},
-): void {
-  const db = openDatabase(userDataDir);
-  try {
-    const slice = new PersonalStore(db).forExtension(IDEA_TREE_PANEL);
-    let made = 0;
-    const newId = () => `p${++made}`;
-    must(addRows(slice, undefined, PLANNER_OUTLINE, newId));
-    const idOf = (title: string) => {
-      const saved = slice
-        .list(ROW_PREFIX)
-        .map((entry) => rowOf(entry.key.slice(ROW_PREFIX.length), entry.value))
-        .find((entry) => entry?.title === title);
-      if (!saved) throw new Error(`The fixture has no row titled ${title}`);
-      return saved.id;
-    };
-    must(setRow(slice, idOf(PLANNER.board), { options: [...BOARD_OPTIONS] }));
-    if (longOptions) must(setRow(slice, idOf(PLANNER.tablet), { options: LONG_OPTIONS }));
-    if (choices) {
-      for (const { on, ...choice } of Object.values(CHOICES)) {
-        must(
-          recordChoice(slice, { row: idOf(on), kind: "ordinary", ...choice }, newId, Date.now()),
-        );
-      }
-    }
-    for (const [index, name] of projects.entries()) {
-      const path = join(userDataDir, "projects", name);
-      mkdirSync(path, { recursive: true });
-      seedProject(db, { id: `repo-${name}`, name, path, addedAt: index + 1 });
-    }
-    if (finished) {
-      const monthAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
-      const tasks = new TaskService({ db, now: () => monthAgo });
-      const { id, key } = seedTask(tasks, {
-        id: "task-one-page",
-        title: FINISHED_PIECE,
-        status: "completed",
-      });
-      tasks.close(id, { status: "done", reason: "finished", actor: "host" });
-      must(addRows(slice, idOf(PLANNER.print), `Piece: ${FINISHED_PIECE}`, newId));
-      must(setRow(slice, idOf(FINISHED_PIECE), { task: key }));
-    }
-    if (dropped) {
-      const tasks = new TaskService({ db });
-      const { key } = seedTask(tasks, {
-        id: "task-dropped-piece",
-        title: DROPPED_PIECE,
-        status: "cancelled",
-      });
-      must(addRows(slice, idOf(PLANNER.print), `Piece: ${DROPPED_PIECE}`, newId));
-      must(setRow(slice, idOf(DROPPED_PIECE), { task: key }));
-    }
-    if (waitingMerge) {
-      const tasks = new TaskService({ db });
-      const worktreeDir = join(userDataDir, "worktrees", MERGE_TASK);
-      mkdirSync(worktreeDir, { recursive: true });
-      seedTask(tasks, {
-        id: MERGE_TASK,
-        title: "Fix the week board",
-        status: "completed",
-        worktreeDir,
-        model: { provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID },
-      });
-      seedDelivery(tasks, MERGE_TASK, {
-        mode: "direct-pr",
-        prNumber: 12,
-        prUrl: "https://github.com/octo/weekplanner/pull/12",
-        ci: "green",
-      });
-      new CardStore(db).upsert(mergeCard());
-    }
-    if (full) fillStore(slice);
-  } finally {
-    db.close();
-  }
-}
-
-/**
- * Fills the tree's store to its cap with rows whose parent is gone, which are
- * kept and never drawn (docs/saved-data-compatibility.md, "The idea tree").
- */
-function fillStore(slice: StoreSlice): void {
-  const value = (text: string) => ({ parent: "gone", level: "part", title: "Old part", text });
-  for (const size of [60_000, 1_000, 1]) {
-    try {
-      for (let at = 0; ; at++) {
-        slice.set(`${ROW_PREFIX}old-${size}-${at}`, value("-".repeat(size)));
-      }
-    } catch (caught) {
-      if (!(caught instanceof PersonalStoreError)) throw caught;
-    }
-  }
-}
-
-const FINISHED_PIECE = "Fit a week on one page";
-const DROPPED_PIECE = "Print only the days that changed";
-
-/** Gives a saved row a level this version does not know, as a newer version could, while the app is stopped. */
-function giveNewerLevel(userDataDir: string, title: string): void {
-  const db = openDatabase(userDataDir);
-  try {
-    const slice = new PersonalStore(db).forExtension(IDEA_TREE_PANEL);
-    const entry = slice
-      .list(ROW_PREFIX)
-      .find(({ key: at, value }) => rowOf(at.slice(ROW_PREFIX.length), value)?.title === title);
-    if (!entry) throw new Error(`The fixture has no row titled ${title}`);
-    slice.set(entry.key, { ...(entry.value as object), level: "theme" });
-  } finally {
-    db.close();
-  }
-}
-
-const key = (page: Page, name: string) => pressKey(rows(page), name);
-
 /** The World row of the saved tree a card opens on. */
 const savedOpenTree = (userDataDir: string) => {
   const saved = savedTree(userDataDir);
@@ -344,48 +127,6 @@ const savedReview = (userDataDir: string, title: string) =>
 
 async function expectBar(target: Locator, color: string): Promise<void> {
   await expect.poll(() => reviewBar(target)).toEqual({ color, width: "3px" });
-}
-
-/** Where a task keeps its evidence, on a run's first round alone. */
-const evidenceDir = () =>
-  test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
-
-/** A picture of the whole card for the change's story, taken only where a task keeps evidence. */
-async function picture(page: Page, name: string): Promise<void> {
-  const evidence = evidenceDir();
-  if (evidence) await regionShot(shownEntry(page), join(evidence, `idea-tree-${name}.png`));
-}
-
-/** Waits until the card's rows, or its idea field while the tree is empty, hold the keyboard. */
-const untilTreeHoldsKeys = (page: Page) =>
-  expect
-    .poll(() => tree(page).evaluate((root) => root.contains(root.ownerDocument.activeElement)))
-    .toBe(true);
-
-/**
- * Hands the keyboard from the card to the message box and back, and checks the ring. The launch emulates
- * the window's focus in a card's page (`emulateFocusInFrames`). When that lands after the window gave the
- * page its focus, Chromium says the page has focus but matches no `:focus` in it, so the selected row
- * draws no ring until focus leaves the page and returns. A person's window has real focus, never this.
- */
-async function handKeysBack(page: Page): Promise<void> {
-  const hasRows = (await rows(page).count()) > 0;
-  await focusOn(promptInput(page));
-  await focusOn(hasRows ? rows(page) : ideaField(page));
-  if (hasRows) await expect.poll(() => drawsRing(page)).toBe(true);
-}
-
-async function openTree(launched: LaunchedApp): Promise<void> {
-  await resizeWindow(launched.app, launched.page, WINDOW);
-  await runFromSearch(launched.app, launched.page, OPEN_IDEA_TREE);
-  await expect(treeCard(launched.page)).toBeVisible();
-  // Playwright's first key once a card's page holds the focus takes the focus back to the window for a
-  // moment, and on Linux the key can then miss the rows. A person's window has its focus already, so a
-  // Shift, which the tree has no use for, takes that turn.
-  await untilTreeHoldsKeys(launched.page);
-  await handKeysBack(launched.page);
-  await launched.page.keyboard.press("Shift");
-  await untilTreeHoldsKeys(launched.page);
 }
 
 test("told what the captain is building, the first mate fills the open idea tree, and a merge it records as a choice is refused", async () => {
@@ -1365,42 +1106,6 @@ test("T or one touch hands a Piece to the first mate as a task that starts nothi
   }
 });
 
-// docs/idea-tree.md, "From a Piece to a task": a dropped task left its Piece with no way to ask again.
-test("a Piece whose task was dropped can ask for another, and the first mate files it", async () => {
-  const userDataDir = scratchDir("infinitary-idea-tree-dropped-");
-  seedPlanner(userDataDir, { dropped: true });
-  const launched = await launchApp({ userDataDir, withMockProvider: true, scenarios: [pieceTask] });
-  const task = () =>
-    savedTree(userDataDir).rows.find((saved) => saved.title === DROPPED_PIECE)?.task;
-  try {
-    const { page } = launched;
-    await openTree(launched);
-    const piece = row(page, DROPPED_PIECE);
-    const first = task();
-    await pressIn(piece);
-    await expect(rowSource(piece)).toHaveText(`${first} · ${m.pennyPanelTaskDropped()}`);
-    await picture(page, "piece-dropped");
-    await expect(taskButton(page)).toContainText(m.pennyPanelMakeTask());
-
-    await key(page, "t");
-    await expect(rowSource(piece)).toHaveText(new RegExp(` · ${m.pennyPanelTaskWaits()}$`));
-    expect(task()).not.toBe(first);
-    await expect(rowSource(piece)).toHaveText(`${task()} · ${m.pennyPanelTaskWaits()}`);
-    await picture(page, "piece-asked-again");
-  } finally {
-    await launched.close();
-  }
-});
-
-/** Five options near the most an option may be, 80 characters, which a phone draws on two lines or more. */
-const LONG_OPTIONS = [
-  "Show the whole week in one column a day, with each shift as tall as it is long",
-  "Keep the last week the tablet loaded, so the shop can read it with no connection",
-  "Turn the screen with the tablet, and keep the day you were reading in the middle",
-  "Make every shift big enough to press with a floury thumb, at forty four pixels",
-  "Dim the screen after ten minutes on the counter, and wake it when touched again",
-];
-
 /**
  * docs/idea-tree.md, "Keys", from the hunt for faults a person would hit: K
  * kept choices nobody meant to keep, and a click could stop the keys. Under
@@ -1659,80 +1364,6 @@ test("a typed idea the first mate has since given a reason stays when U is press
     await expect(row(page, title)).toHaveCount(1);
     await expect(undoLast(page)).toHaveCount(0);
     expect(savedTree(userDataDir).rows.find((saved) => saved.title === title)?.source).toBe(source);
-  } finally {
-    await launched.close();
-  }
-});
-
-// docs/idea-tree.md, "The tree": the first mate's rewording lost the person's own words.
-test("a row the first mate reworded still shows the words the captain typed and the reason it replaced", async () => {
-  const userDataDir = scratchDir("infinitary-idea-tree-words-");
-  seedPlanner(userDataDir);
-  const launched = await launchApp({ userDataDir, withMockProvider: true, scenarios: [tidyWords] });
-  try {
-    const { page } = launched;
-    await openTree(launched);
-    await pressIn(row(page, PLANNER.week));
-    await expect(replacedWords(page)).toHaveCount(0);
-    await focusOn(ideaField(page));
-    await typeInto(ideaField(page), TYPED_IDEA.title);
-    await pressKey(ideaField(page), "Enter");
-    await expect(row(page, TYPED_IDEA.title)).toHaveCount(1);
-
-    await askFirstmate(page, `Penny, ${TIDY_PROMPT_MARKER}`);
-    await pressIn(row(page, TIDIED.title));
-    await picture(page, "reworded-idea");
-    await expect(replacedWords(page)).toHaveText([m.pennyPanelBefore({ words: TYPED_IDEA.title })]);
-    if (evidenceDir()) {
-      await heroShot(launched.app, page, {
-        region: shownEntry(page),
-        name: "idea-tree-keeps-words",
-      });
-    }
-
-    await pressIn(row(page, PLANNER.week));
-    await expect(reasonLine(page)).toContainText(TIDIED.source);
-    await picture(page, "reworded-reason");
-    await expect(replacedWords(page)).toHaveText([
-      m.pennyPanelBefore({ words: `${WEEK_REASON.owner} · ${WEEK_REASON.source}` }),
-    ]);
-  } finally {
-    await launched.close();
-  }
-});
-
-// docs/idea-tree.md, "The card": rows no tree could draw vanished without a word.
-test("saved rows the card cannot draw are counted on it, and a tree whose World row cannot be read is not shown as an empty one", async () => {
-  const userDataDir = scratchDir("infinitary-idea-tree-unshown-");
-  seedPlanner(userDataDir);
-  giveNewerLevel(userDataDir, PLANNER.tablet);
-  let launched = await launchApp({ userDataDir, withMockProvider: true });
-  try {
-    await test.step("one unreadable row is counted, and the rest of the tree draws", async () => {
-      const { page } = launched;
-      await openTree(launched);
-      await expect(everyRow(page)).toHaveCount(PLANNER_ROWS.length - 1);
-      await picture(page, "unshown-row");
-      await expect(unshownCount(page)).toHaveAttribute("data-penny-unshown", "1");
-      await expect(unshownCount(page)).toHaveText(m.pennyPanelUnshown({ count: 1 }));
-    });
-
-    await launched.close();
-    giveNewerLevel(userDataDir, PLANNER.world);
-    launched = await launchApp({ userDataDir, withMockProvider: true });
-
-    await test.step("without its World row the rail row stays, and the card says every row is still saved", async () => {
-      const { page } = launched;
-      await openTree(launched);
-      await expect(everyRow(page)).toHaveCount(0);
-      await picture(page, "unshown-tree");
-      await expect(unshownCount(page)).toHaveAttribute(
-        "data-penny-unshown",
-        String(PLANNER_ROWS.length + 1),
-      );
-      await expect(treePanel(page)).toHaveJSProperty("hidden", false);
-      await expect(railRow(page)).toContainText(m.pennyPanelTitle());
-    });
   } finally {
     await launched.close();
   }

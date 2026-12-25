@@ -16,7 +16,7 @@ While it is off, its panel, its card, its command and its guidance are gone, and
 | Telling the first mate a Piece was asked to become a task | `penny/tree/pieceTask.ts` |
 | The review colors | `src/renderer/src/design/review.css` |
 | Unit tests | `tests/penny/` |
-| The journey | `tests/e2e/idea-tree.spec.ts` |
+| The journeys | `tests/e2e/idea-tree.spec.ts`, `tests/e2e/idea-tree-kept.spec.ts` |
 
 The panel is an ordinary built-in runbook panel (`docs/runbooks.md`, "Built-in panels"), so the phone draws it from the same code.
 Infinitary's own files name the idea tree only where a list has to: the built-in panel and runbook lists, the first mate's tool list, its wakes, the message catalog and the frame stylesheet.
