@@ -71,17 +71,20 @@ async function openFirst(
   return launched.page;
 }
 
-/** The app's own notice to its first mate that the disk is filling up, once it is saved. */
+/** The app's own notice to its first mate that the disk is filling up, from its save until it is handled. */
 const diskNotice = () =>
   readSavedData(
     launched.userDataDir,
     (db) =>
       db
         .prepare(
-          `SELECT created_at AS at, delivered_at AS read FROM inbox
+          `SELECT created_at AS at, delivered_at AS read,
+             json_extract(payload, '$.facts.warningId') AS warning FROM inbox
            WHERE recipient = ? AND json_extract(payload, '$.facts.kind') = 'disk-filling'`,
         )
-        .get(FIRSTMATE_RECIPIENT) as { at: number; read: number | null } | undefined,
+        .get(FIRSTMATE_RECIPIENT) as
+        | { at: number; read: number | null; warning: string }
+        | undefined,
   );
 
 /** Opens an app whose first mate can answer. */
@@ -225,11 +228,16 @@ test("a disk notice before sign-in leaves the first open up, and is read once so
   await typeInto(idea(page), IDEA);
   await page.keyboard.press("Enter");
   await signIn(page).click();
-  expect(diskNotice()).toMatchObject({ read: null });
+  const notice = diskNotice();
+  expect(notice).toMatchObject({ read: null, warning: expect.stringContaining("disk-warning:") });
+  const asked = () => provider?.requestBodies() ?? [];
+  expect(asked()).toEqual([]);
   await windowShot(page, picture("sign-in-after-notice"));
   await signInWithKey(page);
   await expect(promptInput(page)).toHaveValue(IDEA);
-  await expect.poll(() => diskNotice()?.read, { timeout: 30_000 }).toBeGreaterThan(0);
+  await expect
+    .poll(() => asked().some((body) => body.includes(notice?.warning ?? "")), { timeout: 30_000 })
+    .toBe(true);
   expect(
     readSavedData(userDataDir, (db) =>
       db.prepare("SELECT title FROM cards WHERE id = ?").all(FIRSTMATE_SIGN_IN_CARD_ID),
