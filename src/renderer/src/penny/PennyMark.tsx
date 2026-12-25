@@ -9,7 +9,7 @@ import "./penny.css";
 
 // The painted ball alone, without the icon's paper tile. The file has no size of
 // its own, so CSS cannot crop it (object-view-box does nothing); its address can.
-const BALL = `${appIcon}#svgView(viewBox(127,127,766,766))`;
+const BALL = `${appIcon}#svgView(viewBox(137,136,750,750))`;
 
 /**
  * Penny's icon at the head of the home, where Infinitary's stage draws the
