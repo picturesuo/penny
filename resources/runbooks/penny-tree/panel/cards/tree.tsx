@@ -56,10 +56,10 @@ import {
   whyMissing,
   worldOf,
 } from "../model";
+import { OffRows, offRowId, useWhatIsOff } from "../off";
 import styles from "../panel.css";
 import { useSaved } from "../saved";
 import { type LinkedTask, useLinkedTasks } from "../tasks";
-import { OffRows, offRowId, useWhatIsOff } from "./off";
 
 /**
  * The idea tree's card (docs/idea-tree.md, "The card"): the whole front end.

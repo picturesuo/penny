@@ -1,7 +1,7 @@
 import type { PanelProps } from "@infinitary/contracts";
 import { type Ref, useCallback, useEffect, useRef, useState } from "react";
-import * as m from "../messages.generated";
-import { changesWith, OFF_PREFIX, type Off, offOf, reasonFor, type Row, type Tree } from "../model";
+import * as m from "./messages.generated";
+import { changesWith, OFF_PREFIX, type Off, offOf, reasonFor, type Row, type Tree } from "./model";
 
 /**
  * What feels off (docs/idea-tree.md, "What feels off"): a person types it in
