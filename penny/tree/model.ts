@@ -113,11 +113,9 @@ export type Choice = {
 export type View = {
   focus: string | null;
   sel: string | null;
-  /** Rows whose open state is not their default: a cut row starts closed, every other row open. */
-  flipped: string[];
 };
 
-export const EMPTY_VIEW: View = { focus: null, sel: null, flipped: [] };
+export const EMPTY_VIEW: View = { focus: null, sel: null };
 
 type Json = Record<string, unknown>;
 
@@ -275,9 +273,6 @@ export function viewOf(value: unknown): View {
   return {
     focus: typeof value.focus === "string" ? value.focus : null,
     sel: typeof value.sel === "string" ? value.sel : null,
-    flipped: Array.isArray(value.flipped)
-      ? value.flipped.filter((id): id is string => typeof id === "string")
-      : [],
   };
 }
 
@@ -601,8 +596,6 @@ export type Press = {
   added?: true;
   was: Fields;
   now: Fields;
-  /** Whether the row stood open, for a cut, which closes it. */
-  open?: boolean;
   /** The choice it answered. */
   choice?: string;
   /** For a World row it made, the World row of the tree shown before. */
@@ -642,7 +635,6 @@ export function pressesOf(value: unknown): Press[] {
         was: press.was as Fields,
         now: press.now as Fields,
         ...(press.added === true ? { added: true } : {}),
-        ...(typeof press.open === "boolean" ? { open: press.open } : {}),
         ...(typeof press.choice === "string" ? { choice: press.choice } : {}),
         ...(typeof press.top === "string" ? { top: press.top } : {}),
       },

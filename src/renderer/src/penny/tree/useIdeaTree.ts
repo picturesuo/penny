@@ -42,7 +42,7 @@ import { useShellStore } from "../../app/store";
 import { openTask } from "../../plugins/point/openTask";
 import { treeHold } from "./hold";
 import { useWhatIsOff } from "./off";
-import { followRead, treeStore } from "./reach";
+import { followRead, followStore, treeStore } from "./reach";
 import { useSaved } from "./saved";
 import { type LinkedTask, useLinkedTasks } from "./tasks";
 
@@ -53,7 +53,7 @@ export type Mode = "whole" | "leaf" | "found" | "cut" | "trees";
 export type Item = { id: string; title: string; small?: string; press: () => void };
 
 /** What the last press changed, until the person moves on. */
-type Done = { row: string; count: number };
+type Done = { rows: string[]; count: number };
 
 export type LeafState = "built" | "doing" | "open";
 
@@ -88,10 +88,7 @@ function useHidden(): boolean {
         (value) => setHidden(value === true),
         () => {},
       );
-    read();
-    return treeStore.subscribe((key) => {
-      if (key === HIDDEN_KEY) read();
-    });
+    return followStore(read, (key) => key === HIDDEN_KEY);
   }, []);
   return hidden;
 }
@@ -115,7 +112,7 @@ function useProjects(): Project[] {
 
 /** The idea tree's window as state and presses, apart from how it is drawn (docs/idea-tree.md, "The window"). */
 export function useIdeaTree(away: boolean) {
-  const { saved, refused, change } = useSaved(treeStore);
+  const { saved, refused, change } = useSaved();
   const hidden = useHidden();
   const projects = useProjects();
   const tasks = useLinkedTasks(saved?.rows);
@@ -264,9 +261,10 @@ export function useIdeaTree(away: boolean) {
   };
 
   const settled = (row: string, from: string, own = 1) => {
+    const changed = changesWith(tree, from);
     go("whole");
     setSel(null);
-    setDone({ row, count: own + changesWith(tree, from).length });
+    setDone({ rows: [row, ...changed.map(({ id }) => id)], count: own + changed.length });
   };
 
   const addUnder = (parent: Row, title: string, mark: "picked" | "said") => {
@@ -483,8 +481,7 @@ export function useIdeaTree(away: boolean) {
   useEffect(() => {
     if (!touched || !focusId) return;
     const timer = setTimeout(() => {
-      const flipped = saved?.view.flipped ?? [];
-      void treeStore.set(VIEW_KEY, { focus: focusId, sel: selected, flipped }).catch(() => {});
+      void treeStore.set(VIEW_KEY, { focus: focusId, sel: selected }).catch(() => {});
       if (topId && topId !== saved?.top) void treeStore.set(TOP_KEY, topId).catch(() => {});
     }, 300);
     return () => clearTimeout(timer);
@@ -504,9 +501,9 @@ export function useIdeaTree(away: boolean) {
   const growing = useGrowth(saved ? tree : null, away || hidden, world, setWorld);
 
   const lost = saved ? unshown(saved, tree) : 0;
-  const doneRow = done ? tree.byId.get(done.row) : undefined;
+  const doneRows = done?.rows.flatMap((id) => tree.byId.get(id) ?? []) ?? [];
   const lit =
-    mode === "found" ? found : leaf ? [leaf] : doneRow ? [doneRow] : pointed ? [pointed.row] : [];
+    mode === "found" ? found : leaf ? [leaf] : done ? doneRows : pointed ? [pointed.row] : [];
   const ties = leaf ? changesWith(tree, leaf.id) : [];
 
   return {

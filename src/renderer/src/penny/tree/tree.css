@@ -120,6 +120,8 @@ html:has(.penny-tree:not([data-away])) .penny-mark {
   position: absolute;
   display: -webkit-box;
   box-sizing: border-box;
+  /* Its anchor near the edge would else squeeze it to the room left there and cut its words short. */
+  width: max-content;
   max-width: 120px;
   padding: 2px 4px;
   overflow: hidden;

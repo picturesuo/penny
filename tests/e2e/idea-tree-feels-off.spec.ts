@@ -100,6 +100,10 @@ test("saying what feels off lights the leaves that could cause it, picking one s
       await say(page, BOARD_OPTIONS[3]);
       // The leaf itself and the two that rely on it.
       await expect(total(page)).toHaveText("3");
+      // Its new leaf stands for the one it was typed on, which is a branch now.
+      expect(await litLeaves(page)).toEqual(
+        [BOARD_OPTIONS[3], PLANNER.print, PLANNER.tablet].sort(),
+      );
       await picture(page, "off-changed");
       await key(page, "u");
       await expect.poll(() => savedTree(userDataDir).rows).toEqual(rows);

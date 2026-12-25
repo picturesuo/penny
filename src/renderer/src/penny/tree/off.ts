@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { OFF_PREFIX, type Off, offOf, type Row, type Tree } from "../../../../../penny/tree/model";
-import { treeStore } from "./reach";
+import { followStore, treeStore } from "./reach";
 
 /**
  * What feels off (docs/idea-tree.md, "What feels off"): a person types it in
@@ -30,8 +30,9 @@ export function useWhatIsOff(tree: Tree): WhatIsOff {
   }, []);
 
   useEffect(() => {
-    const stop = treeStore.subscribe((key) => {
-      if (key !== open.current) return;
+    const read = () => {
+      const key = open.current;
+      if (!key) return;
       void treeStore.get(key).then(
         (value) => {
           const answered = offOf(value);
@@ -41,7 +42,8 @@ export function useWhatIsOff(tree: Tree): WhatIsOff {
         },
         () => {},
       );
-    });
+    };
+    const stop = followStore(read, (key) => key === open.current);
     return () => {
       stop();
       drop();

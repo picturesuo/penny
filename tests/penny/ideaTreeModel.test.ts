@@ -317,7 +317,7 @@ describe("the idea tree's rules", () => {
     });
 
     it("reads its presses back as saved and leaves a damaged one out", () => {
-      const press = pressOn(part, cutToggled(part), { open: false });
+      const press = pressOn(part, cutToggled(part), { choice: "graph-library" });
       expect(pressesOf([press, { row: "tree" }, "cut"])).toEqual([press]);
       expect(pressesOf(undefined)).toEqual([]);
     });
