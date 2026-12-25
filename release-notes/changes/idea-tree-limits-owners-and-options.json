@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "idea-tree-limits-owners-and-options",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "The idea tree keeps your limits and says who really asked",
+      "body": "Tell your first mate a limit, such as nothing to install, and it stays in your idea tree as a need of its own, with no made-up work under it; each task made from a piece it limits is told of it. When you say what someone else needs, the row names you both, such as \"you, for Rosa\", so it never reads as if they had asked. And your first mate can now read back the options it gave a row.",
+      "noPicture": "The fix changes the words your first mate writes in the tree and in a task; the card draws them as before.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
