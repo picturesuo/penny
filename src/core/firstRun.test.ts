@@ -56,6 +56,7 @@ function setup(initialOpen = true) {
       settings,
       gateOpen: () => open,
       usable: () => usable,
+      hasAccounts: () => false,
       hasActivity: () =>
         activity ||
         hasPriorActivity({ tasks, cards: cardStore, repos: { hasProject: () => false } }),
@@ -915,7 +916,7 @@ describe("the third finished crewmate", () => {
 });
 
 function firstRunRecord(view: ReturnType<FirstRunService["view"]>) {
-  const { gateOpen: _open, untouched: _untouched, ...record } = view;
+  const { gateOpen: _open, untouched: _untouched, beforeSignIn: _before, ...record } = view;
   return record;
 }
 
@@ -934,6 +935,7 @@ describe("a connection's fresh check", () => {
       freshCheck: () => freshCheck,
       usable: () => !open,
       hasActivity: () => true,
+      hasAccounts: () => true,
       hasCrewHistory: () => false,
       hasFinishedTask: () => false,
       thirdCrewmateDone: () => false,
@@ -954,17 +956,19 @@ describe("an untouched profile", () => {
   it("is untouched only while the gate is up and nothing was saved or done here", () => {
     const fixture = setup();
     let accounts = false;
+    let connections = false;
     const service = new FirstRunService({
       settings: fixture.settings,
       gateOpen: () => true,
       usable: () => false,
+      hasAccounts: () => accounts,
       hasActivity: () =>
         hasPriorActivity({
           tasks: fixture.tasks,
           cards: fixture.cardStore,
           repos: { hasProject: () => false },
         }),
-      hasConnections: () => accounts,
+      hasConnections: () => connections,
       ...crewFacts(fixture.tasks),
       createFirstCrewmateNote: () => {},
     });
@@ -974,7 +978,11 @@ describe("an untouched profile", () => {
     expect(service.view()).toMatchObject({ gateOpen: true, firstTurnAt: null });
     expect(service.view().untouched).toBeUndefined();
     accounts = false;
-    // So does a task on the board.
+    // So does a project host's sign-in, and a task on the board.
+    connections = true;
+    expect(service.view().untouched).toBeUndefined();
+    connections = false;
+    expect(service.view().untouched).toBe(true);
     seedTask(fixture.tasks, { id: "first", title: "First work", status: "queued" });
     expect(service.view().untouched).toBeUndefined();
   });
@@ -1061,6 +1069,7 @@ describe("formal verification: stage greeting invariants (bounded)", () => {
           gateOpen: () => gateOpen,
           usable: () => usable,
           hasActivity: () => hasActivity,
+          hasAccounts: () => false,
           hasCrewHistory: () => false,
           hasFinishedTask: () => false,
           thirdCrewmateDone: () => false,

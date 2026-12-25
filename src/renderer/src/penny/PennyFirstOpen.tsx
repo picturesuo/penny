@@ -14,19 +14,20 @@ import "./penny.css";
 type Step = "idea" | "sign-in" | "providers" | "elsewhere";
 
 /**
- * The gate as Penny shows it. An untouched home that runs its own first mate
- * gets Penny's first open; every other gate - a last account removed, a
- * connection to check again, a window on another computer's first mate - is
+ * The gate as Penny shows it. A home that runs its own first mate gets
+ * Penny's first open until someone signs in, whatever the app did by itself
+ * meanwhile; every other gate - a last account removed after a first message,
+ * a connection to check again, a window on another computer's first mate - is
  * Infinitary's.
  */
 export function PennyGate() {
   const open = useShellStore((s) => s.firstRun?.gateOpen === true);
-  const untouched = useShellStore((s) => s.firstRun?.untouched === true);
+  const beforeSignIn = useShellStore((s) => s.firstRun?.beforeSignIn === true);
   const view = useShellStore((s) => isView(s.thisMac));
-  // A sign-in that saved its account ends `untouched` before the gate closes:
+  // A sign-in that saved its account ends `beforeSignIn` before the gate closes:
   // the first open stays until then, so the running sign-in is never dropped.
   const [first, setFirst] = useState(false);
-  const asks = open && untouched && !view && !drawsInfinitaryStage();
+  const asks = open && beforeSignIn && !view && !drawsInfinitaryStage();
   if (asks && !first) setFirst(true);
   if (!open && first) setFirst(false);
   return first || asks ? <PennyFirstOpen /> : <FirstRunGate />;

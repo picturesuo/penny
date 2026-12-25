@@ -1,5 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
+import {
+  authDecisionCard,
+  FIRSTMATE_SIGN_IN_CARD_ID,
+  PROVIDER_SIGN_IN_TITLE,
+} from "../../src/core/orchestrator/hostCards";
+import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { FIRSTMATE_RECIPIENT, WAKE_COALESCE_MS } from "../../src/core/storage/inboxStore";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
@@ -15,6 +22,7 @@ import {
 } from "./mockProvider";
 import { windowShot } from "./pictures";
 import { promptInput } from "./prompt";
+import { readSavedData } from "./savedData";
 import { settingRow } from "./settings";
 import { cardLeave, shownCard, shownCardFrame, stageAtRest } from "./stack";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
@@ -23,9 +31,11 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
  * Penny's own home, as the approved drawing of its first window shows it
  * (penny/README.md, "Penny's own home"): an app nobody has signed in to opens
  * on Penny's icon, one box for the idea and one example; sign-in is asked
- * under the idea, which is kept through it; and the home it opens draws the
- * icon, never Infinitary's cube face or crew. Penny's colors are the look it
- * starts in, and a look someone saved stays.
+ * under the idea, which is kept through it; until then nothing the app does
+ * by itself takes that first open away (docs/first-launch.md, "Before anyone
+ * signs in"); and the home it opens draws the icon, never Infinitary's cube
+ * face or crew. Penny's colors are the look it starts in, and a look someone
+ * saved stays.
  *
  * Data: a fresh profile per test and a key signed in to the stand-in provider.
  */
@@ -49,14 +59,33 @@ let launched: LaunchedApp;
 let provider: MockProviderServer | undefined;
 
 /** Opens an app nobody has signed in to, whose key sign-in reaches the stand-in. */
-async function openFirst(): Promise<Page> {
-  provider = await startMockProvider();
+async function openFirst(
+  options: { userDataDir?: string; homeDir?: string; env?: Record<string, string> } = {},
+): Promise<Page> {
+  provider ??= await startMockProvider();
   launched = await launchApp({
+    ...options,
     reuseMockProvider: provider,
     modelsJson: mockProviderOverrideModelsJson,
   });
   return launched.page;
 }
+
+/** The app's own notice to its first mate that the disk is filling up, from its save until it is handled. */
+const diskNotice = () =>
+  readSavedData(
+    launched.userDataDir,
+    (db) =>
+      db
+        .prepare(
+          `SELECT created_at AS at, delivered_at AS read,
+             json_extract(payload, '$.facts.warningId') AS warning FROM inbox
+           WHERE recipient = ? AND json_extract(payload, '$.facts.kind') = 'disk-filling'`,
+        )
+        .get(FIRSTMATE_RECIPIENT) as
+        | { at: number; read: number | null; warning: string }
+        | undefined,
+  );
 
 /** Opens an app whose first mate can answer. */
 async function openHome(folders: { userDataDir?: string; homeDir?: string } = {}): Promise<Page> {
@@ -174,6 +203,65 @@ test("the idea is kept through sign-in and waits unsent in the message box", asy
   await expect(promptInput(page)).toHaveValue(
     `${m.settingsAppearanceThemeOwnDraft()}${IDEA} and cafe`,
   );
+});
+
+// Source: the user's ask that Penny opens on its own first open until someone signs in, also after
+// a memory, disk or other notice reached the first mate. The notice is the app's own, from the
+// stand-in free space a nearly full computer has (docs/e2e-contracts.md).
+test("a disk notice before sign-in leaves the first open up, and is read once someone signs in", async () => {
+  const env = { INFINITARY_DISK_FREE_GIB: "6" };
+  let page = await openFirst({ env });
+  await typeInto(idea(page), IDEA);
+  await expect.poll(diskNotice, { timeout: 45_000 }).toMatchObject({ read: null });
+  // The first mate takes a notice up once its siblings had this long to join it.
+  await expect
+    .poll(() => Date.now() - (diskNotice()?.at ?? Date.now()), { timeout: 10_000 })
+    .toBeGreaterThan(WAKE_COALESCE_MS);
+  await expect(idea(page)).toHaveValue(IDEA);
+  await expect(idea(page)).toBeFocused();
+
+  // A notice this old is taken up as the app starts.
+  const { userDataDir, homeDir } = launched;
+  await launched.close();
+  page = await openFirst({ userDataDir, homeDir, env });
+  await expect(idea(page)).toBeFocused();
+  await typeInto(idea(page), IDEA);
+  await page.keyboard.press("Enter");
+  await signIn(page).click();
+  const notice = diskNotice();
+  expect(notice).toMatchObject({ read: null, warning: expect.stringContaining("disk-warning:") });
+  const asked = () => provider?.requestBodies() ?? [];
+  expect(asked()).toEqual([]);
+  await windowShot(page, picture("sign-in-after-notice"));
+  await signInWithKey(page);
+  await expect(promptInput(page)).toHaveValue(IDEA);
+  await expect
+    .poll(() => asked().some((body) => body.includes(notice?.warning ?? "")), { timeout: 30_000 })
+    .toBe(true);
+  expect(
+    readSavedData(userDataDir, (db) =>
+      db.prepare("SELECT title FROM cards WHERE id = ?").all(FIRSTMATE_SIGN_IN_CARD_ID),
+    ),
+  ).toEqual([]);
+});
+
+test("a sign-in card an earlier version left up is put away for the first open", async () => {
+  const userDataDir = scratchDir("penny-left-card-");
+  const db = openDatabase(userDataDir);
+  new CardStore(db).upsert({
+    ...authDecisionCard(
+      FIRSTMATE_SIGN_IN_CARD_ID,
+      "firstmate",
+      "Your first mate needs a signed-in subscription to answer.",
+    ),
+    createdAt: Date.now(),
+  });
+  db.close();
+  const page = await openFirst({ userDataDir });
+  await expect(idea(page)).toBeFocused();
+  await expect(mark(page)).toBeVisible();
+  await expect(shownCard(page, PROVIDER_SIGN_IN_TITLE)).toHaveCount(0);
+  await windowShot(page, picture("first-open-after-left-card"));
 });
 
 test("the example becomes the idea, and the link reaches the two other computers", async () => {

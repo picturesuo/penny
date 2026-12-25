@@ -14,6 +14,7 @@ A part that Infinitary only loads from a folder of its own lives in that folder 
 - **The icon.** `PennyMark.tsx` draws the app icon where Infinitary draws its cube face and crew.
   It says the first mate's state to a screen reader, and hides while a card is up.
 - **The first open.** `PennyFirstOpen.tsx` shows an app nobody has signed in to one box for the idea, one example and one small link.
+  It shows until someone signs in, whatever notice, card or restart came before (`docs/first-launch.md`, "Before anyone signs in").
   Enter, Continue or the example moves on to the ask to sign in, under the idea; Edit idea and Escape go back.
   The idea is the main message's own text, so it outlasts every step and waits in the message box, unsent, once a sign-in works.
   Use another computer opens the other two places a first mate can live.
@@ -91,6 +92,7 @@ The phone apps' name is typed in a few places, so a conflict there keeps Penny: 
 The listings still name Infinitary Labs' notification relay, since Infinitary Labs runs it.
 Android's shortcut tiles, `ic_launcher_background.xml` and the `shortcut_*_glyph.xml` marks, stay in the `penny` theme's colors.
 Penny's own home takes the place of Infinitary's at three points, so a conflict there keeps Penny's side: `PennyStage` in `src/renderer/src/app/App.tsx`, and `PennyGate` and `PennyGreeting` in `src/renderer/src/app/HomeScreen.tsx`.
+The first open stays up until someone signs in through `beforeSignIn` in `src/core/firstRun.ts`, which `raiseSessionFailureCard` in `src/core/orchestrator/firstmateSeat.ts` and `begin` in `src/core/firstLaunch.ts` read to keep the sign-in card off it, so a conflict there keeps those three.
 Purge task data keeps the idea trees through `holdsIdeaTree` in `src/core/personal/personalStore.ts` (`clear`), so a conflict there keeps that check.
 A person's own copy of the Idea tree runbook shares the built-in's trees through `panelSlice` in `src/core/runbooks/runbooks.ts` (`panels`), `startIdeaTree` in `src/core/services.ts` and `moveSlice` in `personalStore.ts`, so a conflict there keeps those three.
 The rename lives in a few places, so a conflict usually lands in one of them: `src/shared/pennyIdentity.json`, `src/shared/codeNames.ts` and `src/shared/userDataFolders.ts` (name, bundle id, data folders), `electron-builder.yml`, `package.json`, `packaging/release-source.json` and `packaging/release-identity.json` (update source), `src/core/telemetry.ts` (no diagnostics), and the Keychain names in `src/main/host/nativeSecrets.ts`.

@@ -22,10 +22,12 @@ export type FirstRunOptions = {
   usable: () => boolean;
   /** Prior use (`hasPriorActivity`): asks, tasks, cards (including resolved), or user projects. */
   hasActivity: () => boolean;
+  /** A model account is saved here, working or not. Read without any credential's value. */
+  hasAccounts: () => boolean;
   /**
-   * Any saved sign-in or connection, working or not: a model account, a
-   * project host's sign-in or another integration, or a paired device
-   * (docs/view.md, "Following along"). Read without any credential's value.
+   * Any other saved connection, working or not: a project host's sign-in or
+   * another integration, or a paired device (docs/view.md, "Following
+   * along"). Read without any credential's value.
    */
   hasConnections?: () => boolean;
   /** The profile has had a crewmate (a task on the board), so its colors need no teaching. */
@@ -139,6 +141,19 @@ export class FirstRunService {
     return this.lastOpen !== false;
   }
 
+  /**
+   * Nobody has signed in here yet, as of now (docs/first-launch.md, "Before
+   * anyone signs in"): the first open itself asks for the sign-in, so a card
+   * asking for the same one would only stand in front of it.
+   */
+  beforeSignIn(): boolean {
+    return (
+      this.options.settings.getFirstRun().firstTurnAt === null &&
+      !this.options.hasAccounts() &&
+      this.options.gateOpen()
+    );
+  }
+
   /** A readiness read cannot bypass delivery reconciliation. */
   view(): FirstRunView {
     return this.reconcile();
@@ -214,21 +229,18 @@ export class FirstRunService {
     }
     if (!open && was !== false) this.options.onGateClosed?.();
     const freshCheck = open ? this.options.freshCheck?.() : undefined;
-    const record = this.options.settings.getFirstRun();
+    const beforeSignIn = this.beforeSignIn();
     // Nothing done here yet: no turn, no saved sign-in or connection, and no
     // ask, task, card or project. Only then may a home that added this
     // computer take it over in place (docs/view.md, "A Mac that runs work").
     const untouched =
-      open &&
-      record.firstTurnAt === null &&
-      !freshCheck &&
-      !this.options.hasConnections?.() &&
-      !this.options.hasActivity();
+      beforeSignIn && !this.options.hasConnections?.() && !this.options.hasActivity();
     return {
-      ...record,
+      ...this.options.settings.getFirstRun(),
       gateOpen: open,
       ...(freshCheck ? { freshCheck } : {}),
       ...(untouched ? { untouched: true as const } : {}),
+      ...(beforeSignIn ? { beforeSignIn: true as const } : {}),
     };
   }
 

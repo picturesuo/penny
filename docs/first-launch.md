@@ -13,6 +13,19 @@ See `docs/saved-data-compatibility.md` for the guard.
 Penny opens on its own first screen in place of the one below: the icon, one box for the idea and one example, then the ask to sign in (`penny/README.md`, "Penny's own home").
 The sign-in steps, the gate's rules and what follows it are the ones this page describes; the caption, the three equal cards and the starters are Infinitary's stage, which its inherited tests still draw.
 
+## Before anyone signs in
+
+Penny's first open shows until someone signs in, whatever happened on the computer before that: a notice about its memory or disk, a card, an added project, a paired device or a restart.
+The core says so as `beforeSignIn` on `inf:app:first-run`: the gate is up, no model account is saved and no message was ever sent (`FirstRunService.beforeSignIn`).
+`PennyGate` reads that fact alone; `untouched` is narrower, and only decides whether a home that adds this computer may take it over in place (`docs/view.md`).
+A saved account that cannot answer yet, a last account removed after a first message and a fresh check keep Infinitary's gate, which names what is missing.
+
+A notice can reach the first mate before it has a model.
+While `beforeSignIn` holds, its failed turn puts up no "A provider needs sign in" card (`FirstmateSeat.raiseSessionFailureCard`), since the first open asks for that same sign-in and any open card hides it.
+The notice stays queued, and the first mate reads it once someone signs in.
+A card an earlier version left up is put away at launch (`startFirstLaunch`).
+`src/core/firstLaunch.test.ts` checks every order of up to three events on the real first mate, and `tests/e2e/penny-first-open.spec.ts` walks a real disk notice through a restart and a sign-in.
+
 ## What a fresh install shows
 
 The null state is unchanged - the character greets, the pill sits below - except for one caption under the character while **no model can answer the first mate**: "Welcome aboard Infinitary, Captain", then the first mate's own line.

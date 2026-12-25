@@ -87,6 +87,12 @@ export const firstRunViewSchema = firstRunRecordSchema.extend({
    * this computer by its address may then take it over in place.
    */
   untouched: z.literal(true).optional(),
+  /**
+   * Only while the gate is open and nobody has signed in to a model account
+   * here: none is saved and no message was ever sent. What the app did by
+   * itself meanwhile, such as a notice or a card of its own, changes nothing.
+   */
+  beforeSignIn: z.literal(true).optional(),
 });
 export type FirstRunView = z.infer<typeof firstRunViewSchema>;
 

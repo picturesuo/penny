@@ -437,6 +437,7 @@ async function sample(large: boolean, closed: number) {
     gateOpen: () => false,
     usable: () => true,
     hasActivity: () => true,
+    hasAccounts: () => true,
     ...crewFacts(tasks),
     createFirstCrewmateNote: () => {},
     now,

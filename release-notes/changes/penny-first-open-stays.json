@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "penny-first-open-stays",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Penny's first question stays until you sign in",
+      "body": "A new Penny could lose its first window before anyone signed in: a warning that the computer was low on memory or disk space put a sign-in card over the idea box, and the next start opened on an older welcome. Now the first window stays, with your idea in it, until you sign in. The first mate reads the warning after that.",
+      "noPicture": "Nothing new to show: the first window now stays as its own release note pictures it.",
+      "noDocsSite": "Penny has no docs site of its own yet; the docs site pages still describe Infinitary, which Penny is built on.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

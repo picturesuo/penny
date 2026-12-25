@@ -1373,9 +1373,15 @@ export class FirstmateSeat {
     return Boolean(accountId && this.options.flagship?.pause(accountId));
   }
 
+  /** Whether nobody has signed in here yet (`FirstRunService.beforeSignIn`), read late: the first launch starts after the seat. */
+  beforeSignIn: () => boolean = () => false;
+
   /** Auth-vs-generic dispatch for every failure channel (create, throw, provider). */
   raiseSessionFailureCard(message: string): void {
     if (isAuthFailureMessage(message) || message.includes("No signed-in model")) {
+      // The first open asks for this same sign-in, and any card up hides it.
+      // The wake that failed stays queued and is served after the sign-in.
+      if (this.beforeSignIn()) return;
       const account = this.seatAccount();
       const access = account ? this.options.flagship?.accessOf(account) : undefined;
       this.options.supervisor.cards.hostCards.addAuthDecisionCard(
