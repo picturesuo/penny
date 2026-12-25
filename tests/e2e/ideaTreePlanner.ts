@@ -18,7 +18,6 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
-import type { Card } from "../../src/shared/cards";
 import { seedDelivery } from "../helpers/taskDelivery";
 import { drawsRing, ideaField, OPEN_IDEA_TREE, rows, tree, treeCard } from "./ideaTree";
 import type { LaunchedApp } from "./launch";
@@ -60,8 +59,11 @@ function must(answer: TreeAnswer): void {
   if (!answer.ok) throw new Error(`The idea tree refused the fixture: ${answer.text}`);
 }
 
-/** A merge the app asks the captain about on a card of its own. */
-export function mergeCard(): Card {
+/**
+ * A merge the app asks the captain about on a card of its own. Typed through the store: a fixture that
+ * imports `shared/cards` makes the journey chooser count each journey it serves as a reader of cards.
+ */
+export function mergeCard(): Parameters<CardStore["upsert"]>[0] {
   return {
     id: "card-week-board",
     taskId: MERGE_TASK,
