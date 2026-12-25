@@ -136,3 +136,40 @@ extension PhoneJourney {
         XCTAssertEqual((state["devices"] as? [Any])?.count, 0, "The sample joined nothing")
     }
 }
+
+@MainActor final class NamePictures: XCTestCase {
+    private let folder = "/tmp/pictures"
+    private func keep(_ name: String) throws {
+        try FileManager.default.createDirectory(atPath: folder, withIntermediateDirectories: true)
+        try XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(folder)/\(name).png"))
+    }
+    func testPictures() throws {
+        continueAfterFailure = true
+        let app = XCUIApplication()
+        app.launch()
+        let open = app.buttons["open-sample"]
+        XCTAssertTrue(open.waitForExistence(timeout: 60), app.debugDescription)
+        sleep(2)
+        try keep("iphone-first-screen")
+        open.tap()
+        sleep(6)
+        try keep("iphone-sample")
+        let settings = app.buttons["phone-settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 20), app.debugDescription)
+        settings.tap()
+        sleep(3)
+        let about = app.buttons["phone-settings-about"]
+        if !about.exists {
+            app.descendants(matching: .any)["phone-settings-sides"].firstMatch.buttons.matching(NSPredicate(format: "selected == false")).firstMatch.tap()
+        }
+        if about.waitForExistence(timeout: 10) { about.tap(); sleep(3); try keep("iphone-about") }
+        XCUIDevice.shared.press(.home)
+        sleep(3)
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for name in ["Penny", "Infinitary"] {
+            for _ in 0..<3 where !springboard.icons[name].firstMatch.isHittable && springboard.icons[name].firstMatch.exists { springboard.swipeLeft(); sleep(1) }
+            if springboard.icons[name].firstMatch.exists { print("HOME-SCREEN-NAME \(name)") }
+        }
+        try keep("iphone-home-screen")
+    }
+}

@@ -1,0 +1,60 @@
+name: tmp iphone look
+run-name: pictures of the iPhone app
+on:
+  push:
+    branches: [tmp/iphone-look]
+permissions:
+  contents: read
+jobs:
+  pictures:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { look: before, sha: 29d9b8e1978db0e18abe4259c41e71b3e23e131b }
+          - { look: after, sha: e693ca489c71295a3634616cd034df5701408a5f }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - name: Add the picture test
+        run: |
+          git fetch -q --depth 1 origin tmp/iphone-look
+          git checkout FETCH_HEAD -- "ios/Infinitary/InfinitaryUITests/PhoneJourney+Sample.swift"
+      - name: Pick Xcode and a simulator
+        run: |
+          ls -d /Applications/Xcode*.app
+          xcodebuild -version
+          xcrun simctl list devices available | grep -E "iOS|iPhone" | head -30
+          device=$(xcrun simctl list devices available | grep -E "iPhone 1[6-9] \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          echo "DEVICE=$device" >> "$GITHUB_ENV"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b | tail -1
+          xcrun simctl status_bar "$device" override --time 9:41 --batteryState charged --batteryLevel 100
+          mkdir -p /tmp/pictures
+      - name: Build and take the pictures
+        run: |
+          set -o pipefail
+          xcodebuild test -project ios/Infinitary/Infinitary.xcodeproj -scheme Infinitary \
+            -xcconfig ios/Infinitary/SimulatorTests.xcconfig -destination "id=$DEVICE" ARCHS=arm64 \
+            -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO \
+            -only-testing:InfinitaryUITests/NamePictures 2>&1 | tee "$RUNNER_TEMP/build.log" | grep -E "error:|HOME-SCREEN-NAME|Test Case|BUILD|TEST" | tail -60
+      - name: What the built app says its name is
+        if: always()
+        run: |
+          app=$(find "$RUNNER_TEMP/dd/Build/Products" -maxdepth 2 -name Infinitary.app | head -1)
+          for part in "$app" "$app"/PlugIns/*.appex; do
+            echo "$(basename "$part"): $(plutil -extract CFBundleDisplayName raw "$part/Info.plist") / $(plutil -extract CFBundleName raw "$part/Info.plist") / $(plutil -extract CFBundleIdentifier raw "$part/Info.plist")"
+          done
+          tail -40 "$RUNNER_TEMP/build.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: iphone-${{ matrix.look }}
+          path: /tmp/pictures/
+          retention-days: 3
+          if-no-files-found: warn
