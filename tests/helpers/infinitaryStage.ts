@@ -57,6 +57,7 @@ const INFINITARY_STAGE_FILES: ReadonlySet<string> = new Set([
   "waiting-crewmate.spec.ts",
   "work-posture.spec.ts",
   // The browser layer (tests/browser).
+  "app-panel-header-words.test.tsx",
   "character-supernova.test.tsx",
   "character-warp.test.tsx",
   "crew-galaxy-hover.test.tsx",

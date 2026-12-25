@@ -141,9 +141,10 @@ html:has([data-penny-first]) :is([data-rail], [data-prompt-dock]) {
 
 .penny-topic {
   position: absolute;
-  inset: calc(36% + 74px) auto auto 50%; /* physical: centred on the window */
+  inset: calc(36% + 62px) auto auto 50%; /* physical: centred on the window */
   width: min(80vw, 615px);
-  max-height: calc(64% - 146px);
+  max-height: calc(64% - 134px);
+  padding-block-start: 12px; /* the scroll edge cuts Arabic's marks, which rise above their line */
   overflow-y: auto;
   transform: translateX(-50%);
 }
