@@ -1,6 +1,7 @@
+import type { Card } from "@shared/cards";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import {
   automateOpen,
   type Choice,
@@ -17,9 +18,9 @@ import {
   whyMissing,
 } from "../../../../../penny/tree/model";
 import { focusHoldsBack } from "../../app/projectFocus";
+import { heldEntryId, type OpenRecord, panelCardTitle } from "../../app/stack";
 import { useShellStore } from "../../app/store";
 import { prefersReducedMotion } from "../../character/reducedMotion";
-import { treeHold } from "./hold";
 import { openWaiting } from "./openTree";
 import type { IdeaTree, LeafState } from "./useIdeaTree";
 
@@ -121,22 +122,38 @@ export function Reading({ idea, away }: { idea: IdeaTree; away: boolean }) {
   );
 }
 
+function waitingTitle(held: OpenRecord, cards: readonly Card[]): string {
+  if ("panelCard" in held) return panelCardTitle(held.panelCard);
+  if ("restartLock" in held) return m.secretsRestartTitle({ computer: held.restartLock.computer });
+  if ("openCardId" in held) return cards.find((card) => card.id === held.openCardId)?.title ?? "";
+  return "pastCardId" in held ? m.cardPastMeta() : m.uiCardTaskRecord();
+}
+
 /** What the tree holds back while the keyboard is in it (./hold.ts), the newest thing the app brought up first, named on one line. */
 function WaitingCard({ away }: { away: boolean }) {
   const card = useShellStore((s) => {
     const held = away ? [] : s.heldBackCardIds;
     return s.cards.find((entry) => held.includes(entry.id) && !focusHoldsBack(entry)) ?? null;
   });
-  const kept = useSyncExternalStore(treeHold.subscribe, treeHold.waiting).at(-1);
-  const waiting = away ? null : (kept ?? card);
-  if (!waiting) return null;
+  // The newest first; one a card stood for that has since gone is named no more.
+  const kept = useShellStore((s) =>
+    s.records.find(
+      (held) =>
+        held.waits &&
+        !("openCardId" in held && !s.cards.some((entry) => entry.id === held.openCardId)),
+    ),
+  );
+  const cards = useShellStore((s) => s.cards);
+  if (away || !(kept ?? card)) return null;
+  const id = kept ? heldEntryId(kept) : card?.id;
+  const title = kept ? waitingTitle(kept, cards) : card?.title;
   return (
     <div className="penny-waiting" data-penny-waiting="" role="status">
       <span>
         <small>{m.pennyTreeWaiting()}</small>
-        {waiting.title}
+        {title}
       </span>
-      <Link act="open-card" press={() => openWaiting(waiting.id)}>
+      <Link act="open-card" press={() => id && openWaiting(id)}>
         {m.pennyTreeOpenCard()}
       </Link>
     </div>

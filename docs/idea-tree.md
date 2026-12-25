@@ -111,7 +111,8 @@ A linked phone does not show the idea tree: Penny ships no phone app, and the pa
 ### A card that arrives
 
 While the keyboard is in the tree, no card comes up over it (`treeHold`, read by `holdOf` in `src/renderer/src/app/stackActions.ts`), so no card takes a key meant for the tree.
-The same goes for whatever else the app brings up by itself: a card, a past card or a task record the first mate shows, a panel's own card, and the one that says Secrets is locked (`treeHold.keep`, `src/renderer/src/penny/tree/hold.ts`).
+The same goes for a card, a past card or a task record the first mate shows, a panel's own card, and the one that says Secrets is locked, which join the stack's records marked `waits` (`src/renderer/src/penny/tree/waiting.ts`).
+Settings is the exception: opened by the first mate, it still takes the window from the tree.
 The window names the newest on one line, Waiting for you, and Open brings it up.
 The hold ends when the person moves the keyboard elsewhere, such as into the message box, or when the tree itself goes, and what waited comes up then, behind anything the person has just opened.
 The window losing focus to another app ends nothing.

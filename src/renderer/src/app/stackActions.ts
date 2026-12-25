@@ -1,6 +1,5 @@
 import { type Card, onStage } from "@shared/cards";
 import type { RestartLock } from "@shared/channels/secrets";
-import * as m from "@shared/i18n/messages.generated";
 import { type CardIntent, cardEvidence, foldCards } from "@shared/intents";
 import type { PanelCardEmit, StoreValue } from "@shared/personal/contracts";
 import {
@@ -18,6 +17,7 @@ import {
 import { requestCharacterNotice } from "../character/emoteSignal";
 import { changesOff } from "../devices/viewWords";
 import { treeHold } from "../penny/tree/hold";
+import { besideTree, pointedAt, waitedUp } from "../penny/tree/waiting";
 import { leaveCard } from "./cardActions";
 import { readCardsAgain } from "./cardsReadAgain";
 import { forgetConversationVisit } from "./conversationVisit";
@@ -381,7 +381,7 @@ function holdOf(
 }
 
 /** Puts `held` at the front of the stack, shown, in place of the records `replaces` names. */
-function toFront(
+export function toFront(
   s: Pick<ShellState, "records" | "conversation" | "listOpen" | "viewMove">,
   held: OpenRecord,
   replaces: (record: OpenRecord) => boolean,
@@ -471,14 +471,11 @@ function closeHeld(s: ShellState, match: (held: OpenRecord) => boolean): Partial
   };
 }
 
-/** What waits beside the idea tree as the locked-secrets card (`treeHold`). */
-const RESTART_LOCK = "restart-lock";
-
-/** A fresh id for a panel's card that names none: the first `card-<n>` none of its open or waiting ones has. */
-function freshPanelCardId(panel: string, taken: readonly string[]): string {
-  const own = taken.filter((id) => id.startsWith(panelCardEntryId(panel, "")));
-  let n = own.length + 1;
-  while (own.includes(panelCardEntryId(panel, `card-${n}`))) n += 1;
+/** A fresh id for a panel's card that names none: the first `card-<n>` none of its open ones has. */
+function freshPanelCardId(open: readonly { panelCard: PanelCardEntry }[]): string {
+  const taken = new Set(open.map((held) => held.panelCard.id));
+  let n = open.length + 1;
+  while (taken.has(`card-${n}`)) n += 1;
   return `card-${n}`;
 }
 
@@ -534,17 +531,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
     cards: [],
     records: [],
     restartLockId: null,
-    showRestartLock: (lock) => {
-      const kept = treeHold.waiting().some(({ id }) => id === RESTART_LOCK);
-      if (!lock) treeHold.drop(({ id }) => id === RESTART_LOCK);
-      else if (kept || get().restartLockId !== lock.id) {
-        const title = m.secretsRestartTitle({ computer: lock.computer });
-        const open = () =>
-          set((s) => toFront(s, { restartLock: lock }, (held) => "restartLock" in held));
-        // Named as shown while it waits, so the store keeps reading whether it is still locked.
-        if (treeHold.keep({ id: RESTART_LOCK, title, open }))
-          return set({ restartLockId: lock.id });
-      }
+    showRestartLock: (lock) =>
       set((s) => {
         if (!lock)
           return s.restartLockId === null
@@ -555,7 +542,8 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
               };
         if (s.restartLockId !== lock.id)
           return {
-            ...toFront(s, { restartLock: lock }, (held) => "restartLock" in held),
+            ...(besideTree(s, { restartLock: lock }) ??
+              toFront(s, { restartLock: lock }, (held) => "restartLock" in held)),
             restartLockId: lock.id,
           };
         // A status refresh neither brings a hidden card back nor takes the reader's place.
@@ -566,10 +554,11 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         )
           return s;
         return {
-          records: s.records.map((held) => ("restartLock" in held ? { restartLock: lock } : held)),
+          records: s.records.map((held) =>
+            "restartLock" in held ? { ...held, restartLock: lock } : held,
+          ),
         };
-      });
-    },
+      }),
     cardIndex: 0,
     cardFocusRequest: 0,
     cardFocusTarget: null,
@@ -818,23 +807,13 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
     emitPanelCard: (panel, card, front) => {
       const before = get();
       const open = before.records.filter((held) => isPanelCard(held, panel));
-      const beside = treeHold.waiting().map((entry) => entry.id);
-      const id = card.id ?? freshPanelCardId(panel, [...open.map(heldEntryId), ...beside]);
-      const entryId = panelCardEntryId(panel, id);
+      const id = card.id ?? freshPanelCardId(open);
       const revised = open.find((held) => held.panelCard.id === id);
       const revising = revised !== undefined;
-      const others = beside.filter(
-        (at) => at !== entryId && at.startsWith(panelCardEntryId(panel, "")),
-      );
-      if (!revising && open.length + others.length >= PANEL_OPEN_CARDS_MAX) {
+      if (!revising && open.length >= PANEL_OPEN_CARDS_MAX) {
         throw new Error(
           `this panel already has ${PANEL_OPEN_CARDS_MAX} cards open; close one with cards.close first`,
         );
-      }
-      if (front) treeHold.drop((entry) => entry.id === entryId);
-      else if (!revising) {
-        const bring = (chosen: boolean) => void get().emitPanelCard(panel, { ...card, id }, chosen);
-        if (treeHold.keep({ id: entryId, title: card.title, open: bring })) return id;
       }
       const entry: PanelCardEntry = {
         panel,
@@ -852,6 +831,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         aim: revised?.panelCard.aim ?? null,
       };
       set((s) => {
+        const entryId = panelCardEntryId(panel, id);
         const at = s.records.findIndex((held) => isPanelCard(held, panel, id));
         const active = shownEntry(s);
         if (front) {
@@ -862,11 +842,13 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         }
         if (at >= 0) {
           const records = s.records.map((held, index) =>
-            index === at ? { panelCard: entry } : held,
+            index === at ? { ...held, panelCard: entry } : held,
           );
           return { records };
         }
-        const records: OpenRecord[] = [{ panelCard: entry }, ...s.records];
+        const { records } = besideTree(s, { panelCard: entry }) ?? {
+          records: [{ panelCard: entry }, ...s.records],
+        };
         const shown = stackOf({ ...s, records });
         const cardIndex = active ? indexKeeping(shown, active) : 0;
         return {
@@ -878,14 +860,8 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       });
       return id;
     },
-    closePanelCard: (panel, id) => {
-      treeHold.drop((entry) => entry.id === panelCardEntryId(panel, id));
-      set((s) => closeHeld(s, (held) => isPanelCard(held, panel, id)));
-    },
-    closePanelCards: (panel) => {
-      treeHold.drop((entry) => entry.id.startsWith(panelCardEntryId(panel, "")));
-      set((s) => closeHeld(s, (held) => isPanelCard(held, panel)));
-    },
+    closePanelCard: (panel, id) => set((s) => closeHeld(s, (held) => isPanelCard(held, panel, id))),
+    closePanelCards: (panel) => set((s) => closeHeld(s, (held) => isPanelCard(held, panel))),
     keepPanelCard: (panel, id, kept) => set((s) => patchPanelCard(s, panel, id, { kept })),
     aimPanelCard: (panel, id, aim) => set((s) => patchPanelCard(s, panel, id, { aim })),
     closeRecord: () => {
@@ -957,8 +933,6 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
     },
     applyCards: (listed, from = "owner") => {
       retainCardReadingPlaces(new Set(listed.map((card) => card.id)));
-      const gone = get().cards.filter((card) => !listed.some(({ id }) => id === card.id));
-      treeHold.drop((entry) => gone.some((card) => card.id === entry.id));
       let noticed = 0;
       set((s) => {
         // Only the owner's own list settles a sighting; the window's drawn one already shows it read.
@@ -1012,11 +986,13 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
           : { cardDrags: { ...s.cardDrags, [cardId]: width } },
       ),
     applyHold: () => {
-      const before = get();
+      const wasUp = shownEntry(get()) !== undefined;
+      const pointed = pointedAt(get());
       set((s) => {
         // Before the first cards snapshot there is no stack to hold.
         if (!s.cardsSeeded) return s;
-        const letThrough = letThroughUnder(s);
+        const under = letThroughUnder(s);
+        const letThrough = pointed.cards.length > 0 ? [...under, ...pointed.cards] : under;
         const held = { letThroughCardIds: letThrough, letThroughFocus: heldProjectFocus() };
         const { state } = reconcileStack(s, s.cards, holdOf(held));
         // The focus store speaks on every rest in the pill row: unchanged, nothing is written.
@@ -1025,20 +1001,9 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         }
         return { ...state, ...held };
       });
-      if (treeHold.on()) return;
-      const waited = treeHold.drop();
-      for (const { open } of waited) open(false);
-      // What the person had up when the hold ended, such as the one they opened, stays in front.
-      if (waited.length > 0 && shownEntry(before))
-        set((s) => ({
-          cardIndex: indexKeeping(stackOf(s), stackEntry(before)),
-          conversation: before.conversation,
-          listOpen: before.listOpen,
-          viewMove: before.viewMove,
-          cardFocusRequest: before.cardFocusRequest,
-          cardFocusTarget: before.cardFocusTarget,
-          cardFocusPresses: before.cardFocusPresses,
-        }));
+      set((s) => waitedUp(s, wasUp));
+      // Shown without its keyboard, which the person has since put elsewhere.
+      if (pointed.front) get().focusCard(pointed.front, -1);
     },
     putEveryCardAside: () => {
       const s = get();

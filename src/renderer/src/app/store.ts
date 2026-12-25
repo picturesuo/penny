@@ -4,7 +4,6 @@ import type { ThisMac } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
 import type { FirstMatesView, ShowFirstMateRefusal } from "@shared/firstMates";
 import type { CrewWord, FirstRunView } from "@shared/firstRun";
-import * as m from "@shared/i18n/messages.generated";
 import type { LastRound, LastTurn } from "@shared/lastTurn";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import type { TaskBoard } from "@shared/tasks";
@@ -20,6 +19,7 @@ import { requestCharacterEmote } from "../character/emoteSignal";
 import { stageNow } from "../character/stageClock";
 import { changesOff, changesOffWords, isView, linkCameBack } from "../devices/viewWords";
 import { treeHold } from "../penny/tree/hold";
+import { besideTree } from "../penny/tree/waiting";
 import {
   beginPointing,
   offersSettingsSection,
@@ -40,7 +40,7 @@ import { keepWordsByFirstMate } from "./firstMateWords";
 import { followOverlayLending } from "./lendDraft";
 import { conversationFocus, projectFocus } from "./projectFocus";
 import { mirrorCardAnswers } from "./savedCardAnswers";
-import { shownEntry, withoutKey } from "./stack";
+import { type OpenRecord, shownEntry, withoutKey } from "./stack";
 import { openNotifiedCard, type StackSlice, stackSlice } from "./stackActions";
 import { followStageBoard } from "./stageBoard";
 import { STRIP_ROUNDS } from "./strip";
@@ -739,26 +739,21 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     // The shared show-card door (inf:cards:show-past): Firstmate's pointing
     // and the shell's own gestures open the same held past-card entry.
     // Each waits while the keyboard is in the idea tree (docs/idea-tree.md, "A card that arrives").
-    if (event.type === "past_card_shown") {
-      const open = () => get().openPastCard(event.cardId);
-      const id = `past:${event.cardId}`;
-      if (!treeHold.keep({ id, title: m.cardPastMeta(), open })) open();
-    }
-    if (event.type === "open_card_shown") {
-      const { cardId: id } = event;
-      const title = get().cards.find((card) => card.id === id)?.title;
-      // Coming up later by itself, it leaves the keyboard where the person has since put it.
-      const open = (chosen: boolean) => void get().focusCard(id, chosen ? undefined : -1);
-      if (title === undefined || !treeHold.keep({ id, title, open })) get().focusCard(id);
-    }
+    const waits = (held: OpenRecord) => {
+      const beside = besideTree(get(), held);
+      if (beside) set(beside);
+      return beside !== null;
+    };
+    if (event.type === "past_card_shown" && !waits({ pastCardId: event.cardId }))
+      get().openPastCard(event.cardId);
+    if (event.type === "open_card_shown" && !waits({ openCardId: event.cardId }))
+      get().focusCard(event.cardId);
     // The first mate's show-task and show-settings point as a panel's
     // `point.openRecord` and `point.openSettings` do (primitives/app-actions.md).
     if (event.type === "task_record_shown") {
       beginPointing();
       if (get().view !== "home") get().setView("home");
-      const open = () => get().openRecord(event.taskId);
-      const id = `record:${event.taskId}`;
-      if (!treeHold.keep({ id, title: m.uiCardTaskRecord(), open })) open();
+      if (!waits({ taskId: event.taskId })) get().openRecord(event.taskId);
     }
     if (event.type === "settings_shown") {
       // The check a panel's point.openSettings meets: a section this window

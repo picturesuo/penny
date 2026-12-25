@@ -1,4 +1,5 @@
 import { heldEntryId } from "../../app/stack";
+import { toFront } from "../../app/stackActions";
 import { useShellStore } from "../../app/store";
 import { focusWithRing } from "../../design";
 import { treeHold } from "./hold";
@@ -40,9 +41,17 @@ export function holdKeys(): void {
 
 /** Brings up what the window names beside the tree, as the person's own press. */
 export function openWaiting(id: string): void {
-  const [kept] = treeHold.drop((entry) => entry.id === id);
-  if (kept) kept.open(true);
-  else useShellStore.getState().focusCard(id);
+  const { records } = useShellStore.getState();
+  const kept = records.find((held) => held.waits && heldEntryId(held) === id);
+  if (kept && !("openCardId" in kept))
+    useShellStore.setState((s) => ({
+      ...toFront(s, { ...kept, waits: false }, (held) => held === kept),
+      unreadCardIds: s.unreadCardIds.filter((unread) => unread !== id),
+    }));
+  else {
+    useShellStore.setState({ records: records.filter((held) => held !== kept) });
+    useShellStore.getState().focusCard(id);
+  }
 }
 
 /** The window shows once the cards over it are gone, a frame or two later, and takes focus only then. */
