@@ -1388,14 +1388,14 @@ describe("the alpha (roadmap 1.2)", () => {
       expect(channel.join(" ")).toMatch(/This is the (stable|alpha) channel/);
     }
     // Penny's notice names who really gets what a build sends (docs/sharing.md):
-    // GitHub sees the update check's mark, and diagnostics and reports go nowhere.
+    // GitHub gets an update check with no ID, and diagnostics and reports go nowhere.
     expect(notice).toMatch(/^Penny for your thoughts is in alpha: a pre-release build/);
     expect(notice).toContain("no warranty");
     expect(notice).toContain(
       "It has nowhere to send diagnostics or a phone's reports, so none leave your computer.",
     );
     expect(notice).toContain(
-      "asks GitHub, which hosts Penny’s updates, and tells it on that check whether it already checked that day and that month, with no ID",
+      "asks GitHub, which hosts Penny’s updates and gets no ID with the check.",
     );
     expect(notice).toContain("MIT-licensed builds include their license in the app bundle.");
     // The source address ends the notice, with no trailing punctuation riding

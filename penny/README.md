@@ -48,9 +48,9 @@ When a pull changes words that `facts.ts` edits, that test names the page: read 
 A new Infinitary page joins the site by itself; add it to the sidebar in `docs-site/site/astro.config.mjs`, or to `LEFT_OUT`.
 A change to what leaves a person's computer updates `docs-site/pages/privacy.md` in the same pull request.
 
-The site is not online.
-`penny-docs.yml` builds it when someone starts it, and publishes it to `https://picturesuo.github.io/penny/` only from `main` with `publish` ticked and GitHub Pages turned on for the project.
-Once it is online, point `PRIVACY_POLICY_PAGE`, `DOCS_SITE` and `docsPage` in `src/shared/sitePages.ts` at it.
+The site is online at `https://picturesuo.github.io/penny/` (`PENNY_SITE` in `src/shared/sitePages.ts`), and the app's privacy link and its English help links open it.
+A merge does not update it: `penny-docs.yml` publishes it when someone starts it on `main` with `publish` ticked.
+`DOCS_SITE` there stays Infinitary's address, which `docs-site/` builds with.
 
 ## GitHub workflows
 

@@ -12,14 +12,14 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PENNY_SITE } from "../../src/shared/sitePages.ts";
 import { EDITS, LEFT_OUT, MOVED, MOVED_SECTIONS } from "./facts.ts";
 
 const PROJECT = fileURLToPath(new URL("../../", import.meta.url));
 const OWN = join(PROJECT, "penny/docs-site");
 const THEIRS = join(PROJECT, "docs-site");
 
-/** Where the site will be published. A new address changes this line alone. */
-export const SITE = new URL("https://picturesuo.github.io/penny/");
+const SITE = new URL(PENNY_SITE);
 
 /** Code, addresses, anything in angle brackets and the company's name stay as Infinitary spells them. */
 const KEPT = /```[\s\S]*?```|`[^`\n]*`|https?:\/\/[^\s)"']+|\]\([^)\s]*\)|<[^>]*>|Infinitary Labs/g;

@@ -4,11 +4,14 @@ import { SOURCE_LANGUAGE } from "./i18n/languages.ts";
 /** Penny's public project, whose first page says how to get Penny and whose files hold its help pages. */
 const PROJECT_PAGE = `https://github.com/${releaseSource.repository}`;
 
+/** Where Penny's own docs site is published (penny/README.md, "The docs site"), in English only. */
+export const PENNY_SITE = "https://picturesuo.github.io/penny/";
+
 /**
- * Pages the desktop app or the phone opens. Penny has no website: one that is null has no page of Penny's own, so
- * nothing on screen offers it and nothing leads to Infinitary's in its place.
+ * Pages the desktop app or the phone opens. One that is null has no page of Penny's own, so nothing on screen offers
+ * it and nothing leads to Infinitary's in its place.
  */
-export const PRIVACY_POLICY_PAGE: string | null = null;
+export const PRIVACY_POLICY_PAGE: string | null = `${PENNY_SITE}privacy/`;
 /** Where a person gets Infinitary for their computer, which the phone's first screen names. */
 export const DOWNLOADS_PAGE = PROJECT_PAGE;
 /**
@@ -35,14 +38,14 @@ export function phoneAppStores(
     ...(googlePlay ? [{ store: "google-play" as const, page: googlePlay }] : []),
   ];
 }
-/** Where Infinitary's docs site is published, whose pages this repository keeps. */
+/** Where Infinitary's docs site is published, which `docs-site/` builds for; nothing in Penny opens it. */
 export const DOCS_SITE = "https://docs.getinfinitary.com";
 /**
- * A help page and one of its sections in the person's language, read in Penny's own project. English keeps the bare
- * folder and every other language lives under its tag in lowercase. The section is the English heading's id, which
- * GitHub finds on the English page only, so another language's page opens at its top.
+ * A help page and one of its sections. English opens Penny's site; every other language opens Infinitary's translated
+ * page in Penny's own project, since Penny's site is in English only. The section is the English heading's id, which
+ * GitHub finds on no translated page, so one opens at its top.
  */
 export function docsPage(page: string, section: string, language: string): string {
-  const segment = language === SOURCE_LANGUAGE ? "" : `${language.toLowerCase()}/`;
-  return `${PROJECT_PAGE}/blob/main/docs-site/src/content/docs/${segment}${page}.md#${section}`;
+  if (language === SOURCE_LANGUAGE) return `${PENNY_SITE}${page}/#${section}`;
+  return `${PROJECT_PAGE}/blob/main/docs-site/src/content/docs/${language.toLowerCase()}/${page}.md#${section}`;
 }

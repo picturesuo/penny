@@ -108,9 +108,14 @@ extension PhoneJourney {
         let about = app.buttons["phone-settings-about"]
         tapOnPhone(about)
         XCTAssertTrue(app.staticTexts["app-version"].waitForPresence(timeout: 10), app.debugDescription)
-        // PENN-44: Penny has no privacy page and no store lists its app yet, so About offers neither link.
-        XCTAssertFalse(app.links["privacy-policy"].exists || app.links["app-store"].exists, app.debugDescription)
+        // PENN-72: About links Penny's own privacy page. PENN-44: no store lists its app yet, so About names none.
+        XCTAssertTrue(app.links["privacy-policy"].exists && !app.links["app-store"].exists, app.debugDescription)
         picture("sample-settings-about")
+        // Every control works from the keyboard: Tab rings the privacy policy.
+        if pad {
+            app.typeKey("\t", modifierFlags: [])
+            XCTAssertTrue(app.links["privacy-policy"].isSelected, "Tab rings the privacy policy: \(app.debugDescription)")
+        }
         // Back from About shows the This phone side it was opened from.
         tapOnPhone(app.buttons["phone-settings-back"])
         XCTAssertTrue(about.waitForPresence(timeout: 10), app.debugDescription)

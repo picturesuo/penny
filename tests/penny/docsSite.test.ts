@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { pages } from "../../penny/docs-site/stage";
+import { docsPage, PRIVACY_POLICY_PAGE } from "../../src/shared/sitePages";
 
 // Penny's docs site describes Penny, not Infinitary, and stays true through each weekly pull (penny/README.md,
 // "The docs site"). It reads the project's real pages; an edit whose words Infinitary changed throws in `pages`.
@@ -70,5 +71,22 @@ describe("Penny's docs site", () => {
       line === "privacy: getinfinitary.com/privacy" ||
       line.startsWith("project-files: docs.getinfinitary.com/schemas/");
     expect(found.filter((line) => !kept(line))).toEqual([]);
+  });
+
+  // PENN-72: the app's privacy link and its English help links open pages this site has.
+  it("has every page and section the app opens", () => {
+    const opened = [
+      PRIVACY_POLICY_PAGE ?? "",
+      docsPage("project-files", "settings", "en"),
+      docsPage("project-files", "automations", "en"),
+      docsPage("subscriptions-and-quota", "claude-code-access-through-a-hub", "en"),
+    ];
+    const missing = opened.filter((link) => {
+      const [, page = "", section] =
+        /^https:\/\/picturesuo\.github\.io\/penny\/([a-z-]+)\/(?:#(.+))?$/.exec(link) ?? [];
+      const text = site.get(page);
+      return text === undefined || (section !== undefined && !headings(text).has(section));
+    });
+    expect(missing).toEqual([]);
   });
 });

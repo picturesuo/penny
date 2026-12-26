@@ -678,7 +678,7 @@ private fun Window(palette: PhonePalette, shape: RoundedCornerShape, half: Boole
 }
 
 /**
- * About's last row once Penny publishes a privacy policy, opened in the phone's browser; Google Play asks for the policy
+ * About's last row, Penny's privacy policy, opened in the phone's browser; Google Play asks for the policy
  * inside the app as well as on its listing.
  */
 @Composable

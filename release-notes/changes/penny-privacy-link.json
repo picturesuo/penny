@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "penny-privacy-link",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Read Penny's privacy page from Settings",
+      "body": "Privacy policy, under Sharing in Settings → General, opens the page that lists what leaves your computer, who gets it and when. The phone apps have it too, under About. In English, help links in Settings now open Penny's own docs site.",
+      "picture": {
+        "dark": "penny-privacy-link-dark.webp",
+        "light": "penny-privacy-link-light.webp",
+        "alt": "Sharing in Settings → General: under Diagnostics, a Privacy policy button sits below the line on update checks."
+      },
+      "noDocsSite": "Infinitary's settings page already names the button; Penny's own site says it through penny/docs-site/facts.ts.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

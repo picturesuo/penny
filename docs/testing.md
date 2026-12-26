@@ -1972,7 +1972,7 @@ A newer push to the same pull request cancels the older run, because the Mac min
 
 The native phone gate uses the same clock and cap through `PhoneWaits.swift`, with each ordinary XCTest allowance its part's deadline, a deadline on every command the gate runs, and a 90-minute gate limit on every route; graded native runs retain Xcode's own allowances and wall-clock waits (`docs/ios.md`, "Disposable verification").
 Its on-demand `parts`, `starve` and `perf` inputs select native parts and reproduce twelve-second stalls without changing assertions or app deadlines.
-Its `site_visit` input changes nothing while Penny has no privacy page to visit (`docs/ios.md`, "The sample").
+Its `site_visit` input changes nothing: no part opens the privacy page (`docs/ios.md`, "The sample").
 
 ### Journeys on request
 

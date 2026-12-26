@@ -65,7 +65,7 @@ export const EDITS: Record<string, readonly (readonly [string, string])[]> = {
     [`${COMPUTERS}, [iPhone and iPad](/iphone-and-ipad/)`, COMPUTERS],
     [
       "a line on what the update check tells us whatever that switch says, and **What would leave this computer**.\n  **Privacy policy** opens our privacy policy, which is in English, in your browser; the phone's Settings → **This phone** → **About** has it too.",
-      "which in Infinitary sends nothing anywhere, a line on update checks, and **What would leave this computer**.",
+      "which in Infinitary sends nothing anywhere, a line on update checks, and **What would leave this computer**.\n  **Privacy policy** opens the [Privacy](/privacy/) page in your browser; the phone's Settings → **This phone** → **About** has it too.",
     ],
     [
       "- **Crew labels** chooses what each crewmate's label in the crew animation shows: **Model**, **Task key**, **Short title**, the default, which names its task in a few words, or **Off**.\n  Labels show while one orbit holds 12 crew or fewer, and pointing at a crewmate still opens its summary.\n- **Group crew animation** seats the crew in the crew animation **By computer**, the default, **By project**, each project's crew together whichever computer runs them, or with **No grouping**, every crewmate around your first mate.\n  It is set on this computer only, so your other computers and phones keep their own choice.\n  It shows once you have two projects or more or a second computer that runs work, and command search and your first mate can change it too.\n",

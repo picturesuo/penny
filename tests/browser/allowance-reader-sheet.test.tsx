@@ -163,7 +163,7 @@ test("a Claude Code access row's allowance reader is checked and saved from the 
     .poll(() => bridge.requests("inf:app:open-external"))
     .toEqual([
       [
-        "https://github.com/picturesuo/penny/blob/main/docs-site/src/content/docs/subscriptions-and-quota.md#claude-code-access-through-a-hub",
+        "https://picturesuo.github.io/penny/subscriptions-and-quota/#claude-code-access-through-a-hub",
       ],
     ]);
   await userEvent.keyboard("{Escape}");

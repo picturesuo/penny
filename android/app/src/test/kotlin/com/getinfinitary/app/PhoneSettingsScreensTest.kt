@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasTestTag
@@ -126,18 +127,34 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * PENN-44: Penny has no privacy page of its own yet (src/shared/sitePages.ts, PRIVACY_POLICY_PAGE), so About, on This
-     * phone's side, ends with the version and never opens Infinitary's policy.
+     * INF-13058: Google Play's Privacy policy declaration asks for a link to the policy within the app, and the iPhone's
+     * About ends with one (docs/ios.md, "Settings"). Android's About, on This phone's side (INF-14041), ends with Privacy
+     * policy too, under the version; Tab reaches it from the keyboard (docs/keyboard.md, "A new feature") and Enter opens
+     * the published policy in the phone's browser.
      */
-    @Test fun settingsAboutLinksNoPrivacyPolicyWhilePennyHasNone() {
+    @Test fun settingsAboutEndsWithThePrivacyPolicy() {
         inReach(StandInComputer())
         compose.onNodeWithTag("settings-button").performClick()
         compose.onNodeWithTag("settings-side-phone").performClick()
         compose.onNodeWithTag("settings-about").performClick()
-        compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("settings-version"))
-        compose.onNodeWithTag("settings-version").assertIsDisplayed()
-        compose.onNodeWithTag("privacy-policy").assertDoesNotExist()
+        compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("privacy-policy"))
+        val link = compose.onNodeWithTag("privacy-policy").assertIsDisplayed().assertTextEquals("Privacy policy")
+        assertTrue(
+            "Privacy policy sits under the version",
+            link.fetchSemanticsNode().boundsInRoot.top >= compose.onNodeWithTag("settings-version").fetchSemanticsNode().boundsInRoot.bottom,
+        )
         picture("settings-privacy-policy")
+
+        val window = org.robolectric.shadows.ShadowDialog.getLatestDialog().window!!.decorView
+        fun focused() = link.fetchSemanticsNode().config.getOrNull(SemanticsProperties.Focused) == true
+        leaveTouchMode(window)
+        repeat(20) { if (!focused()) press(window, android.view.KeyEvent.KEYCODE_TAB) }
+        link.assertIsFocused()
+        press(window, android.view.KeyEvent.KEYCODE_ENTER)
+        val opened = org.robolectric.Shadows.shadowOf(context).nextStartedActivity
+        assertEquals(android.content.Intent.ACTION_VIEW, opened?.action)
+        // src/shared/sitePages.ts, PRIVACY_POLICY_PAGE.
+        assertEquals("https://picturesuo.github.io/penny/privacy/", opened?.dataString)
     }
 
     /**
