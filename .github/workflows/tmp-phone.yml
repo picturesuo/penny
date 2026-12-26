@@ -1,0 +1,175 @@
+name: tmp Penny phone links
+on:
+  push:
+    branches: ["tmp/penny-links-check"]
+permissions:
+  contents: read
+concurrency:
+  group: tmp-phone-links
+  cancel-in-progress: true
+env:
+  INFINITARY_PHONE_PACKAGE_CACHE: /Users/runner/work/_temp/swift-packages
+jobs:
+  build:
+    name: build ${{ matrix.kind }}
+    strategy:
+      fail-fast: false
+      matrix: { kind: [good, broken] }
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { persist-credentials: false, fetch-depth: 2 }
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version: 24 }
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          sudo mdutil -a -i off >/dev/null 2>&1 || true
+          sudo xcode-select -s /Applications/Xcode_27.1.app; xcodebuild -version; xcrun simctl list runtimes | grep "iOS 27.0"
+          git checkout -q -f "$GITHUB_SHA~1"; echo "RESULT checked version $(git rev-parse HEAD)"
+          df -h / | tail -1
+      - if: matrix.kind == 'broken'
+        run: |
+          f=ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneContract.generated.swift
+          git reset -q --hard
+          sed -i '' 's|privacyPolicyPage: String? = ".*"|privacyPolicyPage: String? = nil|' $f
+          git diff --numstat
+          export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.com GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.com GIT_AUTHOR_DATE=2026-01-01T00:00:00Z GIT_COMMITTER_DATE=2026-01-01T00:00:00Z
+          git commit -qam broken; echo "RESULT broken version $(git rev-parse HEAD)"
+      - shell: bash --noprofile --norc {0}
+        run: |
+          node scripts/phone-build.ts --out "$RUNNER_TEMP/shared" --evidence "$RUNNER_TEMP/log"; echo "RESULT build ${{ matrix.kind }} exit code: $?"
+          ls -la "$RUNNER_TEMP/shared"; df -h / | tail -1; exit 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: "build-${{ matrix.kind }}", path: "${{ runner.temp }}/shared", retention-days: 1, compression-level: 1 }
+  phone:
+    needs: build
+    name: ${{ matrix.device }}
+    strategy:
+      fail-fast: false
+      matrix: { include: [ { device: iphone, model: "iPhone 16" }, { device: ipad, model: "iPad Pro 11-inch (M4)" } ] }
+    runs-on: xcode-27
+    timeout-minutes: 170
+    env:
+      DEVICE: ${{ matrix.device }}
+      MODEL: ${{ matrix.model }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { persist-credentials: false, fetch-depth: 2 }
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version: 24 }
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          sudo mdutil -a -i off >/dev/null 2>&1 || true
+          sudo xcode-select -s /Applications/Xcode_27.1.app; xcodebuild -version; xcrun simctl list runtimes | grep "iOS 27.0"
+          git checkout -q -f "$GITHUB_SHA~1"; echo "RESULT checked version $(git rev-parse HEAD)"
+          df -h / | tail -1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with: { name: build-good, path: "${{ runner.temp }}/shared-good" }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with: { name: build-broken, path: "${{ runner.temp }}/shared-broken" }
+      - name: settle
+        shell: bash --noprofile --norc {0}
+        run: |
+          out="$RUNNER_TEMP/settle"; mkdir -p "$out"
+          for k in good broken; do mkdir -p "$RUNNER_TEMP/p-$k"; tar -xf "$RUNNER_TEMP/shared-$k/phone-build.tar" -C "$RUNNER_TEMP/p-$k"; rm "$RUNNER_TEMP/shared-$k/phone-build.tar"; done
+          id=$(xcrun simctl create link "$MODEL" com.apple.CoreSimulator.SimRuntime.iOS-27-0); echo "SIM=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id"; calm=0
+          for n in $(seq 1 100); do sleep 30; l=$(sysctl -n vm.loadavg | awk '{print $2}'); echo "$(date +%T) load $l" | tee -a "$out/load.txt"
+            if [ "${l%.*}" -lt 6 ]; then calm=$((calm+1)); else calm=0; fi; [ $calm -ge 4 ] && break; done
+          echo "RESULT $DEVICE settled=$calm after $n readings" | tee -a "$out/load.txt"; exit 0
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: "${{ matrix.device }}-settle", path: "${{ runner.temp }}/settle" }
+      - name: sample-good1
+        shell: bash --noprofile --norc {0}
+        run: |
+          out="$RUNNER_TEMP/sample-good1"; mkdir -p "$out"; plan=$(ls "$RUNNER_TEMP/p-good/"*.xctestrun)
+          node scripts/test-phone.ts --device "$DEVICE" --part sample --evidence "$RUNNER_TEMP/ev" --xctestrun "$plan" --simulator "$SIM" 2>&1 | tee "$out/gate.log"
+          echo "RESULT $DEVICE sample-good1 exit code: ${PIPESTATUS[0]} load $(sysctl -n vm.loadavg)" | tee -a "$out/gate.log"
+          find "$RUNNER_TEMP/ev" -name '*settings-about*.png' -exec cp {} "$out/" \;
+          rm -rf "$RUNNER_TEMP/ev"; for b in $(xcrun simctl listapps "$SIM" | grep -oE 'com\.getinfinitary[A-Za-z0-9.-]*' | sort -u); do xcrun simctl uninstall "$SIM" "$b" 2>/dev/null; done; exit 0
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: "${{ matrix.device }}-sample-good1", path: "${{ runner.temp }}/sample-good1", retention-days: 3 }
+      - name: join-read-good1
+        shell: bash --noprofile --norc {0}
+        run: |
+          out="$RUNNER_TEMP/join-read-good1"; mkdir -p "$out"; plan=$(ls "$RUNNER_TEMP/p-good/"*.xctestrun)
+          node scripts/test-phone.ts --device "$DEVICE" --part join-read --evidence "$RUNNER_TEMP/ev" --xctestrun "$plan" --simulator "$SIM" 2>&1 | tee "$out/gate.log"
+          echo "RESULT $DEVICE join-read-good1 exit code: ${PIPESTATUS[0]} load $(sysctl -n vm.loadavg)" | tee -a "$out/gate.log"
+          find "$RUNNER_TEMP/ev" -name '*settings-about*.png' -exec cp {} "$out/" \;
+          rm -rf "$RUNNER_TEMP/ev"; for b in $(xcrun simctl listapps "$SIM" | grep -oE 'com\.getinfinitary[A-Za-z0-9.-]*' | sort -u); do xcrun simctl uninstall "$SIM" "$b" 2>/dev/null; done; exit 0
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: "${{ matrix.device }}-join-read-good1", path: "${{ runner.temp }}/join-read-good1", retention-days: 3 }
+      - name: sample-good2
+        shell: bash --noprofile --norc {0}
+        run: |
+          out="$RUNNER_TEMP/sample-good2"; mkdir -p "$out"; plan=$(ls "$RUNNER_TEMP/p-good/"*.xctestrun)
+          node scripts/test-phone.ts --device "$DEVICE" --part sample --evidence "$RUNNER_TEMP/ev" --xctestrun "$plan" --simulator "$SIM" 2>&1 | tee "$out/gate.log"
+          echo "RESULT $DEVICE sample-good2 exit code: ${PIPESTATUS[0]} load $(sysctl -n vm.loadavg)" | tee -a "$out/gate.log"
+          find "$RUNNER_TEMP/ev" -name '*settings-about*.png' -exec cp {} "$out/" \;
+          rm -rf "$RUNNER_TEMP/ev"; for b in $(xcrun simctl listapps "$SIM" | grep -oE 'com\.getinfinitary[A-Za-z0-9.-]*' | sort -u); do xcrun simctl uninstall "$SIM" "$b" 2>/dev/null; done; exit 0
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: "${{ matrix.device }}-sample-good2", path: "${{ runner.temp }}/sample-good2", retention-days: 3 }
+      - name: join-read-good2
+        shell: bash --noprofile --norc {0}
+        run: |
+          out="$RUNNER_TEMP/join-read-good2"; mkdir -p "$out"; plan=$(ls "$RUNNER_TEMP/p-good/"*.xctestrun)
+          node scripts/test-phone.ts --device "$DEVICE" --part join-read --evidence "$RUNNER_TEMP/ev" --xctestrun "$plan" --simulator "$SIM" 2>&1 | tee "$out/gate.log"
+          echo "RESULT $DEVICE join-read-good2 exit code: ${PIPESTATUS[0]} load $(sysctl -n vm.loadavg)" | tee -a "$out/gate.log"
+          find "$RUNNER_TEMP/ev" -name '*settings-about*.png' -exec cp {} "$out/" \;
+          rm -rf "$RUNNER_TEMP/ev"; for b in $(xcrun simctl listapps "$SIM" | grep -oE 'com\.getinfinitary[A-Za-z0-9.-]*' | sort -u); do xcrun simctl uninstall "$SIM" "$b" 2>/dev/null; done; exit 0
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: "${{ matrix.device }}-join-read-good2", path: "${{ runner.temp }}/join-read-good2", retention-days: 3 }
+      - name: sample-good3
+        shell: bash --noprofile --norc {0}
+        run: |
+          out="$RUNNER_TEMP/sample-good3"; mkdir -p "$out"; plan=$(ls "$RUNNER_TEMP/p-good/"*.xctestrun)
+          node scripts/test-phone.ts --device "$DEVICE" --part sample --evidence "$RUNNER_TEMP/ev" --xctestrun "$plan" --simulator "$SIM" 2>&1 | tee "$out/gate.log"
+          echo "RESULT $DEVICE sample-good3 exit code: ${PIPESTATUS[0]} load $(sysctl -n vm.loadavg)" | tee -a "$out/gate.log"
+          find "$RUNNER_TEMP/ev" -name '*settings-about*.png' -exec cp {} "$out/" \;
+          rm -rf "$RUNNER_TEMP/ev"; for b in $(xcrun simctl listapps "$SIM" | grep -oE 'com\.getinfinitary[A-Za-z0-9.-]*' | sort -u); do xcrun simctl uninstall "$SIM" "$b" 2>/dev/null; done; exit 0
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: "${{ matrix.device }}-sample-good3", path: "${{ runner.temp }}/sample-good3", retention-days: 3 }
+      - name: join-read-good3
+        shell: bash --noprofile --norc {0}
+        run: |
+          out="$RUNNER_TEMP/join-read-good3"; mkdir -p "$out"; plan=$(ls "$RUNNER_TEMP/p-good/"*.xctestrun)
+          node scripts/test-phone.ts --device "$DEVICE" --part join-read --evidence "$RUNNER_TEMP/ev" --xctestrun "$plan" --simulator "$SIM" 2>&1 | tee "$out/gate.log"
+          echo "RESULT $DEVICE join-read-good3 exit code: ${PIPESTATUS[0]} load $(sysctl -n vm.loadavg)" | tee -a "$out/gate.log"
+          find "$RUNNER_TEMP/ev" -name '*settings-about*.png' -exec cp {} "$out/" \;
+          rm -rf "$RUNNER_TEMP/ev"; for b in $(xcrun simctl listapps "$SIM" | grep -oE 'com\.getinfinitary[A-Za-z0-9.-]*' | sort -u); do xcrun simctl uninstall "$SIM" "$b" 2>/dev/null; done; exit 0
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: "${{ matrix.device }}-join-read-good3", path: "${{ runner.temp }}/join-read-good3", retention-days: 3 }
+      - name: sample-broken1
+        shell: bash --noprofile --norc {0}
+        run: |
+          out="$RUNNER_TEMP/sample-broken1"; mkdir -p "$out"; plan=$(ls "$RUNNER_TEMP/p-broken/"*.xctestrun)
+          node scripts/test-phone.ts --device "$DEVICE" --part sample --evidence "$RUNNER_TEMP/ev" --xctestrun "$plan" --simulator "$SIM" 2>&1 | tee "$out/gate.log"
+          echo "RESULT $DEVICE sample-broken1 exit code: ${PIPESTATUS[0]} load $(sysctl -n vm.loadavg)" | tee -a "$out/gate.log"
+          find "$RUNNER_TEMP/ev" -name '*settings-about*.png' -exec cp {} "$out/" \;
+          rm -rf "$RUNNER_TEMP/ev"; for b in $(xcrun simctl listapps "$SIM" | grep -oE 'com\.getinfinitary[A-Za-z0-9.-]*' | sort -u); do xcrun simctl uninstall "$SIM" "$b" 2>/dev/null; done; exit 0
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: "${{ matrix.device }}-sample-broken1", path: "${{ runner.temp }}/sample-broken1", retention-days: 3 }
+      - name: join-read-broken1
+        shell: bash --noprofile --norc {0}
+        run: |
+          out="$RUNNER_TEMP/join-read-broken1"; mkdir -p "$out"; plan=$(ls "$RUNNER_TEMP/p-broken/"*.xctestrun)
+          node scripts/test-phone.ts --device "$DEVICE" --part join-read --evidence "$RUNNER_TEMP/ev" --xctestrun "$plan" --simulator "$SIM" 2>&1 | tee "$out/gate.log"
+          echo "RESULT $DEVICE join-read-broken1 exit code: ${PIPESTATUS[0]} load $(sysctl -n vm.loadavg)" | tee -a "$out/gate.log"
+          find "$RUNNER_TEMP/ev" -name '*settings-about*.png' -exec cp {} "$out/" \;
+          rm -rf "$RUNNER_TEMP/ev"; for b in $(xcrun simctl listapps "$SIM" | grep -oE 'com\.getinfinitary[A-Za-z0-9.-]*' | sort -u); do xcrun simctl uninstall "$SIM" "$b" 2>/dev/null; done; exit 0
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: "${{ matrix.device }}-join-read-broken1", path: "${{ runner.temp }}/join-read-broken1", retention-days: 3 }
