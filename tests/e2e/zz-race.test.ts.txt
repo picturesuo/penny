@@ -1,0 +1,15 @@
+
+for (const kb of [0, 400, 4000]) for (let round = 0; round < 6; round++)
+  test(`the read right after the poll, ${kb} KB between, ${round}`, async () => {
+    const h = "https://e.test/";
+    const atCap = h + "a".repeat(FRAME_LINK_HREF_MAX - h.length);
+    const pad = "<p>pad pad pad</p>".repeat(Math.round((kb * 1024) / 18));
+    const html = `<p id="edge">${atCap}</p><p id="past">${atCap}b</p>${pad}<p><a id="labeled" href="${atCap}bc">Open the long report</a></p><p><a id="short" href="https://example.com/short">Open the short report</a></p>`;
+    const name = `zz-${kb}-${round}`;
+    await mount(name, true, html, "");
+    await expect.poll(() => linked(name), { interval: 1, timeout: 20000 }).toEqual([{ href: atCap, words: atCap }]);
+    const read = () => inFrame(name, () => `${document.readyState} words ${document.body.textContent?.includes("Open the long report")} short ${document.getElementById("short") !== null}`);
+    const early = await read();
+    await expect.poll(async () => (await read()).split(" ")[0], { interval: 5, timeout: 20000 }).toBe("complete");
+    console.log(`ZZ ${kb} KB: right after the poll [${early}], once loaded [${await read()}]`);
+  }, 60000);
