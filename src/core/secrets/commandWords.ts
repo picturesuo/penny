@@ -4,7 +4,7 @@ import type { InjectAnswer, UseCheck, UseCheckProblem, UseFailure, UseReceipt } 
 /** The one command name, shared by its launcher, help and a granted task's instructions. */
 export const SECRETS_COMMAND = "infinitary-secrets-axi";
 
-const SECRETS_USE_START = `Your task can request protected secret access: run \`${SECRETS_COMMAND}\` to list the secrets the captain added, and its help for exact requests, status and cancellation. Before asking, \`check\` the exact run: it says which check fails, or whether asking raises the captain's card. Values and raw recipient output never return to you. Infinitary raises its own approval card; never ask for a value in a card or conversation. `;
+const SECRETS_USE_START = `Your task can request protected secret access: run \`${SECRETS_COMMAND}\` to list the secrets the captain added, and its help for exact requests, status and cancellation. Before asking, \`check\` the exact run: it says which check fails, or whether asking raises the captain's card. Values and raw recipient output never return to you. Penny raises its own approval card; never ask for a value in a card or conversation. `;
 /**
  * What a protected run leaves out (docs/secrets.md, "The recipient"), said
  * before the crew writes one: it is not the crewmate's shell, so a task
@@ -16,8 +16,8 @@ const SECRETS_USE_START = `Your task can request protected secret access: run \`
 function secretsUseRun(loadWords: boolean): string {
   // i18n-exempt: served to the asking agent, which reads English
   return loadWords
-    ? "A protected run starts outside your shell, from private copies with only a few variables, so never put `infinitary-load-axi` or another Infinitary command inside it; run a heavy one without the load wrapper. "
-    : "A protected run starts outside your shell, from private copies with only a few variables, so never put an Infinitary command inside it. ";
+    ? "A protected run starts outside your shell, from private copies with only a few variables, so never put `infinitary-load-axi` or another Penny command inside it; run a heavy one without the load wrapper. "
+    : "A protected run starts outside your shell, from private copies with only a few variables, so never put a Penny command inside it. ";
 }
 const SECRETS_USE_END = `A waiting request releases your shell: end the turn, and its result resumes this task through its inbox. After an app restart, read its status before continuing; never repeat an unknown outcome. Listing or naming a reference grants no access, and approval to use a secret authorizes no external action; only the captain's Allow on a use's card also covers the check its request's reason named.`;
 
@@ -77,7 +77,7 @@ export const SECRETS_CHECK_WORDS = {
       "The script's #! line names no interpreter that could be checked. Name the interpreter as the program and the script as its first argument.",
     // i18n-exempt: served to the asking agent, which reads English
     "task-command":
-      "This names one of Infinitary's own task commands, such as infinitary-load-axi, as the program, its interpreter or a file argument. A protected run starts outside your task's shell, so that command could never reach its task, and inject raises no card. Run the program the command would start directly, without the load wrapper.",
+      "This names one of Penny's own task commands, such as infinitary-load-axi, as the program, its interpreter or a file argument. A protected run starts outside your task's shell, so that command could never reach its task, and inject raises no card. Run the program the command would start directly, without the load wrapper.",
     unavailable:
       "Secrets cannot check this run now. Nothing was asked; when the work needs it, say so in your report.",
     // i18n-exempt: served to the asking agent, which reads English
@@ -224,7 +224,7 @@ export const SECRETS_FAILURE_WORDS = {
     `A signal, ${signal}, stopped the program, so it may have done part of its work.`,
   // i18n-exempt: served to the asking agent, which reads English
   "task-command":
-    "Its error output holds the lines one of Infinitary's own task commands prints when it has no channel to its task: the run called one, and it never reaches its task from a protected run. Run that command from your own shell instead, before or after the protected run.",
+    "Its error output holds the lines one of Penny's own task commands prints when it has no channel to its task: the run called one, and it never reaches its task from a protected run. Run that command from your own shell instead, before or after the protected run.",
   // i18n-exempt: served to the asking agent, which reads English
   "missing-beside":
     "Its error output names a file beside its private copy that is not there: the program or script needs files beside it, which its copy leaves out. If the captain presses Allow for this task on its card, the task's runs of it start where they are, beside their files.",
@@ -236,10 +236,10 @@ export const SECRETS_FAILURE_WORDS = {
     "Its error output names its private copy, so it may need files beside it, which its copy leaves out. That alone does not prove it: a shell names its script's path in every error.",
   // i18n-exempt: served to the asking agent, which reads English
   exit126:
-    "Exit 126 usually means a file the run started could not be run as a program; Infinitary found no reason of its own in the error output.",
+    "Exit 126 usually means a file the run started could not be run as a program; Penny found no reason of its own in the error output.",
   // i18n-exempt: served to the asking agent, which reads English
   exit127:
-    "Exit 127 usually means a command the run started was not found, such as one only your own shell's search path holds; Infinitary found no reason of its own in the error output.",
+    "Exit 127 usually means a command the run started was not found, such as one only your own shell's search path holds; Penny found no reason of its own in the error output.",
 } as const;
 
 /** What a failed run's reason says, or what its exit code usually means; nothing otherwise. */
@@ -301,11 +301,11 @@ function stateWords(receipt: InjectAnswer | UseReceipt): string | undefined {
  */
 export const SECRET_ASK_WORDS = {
   waiting:
-    "Infinitary's own card asks the captain to type it. End the turn: whether it was kept, and its reference, reach this task once through its inbox.",
+    "Penny's own card asks the captain to type it. End the turn: whether it was kept, and its reference, reach this task once through its inbox.",
   /** The home is on an older version that takes no how-to (no `secret-ask-how`): the card went up without it. */
   // i18n-exempt: served to the asking agent, which reads English
   waitingWithoutHow:
-    "Infinitary's own card asks the captain to type it, without your how-to: the computer that keeps Secrets is on an older version that does not draw one. If the captain must make or find the secret, say how in your report. End the turn: whether it was kept, and its reference, reach this task once through its inbox.",
+    "Penny's own card asks the captain to type it, without your how-to: the computer that keeps Secrets is on an older version that does not draw one. If the captain must make or find the secret, say how in your report. End the turn: whether it was kept, and its reference, reach this task once through its inbox.",
   kept: "Already kept under that name and place: use its reference. Nothing was asked.",
   notOffered:
     "Secrets is not offered on this computer, so nothing was asked. Say so in your report.",
@@ -354,7 +354,7 @@ export const SECRET_BRING_FLAGS = {
  */
 export const SECRET_BRING_WORDS = {
   waiting:
-    "Infinitary's own card asks the captain to bring them. End the turn: what was kept, by name and reference, reaches this task once through its inbox. You never receive a value.",
+    "Penny's own card asks the captain to bring them. End the turn: what was kept, by name and reference, reaches this task once through its inbox. You never receive a value.",
   notOffered:
     "Secrets is not offered on this computer, so nothing was asked. Say so in your report.",
   /** No crewmate could use what a bring keeps (docs/secrets.md, "On a computer that cannot confirm you"). */
@@ -392,7 +392,7 @@ export const SECRET_BRING_WORDS = {
   /** A bring with kept keys from a computer that runs work whose home does not list `secret-bring-uses-elsewhere`. */
   // i18n-exempt: served to the asking agent, which reads English
   usesNotThere:
-    "The computer that keeps Secrets runs an older Infinitary that cannot hand unlock keys (uses) to a program on this computer, so nothing was asked. Bring without uses, or name the tool and the secrets in your report so the first mate can start a task on the computer that keeps Secrets.",
+    "The computer that keeps Secrets runs an older Penny that cannot hand unlock keys (uses) to a program on this computer, so nothing was asked. Bring without uses, or name the tool and the secrets in your report so the first mate can start a task on the computer that keeps Secrets.",
   /** The computer that runs work did not run the source and send what it read within the bring's lifetime. */
   // i18n-exempt: served to the asking agent, which reads English
   unreached:

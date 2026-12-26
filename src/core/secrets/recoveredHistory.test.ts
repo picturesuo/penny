@@ -264,8 +264,7 @@ describe("recovered use history", () => {
       digest: sha256(`checked ${request}`),
       secrets: ["exa-search-key"],
       program: "Web search",
-      reason:
-        "Infinitary searches the web with Exa for a crewmate, as your Web search list allows.",
+      reason: "Penny searches the web with Exa for a crewmate, as your Web search list allows.",
       rule: "ask",
     });
     await home.append({ kind: "approved", request, method: "sign-in" });
@@ -317,7 +316,7 @@ const searchOf = (n: number) => SEARCHES[n] as (typeof SEARCHES)[number];
 const SEARCH = {
   program: "Web search",
   secrets: ["exa-search-key"],
-  reason: "Infinitary searches the web with Exa for a crewmate, as your Web search list allows.",
+  reason: "Penny searches the web with Exa for a crewmate, as your Web search list allows.",
 } as const;
 
 /** The journal lines the owner writes for an app sign-in use that ran. */

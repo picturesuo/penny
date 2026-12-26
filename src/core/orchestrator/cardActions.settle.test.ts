@@ -694,8 +694,8 @@ describe("CrewSupervisor", () => {
         expect(tasks.get("captain-action")?.gate).toBeNull();
         const crew = specs.find((spec) => spec.taskId === "captain-action")!;
         const answer = await bindTool(EMIT_CARD_TOOL, crew).run({
-          title: "Infinitary needs your signing decision",
-          body: "<p>Infinitary needs your signing decision.</p><p>The approved plan reserves signing and submission for you; nothing has been signed or submitted.</p>",
+          title: "Penny needs your signing decision",
+          body: "<p>Penny needs your signing decision.</p><p>The approved plan reserves signing and submission for you; nothing has been signed or submitted.</p>",
           asking: true,
           actions: [
             { id: "review", label: "Review signing", default: true },

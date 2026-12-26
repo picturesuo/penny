@@ -16,7 +16,7 @@ export function createAxiProcessSpawner(entryPath: string): HostChildSpawner {
     spawn: (): HostChildProcess => {
       const child = stopsWithoutWaiting(
         utilityProcess.fork(entryPath, [], {
-          serviceName: "Infinitary Task Command",
+          serviceName: "Penny Task Command",
           stdio: "ignore",
         }),
       );

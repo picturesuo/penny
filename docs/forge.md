@@ -42,7 +42,7 @@ An unreadable explicit identity stops session startup instead of substituting an
 Signing out or switching accounts on the same host removes the saved identity; renewing or signing in again to the same verified account keeps it, but a new sign-in invalidates outstanding editor saves.
 The choice changes neither authentication nor existing commits, running shells, batch credit or merge commits made by the host.
 
-A crewmate session's commits carry, highest first: the connection's Commits as, Git's saved settings in the working copy, the signed-in account's private commit address, then `Infinitary <infinitary@localhost>` (`sessionCommitName`, `src/core/workspace/commitName.ts`).
+A crewmate session's commits carry, highest first: the connection's Commits as, Git's saved settings in the working copy, the signed-in account's private commit address, then `Penny <penny@localhost>` (`sessionCommitName`, `src/core/workspace/commitName.ts`).
 The private address is the one the host issues so a commit links to the account without its own email: `<id>+<login>@users.noreply.<host>` on GitHub and GitHub Enterprise, and `<id>-<username>@users.noreply.<host>` on GitLab, named by the account's display name, else its login (`src/core/forge/accountAddress.ts`).
 A self-managed GitLab whose administrator renamed its private commit domain issues another address, which the app cannot read, so commits there link to no account until Commits as or Git's settings name one.
 GitHub documents the private address for github.com and GitHub Enterprise Cloud only, so on a GitHub Enterprise Server the address may link to no account; Commits as or Git's settings name one that does.
@@ -1410,7 +1410,7 @@ Only the captain’s separate merge click on an offer for the current version ca
 ### Disclosing AI assistance
 
 What the crew posts to an outside contributor opens with a line saying a crewmate wrote it: today, a fork review's story comment.
-The default line is "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._"
+The default line is "_Written by a Penny crewmate, an AI agent working for this project's maintainer._"
 (`DEFAULT_CONTRIBUTOR_DISCLOSURE`, `src/shared/contributorDisclosure.ts`).
 Each project keeps its own choice (`RepoView.contributorDisclosure`), set in Settings → Projects' Disclose AI assistance, on any project whose changes go through pull or merge requests, or by the first mate's `project-settings`.
 Its switch turns the line off, saved as an empty string, or back on with the default line; its field replaces the line with the project's own, at most 300 characters.
@@ -1832,7 +1832,7 @@ A change's own commits are those its approved version holds and the default bran
 So another change's work, a commit someone already put on the default branch with the same patch, and a merge of the default branch into the branch credit nobody.
 Each counted commit gives its author and the people its `Co-authored-by` lines name.
 Names and addresses go through the `.mailmap` the default branch holds, never one checked out in the project's folder, so a project that folds an old address into a current one credits the current one.
-An address that names no person who could be credited is passed over: the app's own (`infinitary@localhost`), one with no dot after the `@`, one under a name reserved for examples, tests or a local network, such as `example.com`, `.test` or `.local`, and a known AI model's or bot's, such as `noreply@anthropic.com` or GitHub's `[bot]` and Copilot addresses, so the commit credits people and never a model (`creditable`, `src/shared/batches.ts`).
+An address that names no person who could be credited is passed over: the app's own (`penny@localhost`), one with no dot after the `@`, one under a name reserved for examples, tests or a local network, such as `example.com`, `.test` or `.local`, and a known AI model's or bot's, such as `noreply@anthropic.com` or GitHub's `[bot]` and Copilot addresses, so the commit credits people and never a model (`creditable`, `src/shared/batches.ts`).
 The first person met, oldest commit first and each commit's author before its `Co-authored-by` people, is the commit's author, and everyone else gets one `Co-authored-by` line in the order met, each person once by address; so where the oldest commit's author is passed over, a person that commit names or a later commit's author comes first.
 The lines are the message's last paragraph, after any `BREAKING CHANGE:` footer, since git reads trailers only from there; the release check finds that footer anywhere in the body.
 A change with no one to credit keeps the name its own last commit carries.

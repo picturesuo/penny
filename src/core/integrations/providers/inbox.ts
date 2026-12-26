@@ -310,9 +310,7 @@ export class Inbox {
     const view = this.doorView();
     if (view.link.state === "linked") return;
     if (view.link.state === "taken")
-      throw new Error(
-        `${view.link.path} is already something else, so Infinitary left it as it is.`,
-      );
+      throw new Error(`${view.link.path} is already something else, so Penny left it as it is.`);
     if (view.link.state === "unwritable")
       throw new Error(
         `${this.options.linkDir} cannot be written to without an administrator, so use the full path.`,

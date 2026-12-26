@@ -7,7 +7,7 @@ extension PhoneJourney {
     /// sheets, keeps the strip at the largest type, and keeps its connection when idle, streamed to or made inactive.
     func testJoinAndRead() async throws {
         try await launchFresh()
-        try await appearances("join", showing: app.staticTexts["Welcome aboard Infinitary"])
+        try await appearances("join", showing: app.staticTexts["Welcome aboard Penny"])
         try await submitLink("wrong-link", typed: true)
         XCTAssertTrue(app.staticTexts["This is not the computer your link names. Nothing was sent."].waitForPresence(timeout: 15))
         let refused = try await home("state", method: "GET")
@@ -272,7 +272,7 @@ extension PhoneJourney {
         XCTAssertEqual(app.staticTexts["phone-theme-scope"].label, "Set on this \(device) only. Test Mac mini keeps its own.")
         // INF-4713: under Theme, one line names where the size of Infinitary's words is set, with no control of its own.
         XCTAssertEqual(app.staticTexts["phone-text-size"].label,
-                       "Infinitary follows this \(device)'s Text Size. For Infinitary alone, use Text Size in Control Center.")
+                       "Penny follows this \(device)'s Text Size. For Penny alone, use Text Size in Control Center.")
         // INF-6888's part 3: the built-in color themes follow Device, Dark and Light under their makers' names.
         XCTAssertEqual(theme.buttons.allElementsBoundByIndex.map(\.label),
                        ["Device", "Dark", "Light"] + Self.builtInThemes.map(\.name))

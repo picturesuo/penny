@@ -31,13 +31,15 @@ export type GuardMatch = { kind: HeldIdentifierKind | PatternKind; text: string 
 type PatternKind = "email address" | "home-folder path" | "network address" | "key";
 
 /**
- * Words that name Infinitary itself or a kind of device, never the person:
- * a project called "infinitary" is the person's clone of the app's own
+ * Words that name this app itself or a kind of device, never the person:
+ * a project called "penny" or "infinitary" is the person's clone of the app's own
  * public source, and a phone left with its maker's name is called "iPhone",
  * so refusing them would refuse ordinary reports.
  */
 // i18n-exempt: lowercase names compared against held identifiers, never shown
 const PUBLIC_WORDS = new Set([
+  "penny",
+  "penny-for-your-thoughts",
   "infinitary",
   "infinitary-apps",
   "infinitary-labs",

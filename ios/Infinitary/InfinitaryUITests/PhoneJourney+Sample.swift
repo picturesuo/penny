@@ -11,7 +11,7 @@ extension PhoneJourney {
     func testSample() async throws {
         try await launchFresh()
         // The first screen says the app needs Infinitary on a computer, and links where to get it.
-        XCTAssertTrue(app.staticTexts["This app works with Infinitary on your computer."].exists, app.debugDescription)
+        XCTAssertTrue(app.staticTexts["This app works with Penny on your computer."].exists, app.debugDescription)
         XCTAssertTrue(app.links["get-infinitary"].exists, app.debugDescription)
         let open = app.buttons["open-sample"]
         XCTAssertTrue(open.waitForPresence(timeout: 10), app.debugDescription)
@@ -45,7 +45,7 @@ extension PhoneJourney {
         XCTAssertTrue(reportSend.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(reportSend.isEnabled, "Send waits for a reason")
         XCTAssertEqual(app.staticTexts["report-fact-2"].label, "That your first mate wrote it")
-        XCTAssertEqual(app.staticTexts["report-fact-4"].label, "This phone’s kind and the version of Infinitary on Sample computer")
+        XCTAssertEqual(app.staticTexts["report-fact-4"].label, "This phone’s kind and the version of Penny on Sample computer")
         let offensive = app.buttons["report-reason-offensive"]
         tapOnPhone(offensive)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "isEnabled == true"), object: reportSend, timeout: 10), .completed,

@@ -22,15 +22,15 @@ class PhoneCardValuesTest {
      * first mate's pause card.
      */
     @Test fun namesTheComputerInTheCardsItWroteItself() {
-        val body = "<p>Mac Studio has alpha 0.7.0-alpha.503. This computer has alpha 0.7.1-alpha.557. It takes no new work until it is updated. Tasks for projects set to run there wait, and Automatic skips it. Work already running there goes on.</p>\n<p>Update it sends this computer's Infinitary to it over your network, and it starts again. Its running work stops for a moment and goes on after.</p>"
+        val body = "<p>Mac Studio has alpha 0.7.0-alpha.503. This computer has alpha 0.7.1-alpha.557. It takes no new work until it is updated. Tasks for projects set to run there wait, and Automatic skips it. Work already running there goes on.</p>\n<p>Update it sends this computer's Penny to it over your network, and it starts again. Its running work stops for a moment and goes on after.</p>"
         fun sent(id: String, author: String, title: String, body: String, marks: List<Int> = emptyList()) = PhoneJson.obj(
             "id" to JsonPrimitive(id), "author" to JsonPrimitive(author), "title" to JsonPrimitive(title), "body" to JsonPrimitive(body),
             "actions" to JsonArray(emptyList()),
             "changes" to PhoneJson.obj("at" to JsonPrimitive(2), "marks" to JsonArray(marks.map(::JsonPrimitive))),
         )
-        val update = PhoneCard.read(sent("card-device-update-old-studio", "host", "Update Infinitary on Mac Studio", body, listOf(230)), "R&D Mac mini")
+        val update = PhoneCard.read(sent("card-device-update-old-studio", "host", "Update Penny on Mac Studio", body, listOf(230)), "R&D Mac mini")
         assertTrue(update.body.contains("Mac Studio has alpha 0.7.0-alpha.503. R&amp;D Mac mini has alpha 0.7.1-alpha.557."))
-        assertTrue(update.body.contains("Update it sends R&amp;D Mac mini's Infinitary to it"))
+        assertTrue(update.body.contains("Update it sends R&amp;D Mac mini's Penny to it"))
         assertFalse(update.body.contains("this computer", ignoreCase = true))
         // The new paragraph's mark moves by the name's length less "This computer"'s: 16 - 13.
         assertEquals(233.0, update.value["changes"]["marks"].list.single().numeric)
@@ -43,7 +43,7 @@ class PhoneCardValuesTest {
         // A crewmate's words stay as written, and a card read with no computer's name stays as sent.
         val soundings = sent("card-soundings", "crewmate", "Soundings", "<p>Checked the soundings on this computer.</p>")
         assertSame(soundings, PhoneCard.read(soundings, "R&D Mac mini").value)
-        assertEquals(body, PhoneCard.read(sent("card-device-update-old-studio", "host", "Update Infinitary on Mac Studio", body)).body)
+        assertEquals(body, PhoneCard.read(sent("card-device-update-old-studio", "host", "Update Penny on Mac Studio", body)).body)
     }
 
     private fun escaped(text: String) =

@@ -16,7 +16,7 @@ export function resetCommand(argv: readonly string[], defaultApp: boolean): stri
 }
 
 // i18n-exempt: the command's own words, typed as they are
-export const RESET_USAGE = "Usage: infinitary reset";
+export const RESET_USAGE = "Usage: penny-for-your-thoughts reset";
 
 /** What the command reaches, each a seam a test stands in. */
 export type ResetCommandSeams = {

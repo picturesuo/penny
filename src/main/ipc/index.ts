@@ -350,13 +350,13 @@ export function registerIpc(options: IpcOptions): void {
   // window can surface it.
   handleInvoke("inf:app:open-external", rendererSource, async (_event, url) => {
     if (!isAllowedOpenExternalUrl(url)) {
-      console.warn(`[infinitary] link ${url}: not opened, it is not an address the app opens`);
+      console.warn(`[penny] link ${url}: not opened, it is not an address the app opens`);
       return { ok: false as const, refused: true as const };
     }
     try {
       await host.openExternal(url);
     } catch (caught) {
-      console.warn(`[infinitary] link ${url}: not opened, the system could not open it:`, caught);
+      console.warn(`[penny] link ${url}: not opened, the system could not open it:`, caught);
       throw caught;
     }
     // The What's new note's star ask links here: once the person opened the
@@ -403,7 +403,7 @@ export function registerIpc(options: IpcOptions): void {
     const here = shell.thisMac();
     if (shell.controlsAnother() && here.role === "view")
       return reset({ kind: "of-home", home: here.name });
-    throw new Error("Infinitary is still starting.");
+    throw new Error("Penny is still starting.");
   });
   handleInvoke("inf:app:quit", rendererSource, () => {
     // After this answer, so the window is not torn down under its own request.

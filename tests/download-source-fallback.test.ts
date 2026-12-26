@@ -53,7 +53,7 @@ describe("Penny's downloads while its own server has none", () => {
     ["cannot be reached", unreachable],
     ["has published nothing", notPublished],
   ] as const) {
-    it(`offers no update when its server ${why}, and never reads Infinitary's`, async () => {
+    it(`offers no update when its server ${why}, and never reads Penny's`, async () => {
       const f = fixture(penny);
       const checker = createUpdateChecker({
         currentVersion: "0.5.0",
@@ -70,7 +70,7 @@ describe("Penny's downloads while its own server has none", () => {
     });
   }
 
-  it("finds no build for another computer rather than Infinitary's", async () => {
+  it("finds no build for another computer rather than Penny's", async () => {
     const f = fixture(notPublished);
     const published = new PublishedBuilds({
       version,

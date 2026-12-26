@@ -66,7 +66,7 @@ const SANDBOXED =
   "A Claude Code policy on this computer requires every command to run in its sandbox";
 
 // i18n-exempt: served to a crewmate's model in English
-export const CREW_COMMAND_LINE = `${SANDBOXED}, which cannot reach Infinitary: run each line of the app's commands your instructions list through ${CREW_COMMAND_TOOL}, never your shell; it takes the same lines.`;
+export const CREW_COMMAND_LINE = `${SANDBOXED}, which cannot reach Penny: run each line of the app's commands your instructions list through ${CREW_COMMAND_TOOL}, never your shell; it takes the same lines.`;
 
 /** The launcher's own bound on one request (`--max-time 120`). */
 const REQUEST_MS = 120_000;
@@ -82,7 +82,7 @@ const START_PROGRAM: BridgedAppToolName = "start_program";
  */
 function programOutsideSandbox(words: AppToolWordsMode): string {
   // i18n-exempt: served to a crewmate's model in English
-  return `${SANDBOXED}, and Infinitary runs a program's script outside it, so ${appTool(START_PROGRAM, words)} takes nothing here: do its parts in turn yourself.`;
+  return `${SANDBOXED}, and Penny runs a program's script outside it, so ${appTool(START_PROGRAM, words)} takes nothing here: do its parts in turn yourself.`;
 }
 
 /** The load command's run and the requests only its wrapper makes about the run's process group. */
@@ -129,11 +129,11 @@ function outsideSandbox(words: readonly string[]): string | undefined {
   const flags = words.includes("--") ? words.slice(0, words.indexOf("--")) : words;
   // i18n-exempt: served to a crewmate's model in English
   if (command === STOPS_COMMAND)
-    return `${SANDBOXED}, and a stop is a command Infinitary would run outside it, so ${STOPS_COMMAND} takes nothing here.`;
+    return `${SANDBOXED}, and a stop is a command Penny would run outside it, so ${STOPS_COMMAND} takes nothing here.`;
   if (startsProgram(words)) return programOutsideSandbox("commands");
   // i18n-exempt: served to a crewmate's model in English
   if (command === LOAD_COMMAND && verb !== undefined && LOAD_WRAPPER_VERBS.has(verb))
-    return `${SANDBOXED}, which keeps the ${LOAD_COMMAND} run wrapper from reaching Infinitary, and ${LOAD_COMMAND} ${verb} ${verb === "run" ? "is that wrapper, while this tool starts no program" : "is its own request about its program's process group"}, so nothing was sent: run the program in your shell without the wrapper.`;
+    return `${SANDBOXED}, which keeps the ${LOAD_COMMAND} run wrapper from reaching Penny, and ${LOAD_COMMAND} ${verb} ${verb === "run" ? "is that wrapper, while this tool starts no program" : "is its own request about its program's process group"}, so nothing was sent: run the program in your shell without the wrapper.`;
   // i18n-exempt: served to a crewmate's model in English
   if (command === SECRETS_COMMAND && verb === "inject")
     return `${SANDBOXED}, and ${SECRETS_COMMAND} inject would start its program outside it, so nothing was asked.`;
@@ -144,11 +144,11 @@ function outsideSandbox(words: readonly string[]): string | undefined {
     !bringsFile(words.slice(2))
   )
     // i18n-exempt: served to a crewmate's model in English
-    return `${SANDBOXED}, and Infinitary would start a source's run outside it, so ${SECRETS_COMMAND} bring takes only a --from whose source is {"file":"<absolute path>"} here, and nothing was asked.`;
+    return `${SANDBOXED}, and Penny would start a source's run outside it, so ${SECRETS_COMMAND} bring takes only a --from whose source is {"file":"<absolute path>"} here, and nothing was asked.`;
   // The command parser takes `--start` and `--start=<command>` alike; `-start` is not one of its flags.
   if (command === BROWSER_COMMAND && flags.some((word) => /^--start(?:=|$)/.test(word)))
     // i18n-exempt: served to a crewmate's model in English
-    return `${SANDBOXED}, and Infinitary would run a page's --start command outside it, so nothing opened: open the page without --start.`;
+    return `${SANDBOXED}, and Penny would run a page's --start command outside it, so nothing opened: open the page without --start.`;
   return undefined;
 }
 
@@ -254,7 +254,7 @@ async function send(
     return {
       exitCode: 1,
       // i18n-exempt: the launcher's own words, served to a model
-      stdout: `error: this shell has no channel to an Infinitary task, so ${tool} cannot reach its task\ncode: NO_CHANNEL\nhelp[1]: Run ${tool} in the shell of a task that has it, while Infinitary is open\n`,
+      stdout: `error: this shell has no channel to a Penny task, so ${tool} cannot reach its task\ncode: NO_CHANNEL\nhelp[1]: Run ${tool} in the shell of a task that has it, while Penny is open\n`,
     };
   const [header, key] = keyed;
   try {
@@ -299,7 +299,7 @@ async function send(
     // i18n-exempt: the launcher's own words for a channel it could not reach, served to a model
     return {
       exitCode: 1,
-      stdout: `error: ${tool} could not reach Infinitary: ${reason}\ncode: NO_CHANNEL\n`,
+      stdout: `error: ${tool} could not reach Penny: ${reason}\ncode: NO_CHANNEL\n`,
     };
   }
 }
@@ -364,7 +364,7 @@ export function crewCommandTool(shell: TaskShell, cwd: string): BoundTool {
       elsewhere: IN_YOUR_SHELL,
     },
     // i18n-exempt: served to a crewmate's model in English
-    ` ${SANDBOXED}, which cannot reach Infinitary, so run them here and never in your shell.`,
+    ` ${SANDBOXED}, which cannot reach Penny, so run them here and never in your shell.`,
     // i18n-exempt: served to a crewmate's model in English
     "A relative file path is read from your working copy.",
   );

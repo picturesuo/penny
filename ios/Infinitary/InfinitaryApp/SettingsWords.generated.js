@@ -6637,37 +6637,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsAntigravityWarningAllowed() {
     switch (currentLanguage()) {
       case "ar":
-        return `تسمح شروط Google للتطبيقات الأخرى بتشغيل Antigravity دون تعديل، مثلًا كوكيل فرعي، وهكذا يستخدمه Infinitary.`;
+        return `تسمح شروط Google للتطبيقات الأخرى بتشغيل Antigravity دون تعديل، مثلًا كوكيل فرعي، وهكذا يستخدمه Penny.`;
       case "cs":
-        return `Podmínky společnosti Google dovolují jiným aplikacím spouštět Antigravity beze změn, například jako subagenta – a právě tak ho aplikace Infinitary používá.`;
+        return `Podmínky společnosti Google dovolují jiným aplikacím spouštět Antigravity beze změn, například jako subagenta – a právě tak ho aplikace Penny používá.`;
       case "de":
-        return `Googles Bedingungen erlauben anderen Apps, Antigravity unverändert auszuführen, etwa als Subagent – so nutzt Infinitary es.`;
+        return `Googles Bedingungen erlauben anderen Apps, Antigravity unverändert auszuführen, etwa als Subagent – so nutzt Penny es.`;
       case "es":
-        return `Las condiciones de Google permiten que otras apps ejecuten Antigravity sin modificarlo, por ejemplo como subagente, que es como lo usa Infinitary.`;
+        return `Las condiciones de Google permiten que otras apps ejecuten Antigravity sin modificarlo, por ejemplo como subagente, que es como lo usa Penny.`;
       case "fr":
-        return `Les conditions de Google autorisent d’autres apps à exécuter Antigravity sans le modifier, par exemple comme sous-agent, et c’est ainsi qu’Infinitary l’utilise.`;
+        return `Les conditions de Google autorisent d’autres apps à exécuter Antigravity sans le modifier, par exemple comme sous-agent, et c’est ainsi que Penny l’utilise.`;
       case "ja":
-        return `Google の規約では、ほかのアプリが Antigravity を改変せずに動かすこと（たとえばサブエージェントとして）が認められています。Infinitary はその方法で使います。`;
+        return `Google の規約では、ほかのアプリが Antigravity を改変せずに動かすこと（たとえばサブエージェントとして）が認められています。Penny はその方法で使います。`;
       case "ko":
-        return `Google 약관은 다른 앱이 Antigravity를 수정하지 않고 실행하는 것을 허용해요. 예를 들어 하위 에이전트로 쓰는 방식이고, Infinitary가 이렇게 사용해요.`;
+        return `Google 약관은 다른 앱이 Antigravity를 수정하지 않고 실행하는 것을 허용해요. 예를 들어 하위 에이전트로 쓰는 방식이고, Penny가 이렇게 사용해요.`;
       case "pl":
-        return `Warunki Google pozwalają innym aplikacjom uruchamiać Antigravity bez zmian, na przykład jako podagenta, i właśnie tak używa go Infinitary.`;
+        return `Warunki Google pozwalają innym aplikacjom uruchamiać Antigravity bez zmian, na przykład jako podagenta, i właśnie tak używa go Penny.`;
       case "pt-BR":
-        return `Os termos do Google permitem que outros apps executem o Antigravity sem modificações, por exemplo como subagente, que é como o Infinitary o usa.`;
+        return `Os termos do Google permitem que outros apps executem o Antigravity sem modificações, por exemplo como subagente, que é como o Penny o usa.`;
       case "ru":
-        return `Условия Google разрешают другим приложениям запускать Antigravity без изменений, например как субагента, — именно так его использует Infinitary.`;
+        return `Условия Google разрешают другим приложениям запускать Antigravity без изменений, например как субагента, — именно так его использует Penny.`;
       case "vi":
-        return `Điều khoản của Google cho phép các ứng dụng khác chạy nguyên bản Antigravity, ví dụ như làm tác nhân phụ, đó là cách Infinitary sử dụng nó.`;
+        return `Điều khoản của Google cho phép các ứng dụng khác chạy nguyên bản Antigravity, ví dụ như làm tác nhân phụ, đó là cách Penny sử dụng nó.`;
       case "zh-Hans":
-        return `Google 的条款允许其他应用原样运行 Antigravity，例如作为子代理，Infinitary 就是这样使用它的。`;
+        return `Google 的条款允许其他应用原样运行 Antigravity，例如作为子代理，Penny 就是这样使用它的。`;
       case "zh-Hant":
-        return `Google 的條款允許其他 App 原樣執行 Antigravity，例如作為子代理，Infinitary 就是這樣使用它。`;
+        return `Google 的條款允許其他 App 原樣執行 Antigravity，例如作為子代理，Penny 就是這樣使用它。`;
       case "en-XA":
-        return `[Ĝööĝļé'š ţéŕɱš áļļöŵ öţĥéŕ áþþš ţö ŕûñ Åñţîĝŕáṽîţý ûñçĥáñĝéð, ƒöŕ éẋáɱþļé áš á šûƀáĝéñţ, ŵĥîçĥ îš ĥöŵ Îñƒîñîţáŕý ûšéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝööĝļé'š ţéŕɱš áļļöŵ öţĥéŕ áþþš ţö ŕûñ Åñţîĝŕáṽîţý ûñçĥáñĝéð, ƒöŕ éẋáɱþļé áš á šûƀáĝéñţ, ŵĥîçĥ îš ĥöŵ Þéññý ûšéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Infinitary uses it.‬`;
+        return `‮Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Penny uses it.‬`;
     }
-    return `Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Infinitary uses it.`;
+    return `Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Penny uses it.`;
   }
   function accountsAntigravityWarningClaude() {
     switch (currentLanguage()) {
@@ -6813,37 +6813,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsAntigravityWarningSignIn() {
     switch (currentLanguage()) {
       case "ar":
-        return `يستخدم Infinitary حساب Google المسجَّل دخوله في Antigravity CLI ولا يحفظ أي تسجيل دخول خاص به، لذا لا يرى كلمة مرورك أو رموزك أبدًا.`;
+        return `يستخدم Penny حساب Google المسجَّل دخوله في Antigravity CLI ولا يحفظ أي تسجيل دخول خاص به، لذا لا يرى كلمة مرورك أو رموزك أبدًا.`;
       case "cs":
-        return `Aplikace Infinitary používá účet Google, ke kterému je přihlášeno Antigravity CLI, a žádné vlastní přihlášení neukládá, takže nikdy neuvidí vaše heslo ani tokeny.`;
+        return `Aplikace Penny používá účet Google, ke kterému je přihlášeno Antigravity CLI, a žádné vlastní přihlášení neukládá, takže nikdy neuvidí vaše heslo ani tokeny.`;
       case "de":
-        return `Infinitary nutzt das Google-Konto, mit dem Antigravity CLI angemeldet ist, und speichert keine eigene Anmeldung, sieht also nie dein Passwort oder deine Tokens.`;
+        return `Penny nutzt das Google-Konto, mit dem Antigravity CLI angemeldet ist, und speichert keine eigene Anmeldung, sieht also nie dein Passwort oder deine Tokens.`;
       case "es":
-        return `Infinitary usa la cuenta de Google con la que Antigravity CLI ha iniciado sesión y no guarda ningún inicio de sesión propio, así que nunca ve tu contraseña ni tus tokens.`;
+        return `Penny usa la cuenta de Google con la que Antigravity CLI ha iniciado sesión y no guarda ningún inicio de sesión propio, así que nunca ve tu contraseña ni tus tokens.`;
       case "fr":
-        return `Infinitary utilise le compte Google auquel Antigravity CLI est connecté et n’enregistre aucune connexion à lui, il ne voit donc jamais votre mot de passe ni vos jetons.`;
+        return `Penny utilise le compte Google auquel Antigravity CLI est connecté et n’enregistre aucune connexion à lui, il ne voit donc jamais votre mot de passe ni vos jetons.`;
       case "ja":
-        return `Infinitary は Antigravity CLI がサインインしている Google アカウントを使い、独自のサインインは保存しないため、パスワードやトークンを見ることはありません。`;
+        return `Penny は Antigravity CLI がサインインしている Google アカウントを使い、独自のサインインは保存しないため、パスワードやトークンを見ることはありません。`;
       case "ko":
-        return `Infinitary는 Antigravity CLI가 로그인한 Google 계정을 사용하고 자체 로그인을 저장하지 않으므로, 비밀번호나 토큰을 절대 보지 않아요.`;
+        return `Penny는 Antigravity CLI가 로그인한 Google 계정을 사용하고 자체 로그인을 저장하지 않으므로, 비밀번호나 토큰을 절대 보지 않아요.`;
       case "pl":
-        return `Infinitary używa konta Google, na które zalogowane jest Antigravity CLI, i nie zapisuje własnego logowania, więc nigdy nie widzi twojego hasła ani tokenów.`;
+        return `Penny używa konta Google, na które zalogowane jest Antigravity CLI, i nie zapisuje własnego logowania, więc nigdy nie widzi twojego hasła ani tokenów.`;
       case "pt-BR":
-        return `O Infinitary usa a conta do Google em que o Antigravity CLI fez login e não salva nenhum login próprio, então nunca vê sua senha nem seus tokens.`;
+        return `O Penny usa a conta do Google em que o Antigravity CLI fez login e não salva nenhum login próprio, então nunca vê sua senha nem seus tokens.`;
       case "ru":
-        return `Infinitary использует аккаунт Google, в который выполнен вход в Antigravity CLI, и не сохраняет собственного входа, поэтому никогда не видит ваш пароль или токены.`;
+        return `Penny использует аккаунт Google, в который выполнен вход в Antigravity CLI, и не сохраняет собственного входа, поэтому никогда не видит ваш пароль или токены.`;
       case "vi":
-        return `Infinitary dùng tài khoản Google mà Antigravity CLI đang đăng nhập và không lưu đăng nhập riêng nào, nên không bao giờ thấy mật khẩu hay mã thông báo của bạn.`;
+        return `Penny dùng tài khoản Google mà Antigravity CLI đang đăng nhập và không lưu đăng nhập riêng nào, nên không bao giờ thấy mật khẩu hay mã thông báo của bạn.`;
       case "zh-Hans":
-        return `Infinitary 使用 Antigravity CLI 已登录的 Google 账户，不保存自己的登录，因此永远看不到你的密码或令牌。`;
+        return `Penny 使用 Antigravity CLI 已登录的 Google 账户，不保存自己的登录，因此永远看不到你的密码或令牌。`;
       case "zh-Hant":
-        return `Infinitary 使用 Antigravity CLI 已登入的 Google 帳號，不儲存自己的登入，因此永遠看不到你的密碼或權杖。`;
+        return `Penny 使用 Antigravity CLI 已登入的 Google 帳號，不儲存自己的登入，因此永遠看不到你的密碼或權杖。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ûšéš ţĥé Ĝööĝļé áççöûñţ Åñţîĝŕáṽîţý ÇĻÎ îš šîĝñéð îñ ţö áñð šáṽéš ñö šîĝñ-îñ öƒ îţš öŵñ, šö îţ ñéṽéŕ šééš ýöûŕ þáššŵöŕð öŕ ţöķéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þéññý ûšéš ţĥé Ĝööĝļé áççöûñţ Åñţîĝŕáṽîţý ÇĻÎ îš šîĝñéð îñ ţö áñð šáṽéš ñö šîĝñ-îñ öƒ îţš öŵñ, šö îţ ñéṽéŕ šééš ýöûŕ þáššŵöŕð öŕ ţöķéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.‬`;
+        return `‮Penny uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.‬`;
     }
-    return `Infinitary uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.`;
+    return `Penny uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.`;
   }
   function accountsAntigravityWarningSuspend() {
     switch (currentLanguage()) {
@@ -10624,215 +10624,215 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationMissedEvent() {
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا أو كان الحاسوب نائمًا، يُرسَل ما وصل في أثناء ذلك مرة واحدة عند عودته.`;
+        return `إذا كان Penny مغلقًا أو كان الحاسوب نائمًا، يُرسَل ما وصل في أثناء ذلك مرة واحدة عند عودته.`;
       case "cs":
-        return `Pokud je aplikace Infinitary zavřená nebo počítač spí, co mezitím dorazilo, se odešle jednou, až bude zpět.`;
+        return `Pokud je aplikace Penny zavřená nebo počítač spí, co mezitím dorazilo, se odešle jednou, až bude zpět.`;
       case "de":
-        return `Wenn Infinitary geschlossen ist oder der Computer schläft, wird das in der Zwischenzeit Eingetroffene einmal gesendet, sobald er zurück ist.`;
+        return `Wenn Penny geschlossen ist oder der Computer schläft, wird das in der Zwischenzeit Eingetroffene einmal gesendet, sobald er zurück ist.`;
       case "es":
-        return `Si Infinitary está cerrado o la computadora está en reposo, lo que llegó mientras tanto se envía una sola vez cuando vuelve.`;
+        return `Si Penny está cerrado o la computadora está en reposo, lo que llegó mientras tanto se envía una sola vez cuando vuelve.`;
       case "fr":
-        return `Si Infinitary est fermé ou si l’ordinateur est en veille, ce qui est arrivé entre-temps est envoyé en une seule fois à son retour.`;
+        return `Si Penny est fermé ou si l’ordinateur est en veille, ce qui est arrivé entre-temps est envoyé en une seule fois à son retour.`;
       case "ja":
-        return `Infinitary が閉じているかコンピューターがスリープ中の場合、その間に届いたものは復帰時にまとめて1回送信されます。`;
+        return `Penny が閉じているかコンピューターがスリープ中の場合、その間に届いたものは復帰時にまとめて1回送信されます。`;
       case "ko":
-        return `Infinitary가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 그동안 온 것은 돌아왔을 때 한 번에 보내요.`;
+        return `Penny가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 그동안 온 것은 돌아왔을 때 한 번에 보내요.`;
       case "pl":
-        return `Jeśli aplikacja Infinitary jest zamknięta lub komputer jest uśpiony, to, co nadeszło w tym czasie, zostanie wysłane raz po wznowieniu pracy.`;
+        return `Jeśli aplikacja Penny jest zamknięta lub komputer jest uśpiony, to, co nadeszło w tym czasie, zostanie wysłane raz po wznowieniu pracy.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado ou o computador estiver em repouso, o que chegou nesse meio-tempo é enviado uma vez quando ele voltar.`;
+        return `Se o Penny estiver fechado ou o computador estiver em repouso, o que chegou nesse meio-tempo é enviado uma vez quando ele voltar.`;
       case "ru":
-        return `Если приложение Infinitary закрыто или компьютер спит, всё, что пришло за это время, будет отправлено разом, когда работа возобновится.`;
+        return `Если приложение Penny закрыто или компьютер спит, всё, что пришло за это время, будет отправлено разом, когда работа возобновится.`;
       case "vi":
-        return `Nếu Infinitary đóng hoặc máy tính đang ngủ, các sự kiện đến trong lúc đó sẽ được gửi một lần khi máy hoạt động lại.`;
+        return `Nếu Penny đóng hoặc máy tính đang ngủ, các sự kiện đến trong lúc đó sẽ được gửi một lần khi máy hoạt động lại.`;
       case "zh-Hans":
-        return `如果 Infinitary 已关闭或电脑处于睡眠状态，期间到达的内容会在它恢复后一次性发送。`;
+        return `如果 Penny 已关闭或电脑处于睡眠状态，期间到达的内容会在它恢复后一次性发送。`;
       case "zh-Hant":
-        return `如果 Infinitary 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
+        return `如果 Penny 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Þéññý îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
+        return `‮If Penny is closed or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
     }
-    return `If Infinitary is closed or the computer is asleep, what arrived meanwhile is sent once when it returns.`;
+    return `If Penny is closed or the computer is asleep, what arrived meanwhile is sent once when it returns.`;
   }
   function settingsAutomationMissedEventThere(input) {
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا على ${where} أو كان الحاسوب نائمًا، يُرسَل ما وصل في أثناء ذلك مرة واحدة عند عودته.`;
+        return `إذا كان Penny مغلقًا على ${where} أو كان الحاسوب نائمًا، يُرسَل ما وصل في أثناء ذلك مرة واحدة عند عودته.`;
       case "cs":
-        return `Pokud je aplikace Infinitary na počítači ${where} zavřená nebo počítač spí, co mezitím dorazilo, se odešle jednou, až bude zpět.`;
+        return `Pokud je aplikace Penny na počítači ${where} zavřená nebo počítač spí, co mezitím dorazilo, se odešle jednou, až bude zpět.`;
       case "de":
-        return `Wenn Infinitary auf ${where} geschlossen ist oder der Computer schläft, wird das in der Zwischenzeit Eingetroffene einmal gesendet, sobald er zurück ist.`;
+        return `Wenn Penny auf ${where} geschlossen ist oder der Computer schläft, wird das in der Zwischenzeit Eingetroffene einmal gesendet, sobald er zurück ist.`;
       case "es":
-        return `Si Infinitary está cerrado en ${where} o la computadora está en reposo, lo que llegó mientras tanto se envía una sola vez cuando vuelve.`;
+        return `Si Penny está cerrado en ${where} o la computadora está en reposo, lo que llegó mientras tanto se envía una sola vez cuando vuelve.`;
       case "fr":
-        return `Si Infinitary est fermé sur ${where} ou si l’ordinateur est en veille, ce qui est arrivé entre-temps est envoyé en une seule fois à son retour.`;
+        return `Si Penny est fermé sur ${where} ou si l’ordinateur est en veille, ce qui est arrivé entre-temps est envoyé en une seule fois à son retour.`;
       case "ja":
-        return `${where} の Infinitary が閉じているかコンピューターがスリープ中の場合、その間に届いたものは復帰時にまとめて1回送信されます。`;
+        return `${where} の Penny が閉じているかコンピューターがスリープ中の場合、その間に届いたものは復帰時にまとめて1回送信されます。`;
       case "ko":
-        return `${where}에서 Infinitary가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 그동안 온 것은 돌아왔을 때 한 번에 보내요.`;
+        return `${where}에서 Penny가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 그동안 온 것은 돌아왔을 때 한 번에 보내요.`;
       case "pl":
-        return `Jeśli aplikacja Infinitary na komputerze ${where} jest zamknięta lub komputer jest uśpiony, to, co nadeszło w tym czasie, zostanie wysłane raz po wznowieniu pracy.`;
+        return `Jeśli aplikacja Penny na komputerze ${where} jest zamknięta lub komputer jest uśpiony, to, co nadeszło w tym czasie, zostanie wysłane raz po wznowieniu pracy.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado em ${where} ou o computador estiver em repouso, o que chegou nesse meio-tempo é enviado uma vez quando ele voltar.`;
+        return `Se o Penny estiver fechado em ${where} ou o computador estiver em repouso, o que chegou nesse meio-tempo é enviado uma vez quando ele voltar.`;
       case "ru":
-        return `Если приложение Infinitary на компьютере ${where} закрыто или компьютер спит, всё, что пришло за это время, будет отправлено разом, когда работа возобновится.`;
+        return `Если приложение Penny на компьютере ${where} закрыто или компьютер спит, всё, что пришло за это время, будет отправлено разом, когда работа возобновится.`;
       case "vi":
-        return `Nếu Infinitary trên ${where} đóng hoặc máy tính đang ngủ, các sự kiện đến trong lúc đó sẽ được gửi một lần khi máy hoạt động lại.`;
+        return `Nếu Penny trên ${where} đóng hoặc máy tính đang ngủ, các sự kiện đến trong lúc đó sẽ được gửi một lần khi máy hoạt động lại.`;
       case "zh-Hans":
-        return `如果 ${where} 上的 Infinitary 已关闭或电脑处于睡眠状态，期间到达的内容会在它恢复后一次性发送。`;
+        return `如果 ${where} 上的 Penny 已关闭或电脑处于睡眠状态，期间到达的内容会在它恢复后一次性发送。`;
       case "zh-Hant":
-        return `如果 ${where} 上的 Infinitary 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
+        return `如果 ${where} 上的 Penny 已關閉或電腦正在睡眠，期間到達的內容會在它恢復後一次送出。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Þéññý îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ŵĥáţ áŕŕîṽéð ɱéáñŵĥîļé îš šéñţ öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed on ‬${where}‮ or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
+        return `‮If Penny is closed on ‬${where}‮ or the computer is asleep, what arrived meanwhile is sent once when it returns.‬`;
     }
-    return `If Infinitary is closed on ${where} or the computer is asleep, what arrived meanwhile is sent once when it returns.`;
+    return `If Penny is closed on ${where} or the computer is asleep, what arrived meanwhile is sent once when it returns.`;
   }
   function settingsAutomationMissedOnce() {
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا في ذلك الوقت، فستعمل مرة واحدة عند فتح Infinitary.`;
+        return `إذا كان Penny مغلقًا في ذلك الوقت، فستعمل مرة واحدة عند فتح Penny.`;
       case "cs":
-        return `Pokud je aplikace Infinitary v tu dobu zavřená, automatizace se spustí jednou, jakmile se aplikace otevře.`;
+        return `Pokud je aplikace Penny v tu dobu zavřená, automatizace se spustí jednou, jakmile se aplikace otevře.`;
       case "de":
-        return `Wenn Infinitary zu dieser Zeit geschlossen ist, läuft es einmal, sobald Infinitary geöffnet wird.`;
+        return `Wenn Penny zu dieser Zeit geschlossen ist, läuft es einmal, sobald Penny geöffnet wird.`;
       case "es":
-        return `Si Infinitary está cerrado a esa hora, se ejecuta en cuanto Infinitary se abre.`;
+        return `Si Penny está cerrado a esa hora, se ejecuta en cuanto Penny se abre.`;
       case "fr":
-        return `Si Infinitary est fermé à ce moment-là, elle s’exécute dès qu’Infinitary s’ouvre.`;
+        return `Si Penny est fermé à ce moment-là, elle s’exécute dès que Penny s’ouvre.`;
       case "ja":
-        return `その時刻に Infinitary が閉じていた場合は、Infinitary が開いたときに1回実行します。`;
+        return `その時刻に Penny が閉じていた場合は、Penny が開いたときに1回実行します。`;
       case "ko":
-        return `그 시간에 Infinitary가 닫혀 있으면, Infinitary가 열릴 때 한 번 실행해요.`;
+        return `그 시간에 Penny가 닫혀 있으면, Penny가 열릴 때 한 번 실행해요.`;
       case "pl":
-        return `Jeśli o tej godzinie aplikacja Infinitary jest zamknięta, automatyzacja uruchomi się, gdy tylko Infinitary się otworzy.`;
+        return `Jeśli o tej godzinie aplikacja Penny jest zamknięta, automatyzacja uruchomi się, gdy tylko Penny się otworzy.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado nesse horário, ela roda assim que o Infinitary abrir.`;
+        return `Se o Penny estiver fechado nesse horário, ela roda assim que o Penny abrir.`;
       case "ru":
-        return `Если в это время приложение Infinitary закрыто, запуск произойдёт, как только оно откроется.`;
+        return `Если в это время приложение Penny закрыто, запуск произойдёт, как только оно откроется.`;
       case "vi":
-        return `Nếu Infinitary đang đóng vào lúc đó, tự động hóa sẽ chạy ngay khi Infinitary mở lại.`;
+        return `Nếu Penny đang đóng vào lúc đó, tự động hóa sẽ chạy ngay khi Penny mở lại.`;
       case "zh-Hans":
-        return `如果当时 Infinitary 已关闭，它会在 Infinitary 打开后运行一次。`;
+        return `如果当时 Penny 已关闭，它会在 Penny 打开后运行一次。`;
       case "zh-Hant":
-        return `如果當時 Infinitary 已關閉，它會在 Infinitary 開啟後執行一次。`;
+        return `如果當時 Penny 已關閉，它會在 Penny 開啟後執行一次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Îñƒîñîţáŕý öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Þéññý îš çļöšéð áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Þéññý öþéñš. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed at that time, it runs once Infinitary opens.‬`;
+        return `‮If Penny is closed at that time, it runs once Penny opens.‬`;
     }
-    return `If Infinitary is closed at that time, it runs once Infinitary opens.`;
+    return `If Penny is closed at that time, it runs once Penny opens.`;
   }
   function settingsAutomationMissedOnceThere(input) {
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا على ${where} في ذلك الوقت، فستعمل مرة واحدة عند فتح Infinitary.`;
+        return `إذا كان Penny مغلقًا على ${where} في ذلك الوقت، فستعمل مرة واحدة عند فتح Penny.`;
       case "cs":
-        return `Pokud je aplikace Infinitary na počítači ${where} v tu dobu zavřená, automatizace se spustí jednou, jakmile se aplikace otevře.`;
+        return `Pokud je aplikace Penny na počítači ${where} v tu dobu zavřená, automatizace se spustí jednou, jakmile se aplikace otevře.`;
       case "de":
-        return `Wenn Infinitary zu dieser Zeit auf ${where} geschlossen ist, läuft es einmal, sobald Infinitary geöffnet wird.`;
+        return `Wenn Penny zu dieser Zeit auf ${where} geschlossen ist, läuft es einmal, sobald Penny geöffnet wird.`;
       case "es":
-        return `Si Infinitary está cerrado en ${where} a esa hora, se ejecuta en cuanto Infinitary se abre.`;
+        return `Si Penny está cerrado en ${where} a esa hora, se ejecuta en cuanto Penny se abre.`;
       case "fr":
-        return `Si Infinitary est fermé sur ${where} à ce moment-là, elle s’exécute dès qu’Infinitary s’ouvre.`;
+        return `Si Penny est fermé sur ${where} à ce moment-là, elle s’exécute dès que Penny s’ouvre.`;
       case "ja":
-        return `その時刻に ${where} の Infinitary が閉じていた場合は、Infinitary が開いたときに1回実行します。`;
+        return `その時刻に ${where} の Penny が閉じていた場合は、Penny が開いたときに1回実行します。`;
       case "ko":
-        return `그 시간에 ${where}에서 Infinitary가 닫혀 있으면, Infinitary가 열릴 때 한 번 실행해요.`;
+        return `그 시간에 ${where}에서 Penny가 닫혀 있으면, Penny가 열릴 때 한 번 실행해요.`;
       case "pl":
-        return `Jeśli o tej godzinie aplikacja Infinitary na komputerze ${where} jest zamknięta, automatyzacja uruchomi się, gdy tylko Infinitary się otworzy.`;
+        return `Jeśli o tej godzinie aplikacja Penny na komputerze ${where} jest zamknięta, automatyzacja uruchomi się, gdy tylko Penny się otworzy.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado em ${where} nesse horário, ela roda assim que o Infinitary abrir.`;
+        return `Se o Penny estiver fechado em ${where} nesse horário, ela roda assim que o Penny abrir.`;
       case "ru":
-        return `Если в это время приложение Infinitary на компьютере ${where} закрыто, запуск произойдёт, как только оно откроется.`;
+        return `Если в это время приложение Penny на компьютере ${where} закрыто, запуск произойдёт, как только оно откроется.`;
       case "vi":
-        return `Nếu Infinitary trên ${where} đang đóng vào lúc đó, tự động hóa sẽ chạy ngay khi Infinitary mở lại.`;
+        return `Nếu Penny trên ${where} đang đóng vào lúc đó, tự động hóa sẽ chạy ngay khi Penny mở lại.`;
       case "zh-Hans":
-        return `如果当时 ${where} 上的 Infinitary 已关闭，它会在 Infinitary 打开后运行一次。`;
+        return `如果当时 ${where} 上的 Penny 已关闭，它会在 Penny 打开后运行一次。`;
       case "zh-Hant":
-        return `如果當時 ${where} 上的 Infinitary 已關閉，它會在 Infinitary 開啟後執行一次。`;
+        return `如果當時 ${where} 上的 Penny 已關閉，它會在 Penny 開啟後執行一次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Îñƒîñîţáŕý öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Þéññý îš çļöšéð öñ ${where} áţ ţĥáţ ţîɱé, îţ ŕûñš öñçé Þéññý öþéñš. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed on ‬${where}‮ at that time, it runs once Infinitary opens.‬`;
+        return `‮If Penny is closed on ‬${where}‮ at that time, it runs once Penny opens.‬`;
     }
-    return `If Infinitary is closed on ${where} at that time, it runs once Infinitary opens.`;
+    return `If Penny is closed on ${where} at that time, it runs once Penny opens.`;
   }
   function settingsAutomationMissedRepeats() {
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا أو كان الحاسوب نائمًا، تُنفَّذ عمليات التشغيل الفائتة مرة واحدة عند عودته، مع عددها.`;
+        return `إذا كان Penny مغلقًا أو كان الحاسوب نائمًا، تُنفَّذ عمليات التشغيل الفائتة مرة واحدة عند عودته، مع عددها.`;
       case "cs":
-        return `Pokud je aplikace Infinitary zavřená nebo počítač spí, zmeškané běhy proběhnou jednou, až bude zpět, i s údajem, kolik jich bylo.`;
+        return `Pokud je aplikace Penny zavřená nebo počítač spí, zmeškané běhy proběhnou jednou, až bude zpět, i s údajem, kolik jich bylo.`;
       case "de":
-        return `Wenn Infinitary geschlossen ist oder der Computer schläft, werden die verpassten Läufe einmal nachgeholt, sobald er zurück ist, mit der Angabe, wie viele es waren.`;
+        return `Wenn Penny geschlossen ist oder der Computer schläft, werden die verpassten Läufe einmal nachgeholt, sobald er zurück ist, mit der Angabe, wie viele es waren.`;
       case "es":
-        return `Si Infinitary está cerrado o la computadora está en reposo, las ejecuciones perdidas se hacen una sola vez cuando vuelve, indicando cuántas se perdieron.`;
+        return `Si Penny está cerrado o la computadora está en reposo, las ejecuciones perdidas se hacen una sola vez cuando vuelve, indicando cuántas se perdieron.`;
       case "fr":
-        return `Si Infinitary est fermé ou si l’ordinateur est en veille, les exécutions manquées ont lieu une seule fois à son retour, avec leur nombre.`;
+        return `Si Penny est fermé ou si l’ordinateur est en veille, les exécutions manquées ont lieu une seule fois à son retour, avec leur nombre.`;
       case "ja":
-        return `Infinitary が閉じているかコンピューターがスリープ中の場合、逃した実行は復帰時に、逃した回数を添えてまとめて1回行われます。`;
+        return `Penny が閉じているかコンピューターがスリープ中の場合、逃した実行は復帰時に、逃した回数を添えてまとめて1回行われます。`;
       case "ko":
-        return `Infinitary가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 놓친 실행은 돌아왔을 때 몇 번 놓쳤는지와 함께 한 번 실행해요.`;
+        return `Penny가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 놓친 실행은 돌아왔을 때 몇 번 놓쳤는지와 함께 한 번 실행해요.`;
       case "pl":
-        return `Jeśli aplikacja Infinitary jest zamknięta lub komputer jest uśpiony, pominięte uruchomienia odbędą się raz po wznowieniu pracy, z informacją, ile ich pominięto.`;
+        return `Jeśli aplikacja Penny jest zamknięta lub komputer jest uśpiony, pominięte uruchomienia odbędą się raz po wznowieniu pracy, z informacją, ile ich pominięto.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado ou o computador estiver em repouso, as execuções perdidas acontecem uma vez quando ele voltar, informando quantas foram perdidas.`;
+        return `Se o Penny estiver fechado ou o computador estiver em repouso, as execuções perdidas acontecem uma vez quando ele voltar, informando quantas foram perdidas.`;
       case "ru":
-        return `Если приложение Infinitary закрыто или компьютер спит, вместо пропущенных запусков, когда работа возобновится, будет один запуск с указанием, сколько их пропущено.`;
+        return `Если приложение Penny закрыто или компьютер спит, вместо пропущенных запусков, когда работа возобновится, будет один запуск с указанием, сколько их пропущено.`;
       case "vi":
-        return `Nếu Infinitary đóng hoặc máy tính đang ngủ, các lần chạy bị lỡ sẽ chạy bù một lần khi hoạt động lại, kèm theo số lần bị lỡ.`;
+        return `Nếu Penny đóng hoặc máy tính đang ngủ, các lần chạy bị lỡ sẽ chạy bù một lần khi hoạt động lại, kèm theo số lần bị lỡ.`;
       case "zh-Hans":
-        return `如果 Infinitary 已关闭或电脑处于睡眠状态，错过的运行会在它恢复后合并运行一次，并注明错过了几次。`;
+        return `如果 Penny 已关闭或电脑处于睡眠状态，错过的运行会在它恢复后合并运行一次，并注明错过了几次。`;
       case "zh-Hant":
-        return `如果 Infinitary 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
+        return `如果 Penny 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Þéññý îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
+        return `‮If Penny is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
     }
-    return `If Infinitary is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
+    return `If Penny is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
   }
   function settingsAutomationMissedRepeatsThere(input) {
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `إذا كان Infinitary مغلقًا على ${where} أو كان الحاسوب نائمًا، تُنفَّذ عمليات التشغيل الفائتة مرة واحدة عند عودته، مع عددها.`;
+        return `إذا كان Penny مغلقًا على ${where} أو كان الحاسوب نائمًا، تُنفَّذ عمليات التشغيل الفائتة مرة واحدة عند عودته، مع عددها.`;
       case "cs":
-        return `Pokud je aplikace Infinitary na počítači ${where} zavřená nebo počítač spí, zmeškané běhy proběhnou jednou, až bude zpět, i s údajem, kolik jich bylo.`;
+        return `Pokud je aplikace Penny na počítači ${where} zavřená nebo počítač spí, zmeškané běhy proběhnou jednou, až bude zpět, i s údajem, kolik jich bylo.`;
       case "de":
-        return `Wenn Infinitary auf ${where} geschlossen ist oder der Computer schläft, werden die verpassten Läufe einmal nachgeholt, sobald er zurück ist, mit der Angabe, wie viele es waren.`;
+        return `Wenn Penny auf ${where} geschlossen ist oder der Computer schläft, werden die verpassten Läufe einmal nachgeholt, sobald er zurück ist, mit der Angabe, wie viele es waren.`;
       case "es":
-        return `Si Infinitary está cerrado en ${where} o la computadora está en reposo, las ejecuciones perdidas se hacen una sola vez cuando vuelve, indicando cuántas se perdieron.`;
+        return `Si Penny está cerrado en ${where} o la computadora está en reposo, las ejecuciones perdidas se hacen una sola vez cuando vuelve, indicando cuántas se perdieron.`;
       case "fr":
-        return `Si Infinitary est fermé sur ${where} ou si l’ordinateur est en veille, les exécutions manquées ont lieu une seule fois à son retour, avec leur nombre.`;
+        return `Si Penny est fermé sur ${where} ou si l’ordinateur est en veille, les exécutions manquées ont lieu une seule fois à son retour, avec leur nombre.`;
       case "ja":
-        return `${where} の Infinitary が閉じているかコンピューターがスリープ中の場合、逃した実行は復帰時に、逃した回数を添えてまとめて1回行われます。`;
+        return `${where} の Penny が閉じているかコンピューターがスリープ中の場合、逃した実行は復帰時に、逃した回数を添えてまとめて1回行われます。`;
       case "ko":
-        return `${where}에서 Infinitary가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 놓친 실행은 돌아왔을 때 몇 번 놓쳤는지와 함께 한 번 실행해요.`;
+        return `${where}에서 Penny가 닫혀 있거나 컴퓨터가 잠자기 상태이면, 놓친 실행은 돌아왔을 때 몇 번 놓쳤는지와 함께 한 번 실행해요.`;
       case "pl":
-        return `Jeśli aplikacja Infinitary na komputerze ${where} jest zamknięta lub komputer jest uśpiony, pominięte uruchomienia odbędą się raz po wznowieniu pracy, z informacją, ile ich pominięto.`;
+        return `Jeśli aplikacja Penny na komputerze ${where} jest zamknięta lub komputer jest uśpiony, pominięte uruchomienia odbędą się raz po wznowieniu pracy, z informacją, ile ich pominięto.`;
       case "pt-BR":
-        return `Se o Infinitary estiver fechado em ${where} ou o computador estiver em repouso, as execuções perdidas acontecem uma vez quando ele voltar, informando quantas foram perdidas.`;
+        return `Se o Penny estiver fechado em ${where} ou o computador estiver em repouso, as execuções perdidas acontecem uma vez quando ele voltar, informando quantas foram perdidas.`;
       case "ru":
-        return `Если приложение Infinitary на компьютере ${where} закрыто или компьютер спит, вместо пропущенных запусков, когда работа возобновится, будет один запуск с указанием, сколько их пропущено.`;
+        return `Если приложение Penny на компьютере ${where} закрыто или компьютер спит, вместо пропущенных запусков, когда работа возобновится, будет один запуск с указанием, сколько их пропущено.`;
       case "vi":
-        return `Nếu Infinitary trên ${where} đóng hoặc máy tính đang ngủ, các lần chạy bị lỡ sẽ chạy bù một lần khi hoạt động lại, kèm theo số lần bị lỡ.`;
+        return `Nếu Penny trên ${where} đóng hoặc máy tính đang ngủ, các lần chạy bị lỡ sẽ chạy bù một lần khi hoạt động lại, kèm theo số lần bị lỡ.`;
       case "zh-Hans":
-        return `如果 ${where} 上的 Infinitary 已关闭或电脑处于睡眠状态，错过的运行会在它恢复后合并运行一次，并注明错过了几次。`;
+        return `如果 ${where} 上的 Penny 已关闭或电脑处于睡眠状态，错过的运行会在它恢复后合并运行一次，并注明错过了几次。`;
       case "zh-Hant":
-        return `如果 ${where} 上的 Infinitary 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
+        return `如果 ${where} 上的 Penny 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Þéññý îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed on ‬${where}‮ or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
+        return `‮If Penny is closed on ‬${where}‮ or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
     }
-    return `If Infinitary is closed on ${where} or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
+    return `If Penny is closed on ${where} or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
   }
   function settingsAutomationMissedTime() {
     switch (currentLanguage()) {
@@ -12024,130 +12024,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input.count)) {
           case "zero":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقيقة.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Penny كل ${count} دقيقة.`;
           case "one":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل دقيقة.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Penny كل دقيقة.`;
           case "two":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقيقتين.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Penny كل ${count} دقيقتين.`;
           case "few":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقائق.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Penny كل ${count} دقائق.`;
           case "many":
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقيقة.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Penny كل ${count} دقيقة.`;
           default:
-            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل ${count} دقيقة.`;
+            return `في كل مرة تصل فيها أحداث جديدة. يتحقق Penny كل ${count} دقيقة.`;
         }
       case "cs":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Pokaždé, když dorazí nové události. Aplikace Infinitary kontroluje každou minutu.`;
+            return `Pokaždé, když dorazí nové události. Aplikace Penny kontroluje každou minutu.`;
           case "few":
-            return `Pokaždé, když dorazí nové události. Aplikace Infinitary kontroluje každé ${count} minuty.`;
+            return `Pokaždé, když dorazí nové události. Aplikace Penny kontroluje každé ${count} minuty.`;
           case "many":
-            return `Pokaždé, když dorazí nové události. Aplikace Infinitary kontroluje každých ${count} minuty.`;
+            return `Pokaždé, když dorazí nové události. Aplikace Penny kontroluje každých ${count} minuty.`;
           default:
-            return `Pokaždé, když dorazí nové události. Aplikace Infinitary kontroluje každých ${count} minut.`;
+            return `Pokaždé, když dorazí nové události. Aplikace Penny kontroluje každých ${count} minut.`;
         }
       case "de":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Jedes Mal, wenn neue Ereignisse eintreffen. Infinitary schaut jede Minute nach.`;
+            return `Jedes Mal, wenn neue Ereignisse eintreffen. Penny schaut jede Minute nach.`;
           default:
-            return `Jedes Mal, wenn neue Ereignisse eintreffen. Infinitary schaut alle ${count} Minuten nach.`;
+            return `Jedes Mal, wenn neue Ereignisse eintreffen. Penny schaut alle ${count} Minuten nach.`;
         }
       case "es":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Cada vez que llegan eventos nuevos. Infinitary revisa cada minuto.`;
+            return `Cada vez que llegan eventos nuevos. Penny revisa cada minuto.`;
           case "many":
-            return `Cada vez que llegan eventos nuevos. Infinitary revisa cada ${count} de minutos.`;
+            return `Cada vez que llegan eventos nuevos. Penny revisa cada ${count} de minutos.`;
           default:
-            return `Cada vez que llegan eventos nuevos. Infinitary revisa cada ${count} minutos.`;
+            return `Cada vez que llegan eventos nuevos. Penny revisa cada ${count} minutos.`;
         }
       case "fr":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Chaque fois que de nouveaux événements arrivent. Infinitary vérifie chaque minute.`;
+            return `Chaque fois que de nouveaux événements arrivent. Penny vérifie chaque minute.`;
           case "many":
-            return `Chaque fois que de nouveaux événements arrivent. Infinitary vérifie toutes les ${count} minutes.`;
+            return `Chaque fois que de nouveaux événements arrivent. Penny vérifie toutes les ${count} minutes.`;
           default:
-            return `Chaque fois que de nouveaux événements arrivent. Infinitary vérifie toutes les ${count} minutes.`;
+            return `Chaque fois que de nouveaux événements arrivent. Penny vérifie toutes les ${count} minutes.`;
         }
       case "ja":
         switch (pluralCategory(input.count)) {
           default:
-            return `新しいイベントが届くたびに実行します。Infinitary は${count}分ごとに確認します。`;
+            return `新しいイベントが届くたびに実行します。Penny は${count}分ごとに確認します。`;
         }
       case "ko":
         switch (pluralCategory(input.count)) {
           default:
-            return `새 이벤트가 올 때마다. Infinitary는 ${count}분마다 확인해요.`;
+            return `새 이벤트가 올 때마다. Penny는 ${count}분마다 확인해요.`;
         }
       case "pl":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Za każdym razem, gdy nadejdą nowe zdarzenia. Infinitary sprawdza co minutę.`;
+            return `Za każdym razem, gdy nadejdą nowe zdarzenia. Penny sprawdza co minutę.`;
           case "few":
-            return `Za każdym razem, gdy nadejdą nowe zdarzenia. Infinitary sprawdza co ${count} minuty.`;
+            return `Za każdym razem, gdy nadejdą nowe zdarzenia. Penny sprawdza co ${count} minuty.`;
           case "many":
-            return `Za każdym razem, gdy nadejdą nowe zdarzenia. Infinitary sprawdza co ${count} minut.`;
+            return `Za każdym razem, gdy nadejdą nowe zdarzenia. Penny sprawdza co ${count} minut.`;
           default:
-            return `Za każdym razem, gdy nadejdą nowe zdarzenia. Infinitary sprawdza co ${count} minuty.`;
+            return `Za każdym razem, gdy nadejdą nowe zdarzenia. Penny sprawdza co ${count} minuty.`;
         }
       case "pt-BR":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Sempre que chegam novos eventos. O Infinitary verifica a cada minuto.`;
+            return `Sempre que chegam novos eventos. O Penny verifica a cada minuto.`;
           case "many":
-            return `Sempre que chegam novos eventos. O Infinitary verifica a cada ${count} minutos.`;
+            return `Sempre que chegam novos eventos. O Penny verifica a cada ${count} minutos.`;
           default:
-            return `Sempre que chegam novos eventos. O Infinitary verifica a cada ${count} minutos.`;
+            return `Sempre que chegam novos eventos. O Penny verifica a cada ${count} minutos.`;
         }
       case "ru":
         switch (pluralCategory(input.count)) {
           case "one":
-            return `Каждый раз, когда приходят новые события. Infinitary проверяет их раз в ${count} минуту.`;
+            return `Каждый раз, когда приходят новые события. Penny проверяет их раз в ${count} минуту.`;
           case "few":
-            return `Каждый раз, когда приходят новые события. Infinitary проверяет их раз в ${count} минуты.`;
+            return `Каждый раз, когда приходят новые события. Penny проверяет их раз в ${count} минуты.`;
           case "many":
-            return `Каждый раз, когда приходят новые события. Infinitary проверяет их раз в ${count} минут.`;
+            return `Каждый раз, когда приходят новые события. Penny проверяет их раз в ${count} минут.`;
           default:
-            return `Каждый раз, когда приходят новые события. Infinitary проверяет их раз в ${count} минуты.`;
+            return `Каждый раз, когда приходят новые события. Penny проверяет их раз в ${count} минуты.`;
         }
       case "vi":
         switch (pluralCategory(input.count)) {
           default:
-            return `Mỗi khi có sự kiện mới đến. Infinitary kiểm tra mỗi ${count} phút.`;
+            return `Mỗi khi có sự kiện mới đến. Penny kiểm tra mỗi ${count} phút.`;
         }
       case "zh-Hans":
         switch (pluralCategory(input.count)) {
           default:
-            return `每次有新事件到达时。Infinitary 每 ${count} 分钟查看一次。`;
+            return `每次有新事件到达时。Penny 每 ${count} 分钟查看一次。`;
         }
       case "zh-Hant":
         switch (pluralCategory(input.count)) {
           default:
-            return `每次有新事件到達時。Infinitary 每 ${count} 分鐘查看一次。`;
+            return `每次有新事件到達時。Penny 每 ${count} 分鐘查看一次。`;
         }
       case "en-XA":
         switch (pluralCategory(input.count, "en")) {
           case "one":
-            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Îñƒîñîţáŕý ļööķš éṽéŕý ɱîñûţé. ~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Þéññý ļööķš éṽéŕý ɱîñûţé. ~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Îñƒîñîţáŕý ļööķš éṽéŕý ${count} ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Éáçĥ ţîɱé ñéŵ éṽéñţš áŕŕîṽé. Þéññý ļööķš éṽéŕý ${count} ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input.count, "en")) {
           case "one":
-            return `‮Each time new events arrive. Infinitary looks every minute.‬`;
+            return `‮Each time new events arrive. Penny looks every minute.‬`;
           default:
-            return `‮Each time new events arrive. Infinitary looks every ‬${count}‮ minutes.‬`;
+            return `‮Each time new events arrive. Penny looks every ‬${count}‮ minutes.‬`;
         }
     }
     switch (pluralCategory(input.count)) {
       case "one":
-        return `Each time new events arrive. Infinitary looks every minute.`;
+        return `Each time new events arrive. Penny looks every minute.`;
       default:
-        return `Each time new events arrive. Infinitary looks every ${count} minutes.`;
+        return `Each time new events arrive. Penny looks every ${count} minutes.`;
     }
   }
   function settingsAutomationSat() {
@@ -12680,73 +12680,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationZoneNote() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعمل في هذا الوقت حسب المنطقة الزمنية التي تختارها، أينما كان هذا الحاسوب. تعمل الأتمتة فقط ما دام Infinitary مفتوحًا والحاسوب مستيقظًا؛ وأي تشغيل يفوت في أثناء ذلك يُنفَّذ مرة واحدة عند عودته.`;
+        return `تعمل في هذا الوقت حسب المنطقة الزمنية التي تختارها، أينما كان هذا الحاسوب. تعمل الأتمتة فقط ما دام Penny مفتوحًا والحاسوب مستيقظًا؛ وأي تشغيل يفوت في أثناء ذلك يُنفَّذ مرة واحدة عند عودته.`;
       case "cs":
-        return `Běží v tento čas ve vybraném pásmu, ať je tento počítač kdekoli. Automatizace běží jen tehdy, když je aplikace Infinitary otevřená a počítač nespí; běh zmeškaný mezitím proběhne jednou, až bude zpět.`;
+        return `Běží v tento čas ve vybraném pásmu, ať je tento počítač kdekoli. Automatizace běží jen tehdy, když je aplikace Penny otevřená a počítač nespí; běh zmeškaný mezitím proběhne jednou, až bude zpět.`;
       case "de":
-        return `Läuft zu dieser Uhrzeit in der gewählten Zeitzone, wo auch immer dieser Computer ist. Die Automatisierung läuft nur, solange Infinitary geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.`;
+        return `Läuft zu dieser Uhrzeit in der gewählten Zeitzone, wo auch immer dieser Computer ist. Die Automatisierung läuft nur, solange Penny geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.`;
       case "es":
-        return `Se ejecuta a esta hora en la zona que elijas, esté donde esté esta computadora. La automatización se ejecuta solo mientras Infinitary está abierto y la computadora está activa; una ejecución perdida mientras tanto se hace una sola vez cuando vuelve.`;
+        return `Se ejecuta a esta hora en la zona que elijas, esté donde esté esta computadora. La automatización se ejecuta solo mientras Penny está abierto y la computadora está activa; una ejecución perdida mientras tanto se hace una sola vez cuando vuelve.`;
       case "fr":
-        return `S’exécute à cette heure dans le fuseau que vous choisissez, où que se trouve cet ordinateur. L’automatisation s’exécute seulement quand Infinitary est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.`;
+        return `S’exécute à cette heure dans le fuseau que vous choisissez, où que se trouve cet ordinateur. L’automatisation s’exécute seulement quand Penny est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.`;
       case "ja":
-        return `このコンピューターがどこにあっても、選んだタイムゾーンのこの時刻に実行します。自動化は Infinitary が開いていてコンピューターがスリープしていない間だけ実行されます。その間に逃した実行は、復帰時に1回行われます。`;
+        return `このコンピューターがどこにあっても、選んだタイムゾーンのこの時刻に実行します。自動化は Penny が開いていてコンピューターがスリープしていない間だけ実行されます。その間に逃した実行は、復帰時に1回行われます。`;
       case "ko":
-        return `이 컴퓨터가 어디에 있든 고른 시간대의 이 시각에 실행돼요. 자동화는 Infinitary가 열려 있고 컴퓨터가 깨어 있을 때만 실행돼요. 그동안 놓친 실행은 돌아왔을 때 한 번 실행해요.`;
+        return `이 컴퓨터가 어디에 있든 고른 시간대의 이 시각에 실행돼요. 자동화는 Penny가 열려 있고 컴퓨터가 깨어 있을 때만 실행돼요. 그동안 놓친 실행은 돌아왔을 때 한 번 실행해요.`;
       case "pl":
-        return `Uruchamia się o tej godzinie w wybranej strefie, gdziekolwiek jest ten komputer. Automatyzacja działa tylko wtedy, gdy aplikacja Infinitary jest otwarta, a komputer nie jest uśpiony; uruchomienie pominięte w tym czasie odbędzie się raz po wznowieniu pracy.`;
+        return `Uruchamia się o tej godzinie w wybranej strefie, gdziekolwiek jest ten komputer. Automatyzacja działa tylko wtedy, gdy aplikacja Penny jest otwarta, a komputer nie jest uśpiony; uruchomienie pominięte w tym czasie odbędzie się raz po wznowieniu pracy.`;
       case "pt-BR":
-        return `Roda neste horário no fuso que você escolher, onde quer que este computador esteja. A automação só roda enquanto o Infinitary estiver aberto e o computador estiver ativo; uma execução perdida nesse meio-tempo acontece uma vez quando ele voltar.`;
+        return `Roda neste horário no fuso que você escolher, onde quer que este computador esteja. A automação só roda enquanto o Penny estiver aberto e o computador estiver ativo; uma execução perdida nesse meio-tempo acontece uma vez quando ele voltar.`;
       case "ru":
-        return `Запускается в это время в выбранном часовом поясе, где бы ни был этот компьютер. Автоматизация работает, только пока приложение Infinitary открыто и компьютер не спит; пропущенный за это время запуск выполнится один раз, когда работа возобновится.`;
+        return `Запускается в это время в выбранном часовом поясе, где бы ни был этот компьютер. Автоматизация работает, только пока приложение Penny открыто и компьютер не спит; пропущенный за это время запуск выполнится один раз, когда работа возобновится.`;
       case "vi":
-        return `Chạy vào giờ này theo múi giờ bạn chọn, bất kể máy tính này đang ở đâu. Tự động hóa chỉ chạy khi Infinitary đang mở và máy tính đang thức; lần chạy bị lỡ trong lúc đó sẽ chạy bù một lần khi hoạt động lại.`;
+        return `Chạy vào giờ này theo múi giờ bạn chọn, bất kể máy tính này đang ở đâu. Tự động hóa chỉ chạy khi Penny đang mở và máy tính đang thức; lần chạy bị lỡ trong lúc đó sẽ chạy bù một lần khi hoạt động lại.`;
       case "zh-Hans":
-        return `按你选择的时区在这个时间运行，无论这台电脑身在何处。自动化仅在 Infinitary 打开且电脑未睡眠时运行；期间错过的运行会在它恢复后运行一次。`;
+        return `按你选择的时区在这个时间运行，无论这台电脑身在何处。自动化仅在 Penny 打开且电脑未睡眠时运行；期间错过的运行会在它恢复后运行一次。`;
       case "zh-Hant":
-        return `依你選擇的時區在這個時間執行，不論這台電腦在哪裡。自動化只在 Infinitary 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
+        return `依你選擇的時區在這個時間執行，不論這台電腦在哪裡。自動化只在 Penny 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîöñ ŕûñš öñļý ŵĥîļé Îñƒîñîţáŕý îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîöñ ŕûñš öñļý ŵĥîļé Þéññý îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Infinitary is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Penny is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Infinitary is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Penny is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsAutomationZoneNoteThere(input) {
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `تعمل في هذا الوقت حسب المنطقة الزمنية التي تختارها. تعمل الأتمتة على ${where}، فقط ما دام Infinitary مفتوحًا هناك والحاسوب مستيقظًا؛ وأي تشغيل يفوت في أثناء ذلك يُنفَّذ مرة واحدة عند عودته.`;
+        return `تعمل في هذا الوقت حسب المنطقة الزمنية التي تختارها. تعمل الأتمتة على ${where}، فقط ما دام Penny مفتوحًا هناك والحاسوب مستيقظًا؛ وأي تشغيل يفوت في أثناء ذلك يُنفَّذ مرة واحدة عند عودته.`;
       case "cs":
-        return `Běží v tento čas ve vybraném pásmu. Automatizace běží na počítači ${where}, jen když je tam aplikace Infinitary otevřená a počítač nespí; běh zmeškaný mezitím proběhne jednou, až bude zpět.`;
+        return `Běží v tento čas ve vybraném pásmu. Automatizace běží na počítači ${where}, jen když je tam aplikace Penny otevřená a počítač nespí; běh zmeškaný mezitím proběhne jednou, až bude zpět.`;
       case "de":
-        return `Läuft zu dieser Uhrzeit in der gewählten Zeitzone. Die Automatisierung läuft auf ${where}, nur solange Infinitary dort geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.`;
+        return `Läuft zu dieser Uhrzeit in der gewählten Zeitzone. Die Automatisierung läuft auf ${where}, nur solange Penny dort geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.`;
       case "es":
-        return `Se ejecuta a esta hora en la zona que elijas. La automatización se ejecuta en ${where}, solo mientras Infinitary está abierto allí y la computadora está activa; una ejecución perdida mientras tanto se hace una sola vez cuando vuelve.`;
+        return `Se ejecuta a esta hora en la zona que elijas. La automatización se ejecuta en ${where}, solo mientras Penny está abierto allí y la computadora está activa; una ejecución perdida mientras tanto se hace una sola vez cuando vuelve.`;
       case "fr":
-        return `S’exécute à cette heure dans le fuseau que vous choisissez. L’automatisation s’exécute sur ${where}, seulement quand Infinitary y est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.`;
+        return `S’exécute à cette heure dans le fuseau que vous choisissez. L’automatisation s’exécute sur ${where}, seulement quand Penny y est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.`;
       case "ja":
-        return `選んだタイムゾーンのこの時刻に実行します。自動化は ${where} で、そこで Infinitary が開いていてスリープしていない間だけ実行されます。その間に逃した実行は、復帰時に1回行われます。`;
+        return `選んだタイムゾーンのこの時刻に実行します。自動化は ${where} で、そこで Penny が開いていてスリープしていない間だけ実行されます。その間に逃した実行は、復帰時に1回行われます。`;
       case "ko":
-        return `고른 시간대의 이 시각에 실행돼요. 자동화는 ${where}에서 실행되며, 그곳에서 Infinitary가 열려 있고 컴퓨터가 깨어 있을 때만 실행돼요. 그동안 놓친 실행은 돌아왔을 때 한 번 실행해요.`;
+        return `고른 시간대의 이 시각에 실행돼요. 자동화는 ${where}에서 실행되며, 그곳에서 Penny가 열려 있고 컴퓨터가 깨어 있을 때만 실행돼요. 그동안 놓친 실행은 돌아왔을 때 한 번 실행해요.`;
       case "pl":
-        return `Uruchamia się o tej godzinie w wybranej strefie. Automatyzacja działa na komputerze ${where}, tylko wtedy, gdy aplikacja Infinitary jest tam otwarta, a komputer nie jest uśpiony; uruchomienie pominięte w tym czasie odbędzie się raz po wznowieniu pracy.`;
+        return `Uruchamia się o tej godzinie w wybranej strefie. Automatyzacja działa na komputerze ${where}, tylko wtedy, gdy aplikacja Penny jest tam otwarta, a komputer nie jest uśpiony; uruchomienie pominięte w tym czasie odbędzie się raz po wznowieniu pracy.`;
       case "pt-BR":
-        return `Roda neste horário no fuso que você escolher. A automação roda em ${where}, só enquanto o Infinitary estiver aberto lá e o computador estiver ativo; uma execução perdida nesse meio-tempo acontece uma vez quando ele voltar.`;
+        return `Roda neste horário no fuso que você escolher. A automação roda em ${where}, só enquanto o Penny estiver aberto lá e o computador estiver ativo; uma execução perdida nesse meio-tempo acontece uma vez quando ele voltar.`;
       case "ru":
-        return `Запускается в это время в выбранном часовом поясе. Автоматизация работает на компьютере ${where}, только пока там открыто приложение Infinitary и компьютер не спит; пропущенный за это время запуск выполнится один раз, когда работа возобновится.`;
+        return `Запускается в это время в выбранном часовом поясе. Автоматизация работает на компьютере ${where}, только пока там открыто приложение Penny и компьютер не спит; пропущенный за это время запуск выполнится один раз, когда работа возобновится.`;
       case "vi":
-        return `Chạy vào giờ này theo múi giờ bạn chọn. Tự động hóa chạy trên ${where}, chỉ khi Infinitary đang mở ở đó và máy đang thức; lần chạy bị lỡ trong lúc đó sẽ chạy bù một lần khi hoạt động lại.`;
+        return `Chạy vào giờ này theo múi giờ bạn chọn. Tự động hóa chạy trên ${where}, chỉ khi Penny đang mở ở đó và máy đang thức; lần chạy bị lỡ trong lúc đó sẽ chạy bù một lần khi hoạt động lại.`;
       case "zh-Hans":
-        return `按你选择的时区在这个时间运行。自动化在 ${where} 上运行，仅在那里的 Infinitary 打开且电脑未睡眠时运行；期间错过的运行会在它恢复后运行一次。`;
+        return `按你选择的时区在这个时间运行。自动化在 ${where} 上运行，仅在那里的 Penny 打开且电脑未睡眠时运行；期间错过的运行会在它恢复后运行一次。`;
       case "zh-Hant":
-        return `依你選擇的時區在這個時間執行。自動化在 ${where} 上執行，只在那裡的 Infinitary 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
+        return `依你選擇的時區在這個時間執行。自動化在 ${where} 上執行，只在那裡的 Penny 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîöñ ŕûñš öñ ${where}, öñļý ŵĥîļé Îñƒîñîţáŕý îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîöñ ŕûñš öñ ${where}, öñļý ŵĥîļé Þéññý îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick. Automation runs on ‬${where}‮, only while Infinitary is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick. Automation runs on ‬${where}‮, only while Penny is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick. Automation runs on ${where}, only while Infinitary is open there and it is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick. Automation runs on ${where}, only while Penny is open there and it is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsDevicesSignInsAsOf(input) {
     const time2 = input.time;
@@ -12860,37 +12860,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const who = input.who;
     switch (currentLanguage()) {
       case "ar":
-        return `لم يذكر ${who} ما هو مسجّل الدخول إليه. قد يحتاج إلى نسخة Infinitary الموجودة على ${home}.`;
+        return `لم يذكر ${who} ما هو مسجّل الدخول إليه. قد يحتاج إلى نسخة Penny الموجودة على ${home}.`;
       case "cs":
-        return `${who} neuvedl, k čemu je přihlášen. Možná potřebuje verzi aplikace Infinitary, kterou má ${home}.`;
+        return `${who} neuvedl, k čemu je přihlášen. Možná potřebuje verzi aplikace Penny, kterou má ${home}.`;
       case "de":
-        return `${who} hat nicht gesagt, wobei er angemeldet ist. Er braucht vielleicht die Infinitary-Version von ${home}.`;
+        return `${who} hat nicht gesagt, wobei er angemeldet ist. Er braucht vielleicht die Penny-Version von ${home}.`;
       case "es":
-        return `${who} no dijo en qué tiene la sesión iniciada. Puede que necesite la versión de Infinitary de ${home}.`;
+        return `${who} no dijo en qué tiene la sesión iniciada. Puede que necesite la versión de Penny de ${home}.`;
       case "fr":
-        return `${who} n’a pas indiqué à quoi il est connecté. Il lui faut peut-être la version d’Infinitary de ${home}.`;
+        return `${who} n’a pas indiqué à quoi il est connecté. Il lui faut peut-être la version de Penny de ${home}.`;
       case "ja":
-        return `${who} から、サインイン先の応答がありませんでした。${home} と同じバージョンの Infinitary が必要な可能性があります。`;
+        return `${who} から、サインイン先の応答がありませんでした。${home} と同じバージョンの Penny が必要な可能性があります。`;
       case "ko":
-        return `${who}이(가) 어디에 로그인되어 있는지 알려 주지 않았어요. ${home}의 Infinitary 버전이 필요할 수 있어요.`;
+        return `${who}이(가) 어디에 로그인되어 있는지 알려 주지 않았어요. ${home}의 Penny 버전이 필요할 수 있어요.`;
       case "pl":
-        return `${who}: brak informacji o tym, gdzie jest zalogowane. Być może potrzebna jest tam ta sama wersja Infinitary, co na komputerze ${home}.`;
+        return `${who}: brak informacji o tym, gdzie jest zalogowane. Być może potrzebna jest tam ta sama wersja Penny, co na komputerze ${home}.`;
       case "pt-BR":
-        return `${who} não disse em que está com login. Talvez precise da versão do Infinitary de ${home}.`;
+        return `${who} não disse em que está com login. Talvez precise da versão do Penny de ${home}.`;
       case "ru":
-        return `${who} не сообщает, куда выполнен вход. Возможно, ему нужна та же версия Infinitary, что у компьютера старпома (${home}).`;
+        return `${who} не сообщает, куда выполнен вход. Возможно, ему нужна та же версия Penny, что у компьютера старпома (${home}).`;
       case "vi":
-        return `${who} không phản hồi thông tin đã đăng nhập. Có thể máy cần phiên bản Infinitary giống ${home}.`;
+        return `${who} không phản hồi thông tin đã đăng nhập. Có thể máy cần phiên bản Penny giống ${home}.`;
       case "zh-Hans":
-        return `${who} 没有说明它登录了什么。它可能需要与 ${home} 相同版本的 Infinitary。`;
+        return `${who} 没有说明它登录了什么。它可能需要与 ${home} 相同版本的 Penny。`;
       case "zh-Hant":
-        return `${who} 沒有說明它登入了什麼。它可能需要和 ${home} 相同版本的 Infinitary。`;
+        return `${who} 沒有說明它登入了什麼。它可能需要和 ${home} 相同版本的 Penny。`;
       case "en-XA":
-        return `[${who} ðîð ñöţ šáý ŵĥáţ îţ îš šîĝñéð îñ ţö. Îţ ɱáý ñééð ${home}'š ṽéŕšîöñ öƒ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${who} ðîð ñöţ šáý ŵĥáţ îţ îš šîĝñéð îñ ţö. Îţ ɱáý ñééð ${home}'š ṽéŕšîöñ öƒ Þéññý. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${who}‮ did not say what it is signed in to. It may need ‬${home}‮'s version of Infinitary.‬`;
+        return `${who}‮ did not say what it is signed in to. It may need ‬${home}‮'s version of Penny.‬`;
     }
-    return `${who} did not say what it is signed in to. It may need ${home}'s version of Infinitary.`;
+    return `${who} did not say what it is signed in to. It may need ${home}'s version of Penny.`;
   }
   function settingsGeneralCustomApi() {
     switch (currentLanguage()) {
@@ -14591,37 +14591,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsProjectsBatchNoHost() {
     switch (currentLanguage()) {
       case "ar":
-        return `طلبات السحب المجمّعة غير متاحة هنا: لا يستطيع Infinitary فتح طلب سحب مجمّع ودمجه حيث يُستضاف هذا المشروع.`;
+        return `طلبات السحب المجمّعة غير متاحة هنا: لا يستطيع Penny فتح طلب سحب مجمّع ودمجه حيث يُستضاف هذا المشروع.`;
       case "cs":
-        return `Hromadné pull requesty tu nejsou k dispozici: Infinitary nemůže tam, kde tento projekt sídlí, otevřít a sloučit hromadný pull request.`;
+        return `Hromadné pull requesty tu nejsou k dispozici: Penny nemůže tam, kde tento projekt sídlí, otevřít a sloučit hromadný pull request.`;
       case "de":
-        return `Gebündelte Pull Requests gibt es hier nicht: Infinitary kann dort, wo dieses Projekt liegt, keinen gebündelten Pull Request öffnen und zusammenführen.`;
+        return `Gebündelte Pull Requests gibt es hier nicht: Penny kann dort, wo dieses Projekt liegt, keinen gebündelten Pull Request öffnen und zusammenführen.`;
       case "es":
-        return `Aquí no se ofrecen solicitudes de incorporación de cambios por lotes: Infinitary no puede abrir ni fusionar una solicitud de incorporación de cambios por lotes en el sitio que aloja este proyecto.`;
+        return `Aquí no se ofrecen solicitudes de incorporación de cambios por lotes: Penny no puede abrir ni fusionar una solicitud de incorporación de cambios por lotes en el sitio que aloja este proyecto.`;
       case "fr":
-        return `Les demandes de tirage groupées ne sont pas proposées ici : Infinitary ne peut pas ouvrir ni fusionner une demande de tirage groupée chez l’hébergeur de ce projet.`;
+        return `Les demandes de tirage groupées ne sont pas proposées ici : Penny ne peut pas ouvrir ni fusionner une demande de tirage groupée chez l’hébergeur de ce projet.`;
       case "ja":
-        return `ここでは一括プルリクエストは使えません：このプロジェクトの保管先では、Infinitary が一括プルリクエストを開いてマージできません。`;
+        return `ここでは一括プルリクエストは使えません：このプロジェクトの保管先では、Penny が一括プルリクエストを開いてマージできません。`;
       case "ko":
-        return `여기서는 일괄 끌어오기 요청을 쓸 수 없어요: 이 프로젝트 호스트에서는 Infinitary가 일괄 끌어오기 요청을 열고 병합할 수 없어요.`;
+        return `여기서는 일괄 끌어오기 요청을 쓸 수 없어요: 이 프로젝트 호스트에서는 Penny가 일괄 끌어오기 요청을 열고 병합할 수 없어요.`;
       case "pl":
-        return `Zbiorcze pull requesty nie są tu dostępne: Infinitary nie może otworzyć ani scalić zbiorczego pull requesta tam, gdzie znajduje się ten projekt.`;
+        return `Zbiorcze pull requesty nie są tu dostępne: Penny nie może otworzyć ani scalić zbiorczego pull requesta tam, gdzie znajduje się ten projekt.`;
       case "pt-BR":
-        return `Solicitações de pull em lote não são oferecidas aqui: o Infinitary não consegue abrir e mesclar uma solicitação de pull em lote onde este projeto fica.`;
+        return `Solicitações de pull em lote não são oferecidas aqui: o Penny não consegue abrir e mesclar uma solicitação de pull em lote onde este projeto fica.`;
       case "ru":
-        return `Пакетные пул-реквесты здесь недоступны: Infinitary не может открыть и слить пакетный пул-реквест там, где размещён этот проект.`;
+        return `Пакетные пул-реквесты здесь недоступны: Penny не может открыть и слить пакетный пул-реквест там, где размещён этот проект.`;
       case "vi":
-        return `Không hỗ trợ pull request theo lô tại đây: Infinitary không thể mở và gộp pull request theo lô tại nơi lưu trữ dự án này.`;
+        return `Không hỗ trợ pull request theo lô tại đây: Penny không thể mở và gộp pull request theo lô tại nơi lưu trữ dự án này.`;
       case "zh-Hans":
-        return `这里不提供批量拉取请求：Infinitary 无法在这个项目的托管平台上创建并合并批量拉取请求。`;
+        return `这里不提供批量拉取请求：Penny 无法在这个项目的托管平台上创建并合并批量拉取请求。`;
       case "zh-Hant":
-        return `這裡不提供批次 pull request：Infinitary 無法在這個專案所在處開啟並合併批次 pull request。`;
+        return `這裡不提供批次 pull request：Penny 無法在這個專案所在處開啟並合併批次 pull request。`;
       case "en-XA":
-        return `[Ɓáţçĥéð þûļļ ŕéǫûéšţš áŕé ñöţ öƒƒéŕéð ĥéŕé: Îñƒîñîţáŕý çáññöţ öþéñ áñð ɱéŕĝé á ƀáţçĥ þûļļ ŕéǫûéšţ ŵĥéŕé ţĥîš þŕöĵéçţ ļîṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ɓáţçĥéð þûļļ ŕéǫûéšţš áŕé ñöţ öƒƒéŕéð ĥéŕé: Þéññý çáññöţ öþéñ áñð ɱéŕĝé á ƀáţçĥ þûļļ ŕéǫûéšţ ŵĥéŕé ţĥîš þŕöĵéçţ ļîṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Batched pull requests are not offered here: Infinitary cannot open and merge a batch pull request where this project lives.‬`;
+        return `‮Batched pull requests are not offered here: Penny cannot open and merge a batch pull request where this project lives.‬`;
     }
-    return `Batched pull requests are not offered here: Infinitary cannot open and merge a batch pull request where this project lives.`;
+    return `Batched pull requests are not offered here: Penny cannot open and merge a batch pull request where this project lives.`;
   }
   function settingsProjectsCare() {
     switch (currentLanguage()) {
@@ -17103,37 +17103,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookFromFirstmateDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كيف تنتقل مشاريع الشخص والأعمال المنتظرة والتفضيلات الدائمة من مجلد kunchenguid/firstmate إلى Infinitary، مع بقاء ذلك المجلد كما كان. يُقرأ أثناء الانتقال فقط.`;
+        return `كيف تنتقل مشاريع الشخص والأعمال المنتظرة والتفضيلات الدائمة من مجلد kunchenguid/firstmate إلى Penny، مع بقاء ذلك المجلد كما كان. يُقرأ أثناء الانتقال فقط.`;
       case "cs":
-        return `Jak se projekty, práce ve frontě a trvalé preference člověka přesunou ze složky kunchenguid/firstmate do aplikace Infinitary, aniž by se ta složka změnila. Čte se jen během přesunu.`;
+        return `Jak se projekty, práce ve frontě a trvalé preference člověka přesunou ze složky kunchenguid/firstmate do aplikace Penny, aniž by se ta složka změnila. Čte se jen během přesunu.`;
       case "de":
-        return `Wie Projekte, geplante Aufgaben und feste Vorgaben einer Person aus einem kunchenguid/firstmate-Ordner in Infinitary übernommen werden, während der Ordner unverändert bleibt. Wird nur während eines Umzugs gelesen.`;
+        return `Wie Projekte, geplante Aufgaben und feste Vorgaben einer Person aus einem kunchenguid/firstmate-Ordner in Penny übernommen werden, während der Ordner unverändert bleibt. Wird nur während eines Umzugs gelesen.`;
       case "es":
-        return `Cómo pasan a Infinitary los proyectos, el trabajo en cola y las preferencias fijas desde una carpeta de kunchenguid/firstmate, dejando esa carpeta tal como estaba. Solo se lee durante una migración.`;
+        return `Cómo pasan a Penny los proyectos, el trabajo en cola y las preferencias fijas desde una carpeta de kunchenguid/firstmate, dejando esa carpeta tal como estaba. Solo se lee durante una migración.`;
       case "fr":
-        return `Comment les projets, le travail en attente et les préférences permanentes d’une personne passent d’un dossier kunchenguid/firstmate à Infinitary, sans modifier ce dossier. Lu seulement pendant une migration.`;
+        return `Comment les projets, le travail en attente et les préférences permanentes d’une personne passent d’un dossier kunchenguid/firstmate à Penny, sans modifier ce dossier. Lu seulement pendant une migration.`;
       case "ja":
-        return `kunchenguid/firstmate のフォルダーからプロジェクト、待機中の作業、常時の設定を Infinitary へ移し、元のフォルダーをそのまま残す方法。移行中だけ読まれます。`;
+        return `kunchenguid/firstmate のフォルダーからプロジェクト、待機中の作業、常時の設定を Penny へ移し、元のフォルダーをそのまま残す方法。移行中だけ読まれます。`;
       case "ko":
-        return `kunchenguid/firstmate 폴더의 프로젝트, 대기 중인 작업, 상시 지침을 원래 폴더는 그대로 둔 채 Infinitary로 옮기는 방법. 옮기는 동안에만 읽어요.`;
+        return `kunchenguid/firstmate 폴더의 프로젝트, 대기 중인 작업, 상시 지침을 원래 폴더는 그대로 둔 채 Penny로 옮기는 방법. 옮기는 동안에만 읽어요.`;
       case "pl":
-        return `Jak projekty, praca w kolejce i stałe preferencje danej osoby przechodzą z folderu kunchenguid/firstmate do Infinitary, a sam folder zostaje bez zmian. Czytana tylko podczas przenoszenia.`;
+        return `Jak projekty, praca w kolejce i stałe preferencje danej osoby przechodzą z folderu kunchenguid/firstmate do Penny, a sam folder zostaje bez zmian. Czytana tylko podczas przenoszenia.`;
       case "pt-BR":
-        return `Como os projetos, o trabalho na fila e as preferências permanentes de uma pessoa passam de uma pasta do kunchenguid/firstmate para o Infinitary, deixando essa pasta como estava. Só é lido durante uma migração.`;
+        return `Como os projetos, o trabalho na fila e as preferências permanentes de uma pessoa passam de uma pasta do kunchenguid/firstmate para o Penny, deixando essa pasta como estava. Só é lido durante uma migração.`;
       case "ru":
-        return `Как проекты человека, работа в очереди и постоянные предпочтения переносятся из папки kunchenguid/firstmate в Infinitary, а сама папка остаётся как была. Читается только во время переноса.`;
+        return `Как проекты человека, работа в очереди и постоянные предпочтения переносятся из папки kunchenguid/firstmate в Penny, а сама папка остаётся как была. Читается только во время переноса.`;
       case "vi":
-        return `Cách các dự án, công việc đang xếp hàng và tùy chọn cố định được chuyển từ thư mục kunchenguid/firstmate sang Infinitary, đồng thời giữ nguyên thư mục đó. Chỉ đọc trong lúc chuyển.`;
+        return `Cách các dự án, công việc đang xếp hàng và tùy chọn cố định được chuyển từ thư mục kunchenguid/firstmate sang Penny, đồng thời giữ nguyên thư mục đó. Chỉ đọc trong lúc chuyển.`;
       case "zh-Hans":
-        return `如何把 kunchenguid/firstmate 文件夹中的项目、排队中的工作和长期偏好迁入 Infinitary，同时保持原文件夹不变。只在迁移期间读取。`;
+        return `如何把 kunchenguid/firstmate 文件夹中的项目、排队中的工作和长期偏好迁入 Penny，同时保持原文件夹不变。只在迁移期间读取。`;
       case "zh-Hant":
-        return `如何將 kunchenguid/firstmate 資料夾中的專案、排隊中的工作與長期偏好移入 Infinitary，同時保持原資料夾不變。只在移轉期間讀取。`;
+        return `如何將 kunchenguid/firstmate 資料夾中的專案、排隊中的工作與長期偏好移入 Penny，同時保持原資料夾不變。只在移轉期間讀取。`;
       case "en-XA":
-        return `[Ĥöŵ á þéŕšöñ'š þŕöĵéçţš, ǫûéûéð ŵöŕķ áñð šţáñðîñĝ þŕéƒéŕéñçéš ɱöṽé ƒŕöɱ á ķûñçĥéñĝûîð/ƒîŕšţɱáţé ƒöļðéŕ îñţö Îñƒîñîţáŕý, ŵîţĥ ţĥáţ ƒöļðéŕ ļéƒţ áš îţ ŵáš. Ŕéáð öñļý ðûŕîñĝ á ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ á þéŕšöñ'š þŕöĵéçţš, ǫûéûéð ŵöŕķ áñð šţáñðîñĝ þŕéƒéŕéñçéš ɱöṽé ƒŕöɱ á ķûñçĥéñĝûîð/ƒîŕšţɱáţé ƒöļðéŕ îñţö Þéññý, ŵîţĥ ţĥáţ ƒöļðéŕ ļéƒţ áš îţ ŵáš. Ŕéáð öñļý ðûŕîñĝ á ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Infinitary, with that folder left as it was. Read only during a move.‬`;
+        return `‮How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Penny, with that folder left as it was. Read only during a move.‬`;
     }
-    return `How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Infinitary, with that folder left as it was. Read only during a move.`;
+    return `How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Penny, with that folder left as it was. Read only during a move.`;
   }
   function settingsRunbookFromFirstmateName() {
     switch (currentLanguage()) {
@@ -19340,37 +19340,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSubscriptionsClaudeOwnLogin() {
     switch (currentLanguage()) {
       case "ar":
-        return `مسجّل الدخول لـ Infinitary فقط`;
+        return `مسجّل الدخول لـ Penny فقط`;
       case "cs":
-        return `přihlášeno jen pro aplikaci Infinitary`;
+        return `přihlášeno jen pro aplikaci Penny`;
       case "de":
-        return `nur für Infinitary angemeldet`;
+        return `nur für Penny angemeldet`;
       case "es":
-        return `sesión iniciada solo para Infinitary`;
+        return `sesión iniciada solo para Penny`;
       case "fr":
-        return `connecté pour Infinitary uniquement`;
+        return `connecté pour Penny uniquement`;
       case "ja":
-        return `Infinitary 専用にサインイン済み`;
+        return `Penny 専用にサインイン済み`;
       case "ko":
-        return `Infinitary 전용으로 로그인됨`;
+        return `Penny 전용으로 로그인됨`;
       case "pl":
-        return `logowanie tylko dla Infinitary`;
+        return `logowanie tylko dla Penny`;
       case "pt-BR":
-        return `conectado só para o Infinitary`;
+        return `conectado só para o Penny`;
       case "ru":
-        return `вход только для Infinitary`;
+        return `вход только для Penny`;
       case "vi":
-        return `chỉ đăng nhập cho Infinitary`;
+        return `chỉ đăng nhập cho Penny`;
       case "zh-Hans":
-        return `仅为 Infinitary 登录`;
+        return `仅为 Penny 登录`;
       case "zh-Hant":
-        return `僅為 Infinitary 登入`;
+        return `僅為 Penny 登入`;
       case "en-XA":
-        return `[šîĝñéð îñ ƒöŕ Îñƒîñîţáŕý öñļý ~~~~~~~~~~]`;
+        return `[šîĝñéð îñ ƒöŕ Þéññý öñļý ~~~~~~~~]`;
       case "ar-XB":
-        return `‮signed in for Infinitary only‬`;
+        return `‮signed in for Penny only‬`;
     }
-    return `signed in for Infinitary only`;
+    return `signed in for Penny only`;
   }
   function settingsSubscriptionsClaudeTerminalLogin() {
     switch (currentLanguage()) {
@@ -20610,73 +20610,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSubscriptionsNoReader() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يقرأ Infinitary الرصيد لدى هذا المزوّد.`;
+        return `لا يقرأ Penny الرصيد لدى هذا المزوّد.`;
       case "cs":
-        return `Aplikace Infinitary limit tohoto poskytovatele nenačítá.`;
+        return `Aplikace Penny limit tohoto poskytovatele nenačítá.`;
       case "de":
-        return `Infinitary liest das Kontingent dieses Anbieters nicht.`;
+        return `Penny liest das Kontingent dieses Anbieters nicht.`;
       case "es":
-        return `Infinitary no lee la asignación de este proveedor.`;
+        return `Penny no lee la asignación de este proveedor.`;
       case "fr":
-        return `Infinitary ne lit pas l’allocation de ce fournisseur.`;
+        return `Penny ne lit pas l’allocation de ce fournisseur.`;
       case "ja":
-        return `Infinitary はこのプロバイダーの利用枠を読み取りません。`;
+        return `Penny はこのプロバイダーの利用枠を読み取りません。`;
       case "ko":
-        return `Infinitary는 이 제공자의 사용 한도를 읽지 않아요.`;
+        return `Penny는 이 제공자의 사용 한도를 읽지 않아요.`;
       case "pl":
-        return `Infinitary nie odczytuje limitu dla tego dostawcy.`;
+        return `Penny nie odczytuje limitu dla tego dostawcy.`;
       case "pt-BR":
-        return `O Infinitary não lê a franquia deste provedor.`;
+        return `O Penny não lê a franquia deste provedor.`;
       case "ru":
-        return `Infinitary не читает лимит этого провайдера.`;
+        return `Penny не читает лимит этого провайдера.`;
       case "vi":
-        return `Infinitary không đọc hạn mức cho nhà cung cấp này.`;
+        return `Penny không đọc hạn mức cho nhà cung cấp này.`;
       case "zh-Hans":
-        return `Infinitary 不读取这个服务商的额度。`;
+        return `Penny 不读取这个服务商的额度。`;
       case "zh-Hant":
-        return `Infinitary 不會讀取這個供應商的方案額度。`;
+        return `Penny 不會讀取這個供應商的方案額度。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þéññý ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary doesn't read the allowance for this provider.‬`;
+        return `‮Penny doesn't read the allowance for this provider.‬`;
     }
-    return `Infinitary doesn't read the allowance for this provider.`;
+    return `Penny doesn't read the allowance for this provider.`;
   }
   function settingsSubscriptionsNoReaderKey(input) {
     const apiKey = input.apiKey;
     switch (currentLanguage()) {
       case "ar":
-        return `${apiKey} مضبوط · لا يقرأ Infinitary الرصيد لدى هذا المزوّد.`;
+        return `${apiKey} مضبوط · لا يقرأ Penny الرصيد لدى هذا المزوّد.`;
       case "cs":
-        return `Nastaveno: ${apiKey} · Aplikace Infinitary limit tohoto poskytovatele nenačítá.`;
+        return `Nastaveno: ${apiKey} · Aplikace Penny limit tohoto poskytovatele nenačítá.`;
       case "de":
-        return `${apiKey} gesetzt · Infinitary liest das Kontingent dieses Anbieters nicht.`;
+        return `${apiKey} gesetzt · Penny liest das Kontingent dieses Anbieters nicht.`;
       case "es":
-        return `${apiKey} configurada · Infinitary no lee la asignación de este proveedor.`;
+        return `${apiKey} configurada · Penny no lee la asignación de este proveedor.`;
       case "fr":
-        return `${apiKey} définie · Infinitary ne lit pas l’allocation de ce fournisseur.`;
+        return `${apiKey} définie · Penny ne lit pas l’allocation de ce fournisseur.`;
       case "ja":
-        return `${apiKey} 設定済み · Infinitary はこのプロバイダーの利用枠を読み取りません。`;
+        return `${apiKey} 設定済み · Penny はこのプロバイダーの利用枠を読み取りません。`;
       case "ko":
-        return `${apiKey} 설정됨 · Infinitary는 이 제공자의 사용 한도를 읽지 않아요.`;
+        return `${apiKey} 설정됨 · Penny는 이 제공자의 사용 한도를 읽지 않아요.`;
       case "pl":
-        return `${apiKey}: ustawiono · Infinitary nie odczytuje limitu dla tego dostawcy.`;
+        return `${apiKey}: ustawiono · Penny nie odczytuje limitu dla tego dostawcy.`;
       case "pt-BR":
-        return `${apiKey} definida · O Infinitary não lê a franquia deste provedor.`;
+        return `${apiKey} definida · O Penny não lê a franquia deste provedor.`;
       case "ru":
-        return `${apiKey} задан · Infinitary не читает лимит этого провайдера.`;
+        return `${apiKey} задан · Penny не читает лимит этого провайдера.`;
       case "vi":
-        return `Đã đặt ${apiKey} · Infinitary không đọc hạn mức cho nhà cung cấp này.`;
+        return `Đã đặt ${apiKey} · Penny không đọc hạn mức cho nhà cung cấp này.`;
       case "zh-Hans":
-        return `${apiKey} 已设置 · Infinitary 不读取这个服务商的额度。`;
+        return `${apiKey} 已设置 · Penny 不读取这个服务商的额度。`;
       case "zh-Hant":
-        return `已設定 ${apiKey} · Infinitary 不會讀取這個供應商的方案額度。`;
+        return `已設定 ${apiKey} · Penny 不會讀取這個供應商的方案額度。`;
       case "en-XA":
-        return `[${apiKey} šéţ · Îñƒîñîţáŕý ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${apiKey} šéţ · Þéññý ðöéšñ'ţ ŕéáð ţĥé áļļöŵáñçé ƒöŕ ţĥîš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${apiKey}‮ set · Infinitary doesn't read the allowance for this provider.‬`;
+        return `${apiKey}‮ set · Penny doesn't read the allowance for this provider.‬`;
     }
-    return `${apiKey} set · Infinitary doesn't read the allowance for this provider.`;
+    return `${apiKey} set · Penny doesn't read the allowance for this provider.`;
   }
   function settingsSubscriptionsNotActive() {
     switch (currentLanguage()) {
@@ -26308,7 +26308,7 @@ ${events}` : prompt;
       holdsOnlyKnownHosts: false,
       addressExample: "github.example.com",
       // The same `repo workflow read:org` the code asks for on github.com.
-      keyPage: (host) => `https://${host}/settings/tokens/new?scopes=repo,workflow,read:org&description=Infinitary`,
+      keyPage: (host) => `https://${host}/settings/tokens/new?scopes=repo,workflow,read:org&description=Penny`,
       batches: true
     },
     gitlab: {
@@ -26328,7 +26328,7 @@ ${events}` : prompt;
       quickActions: true,
       holdsOnlyKnownHosts: true,
       addressExample: "gitlab.com",
-      keyPage: (host) => `https://${host}/-/user_settings/personal_access_tokens?name=Infinitary&scopes=api`,
+      keyPage: (host) => `https://${host}/-/user_settings/personal_access_tokens?name=Penny&scopes=api`,
       batches: true
     },
     /**

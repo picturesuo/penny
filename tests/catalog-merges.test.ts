@@ -165,6 +165,8 @@ function project({ phoneCards = false } = {}): string {
     }
   for (const path of [
     "scripts/generate-messages.ts",
+    // Penny's name in the words, which the compiler imports.
+    "penny/names.ts",
     "scripts/move-catalogs.ts",
     // How the checks print a refusal, which the compiler and the card generator import.
     "scripts/github-errors.ts",

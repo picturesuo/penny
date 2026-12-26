@@ -1218,7 +1218,7 @@ describe("a close refusal names a wait's own owner and the first mate's way firs
           update: { device: "mac-studio", version: "0.8.21" },
         }),
       owner:
-        "it waits until Infinitary is updated on the computer it runs on to 0.8.21 or later, or until ",
+        "it waits until Penny is updated on the computer it runs on to 0.8.21 or later, or until ",
     },
   ])(
     "names $gate as a wait the captain does not own, which their words still pass",

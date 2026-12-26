@@ -15,7 +15,7 @@ export function createProgramProcessSpawner(entryPath: string): HostChildSpawner
     spawn: (): HostChildProcess => {
       const child = stopsWithoutWaiting(
         utilityProcess.fork(entryPath, [], {
-          serviceName: "Infinitary Program",
+          serviceName: "Penny Program",
           stdio: "ignore",
         }),
       );

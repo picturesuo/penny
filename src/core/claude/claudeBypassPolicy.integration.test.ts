@@ -396,7 +396,7 @@ describe("a crewmate served the app's tools as commands, under a Claude Code pol
         const b = claudeSeatBox(api, undefined, policy);
         const run = await crewRuns(b, REPORT, ALLOWS, undefined, undefined, undefined, shell);
         expect(run).toMatchObject({ failed: [] });
-        expect(run.result).toContain("could not reach Infinitary");
+        expect(run.result).toContain("could not reach Penny");
         expect(reports).toEqual([]);
       }
     },

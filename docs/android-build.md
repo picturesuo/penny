@@ -67,7 +67,7 @@ Every message reaches Android as a string resource, compiled and checked by Andr
   The name is kept out of translation, so the pseudo-locales never rewrite it.
 
 The kit cannot see the app's resources, so it reads words through `PhoneWords.source`, which the app sets to `ResourceWords`; `PhoneMessageFills.generated.tsv` gives each message's fills and count in the order the format numbers them, kept out of Kotlin because a table of every message passes the JVM's limit on one method's size.
-`android/app/src/test/kotlin/com/getinfinitary/app/PhoneMessagesTest.kt` words every message in every language from the compiled resources and holds it to the catalog, reads every message bracketed under `en-XA`, and words every saved fact of the desktop's fixture as the desktop does.
+`android/app/src/test/kotlin/com/getinfinitary/app/PhoneMessagesTest.kt` words every message in every language from the compiled resources and holds it to the catalog as Penny says it (`:kit:pennysWords`, which runs `node penny/writeWords.ts`), reads every message bracketed under `en-XA`, and words every saved fact of the desktop's fixture as the desktop does.
 The kit reads the table by its whole resource name, since the release build's R8 moves `PhoneWords` to another package and leaves the table where it is.
 
 ## The release build check

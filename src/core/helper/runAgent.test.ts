@@ -682,9 +682,9 @@ describe("the command the window starts, on Linux", () => {
     writeFileSync(
       unit,
       [
-        '# Infinitary started at boot for this user (docs/run.md, "Starting at boot").',
+        '# Penny started at boot for this user (docs/run.md, "Starting at boot").',
         "[Unit]",
-        "Description=Infinitary",
+        "Description=Penny",
         "StartLimitIntervalSec=0",
         "",
         "[Service]",
