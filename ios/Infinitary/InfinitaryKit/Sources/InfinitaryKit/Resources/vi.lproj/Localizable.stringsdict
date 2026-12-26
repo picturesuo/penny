@@ -1823,7 +1823,77 @@
       <string>Các lần đọc từ %2$@ đã thất bại từ %3$@, liên tiếp %1$ld lần thử.</string>
     </dict>
   </dict>
-  <key>pennyPanelToTriage</key>
+  <key>pennyTreeChanging</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>lá thay đổi</string>
+    </dict>
+  </dict>
+  <key>pennyTreeCutCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>đã cắt %1$ld</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%2$ld lá, %1$@ đã xong</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesNow</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>lá, %1$@ đã xong</string>
+    </dict>
+  </dict>
+  <key>pennyTreeOffOf</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>trong %1$ld lá có thể là nguyên nhân</string>
+    </dict>
+  </dict>
+  <key>pennyTreeToTriage</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1837,7 +1907,7 @@
       <string>%1$ld cần xem xét</string>
     </dict>
   </dict>
-  <key>pennyPanelUnshown</key>
+  <key>pennyTreeUnshown</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1849,20 +1919,6 @@
       <string>ld</string>
       <key>other</key>
       <string>không hiển thị được %1$ld hàng</string>
-    </dict>
-  </dict>
-  <key>pennyPanelWaitForYou</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>%1$ld đang chờ bạn</string>
     </dict>
   </dict>
   <key>phoneAddressSweeping</key>

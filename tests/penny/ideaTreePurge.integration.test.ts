@@ -37,14 +37,16 @@ const firstmateTree = () => {
   return { personalStore, ideaTree };
 };
 
-/** Turns a copy on as Settings does, and answers the save calls its card makes. */
+/** Turns a copy on as Settings does, and answers the save calls the tree window makes, or for another runbook its card. */
 const open = async (builtin: string, copyId: string) => {
   await core.dispatch("inf:settings:runbooks:set", [copyId, true]);
   await core.services.personal.refresh();
-  const panel = core.services.personal
-    .snapshot()
-    .extensions.find((extension) => extension.runbook === copyId);
-  expect(panel?.id).toBe(`${builtin}-panel`);
+  if (builtin !== IDEA_TREE_RUNBOOK) {
+    const panel = core.services.personal
+      .snapshot()
+      .extensions.find((extension) => extension.runbook === copyId);
+    expect(panel?.id).toBe(`${builtin}-panel`);
+  }
   const extensionId = `${builtin}-panel`;
   return {
     save: async (entries: Record<string, StoreValue>) => {
@@ -141,6 +143,19 @@ it("keeps the trees each copy of the Idea tree runbook saved, on or deleted, whi
   expect(await (await open("batches", "my-batches")).saved()).toEqual({});
 }, 60_000);
 
+/** The bug: rows another runbook of the person's own saved were taken into the idea tree when they read like a tree's. */
+it("leaves the rows of a runbook that is no copy of the Idea tree in their own place", async () => {
+  const chores = { "row:d4e5f6a7": row("daily", "Sweep the shop floor") };
+  await copy("batches", "my-batches", "My batches");
+  const batches = await open("batches", "my-batches");
+  await batches.save(chores);
+
+  await copy(IDEA_TREE_RUNBOOK, "my-tree", "My tree");
+
+  expect(await batches.saved()).toEqual(chores);
+  expect(firstmateTree().personalStore.list(IDEA_TREE_PANEL, "row:")).toEqual([]);
+}, 60_000);
+
 /**
  * The bug (docs/idea-tree.md, "Saved data"): a person who made the Idea tree
  * runbook their own opened it on no trees, the first mate was told the runbook
@@ -150,12 +165,12 @@ it("shows a copy of the Idea tree runbook the trees there were, and the first ma
   const { ideaTree } = firstmateTree();
   await ideaTree("add", { outline: "World: Anyone can build what they can explain" });
   await copy(IDEA_TREE_RUNBOOK, "my-tree", "My tree");
-  const card = await open(IDEA_TREE_RUNBOOK, "my-tree");
-  expect(JSON.stringify(await card.saved())).toContain("Anyone can build what they can explain");
+  const own = await open(IDEA_TREE_RUNBOOK, "my-tree");
+  expect(JSON.stringify(await own.saved())).toContain("Anyone can build what they can explain");
 
-  await card.save(cooking);
+  await own.save(cooking);
   await ideaTree("add", { row: "b2c3d4e5", outline: "Who: Parents who cook on weeknights" });
-  const saved = await card.saved();
+  const saved = await own.saved();
   expect(JSON.stringify(saved)).toContain("Parents who cook on weeknights");
   const read = await ideaTree("read", {});
   expect(read).toContain("People cook what they can already see");
@@ -163,7 +178,7 @@ it("shows a copy of the Idea tree runbook the trees there were, and the first ma
   await core.dispatch("inf:settings:runbooks:set", ["my-tree", false]);
   await core.dispatch("inf:settings:runbooks:set", [IDEA_TREE_RUNBOOK, true]);
   await core.services.personal.refresh();
-  expect(await card.saved()).toEqual(saved);
+  expect(await own.saved()).toEqual(saved);
   expect(await ideaTree("read", {})).toBe(read);
 }, 60_000);
 

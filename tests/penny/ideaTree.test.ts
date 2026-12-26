@@ -8,7 +8,6 @@ import {
   setRow,
 } from "../../penny/tree/ideaTree";
 import { createIdeaTreeTool, ideaTreeDelegate } from "../../penny/tree/ideaTreeTool";
-import { type PieceTaskWake, watchPieceAsks } from "../../penny/tree/pieceTask";
 import {
   addAct,
   answerAct,
@@ -24,7 +23,8 @@ import {
   rowValue,
   savePress,
   undoAct,
-} from "../../resources/runbooks/penny-tree/panel/model";
+} from "../../penny/tree/model";
+import { type PieceTaskWake, watchPieceAsks } from "../../penny/tree/pieceTask";
 import { PersonalStore, type StoreSlice } from "../../src/core/personal/personalStore";
 import { validateToolArgs } from "../../src/core/session/toolArgs";
 import { openInMemoryDatabase } from "../../src/core/storage/db";
@@ -807,7 +807,7 @@ describe("the idea_tree tool", () => {
     const bound = createIdeaTreeTool({
       ...ideaTreeDelegate(
         store,
-        { isOn: () => on, panels: () => [] },
+        { isOn: () => on, copiesOf: () => [] },
         {
           projects: { list: () => PROJECTS },
           // As the task record finds a key: whatever case it is typed in.

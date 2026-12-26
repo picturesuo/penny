@@ -80,6 +80,20 @@ export const ideaTree: Scenario =
     return { calls };
   };
 
+/** The mock first mate told the idea in full at once: it writes the whole tree and records no choice on it. */
+export const WHOLE_TREE_PROMPT_MARKER = "here is the whole week planner at once";
+
+export const wholeTree: Scenario =
+  () =>
+  ({ isFirstmate, wantsStream, latestUserTail, body }) => {
+    if (!isFirstmate || !wantsStream) return undefined;
+    if (!latestUserTail.includes(WHOLE_TREE_PROMPT_MARKER)) return undefined;
+    if (sinceLastUser(body).results.length > 0) return { text: MOCK_FM_DONE_TEXT };
+    return {
+      calls: [{ name: "idea_tree", args: { action: "add", fields: { outline: PLANNER_OUTLINE } } }],
+    };
+  };
+
 /** The mock first mate told why the captain wants an idea they typed: it finds the row and gives it that reason. */
 export const TYPED_IDEA_PROMPT_MARKER = "the shop's lead asked for the barcode";
 

@@ -1,3 +1,8 @@
+import type { EventScreenModels } from "../../src/core/decisions/eventScreen";
+import type { PersonalStore, StoreSlice } from "../../src/core/personal/personalStore";
+import { letters } from "../../src/core/placed/computerChoice";
+import type { DecisionQuestion } from "../../src/shared/decisions";
+import { IDEA_TREE_PANEL, load, type TreeAnswer } from "../tree/ideaTree";
 import {
   changesWith,
   FOUND_MAX,
@@ -7,12 +12,7 @@ import {
   type Row,
   reasonFor,
   type Tree,
-} from "../../resources/runbooks/penny-tree/panel/model";
-import type { EventScreenModels } from "../../src/core/decisions/eventScreen";
-import type { PersonalStore, StoreSlice } from "../../src/core/personal/personalStore";
-import { letters } from "../../src/core/placed/computerChoice";
-import type { DecisionQuestion } from "../../src/shared/decisions";
-import { IDEA_TREE_PANEL, load, type TreeAnswer } from "../tree/ideaTree";
+} from "../tree/model";
 import { leafFacts, type TaskRecordReads } from "./leaves";
 import type { Hit, LeafFacts, Vault } from "./vault";
 
@@ -141,10 +141,10 @@ export async function findOff(reach: SearchReach, said: string): Promise<TreeAns
 }
 
 /**
- * Answers what a person types on the tree card. A panel cannot call the home,
- * so the card saves the ask in the panel's own store, from any computer or
- * phone, and the home saves the answer on it. At a start, an ask the home
- * stopped on is answered, and an answer whose card closed first is taken away.
+ * Answers what a person types in the tree's window, which saves the ask in the
+ * trees' own store, from any computer; the home saves the answer on it. At a
+ * start, an ask the home stopped on is answered, and an answer whose window
+ * closed first is taken away.
  */
 export function watchWhatIsOff(
   store: Pick<PersonalStore, "subscribe">,

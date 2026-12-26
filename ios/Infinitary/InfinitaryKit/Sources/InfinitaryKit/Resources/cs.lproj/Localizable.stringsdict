@@ -2603,7 +2603,107 @@
       <string>Načítání ze služby %2$@ selhává od %3$@, %1$ld pokusů za sebou.</string>
     </dict>
   </dict>
-  <key>pennyPanelToTriage</key>
+  <key>pennyTreeChanging</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>list se mění</string>
+      <key>few</key>
+      <string>listy se mění</string>
+      <key>many</key>
+      <string>listu se mění</string>
+      <key>other</key>
+      <string>listů se mění</string>
+    </dict>
+  </dict>
+  <key>pennyTreeCutCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld škrtnuto</string>
+      <key>few</key>
+      <string>%1$ld škrtnuto</string>
+      <key>many</key>
+      <string>%1$ld škrtnuto</string>
+      <key>other</key>
+      <string>%1$ld škrtnuto</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$ld list, hotovo %1$@</string>
+      <key>few</key>
+      <string>%2$ld listy, hotovo %1$@</string>
+      <key>many</key>
+      <string>%2$ld listu, hotovo %1$@</string>
+      <key>other</key>
+      <string>%2$ld listů, hotovo %1$@</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesNow</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>list, hotovo %1$@</string>
+      <key>few</key>
+      <string>listy, hotovo %1$@</string>
+      <key>many</key>
+      <string>listu, hotovo %1$@</string>
+      <key>other</key>
+      <string>listů, hotovo %1$@</string>
+    </dict>
+  </dict>
+  <key>pennyTreeOffOf</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>z %1$ld to může způsobovat</string>
+      <key>few</key>
+      <string>z %1$ld to může způsobovat</string>
+      <key>many</key>
+      <string>z %1$ld to může způsobovat</string>
+      <key>other</key>
+      <string>z %1$ld to může způsobovat</string>
+    </dict>
+  </dict>
+  <key>pennyTreeToTriage</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2623,7 +2723,7 @@
       <string>%1$ld k roztřídění</string>
     </dict>
   </dict>
-  <key>pennyPanelUnshown</key>
+  <key>pennyTreeUnshown</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2641,26 +2741,6 @@
       <string>%1$ld řádku nelze zobrazit</string>
       <key>other</key>
       <string>%1$ld řádků nelze zobrazit</string>
-    </dict>
-  </dict>
-  <key>pennyPanelWaitForYou</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld na vás čeká</string>
-      <key>few</key>
-      <string>%1$ld na vás čekají</string>
-      <key>many</key>
-      <string>%1$ld na vás čeká</string>
-      <key>other</key>
-      <string>%1$ld na vás čeká</string>
     </dict>
   </dict>
   <key>phoneAddressSweeping</key>

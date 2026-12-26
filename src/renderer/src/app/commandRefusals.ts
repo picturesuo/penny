@@ -28,6 +28,7 @@ import {
   updateThereWords,
   waitsForUpdate,
 } from "../devices/viewWords";
+import { treeReady } from "../penny/tree/hold";
 import { secretsMoveRefusal } from "../settings/secretsMove";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
@@ -400,6 +401,7 @@ const REFUSALS: Readonly<
   },
   // A saved look, chosen from anywhere, as the crew grouping is.
   "cards.view": () => null,
+  "tree.open": () => (treeReady.on() ? null : m.pennyTreeNone()),
   "views.left": () => null,
   "views.right": () => null,
   "cards.minimize": cardRefusal,

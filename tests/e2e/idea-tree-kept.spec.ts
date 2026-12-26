@@ -1,23 +1,20 @@
 import { expect, test } from "@playwright/test";
-import * as m from "../../resources/runbooks/penny-tree/panel/messages.generated";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import {
-  everyRow,
-  ideaField,
-  pressIn,
-  railRow,
-  reasonLine,
-  replacedWords,
-  row,
-  rowSource,
+  act,
+  branchName,
+  field,
+  leaf,
+  leaves,
+  pressOn,
+  reading,
+  reasons,
   savedTree,
-  taskButton,
-  treePanel,
-  unshownCount,
+  tree,
 } from "./ideaTree";
 import {
   DROPPED_PIECE,
-  evidenceDir,
   giveNewerLevel,
   key,
   openTree,
@@ -27,9 +24,7 @@ import {
 } from "./ideaTreePlanner";
 import { askFirstmate } from "./lastTurn";
 import { launchApp } from "./launch";
-import { heroShot } from "./pictures";
 import { pieceTask, TIDIED, TIDY_PROMPT_MARKER, TYPED_IDEA, tidyWords } from "./scenarios/ideaTree";
-import { shownEntry } from "./stack";
 import { PLANNER, WEEK_REASON } from "./weekPlanner";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
@@ -48,17 +43,16 @@ test("a Piece whose task was dropped can ask for another, and the first mate fil
   try {
     const { page } = launched;
     await openTree(launched);
-    const piece = row(page, DROPPED_PIECE);
     const first = task();
-    await pressIn(piece);
-    await expect(rowSource(piece)).toHaveText(`${first} · ${m.pennyPanelTaskDropped()}`);
+    await pressOn(page, leaf(page, DROPPED_PIECE));
+    await expect(reasons(page)).toContainText([`${first} · ${m.pennyTreeTaskDropped()}`]);
     await picture(page, "piece-dropped");
-    await expect(taskButton(page)).toContainText(m.pennyPanelMakeTask());
+    await expect(act(page, "task")).toHaveText(m.pennyTreeMakeTask());
 
     await key(page, "t");
-    await expect(rowSource(piece)).toHaveText(new RegExp(` · ${m.pennyPanelTaskWaits()}$`));
+    await expect(reasons(page)).toContainText([new RegExp(` · ${m.pennyTreeTaskWaits()}$`)]);
     expect(task()).not.toBe(first);
-    await expect(rowSource(piece)).toHaveText(`${task()} · ${m.pennyPanelTaskWaits()}`);
+    await expect(reasons(page)).toContainText([`${task()} · ${m.pennyTreeTaskWaits()}`]);
     await picture(page, "piece-asked-again");
   } finally {
     await launched.close();
@@ -73,66 +67,63 @@ test("a row the first mate reworded still shows the words the captain typed and 
   try {
     const { page } = launched;
     await openTree(launched);
-    await pressIn(row(page, PLANNER.week));
-    await expect(replacedWords(page)).toHaveCount(0);
-    await focusOn(ideaField(page));
-    await typeInto(ideaField(page), TYPED_IDEA.title);
-    await pressKey(ideaField(page), "Enter");
-    await expect(row(page, TYPED_IDEA.title)).toHaveCount(1);
+    const openWeek = async () => {
+      await pressOn(page, branchName(page, PLANNER.week));
+      await pressOn(page, act(page, "row"));
+    };
+    await openWeek();
+    await expect(reasons(page)).toHaveText([`${WEEK_REASON.owner} · ${WEEK_REASON.source}`]);
+    await focusOn(field(page));
+    await typeInto(field(page), TYPED_IDEA.title);
+    await pressKey(field(page), "Enter");
+    await expect(leaf(page, TYPED_IDEA.title)).toHaveCount(1);
 
     await askFirstmate(page, `Penny, ${TIDY_PROMPT_MARKER}`);
-    await pressIn(row(page, TIDIED.title));
+    await pressOn(page, leaf(page, TIDIED.title));
+    await expect(reasons(page)).toContainText([m.pennyTreeBefore({ words: TYPED_IDEA.title })]);
     await picture(page, "reworded-idea");
-    await expect(replacedWords(page)).toHaveText([m.pennyPanelBefore({ words: TYPED_IDEA.title })]);
-    if (evidenceDir()) {
-      await heroShot(launched.app, page, {
-        region: shownEntry(page),
-        name: "idea-tree-keeps-words",
-      });
-    }
 
-    await pressIn(row(page, PLANNER.week));
-    await expect(reasonLine(page)).toContainText(TIDIED.source);
-    await picture(page, "reworded-reason");
-    await expect(replacedWords(page)).toHaveText([
-      m.pennyPanelBefore({ words: `${WEEK_REASON.owner} · ${WEEK_REASON.source}` }),
+    await pressOn(page, act(page, "leave"));
+    await pressOn(page, act(page, "row"));
+    await expect(reasons(page)).toHaveText([
+      `${TIDIED.owner} · ${TIDIED.source}`,
+      m.pennyTreeBefore({ words: `${WEEK_REASON.owner} · ${WEEK_REASON.source}` }),
     ]);
+    await picture(page, "reworded-reason");
   } finally {
     await launched.close();
   }
 });
 
-// docs/idea-tree.md, "The card": rows no tree could draw vanished without a word.
-test("saved rows the card cannot draw are counted on it, and a tree whose World row cannot be read is not shown as an empty one", async () => {
+// docs/idea-tree.md, "The window": rows no tree could draw vanished without a word.
+test("saved rows the window cannot draw are counted in it, and a tree whose World row cannot be read is not shown as an empty one", async () => {
   const userDataDir = scratchDir("infinitary-idea-tree-unshown-");
   seedPlanner(userDataDir);
   giveNewerLevel(userDataDir, PLANNER.tablet);
+  const unshown = "[data-penny-unshown]";
   let launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     await test.step("one unreadable row is counted, and the rest of the tree draws", async () => {
       const { page } = launched;
       await openTree(launched);
-      await expect(everyRow(page)).toHaveCount(PLANNER_ROWS.length - 1);
+      await expect(leaves(page)).toHaveCount(3);
+      await expect(reading(page).locator(unshown)).toHaveText(m.pennyTreeUnshown({ count: 1 }));
       await picture(page, "unshown-row");
-      await expect(unshownCount(page)).toHaveAttribute("data-penny-unshown", "1");
-      await expect(unshownCount(page)).toHaveText(m.pennyPanelUnshown({ count: 1 }));
     });
 
     await launched.close();
     giveNewerLevel(userDataDir, PLANNER.world);
     launched = await launchApp({ userDataDir, withMockProvider: true });
 
-    await test.step("without its World row the rail row stays, and the card says every row is still saved", async () => {
+    await test.step("without its World row the window still says every row is saved", async () => {
       const { page } = launched;
-      await openTree(launched);
-      await expect(everyRow(page)).toHaveCount(0);
-      await picture(page, "unshown-tree");
-      await expect(unshownCount(page)).toHaveAttribute(
+      await expect(tree(page)).toBeVisible();
+      await expect(leaves(page)).toHaveCount(0);
+      await expect(reading(page).locator(unshown)).toHaveAttribute(
         "data-penny-unshown",
         String(PLANNER_ROWS.length + 1),
       );
-      await expect(treePanel(page)).toHaveJSProperty("hidden", false);
-      await expect(railRow(page)).toContainText(m.pennyPanelTitle());
+      await picture(page, "unshown-tree");
     });
   } finally {
     await launched.close();

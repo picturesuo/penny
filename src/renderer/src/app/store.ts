@@ -18,6 +18,8 @@ import {
 import { requestCharacterEmote } from "../character/emoteSignal";
 import { stageNow } from "../character/stageClock";
 import { changesOff, changesOffWords, isView, linkCameBack } from "../devices/viewWords";
+import { treeHold } from "../penny/tree/hold";
+import { besideTree } from "../penny/tree/waiting";
 import {
   beginPointing,
   offersSettingsSection,
@@ -38,7 +40,7 @@ import { keepWordsByFirstMate } from "./firstMateWords";
 import { followOverlayLending } from "./lendDraft";
 import { conversationFocus, projectFocus } from "./projectFocus";
 import { mirrorCardAnswers } from "./savedCardAnswers";
-import { shownEntry, withoutKey } from "./stack";
+import { type OpenRecord, shownEntry, withoutKey } from "./stack";
 import { openNotifiedCard, type StackSlice, stackSlice } from "./stackActions";
 import { followStageBoard } from "./stageBoard";
 import { STRIP_ROUNDS } from "./strip";
@@ -570,6 +572,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     window.infinitary.cards.onCards((cards) => get().applyCards(cards));
     // The project focus holds other projects' cards back (docs/project-focus.md "The card stack").
     projectFocus.subscribe(() => get().applyHold());
+    treeHold.subscribe(() => get().applyHold());
     window.infinitary.cards.onThread((thread) => get().applyThread(thread.cardId, thread.messages));
     // Each open card's unsent draft follows every window (./cardDrafts.ts).
     startCardDrafts(get, set, useShellStore.subscribe);
@@ -735,14 +738,22 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   applyEvent: (event) => {
     // The shared show-card door (inf:cards:show-past): Firstmate's pointing
     // and the shell's own gestures open the same held past-card entry.
-    if (event.type === "past_card_shown") get().openPastCard(event.cardId);
-    if (event.type === "open_card_shown") get().focusCard(event.cardId);
+    // Each waits while the keyboard is in the idea tree (docs/idea-tree.md, "A card that arrives").
+    const waits = (held: OpenRecord) => {
+      const beside = besideTree(get(), held);
+      if (beside) set(beside);
+      return beside !== null;
+    };
+    if (event.type === "past_card_shown" && !waits({ pastCardId: event.cardId }))
+      get().openPastCard(event.cardId);
+    if (event.type === "open_card_shown" && !waits({ openCardId: event.cardId }))
+      get().focusCard(event.cardId);
     // The first mate's show-task and show-settings point as a panel's
     // `point.openRecord` and `point.openSettings` do (primitives/app-actions.md).
     if (event.type === "task_record_shown") {
       beginPointing();
       if (get().view !== "home") get().setView("home");
-      get().openRecord(event.taskId);
+      if (!waits({ taskId: event.taskId })) get().openRecord(event.taskId);
     }
     if (event.type === "settings_shown") {
       // The check a panel's point.openSettings meets: a section this window

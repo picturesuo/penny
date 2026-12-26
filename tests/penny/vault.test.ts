@@ -10,10 +10,10 @@ import {
   recordChoice,
   setRow,
 } from "../../penny/tree/ideaTree";
+import { OFF_PREFIX, ROW_PREFIX } from "../../penny/tree/model";
 import { leafFacts } from "../../penny/vault/leaves";
 import { findOff, type SearchReach, watchWhatIsOff, whatIsOff } from "../../penny/vault/search";
 import { type LeafFacts, Vault } from "../../penny/vault/vault";
-import { OFF_PREFIX, ROW_PREFIX } from "../../resources/runbooks/penny-tree/panel/model";
 import { parseOption } from "../../src/core/decisions/decisionModel";
 import { PersonalStore } from "../../src/core/personal/personalStore";
 import { openInMemoryDatabase } from "../../src/core/storage/db";

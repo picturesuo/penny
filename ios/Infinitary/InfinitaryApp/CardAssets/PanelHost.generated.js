@@ -117273,6 +117273,1724 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Sign in with your AI subscription`;
   }
+  function pennyTreeAddBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة`;
+      case "cs":
+        return `Vrátit`;
+      case "de":
+        return `Zurückholen`;
+      case "es":
+        return `Recuperar`;
+      case "fr":
+        return `Rétablir`;
+      case "ja":
+        return `戻す`;
+      case "ko":
+        return `다시 추가`;
+      case "pl":
+        return `Przywróć`;
+      case "pt-BR":
+        return `Restaurar`;
+      case "ru":
+        return `Вернуть`;
+      case "vi":
+        return `Thêm lại`;
+      case "zh-Hans":
+        return `加回`;
+      case "zh-Hant":
+        return `加回`;
+      case "en-XA":
+        return `[Åðð ƀáçķ ~~~]`;
+      case "ar-XB":
+        return `‮Add back‬`;
+    }
+    return `Add back`;
+  }
+  function pennyTreeAddedBack(input2) {
+    const back = input2.back;
+    const cut = input2.cut;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُعيدت ${back}/${cut}`;
+      case "cs":
+        return `vráceno ${back}/${cut}`;
+      case "de":
+        return `zurückgeholt ${back}/${cut}`;
+      case "es":
+        return `recuperadas: ${back}/${cut}`;
+      case "fr":
+        return `rétablies ${back}/${cut}`;
+      case "ja":
+        return `戻した行 ${back}/${cut}`;
+      case "ko":
+        return `다시 추가 ${back}/${cut}`;
+      case "pl":
+        return `przywrócono ${back}/${cut}`;
+      case "pt-BR":
+        return `restauradas ${back}/${cut}`;
+      case "ru":
+        return `возвращено ${back}/${cut}`;
+      case "vi":
+        return `thêm lại ${back}/${cut}`;
+      case "zh-Hans":
+        return `已加回 ${back}/${cut}`;
+      case "zh-Hant":
+        return `已加回 ${back}/${cut}`;
+      case "en-XA":
+        return `[áððéð ƀáçķ ${back}/${cut} ~~~~]`;
+      case "ar-XB":
+        return `‮added back ‬${back}‮/‬${cut}`;
+    }
+    return `added back ${back}/${cut}`;
+  }
+  function pennyTreeAfterSteps() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعد الخطوات من 1 إلى 4`;
+      case "cs":
+        return `Po krocích 1 až 4`;
+      case "de":
+        return `Nach den Schritten 1 bis 4`;
+      case "es":
+        return `Después de los pasos 1 a 4`;
+      case "fr":
+        return `Après les étapes 1 à 4`;
+      case "ja":
+        return `ステップ1から4の完了後`;
+      case "ko":
+        return `1~4단계를 마친 뒤`;
+      case "pl":
+        return `Po krokach od 1 do 4`;
+      case "pt-BR":
+        return `Depois das etapas 1 a 4`;
+      case "ru":
+        return `После шагов с 1 по 4`;
+      case "vi":
+        return `Sau các bước 1 đến 4`;
+      case "zh-Hans":
+        return `完成第 1 到 4 步后`;
+      case "zh-Hant":
+        return `完成第 1 到 4 步後`;
+      case "en-XA":
+        return `[Åƒţéŕ šţéþš 1 ţö 4 ~~~~~~]`;
+      case "ar-XB":
+        return `‮After steps 1 to 4‬`;
+    }
+    return `After steps 1 to 4`;
+  }
+  function pennyTreeAskFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب خمسة خيارات`;
+      case "cs":
+        return `Požádat o pět možností`;
+      case "de":
+        return `Fünf Optionen anfordern`;
+      case "es":
+        return `Pedir cinco opciones`;
+      case "fr":
+        return `Demander cinq options`;
+      case "ja":
+        return `選択肢を5つ頼む`;
+      case "ko":
+        return `선택지 다섯 개 요청`;
+      case "pl":
+        return `Poproś o pięć opcji`;
+      case "pt-BR":
+        return `Pedir cinco opções`;
+      case "ru":
+        return `Запросить пять вариантов`;
+      case "vi":
+        return `Xin năm phương án`;
+      case "zh-Hans":
+        return `要五个选项`;
+      case "zh-Hant":
+        return `要五個選項`;
+      case "en-XA":
+        return `[Åšķ ƒöŕ ƒîṽé öþţîöñš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask for five options‬`;
+    }
+    return `Ask for five options`;
+  }
+  function pennyTreeAskOptions(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعطني خمسة خيارات لـ «${title}» في شجرة أفكاري.`;
+      case "cs":
+        return `Dej mi pět možností pro řádek „${title}“ v mém stromu nápadů.`;
+      case "de":
+        return `Gib mir fünf Optionen für „${title}“ in meinem Ideenbaum.`;
+      case "es":
+        return `Dame cinco opciones para «${title}» en mi árbol de ideas.`;
+      case "fr":
+        return `Donne-moi cinq options pour « ${title} » dans mon arbre d’idées.`;
+      case "ja":
+        return `アイデアツリーの「${title}」について、選択肢を5つ出してください。`;
+      case "ko":
+        return `내 아이디어 트리의 “${title}”에 대한 선택지 다섯 개를 주세요.`;
+      case "pl":
+        return `Podaj mi pięć opcji dla wiersza „${title}” w moim drzewie pomysłów.`;
+      case "pt-BR":
+        return `Me dê cinco opções para “${title}” na minha árvore de ideias.`;
+      case "ru":
+        return `Дай мне пять вариантов для строки «${title}» в моём дереве идей.`;
+      case "vi":
+        return `Cho tôi năm phương án cho “${title}” trong cây ý tưởng của tôi.`;
+      case "zh-Hans":
+        return `就我想法树里的“${title}”给我五个选项。`;
+      case "zh-Hant":
+        return `就我想法樹裡的「${title}」給我五個選項。`;
+      case "en-XA":
+        return `[Ĝîṽé ɱé ƒîṽé öþţîöñš ƒöŕ “${title}” îñ ɱý îðéá ţŕéé. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Give me five options for “‬${title}‮” in my idea tree.‬`;
+    }
+    return `Give me five options for “${title}” in my idea tree.`;
+  }
+  function pennyTreeBefore(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبل ذلك: «${words2}»`;
+      case "cs":
+        return `předtím: „${words2}“`;
+      case "de":
+        return `vorher: „${words2}“`;
+      case "es":
+        return `antes: «${words2}»`;
+      case "fr":
+        return `avant : « ${words2} »`;
+      case "ja":
+        return `変更前：「${words2}」`;
+      case "ko":
+        return `변경 전: “${words2}”`;
+      case "pl":
+        return `wcześniej: „${words2}”`;
+      case "pt-BR":
+        return `antes: “${words2}”`;
+      case "ru":
+        return `раньше: «${words2}»`;
+      case "vi":
+        return `trước đó: “${words2}”`;
+      case "zh-Hans":
+        return `之前：“${words2}”`;
+      case "zh-Hant":
+        return `之前：「${words2}」`;
+      case "en-XA":
+        return `[ƀéƒöŕé: “${words2}” ~~~~]`;
+      case "ar-XB":
+        return `‮before: “‬${words2}‮”‬`;
+    }
+    return `before: “${words2}”`;
+  }
+  function pennyTreeBuilt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مبنية`;
+      case "cs":
+        return `hotovo`;
+      case "de":
+        return `gebaut`;
+      case "es":
+        return `hecha`;
+      case "fr":
+        return `construite`;
+      case "ja":
+        return `完成`;
+      case "ko":
+        return `완성됨`;
+      case "pl":
+        return `gotowe`;
+      case "pt-BR":
+        return `pronta`;
+      case "ru":
+        return `готово`;
+      case "vi":
+        return `đã xong`;
+      case "zh-Hans":
+        return `已完成`;
+      case "zh-Hant":
+        return `已完成`;
+      case "en-XA":
+        return `[ƀûîļţ ~~]`;
+      case "ar-XB":
+        return `‮built‬`;
+    }
+    return `built`;
+  }
+  function pennyTreeChanging(input2) {
+    formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `أوراق تتغير`;
+          case "one":
+            return `ورقة تتغير`;
+          case "two":
+            return `ورقتان تتغيران`;
+          case "few":
+            return `أوراق تتغير`;
+          case "many":
+            return `ورقة تتغير`;
+          default:
+            return `ورقة تتغير`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `list se mění`;
+          case "few":
+            return `listy se mění`;
+          case "many":
+            return `listu se mění`;
+          default:
+            return `listů se mění`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Blatt ändert sich`;
+          default:
+            return `Blätter ändern sich`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `hoja cambia`;
+          case "many":
+            return `hojas cambian`;
+          default:
+            return `hojas cambian`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `feuille change`;
+          case "many":
+            return `feuilles changent`;
+          default:
+            return `feuilles changent`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `枚の葉が変わります`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `개의 잎이 바뀜`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `liść się zmienia`;
+          case "few":
+            return `liście się zmieniają`;
+          case "many":
+            return `liści się zmienia`;
+          default:
+            return `liścia się zmienia`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `folha muda`;
+          case "many":
+            return `folhas mudam`;
+          default:
+            return `folhas mudam`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `лист меняется`;
+          case "few":
+            return `листа меняются`;
+          case "many":
+            return `листов меняются`;
+          default:
+            return `листа меняются`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `lá thay đổi`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `片叶子有变化`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `片葉子有變化`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[ļéáƒ çĥáñĝéš ~~~~]`;
+          default:
+            return `[ļéáṽéš çĥáñĝé ~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮leaf changes‬`;
+          default:
+            return `‮leaves change‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `leaf changes`;
+      default:
+        return `leaves change`;
+    }
+  }
+  function pennyTreeCut() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حذف`;
+      case "cs":
+        return `Škrtnout`;
+      case "de":
+        return `Streichen`;
+      case "es":
+        return `Recortar`;
+      case "fr":
+        return `Couper`;
+      case "ja":
+        return `削る`;
+      case "ko":
+        return `덜어내기`;
+      case "pl":
+        return `Skreśl`;
+      case "pt-BR":
+        return `Cortar`;
+      case "ru":
+        return `Убрать`;
+      case "vi":
+        return `Cắt`;
+      case "zh-Hans":
+        return `删减`;
+      case "zh-Hant":
+        return `刪減`;
+      case "en-XA":
+        return `[Çûţ ~]`;
+      case "ar-XB":
+        return `‮Cut‬`;
+    }
+    return `Cut`;
+  }
+  function pennyTreeCutCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `المحذوف: ${count}`;
+          case "one":
+            return `المحذوف: ${count}`;
+          case "two":
+            return `المحذوف: ${count}`;
+          case "few":
+            return `المحذوف: ${count}`;
+          case "many":
+            return `المحذوف: ${count}`;
+          default:
+            return `المحذوف: ${count}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} škrtnuto`;
+          case "few":
+            return `${count} škrtnuto`;
+          case "many":
+            return `${count} škrtnuto`;
+          default:
+            return `${count} škrtnuto`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} gestrichen`;
+          default:
+            return `${count} gestrichen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `recortadas: ${count}`;
+          case "many":
+            return `recortadas: ${count}`;
+          default:
+            return `recortadas: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `coupées : ${count}`;
+          case "many":
+            return `coupées : ${count}`;
+          default:
+            return `coupées : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `削った行 ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `덜어낸 항목 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `skreślone: ${count}`;
+          case "few":
+            return `skreślone: ${count}`;
+          case "many":
+            return `skreślone: ${count}`;
+          default:
+            return `skreślone: ${count}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `cortadas: ${count}`;
+          case "many":
+            return `cortadas: ${count}`;
+          default:
+            return `cortadas: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `убрано: ${count}`;
+          case "few":
+            return `убрано: ${count}`;
+          case "many":
+            return `убрано: ${count}`;
+          default:
+            return `убрано: ${count}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `đã cắt ${count}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已删减 ${count} 项`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已刪減 ${count} 項`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} çûţ ~~]`;
+          default:
+            return `[${count} çûţ ~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ cut‬`;
+          default:
+            return `${count}‮ cut‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} cut`;
+      default:
+        return `${count} cut`;
+    }
+  }
+  function pennyTreeCutMore(input2) {
+    const percent = input2.percent;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${percent}% · أقل من 10%: احذف المزيد`;
+      case "cs":
+        return `${percent} % · pod 10 %: škrtněte víc`;
+      case "de":
+        return `${percent} % · unter 10 %: mehr streichen`;
+      case "es":
+        return `${percent} % · menos del 10 %: recorta más`;
+      case "fr":
+        return `${percent} % · moins de 10 % : coupez davantage`;
+      case "ja":
+        return `${percent}% · 10%未満：もっと削る`;
+      case "ko":
+        return `${percent}% · 10% 미만: 더 덜어내세요`;
+      case "pl":
+        return `${percent}% · poniżej 10%: skreśl więcej`;
+      case "pt-BR":
+        return `${percent}% · abaixo de 10%: corte mais`;
+      case "ru":
+        return `${percent} % · меньше 10 %: уберите больше`;
+      case "vi":
+        return `${percent}% · dưới 10%: cắt thêm`;
+      case "zh-Hans":
+        return `${percent}% · 低于 10%：再多删减一些`;
+      case "zh-Hant":
+        return `${percent}% · 低於 10%：再多刪減一些`;
+      case "en-XA":
+        return `[${percent}% · ûñðéŕ 10%: çûţ ɱöŕé ~~~~~~~~]`;
+      case "ar-XB":
+        return `${percent}‮% · under 10%: cut more‬`;
+    }
+    return `${percent}% · under 10%: cut more`;
+  }
+  function pennyTreeDoing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيد البناء`;
+      case "cs":
+        return `rozpracováno`;
+      case "de":
+        return `wird gebaut`;
+      case "es":
+        return `en construcción`;
+      case "fr":
+        return `en construction`;
+      case "ja":
+        return `作成中`;
+      case "ko":
+        return `만드는 중`;
+      case "pl":
+        return `w budowie`;
+      case "pt-BR":
+        return `em construção`;
+      case "ru":
+        return `в работе`;
+      case "vi":
+        return `đang làm`;
+      case "zh-Hans":
+        return `制作中`;
+      case "zh-Hant":
+        return `製作中`;
+      case "en-XA":
+        return `[ƀéîñĝ ƀûîļţ ~~~~]`;
+      case "ar-XB":
+        return `‮being built‬`;
+    }
+    return `being built`;
+  }
+  function pennyTreeKeep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إبقاء`;
+      case "cs":
+        return `Ponechat`;
+      case "de":
+        return `Behalten`;
+      case "es":
+        return `Conservar`;
+      case "fr":
+        return `Garder`;
+      case "ja":
+        return `残す`;
+      case "ko":
+        return `유지`;
+      case "pl":
+        return `Zachowaj`;
+      case "pt-BR":
+        return `Manter`;
+      case "ru":
+        return `Оставить`;
+      case "vi":
+        return `Giữ lại`;
+      case "zh-Hans":
+        return `保留`;
+      case "zh-Hant":
+        return `保留`;
+      case "en-XA":
+        return `[Ķééþ ~~]`;
+      case "ar-XB":
+        return `‮Keep‬`;
+    }
+    return `Keep`;
+  }
+  function pennyTreeLeave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اتركها`;
+      case "cs":
+        return `Nechat být`;
+      case "de":
+        return `So lassen`;
+      case "es":
+        return `Dejarlo así`;
+      case "fr":
+        return `Laisser tel quel`;
+      case "ja":
+        return `そのままにする`;
+      case "ko":
+        return `그대로 두기`;
+      case "pl":
+        return `Zostaw`;
+      case "pt-BR":
+        return `Deixar como está`;
+      case "ru":
+        return `Оставить как есть`;
+      case "vi":
+        return `Giữ nguyên`;
+      case "zh-Hans":
+        return `保持不变`;
+      case "zh-Hant":
+        return `維持不變`;
+      case "en-XA":
+        return `[Ļéáṽé îţ ~~~]`;
+      case "ar-XB":
+        return `‮Leave it‬`;
+    }
+    return `Leave it`;
+  }
+  function pennyTreeLeavesCount(input2) {
+    const built = input2.built;
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `الأوراق: ${count}، المبني منها: ${built}`;
+          case "one":
+            return `الأوراق: ${count}، المبني منها: ${built}`;
+          case "two":
+            return `الأوراق: ${count}، المبني منها: ${built}`;
+          case "few":
+            return `الأوراق: ${count}، المبني منها: ${built}`;
+          case "many":
+            return `الأوراق: ${count}، المبني منها: ${built}`;
+          default:
+            return `الأوراق: ${count}، المبني منها: ${built}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} list, hotovo ${built}`;
+          case "few":
+            return `${count} listy, hotovo ${built}`;
+          case "many":
+            return `${count} listu, hotovo ${built}`;
+          default:
+            return `${count} listů, hotovo ${built}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Blatt, ${built} gebaut`;
+          default:
+            return `${count} Blätter, ${built} gebaut`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} hoja, hechas: ${built}`;
+          case "many":
+            return `${count} hojas, hechas: ${built}`;
+          default:
+            return `${count} hojas, hechas: ${built}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} feuille, construites : ${built}`;
+          case "many":
+            return `${count} feuilles, construites : ${built}`;
+          default:
+            return `${count} feuilles, construites : ${built}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `葉${count}枚、${built}枚は完成`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `잎 ${count}개, ${built}개 완성`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} liść, gotowe: ${built}`;
+          case "few":
+            return `${count} liście, gotowe: ${built}`;
+          case "many":
+            return `${count} liści, gotowe: ${built}`;
+          default:
+            return `${count} liścia, gotowe: ${built}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} folha, prontas: ${built}`;
+          case "many":
+            return `${count} folhas, prontas: ${built}`;
+          default:
+            return `${count} folhas, prontas: ${built}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} лист, готово: ${built}`;
+          case "few":
+            return `${count} листа, готово: ${built}`;
+          case "many":
+            return `${count} листов, готово: ${built}`;
+          default:
+            return `${count} листа, готово: ${built}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} lá, ${built} đã xong`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 片叶子，已完成 ${built} 片`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 片葉子，已完成 ${built} 片`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ļéáƒ, ${built} ƀûîļţ ~~~~~]`;
+          default:
+            return `[${count} ļéáṽéš, ${built} ƀûîļţ ~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ leaf, ‬${built}‮ built‬`;
+          default:
+            return `${count}‮ leaves, ‬${built}‮ built‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} leaf, ${built} built`;
+      default:
+        return `${count} leaves, ${built} built`;
+    }
+  }
+  function pennyTreeLeavesNow(input2) {
+    const built = input2.built;
+    formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `أوراق، المبني منها ${built}`;
+          case "one":
+            return `أوراق، المبني منها ${built}`;
+          case "two":
+            return `أوراق، المبني منها ${built}`;
+          case "few":
+            return `أوراق، المبني منها ${built}`;
+          case "many":
+            return `أوراق، المبني منها ${built}`;
+          default:
+            return `أوراق، المبني منها ${built}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `list, hotovo ${built}`;
+          case "few":
+            return `listy, hotovo ${built}`;
+          case "many":
+            return `listu, hotovo ${built}`;
+          default:
+            return `listů, hotovo ${built}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Blatt, ${built} gebaut`;
+          default:
+            return `Blätter, ${built} gebaut`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `hoja, hechas: ${built}`;
+          case "many":
+            return `hojas, hechas: ${built}`;
+          default:
+            return `hojas, hechas: ${built}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `feuille, construites : ${built}`;
+          case "many":
+            return `feuilles, construites : ${built}`;
+          default:
+            return `feuilles, construites : ${built}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `枚の葉、${built}枚は完成`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `개의 잎, ${built}개 완성`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `liść, gotowe: ${built}`;
+          case "few":
+            return `liście, gotowe: ${built}`;
+          case "many":
+            return `liści, gotowe: ${built}`;
+          default:
+            return `liścia, gotowe: ${built}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `folha, prontas: ${built}`;
+          case "many":
+            return `folhas, prontas: ${built}`;
+          default:
+            return `folhas, prontas: ${built}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `лист, готово: ${built}`;
+          case "few":
+            return `листа, готово: ${built}`;
+          case "many":
+            return `листов, готово: ${built}`;
+          default:
+            return `листа, готово: ${built}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `lá, ${built} đã xong`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `片叶子，已完成 ${built} 片`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `片葉子，已完成 ${built} 片`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[ļéáƒ, ${built} ƀûîļţ ~~~~]`;
+          default:
+            return `[ļéáṽéš, ${built} ƀûîļţ ~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮leaf, ‬${built}‮ built‬`;
+          default:
+            return `‮leaves, ‬${built}‮ built‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `leaf, ${built} built`;
+      default:
+        return `leaves, ${built} built`;
+    }
+  }
+  function pennyTreeLevelNeed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحاجة`;
+      case "cs":
+        return `Potřeba`;
+      case "de":
+        return `Bedarf`;
+      case "es":
+        return `Necesidad`;
+      case "fr":
+        return `Besoin`;
+      case "ja":
+        return `要件`;
+      case "ko":
+        return `필요`;
+      case "pl":
+        return `Wymóg`;
+      case "pt-BR":
+        return `Demanda`;
+      case "ru":
+        return `Нужно`;
+      case "vi":
+        return `Cần`;
+      case "zh-Hans":
+        return `需求`;
+      case "zh-Hant":
+        return `需求`;
+      case "en-XA":
+        return `[Ñééð ~~]`;
+      case "ar-XB":
+        return `‮Need‬`;
+    }
+    return `Need`;
+  }
+  function pennyTreeLevelPart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الجزء`;
+      case "cs":
+        return `Část`;
+      case "de":
+        return `Teil`;
+      case "es":
+        return `Parte`;
+      case "fr":
+        return `Partie`;
+      case "ja":
+        return `パート`;
+      case "ko":
+        return `부분`;
+      case "pl":
+        return `Część`;
+      case "pt-BR":
+        return `Parte`;
+      case "ru":
+        return `Часть`;
+      case "vi":
+        return `Phần`;
+      case "zh-Hans":
+        return `部分`;
+      case "zh-Hant":
+        return `部分`;
+      case "en-XA":
+        return `[Þáŕţ ~~]`;
+      case "ar-XB":
+        return `‮Part‬`;
+    }
+    return `Part`;
+  }
+  function pennyTreeLevelPiece() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القطعة`;
+      case "cs":
+        return `Dílek`;
+      case "de":
+        return `Stück`;
+      case "es":
+        return `Pieza`;
+      case "fr":
+        return `Morceau`;
+      case "ja":
+        return `ピース`;
+      case "ko":
+        return `조각`;
+      case "pl":
+        return `Kawałek`;
+      case "pt-BR":
+        return `Peça`;
+      case "ru":
+        return `Кусок`;
+      case "vi":
+        return `Mảnh`;
+      case "zh-Hans":
+        return `小块`;
+      case "zh-Hant":
+        return `小塊`;
+      case "en-XA":
+        return `[Þîéçé ~~]`;
+      case "ar-XB":
+        return `‮Piece‬`;
+    }
+    return `Piece`;
+  }
+  function pennyTreeLevelSecret() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السر`;
+      case "cs":
+        return `Tajemství`;
+      case "de":
+        return `Geheimnis`;
+      case "es":
+        return `Secreto`;
+      case "fr":
+        return `Secret`;
+      case "ja":
+        return `秘密`;
+      case "ko":
+        return `비밀`;
+      case "pl":
+        return `Sekret`;
+      case "pt-BR":
+        return `Segredo`;
+      case "ru":
+        return `Секрет`;
+      case "vi":
+        return `Bí mật`;
+      case "zh-Hans":
+        return `秘密`;
+      case "zh-Hant":
+        return `秘密`;
+      case "en-XA":
+        return `[Šéçŕéţ ~~]`;
+      case "ar-XB":
+        return `‮Secret‬`;
+    }
+    return `Secret`;
+  }
+  function pennyTreeLevelWho() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لمن`;
+      case "cs":
+        return `Kdo`;
+      case "de":
+        return `Wer`;
+      case "es":
+        return `Quién`;
+      case "fr":
+        return `Qui`;
+      case "ja":
+        return `誰に`;
+      case "ko":
+        return `누구`;
+      case "pl":
+        return `Kto`;
+      case "pt-BR":
+        return `Quem`;
+      case "ru":
+        return `Кто`;
+      case "vi":
+        return `Ai`;
+      case "zh-Hans":
+        return `为谁`;
+      case "zh-Hant":
+        return `為誰`;
+      case "en-XA":
+        return `[Ŵĥö ~]`;
+      case "ar-XB":
+        return `‮Who‬`;
+    }
+    return `Who`;
+  }
+  function pennyTreeLevelWorld() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العالم`;
+      case "cs":
+        return `Svět`;
+      case "de":
+        return `Welt`;
+      case "es":
+        return `Mundo`;
+      case "fr":
+        return `Monde`;
+      case "ja":
+        return `世界`;
+      case "ko":
+        return `세상`;
+      case "pl":
+        return `Świat`;
+      case "pt-BR":
+        return `Mundo`;
+      case "ru":
+        return `Мир`;
+      case "vi":
+        return `Thế giới`;
+      case "zh-Hans":
+        return `世界`;
+      case "zh-Hant":
+        return `世界`;
+      case "en-XA":
+        return `[Ŵöŕļð ~~]`;
+      case "ar-XB":
+        return `‮World‬`;
+    }
+    return `World`;
+  }
+  function pennyTreeMakeTask() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنشاء مهمة`;
+      case "cs":
+        return `Vytvořit úkol`;
+      case "de":
+        return `Aufgabe erstellen`;
+      case "es":
+        return `Crear una tarea`;
+      case "fr":
+        return `Créer une tâche`;
+      case "ja":
+        return `タスクにする`;
+      case "ko":
+        return `작업 만들기`;
+      case "pl":
+        return `Utwórz zadanie`;
+      case "pt-BR":
+        return `Criar tarefa`;
+      case "ru":
+        return `Создать задачу`;
+      case "vi":
+        return `Tạo tác vụ`;
+      case "zh-Hans":
+        return `创建任务`;
+      case "zh-Hant":
+        return `建立任務`;
+      case "en-XA":
+        return `[Ṁáķé á ţášķ ~~~~]`;
+      case "ar-XB":
+        return `‮Make a task‬`;
+    }
+    return `Make a task`;
+  }
+  function pennyTreeNewIdea() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فكرة جديدة`;
+      case "cs":
+        return `nový nápad`;
+      case "de":
+        return `neue Idee`;
+      case "es":
+        return `idea nueva`;
+      case "fr":
+        return `nouvelle idée`;
+      case "ja":
+        return `新しいアイデア`;
+      case "ko":
+        return `새 아이디어`;
+      case "pl":
+        return `nowy pomysł`;
+      case "pt-BR":
+        return `nova ideia`;
+      case "ru":
+        return `новая идея`;
+      case "vi":
+        return `ý tưởng mới`;
+      case "zh-Hans":
+        return `新想法`;
+      case "zh-Hant":
+        return `新想法`;
+      case "en-XA":
+        return `[ñéŵ îðéá ~~~]`;
+      case "ar-XB":
+        return `‮new idea‬`;
+    }
+    return `new idea`;
+  }
+  function pennyTreeNoProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا مشروع`;
+      case "cs":
+        return `bez projektu`;
+      case "de":
+        return `kein Projekt`;
+      case "es":
+        return `sin proyecto`;
+      case "fr":
+        return `aucun projet`;
+      case "ja":
+        return `プロジェクトなし`;
+      case "ko":
+        return `프로젝트 없음`;
+      case "pl":
+        return `bez projektu`;
+      case "pt-BR":
+        return `sem projeto`;
+      case "ru":
+        return `без проекта`;
+      case "vi":
+        return `chưa có dự án`;
+      case "zh-Hans":
+        return `无项目`;
+      case "zh-Hant":
+        return `沒有專案`;
+      case "en-XA":
+        return `[ñö þŕöĵéçţ ~~~~]`;
+      case "ar-XB":
+        return `‮no project‬`;
+    }
+    return `no project`;
+  }
+  function pennyTreeNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد شجرة أفكار بعد`;
+      case "cs":
+        return `Zatím tu není žádný strom nápadů`;
+      case "de":
+        return `Es gibt noch keinen Ideenbaum`;
+      case "es":
+        return `Aún no hay ningún árbol de ideas`;
+      case "fr":
+        return `Il n’y a pas encore d’arbre d’idées`;
+      case "ja":
+        return `アイデアツリーはまだありません`;
+      case "ko":
+        return `아직 아이디어 트리가 없습니다`;
+      case "pl":
+        return `Nie ma jeszcze drzewa pomysłów`;
+      case "pt-BR":
+        return `Ainda não há uma árvore de ideias`;
+      case "ru":
+        return `Дерева идей пока нет`;
+      case "vi":
+        return `Chưa có cây ý tưởng nào`;
+      case "zh-Hans":
+        return `还没有想法树`;
+      case "zh-Hant":
+        return `還沒有想法樹`;
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö îðéá ţŕéé ýéţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no idea tree yet‬`;
+    }
+    return `There is no idea tree yet`;
+  }
+  function pennyTreeNotSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُحفظ`;
+      case "cs":
+        return `neuloženo`;
+      case "de":
+        return `nicht gespeichert`;
+      case "es":
+        return `no guardado`;
+      case "fr":
+        return `non enregistré`;
+      case "ja":
+        return `未保存`;
+      case "ko":
+        return `저장 안 됨`;
+      case "pl":
+        return `nie zapisano`;
+      case "pt-BR":
+        return `não salvo`;
+      case "ru":
+        return `не сохранено`;
+      case "vi":
+        return `chưa lưu`;
+      case "zh-Hans":
+        return `未保存`;
+      case "zh-Hant":
+        return `未儲存`;
+      case "en-XA":
+        return `[ñöţ šáṽéð ~~~]`;
+      case "ar-XB":
+        return `‮not saved‬`;
+    }
+    return `not saved`;
+  }
+  function pennyTreeOffAlone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يتغير شيء آخر`;
+      case "cs":
+        return `nic dalšího se nezmění`;
+      case "de":
+        return `sonst ändert sich nichts`;
+      case "es":
+        return `no cambia nada más`;
+      case "fr":
+        return `rien d’autre ne change`;
+      case "ja":
+        return `ほかに変わるものはありません`;
+      case "ko":
+        return `다른 것은 바뀌지 않음`;
+      case "pl":
+        return `nic więcej się nie zmienia`;
+      case "pt-BR":
+        return `nada mais muda`;
+      case "ru":
+        return `больше ничего не меняется`;
+      case "vi":
+        return `không có gì khác thay đổi`;
+      case "zh-Hans":
+        return `没有其他变化`;
+      case "zh-Hant":
+        return `沒有其他變化`;
+      case "en-XA":
+        return `[ñöţĥîñĝ éļšé çĥáñĝéš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮nothing else changes‬`;
+    }
+    return `nothing else changes`;
+  }
+  function pennyTreeOffAlso(input2) {
+    const titles = input2.titles;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتغير معه أيضًا: ${titles}`;
+      case "cs":
+        return `změní se také: ${titles}`;
+      case "de":
+        return `ändert sich mit: ${titles}`;
+      case "es":
+        return `también cambia: ${titles}`;
+      case "fr":
+        return `change aussi : ${titles}`;
+      case "ja":
+        return `一緒に変わるもの：${titles}`;
+      case "ko":
+        return `함께 바뀜: ${titles}`;
+      case "pl":
+        return `zmienia się też: ${titles}`;
+      case "pt-BR":
+        return `também muda: ${titles}`;
+      case "ru":
+        return `также меняется: ${titles}`;
+      case "vi":
+        return `cũng thay đổi: ${titles}`;
+      case "zh-Hans":
+        return `也会变化：${titles}`;
+      case "zh-Hant":
+        return `也會變化：${titles}`;
+      case "en-XA":
+        return `[áļšö çĥáñĝéš: ${titles} ~~~~~]`;
+      case "ar-XB":
+        return `‮also changes: ‬${titles}`;
+    }
+    return `also changes: ${titles}`;
+  }
+  function pennyTreeOffAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما الذي لا يبدو صحيحًا؟`;
+      case "cs":
+        return `Co nesedí?`;
+      case "de":
+        return `Was fühlt sich falsch an?`;
+      case "es":
+        return `¿Qué no encaja?`;
+      case "fr":
+        return `Qu’est-ce qui cloche ?`;
+      case "ja":
+        return `何がしっくりきませんか？`;
+      case "ko":
+        return `무엇이 이상한가요?`;
+      case "pl":
+        return `Co nie gra?`;
+      case "pt-BR":
+        return `O que está estranho?`;
+      case "ru":
+        return `Что не так?`;
+      case "vi":
+        return `Điều gì chưa ổn?`;
+      case "zh-Hans":
+        return `哪里不对劲？`;
+      case "zh-Hant":
+        return `哪裡不對勁？`;
+      case "en-XA":
+        return `[Ŵĥáţ ƒééļš öƒƒ? ~~~~~]`;
+      case "ar-XB":
+        return `‮What feels off?‬`;
+    }
+    return `What feels off?`;
+  }
+  function pennyTreeOffFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر البحث، حاول مرة أخرى`;
+      case "cs":
+        return `hledání se nepovedlo, zkuste to znovu`;
+      case "de":
+        return `Suche fehlgeschlagen, versuch es noch einmal`;
+      case "es":
+        return `no se pudo buscar, inténtalo de nuevo`;
+      case "fr":
+        return `recherche impossible, réessayez`;
+      case "ja":
+        return `検索できませんでした。もう一度お試しください`;
+      case "ko":
+        return `검색하지 못했어요. 다시 시도하세요`;
+      case "pl":
+        return `nie udało się wyszukać, spróbuj ponownie`;
+      case "pt-BR":
+        return `não foi possível buscar, tente de novo`;
+      case "ru":
+        return `не удалось выполнить поиск, попробуйте ещё раз`;
+      case "vi":
+        return `không tìm được, hãy thử lại`;
+      case "zh-Hans":
+        return `无法搜索，请重试`;
+      case "zh-Hant":
+        return `無法搜尋，請重試`;
+      case "en-XA":
+        return `[çöûļð ñöţ šéáŕçĥ, ţŕý áĝáîñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮could not search, try again‬`;
+    }
+    return `could not search, try again`;
+  }
+  function pennyTreeOffLooking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ البحث`;
+      case "cs":
+        return `hledá se`;
+      case "de":
+        return `sucht`;
+      case "es":
+        return `buscando`;
+      case "fr":
+        return `recherche`;
+      case "ja":
+        return `検索中`;
+      case "ko":
+        return `검색 중`;
+      case "pl":
+        return `wyszukiwanie`;
+      case "pt-BR":
+        return `buscando`;
+      case "ru":
+        return `поиск`;
+      case "vi":
+        return `đang tìm`;
+      case "zh-Hans":
+        return `正在搜索`;
+      case "zh-Hant":
+        return `正在搜尋`;
+      case "en-XA":
+        return `[šéáŕçĥîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮searching‬`;
+    }
+    return `searching`;
+  }
+  function pennyTreeOffNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء مطابق في أشجارك`;
+      case "cs":
+        return `ve vašich stromech nic neodpovídá`;
+      case "de":
+        return `nichts in deinen Bäumen passt`;
+      case "es":
+        return `nada coincide en tus árboles`;
+      case "fr":
+        return `rien ne correspond dans vos arbres`;
+      case "ja":
+        return `ツリーに一致するものがありません`;
+      case "ko":
+        return `트리에 맞는 것이 없음`;
+      case "pl":
+        return `nic w twoich drzewach nie pasuje`;
+      case "pt-BR":
+        return `nada nas suas árvores combina`;
+      case "ru":
+        return `в ваших деревьях ничего не совпало`;
+      case "vi":
+        return `không có gì khớp trong các cây của bạn`;
+      case "zh-Hans":
+        return `你的想法树中没有相符的内容`;
+      case "zh-Hant":
+        return `你的想法樹中沒有相符的內容`;
+      case "en-XA":
+        return `[ñöţĥîñĝ îñ ýöûŕ ţŕééš ɱáţçĥéš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮nothing in your trees matches‬`;
+    }
+    return `nothing in your trees matches`;
+  }
+  function pennyTreeOffOf(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `قد تكون السبب، من أصل ${count}`;
+          case "one":
+            return `قد تكون السبب، من أصل ${count}`;
+          case "two":
+            return `قد تكون السبب، من أصل ${count}`;
+          case "few":
+            return `قد تكون السبب، من أصل ${count}`;
+          case "many":
+            return `قد تكون السبب، من أصل ${count}`;
+          default:
+            return `قد تكون السبب، من أصل ${count}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `z ${count} to může způsobovat`;
+          case "few":
+            return `z ${count} to může způsobovat`;
+          case "many":
+            return `z ${count} to může způsobovat`;
+          default:
+            return `z ${count} to může způsobovat`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `von ${count} könnten der Grund sein`;
+          default:
+            return `von ${count} könnten der Grund sein`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `de ${count} podrían ser la causa`;
+          case "many":
+            return `de ${count} podrían ser la causa`;
+          default:
+            return `de ${count} podrían ser la causa`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `sur ${count} pourraient en être la cause`;
+          case "many":
+            return `sur ${count} pourraient en être la cause`;
+          default:
+            return `sur ${count} pourraient en être la cause`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}枚のうち、原因かもしれない葉`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}개 중 원인일 수 있는 잎`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `z ${count} może być przyczyną`;
+          case "few":
+            return `z ${count} może być przyczyną`;
+          case "many":
+            return `z ${count} może być przyczyną`;
+          default:
+            return `z ${count} może być przyczyną`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `de ${count} podem ser a causa`;
+          case "many":
+            return `de ${count} podem ser a causa`;
+          default:
+            return `de ${count} podem ser a causa`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `из ${count} могут быть причиной`;
+          case "few":
+            return `из ${count} могут быть причиной`;
+          case "many":
+            return `из ${count} могут быть причиной`;
+          default:
+            return `из ${count} могут быть причиной`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `trong ${count} lá có thể là nguyên nhân`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `片可能是原因，共 ${count} 片`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `片可能是原因，共 ${count} 片`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[öƒ ${count} çöûļð çáûšé îţ ~~~~~~]`;
+          default:
+            return `[öƒ ${count} çöûļð çáûšé îţ ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮of ‬${count}‮ could cause it‬`;
+          default:
+            return `‮of ‬${count}‮ could cause it‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `of ${count} could cause it`;
+      default:
+        return `of ${count} could cause it`;
+    }
+  }
+  function pennyTreeOffWhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أين تلاحظ ذلك؟`;
+      case "cs":
+        return `Kde si toho všímáte?`;
+      case "de":
+        return `Wo fällt es dir auf?`;
+      case "es":
+        return `¿Dónde lo notas?`;
+      case "fr":
+        return `Où le remarquez-vous ?`;
+      case "ja":
+        return `どこで気づきますか？`;
+      case "ko":
+        return `어디에서 느껴지나요?`;
+      case "pl":
+        return `Gdzie to zauważasz?`;
+      case "pt-BR":
+        return `Onde você percebe isso?`;
+      case "ru":
+        return `Где вы это замечаете?`;
+      case "vi":
+        return `Bạn nhận thấy điều đó ở đâu?`;
+      case "zh-Hans":
+        return `你在哪里注意到的？`;
+      case "zh-Hant":
+        return `你在哪裡注意到的？`;
+      case "en-XA":
+        return `[Ŵĥéŕé ðö ýöû ñöţîçé îţ? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where do you notice it?‬`;
+    }
+    return `Where do you notice it?`;
+  }
   function pennyTreeOpen() {
     switch (currentLanguage()) {
       case "ar":
@@ -117308,6 +119026,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open idea tree`;
   }
+  function pennyTreeOpenCard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح`;
+      case "cs":
+        return `Otevřít`;
+      case "de":
+        return `Öffnen`;
+      case "es":
+        return `Abrir`;
+      case "fr":
+        return `Ouvrir`;
+      case "ja":
+        return `開く`;
+      case "ko":
+        return `열기`;
+      case "pl":
+        return `Otwórz`;
+      case "pt-BR":
+        return `Abrir`;
+      case "ru":
+        return `Открыть`;
+      case "vi":
+        return `Mở`;
+      case "zh-Hans":
+        return `打开`;
+      case "zh-Hant":
+        return `開啟`;
+      case "en-XA":
+        return `[Öþéñ ~~]`;
+      case "ar-XB":
+        return `‮Open‬`;
+    }
+    return `Open`;
+  }
+  function pennyTreeOpenTask(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح ${key}`;
+      case "cs":
+        return `Otevřít úkol ${key}`;
+      case "de":
+        return `${key} öffnen`;
+      case "es":
+        return `Abrir ${key}`;
+      case "fr":
+        return `Ouvrir ${key}`;
+      case "ja":
+        return `${key} を開く`;
+      case "ko":
+        return `${key} 열기`;
+      case "pl":
+        return `Otwórz zadanie ${key}`;
+      case "pt-BR":
+        return `Abrir ${key}`;
+      case "ru":
+        return `Открыть ${key}`;
+      case "vi":
+        return `Mở ${key}`;
+      case "zh-Hans":
+        return `打开 ${key}`;
+      case "zh-Hant":
+        return `開啟 ${key}`;
+      case "en-XA":
+        return `[Öþéñ ${key} ~~]`;
+      case "ar-XB":
+        return `‮Open ‬${key}`;
+    }
+    return `Open ${key}`;
+  }
   function pennyTreeOpenWords() {
     switch (currentLanguage()) {
       case "ar":
@@ -117342,6 +119131,1323 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮ideas, triage, choices, outline, vault, penny‬`;
     }
     return `ideas, triage, choices, outline, vault, penny`;
+  }
+  function pennyTreeOwnWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أو قلها بطريقتك`;
+      case "cs":
+        return `Nebo to řekněte po svém`;
+      case "de":
+        return `Oder sag es mit deinen Worten`;
+      case "es":
+        return `O dilo a tu manera`;
+      case "fr":
+        return `Ou dites-le à votre façon`;
+      case "ja":
+        return `または自分の言葉で`;
+      case "ko":
+        return `또는 직접 말해 보세요`;
+      case "pl":
+        return `Albo powiedz to po swojemu`;
+      case "pt-BR":
+        return `Ou diga do seu jeito`;
+      case "ru":
+        return `Или скажите по-своему`;
+      case "vi":
+        return `Hoặc nói theo cách của bạn`;
+      case "zh-Hans":
+        return `或者用你自己的话说`;
+      case "zh-Hant":
+        return `或者用你自己的話說`;
+      case "en-XA":
+        return `[Öŕ šáý îţ ýöûŕ ŵáý ~~~~~~]`;
+      case "ar-XB":
+        return `‮Or say it your way‬`;
+    }
+    return `Or say it your way`;
+  }
+  function pennyTreeReachContributors() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المساهمون`;
+      case "cs":
+        return `přispěvatelé`;
+      case "de":
+        return `Mitwirkende`;
+      case "es":
+        return `colaboradores`;
+      case "fr":
+        return `contributeurs`;
+      case "ja":
+        return `コントリビューター`;
+      case "ko":
+        return `기여자`;
+      case "pl":
+        return `współtwórcy`;
+      case "pt-BR":
+        return `contribuidores`;
+      case "ru":
+        return `участники`;
+      case "vi":
+        return `người đóng góp`;
+      case "zh-Hans":
+        return `贡献者`;
+      case "zh-Hant":
+        return `貢獻者`;
+      case "en-XA":
+        return `[çöñţŕîƀûţöŕš ~~~~]`;
+      case "ar-XB":
+        return `‮contributors‬`;
+    }
+    return `contributors`;
+  }
+  function pennyTreeReachEveryone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الجميع`;
+      case "cs":
+        return `všichni`;
+      case "de":
+        return `alle`;
+      case "es":
+        return `todos`;
+      case "fr":
+        return `tout le monde`;
+      case "ja":
+        return `全員`;
+      case "ko":
+        return `모두`;
+      case "pl":
+        return `wszyscy`;
+      case "pt-BR":
+        return `todos`;
+      case "ru":
+        return `все`;
+      case "vi":
+        return `mọi người`;
+      case "zh-Hans":
+        return `所有人`;
+      case "zh-Hant":
+        return `所有人`;
+      case "en-XA":
+        return `[éṽéŕýöñé ~~~]`;
+      case "ar-XB":
+        return `‮everyone‬`;
+    }
+    return `everyone`;
+  }
+  function pennyTreeReachTag(input2) {
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المتأثرون: ${who}`;
+      case "cs":
+        return `dosah: ${who}`;
+      case "de":
+        return `betrifft: ${who}`;
+      case "es":
+        return `alcance: ${who}`;
+      case "fr":
+        return `portée : ${who}`;
+      case "ja":
+        return `影響：${who}`;
+      case "ko":
+        return `영향: ${who}`;
+      case "pl":
+        return `zasięg: ${who}`;
+      case "pt-BR":
+        return `alcance: ${who}`;
+      case "ru":
+        return `охват: ${who}`;
+      case "vi":
+        return `ảnh hưởng: ${who}`;
+      case "zh-Hans":
+        return `影响：${who}`;
+      case "zh-Hant":
+        return `影響：${who}`;
+      case "en-XA":
+        return `[ŕéáçĥ: ${who} ~~~]`;
+      case "ar-XB":
+        return `‮reach: ‬${who}`;
+    }
+    return `reach: ${who}`;
+  }
+  function pennyTreeReachYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنت`;
+      case "cs":
+        return `vy`;
+      case "de":
+        return `dich`;
+      case "es":
+        return `tú`;
+      case "fr":
+        return `vous`;
+      case "ja":
+        return `あなた`;
+      case "ko":
+        return `나`;
+      case "pl":
+        return `ty`;
+      case "pt-BR":
+        return `você`;
+      case "ru":
+        return `вы`;
+      case "vi":
+        return `bạn`;
+      case "zh-Hans":
+        return `你`;
+      case "zh-Hant":
+        return `你`;
+      case "en-XA":
+        return `[ýöû ~]`;
+      case "ar-XB":
+        return `‮you‬`;
+    }
+    return `you`;
+  }
+  function pennyTreeReverse() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نقض`;
+      case "cs":
+        return `Zvrátit`;
+      case "de":
+        return `Zurücknehmen`;
+      case "es":
+        return `Revertir`;
+      case "fr":
+        return `Revenir dessus`;
+      case "ja":
+        return `覆す`;
+      case "ko":
+        return `뒤집기`;
+      case "pl":
+        return `Wycofaj`;
+      case "pt-BR":
+        return `Reverter`;
+      case "ru":
+        return `Откатить`;
+      case "vi":
+        return `Đảo ngược`;
+      case "zh-Hans":
+        return `推翻`;
+      case "zh-Hant":
+        return `推翻`;
+      case "en-XA":
+        return `[Ŕéṽéŕšé ~~~]`;
+      case "ar-XB":
+        return `‮Reverse‬`;
+    }
+    return `Reverse`;
+  }
+  function pennyTreeReviewed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت المراجعة`;
+      case "cs":
+        return `Zkontrolováno`;
+      case "de":
+        return `Geprüft`;
+      case "es":
+        return `Revisada`;
+      case "fr":
+        return `Relue`;
+      case "ja":
+        return `確認済み`;
+      case "ko":
+        return `검토함`;
+      case "pl":
+        return `Sprawdzone`;
+      case "pt-BR":
+        return `Revisada`;
+      case "ru":
+        return `Проверено`;
+      case "vi":
+        return `Đã rà soát`;
+      case "zh-Hans":
+        return `已审阅`;
+      case "zh-Hant":
+        return `已審閱`;
+      case "en-XA":
+        return `[Ŕéṽîéŵéð ~~~]`;
+      case "ar-XB":
+        return `‮Reviewed‬`;
+    }
+    return `Reviewed`;
+  }
+  function pennyTreeStepAutomate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أتمتة`;
+      case "cs":
+        return `Zautomatizovat`;
+      case "de":
+        return `Automatisieren`;
+      case "es":
+        return `Automatizar`;
+      case "fr":
+        return `Automatiser`;
+      case "ja":
+        return `自動化`;
+      case "ko":
+        return `자동화`;
+      case "pl":
+        return `Zautomatyzuj`;
+      case "pt-BR":
+        return `Automatizar`;
+      case "ru":
+        return `Автоматизировать`;
+      case "vi":
+        return `Tự động hóa`;
+      case "zh-Hans":
+        return `自动化`;
+      case "zh-Hant":
+        return `自動化`;
+      case "en-XA":
+        return `[Åûţöɱáţé ~~~]`;
+      case "ar-XB":
+        return `‮Automate‬`;
+    }
+    return `Automate`;
+  }
+  function pennyTreeStepDelete() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حذف`;
+      case "cs":
+        return `Smazat`;
+      case "de":
+        return `Löschen`;
+      case "es":
+        return `Eliminar`;
+      case "fr":
+        return `Supprimer`;
+      case "ja":
+        return `削除`;
+      case "ko":
+        return `삭제`;
+      case "pl":
+        return `Usuń`;
+      case "pt-BR":
+        return `Excluir`;
+      case "ru":
+        return `Удалить`;
+      case "vi":
+        return `Xóa`;
+      case "zh-Hans":
+        return `删除`;
+      case "zh-Hant":
+        return `刪除`;
+      case "en-XA":
+        return `[Ðéļéţé ~~]`;
+      case "ar-XB":
+        return `‮Delete‬`;
+    }
+    return `Delete`;
+  }
+  function pennyTreeStepQuestion() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مساءلة`;
+      case "cs":
+        return `Zpochybnit`;
+      case "de":
+        return `Hinterfragen`;
+      case "es":
+        return `Cuestionar`;
+      case "fr":
+        return `Questionner`;
+      case "ja":
+        return `疑う`;
+      case "ko":
+        return `의심`;
+      case "pl":
+        return `Zakwestionuj`;
+      case "pt-BR":
+        return `Questionar`;
+      case "ru":
+        return `Усомниться`;
+      case "vi":
+        return `Chất vấn`;
+      case "zh-Hans":
+        return `质疑`;
+      case "zh-Hant":
+        return `質疑`;
+      case "en-XA":
+        return `[Ǫûéšţîöñ ~~~]`;
+      case "ar-XB":
+        return `‮Question‬`;
+    }
+    return `Question`;
+  }
+  function pennyTreeStepSimplify() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبسيط`;
+      case "cs":
+        return `Zjednodušit`;
+      case "de":
+        return `Vereinfachen`;
+      case "es":
+        return `Simplificar`;
+      case "fr":
+        return `Simplifier`;
+      case "ja":
+        return `簡素化`;
+      case "ko":
+        return `단순화`;
+      case "pl":
+        return `Uprość`;
+      case "pt-BR":
+        return `Simplificar`;
+      case "ru":
+        return `Упростить`;
+      case "vi":
+        return `Đơn giản hóa`;
+      case "zh-Hans":
+        return `简化`;
+      case "zh-Hant":
+        return `簡化`;
+      case "en-XA":
+        return `[Šîɱþļîƒý ~~~]`;
+      case "ar-XB":
+        return `‮Simplify‬`;
+    }
+    return `Simplify`;
+  }
+  function pennyTreeStepSpeedUp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تسريع`;
+      case "cs":
+        return `Zrychlit`;
+      case "de":
+        return `Beschleunigen`;
+      case "es":
+        return `Acelerar`;
+      case "fr":
+        return `Accélérer`;
+      case "ja":
+        return `高速化`;
+      case "ko":
+        return `가속`;
+      case "pl":
+        return `Przyspiesz`;
+      case "pt-BR":
+        return `Acelerar`;
+      case "ru":
+        return `Ускорить`;
+      case "vi":
+        return `Tăng tốc`;
+      case "zh-Hans":
+        return `加速`;
+      case "zh-Hant":
+        return `加速`;
+      case "en-XA":
+        return `[Šþééð ûþ ~~~]`;
+      case "ar-XB":
+        return `‮Speed up‬`;
+    }
+    return `Speed up`;
+  }
+  function pennyTreeSwitchTree(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبديل الشجرة، الحالية ${name}`;
+      case "cs":
+        return `Přepnout strom, teď ${name}`;
+      case "de":
+        return `Baum wechseln, jetzt ${name}`;
+      case "es":
+        return `Cambiar de árbol, ahora ${name}`;
+      case "fr":
+        return `Changer d’arbre, actuellement ${name}`;
+      case "ja":
+        return `ツリーを切り替える（現在: ${name}）`;
+      case "ko":
+        return `트리 바꾸기, 지금은 ${name}`;
+      case "pl":
+        return `Zmień drzewo, teraz ${name}`;
+      case "pt-BR":
+        return `Trocar de árvore, agora ${name}`;
+      case "ru":
+        return `Сменить дерево, сейчас ${name}`;
+      case "vi":
+        return `Đổi cây, hiện là ${name}`;
+      case "zh-Hans":
+        return `切换想法树，当前为 ${name}`;
+      case "zh-Hant":
+        return `切換想法樹，目前為 ${name}`;
+      case "en-XA":
+        return `[Šŵîţçĥ ţŕéé, ñöŵ ${name} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Switch tree, now ‬${name}`;
+    }
+    return `Switch tree, now ${name}`;
+  }
+  function pennyTreeTaskAsked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طُلبت مهمة`;
+      case "cs":
+        return `úkol vyžádán`;
+      case "de":
+        return `Aufgabe angefordert`;
+      case "es":
+        return `tarea pedida`;
+      case "fr":
+        return `tâche demandée`;
+      case "ja":
+        return `タスク依頼済み`;
+      case "ko":
+        return `작업 요청함`;
+      case "pl":
+        return `poproszono o zadanie`;
+      case "pt-BR":
+        return `tarefa pedida`;
+      case "ru":
+        return `задача запрошена`;
+      case "vi":
+        return `đã yêu cầu tác vụ`;
+      case "zh-Hans":
+        return `已请求任务`;
+      case "zh-Hant":
+        return `已要求任務`;
+      case "en-XA":
+        return `[ţášķ ášķéð ƒöŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮task asked for‬`;
+    }
+    return `task asked for`;
+  }
+  function pennyTreeTaskDone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتملت`;
+      case "cs":
+        return `hotovo`;
+      case "de":
+        return `fertig`;
+      case "es":
+        return `hecha`;
+      case "fr":
+        return `terminée`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `완료`;
+      case "pl":
+        return `gotowe`;
+      case "pt-BR":
+        return `concluída`;
+      case "ru":
+        return `готово`;
+      case "vi":
+        return `xong`;
+      case "zh-Hans":
+        return `已完成`;
+      case "zh-Hant":
+        return `已完成`;
+      case "en-XA":
+        return `[ðöñé ~~]`;
+      case "ar-XB":
+        return `‮done‬`;
+    }
+    return `done`;
+  }
+  function pennyTreeTaskDropped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُسقطت`;
+      case "cs":
+        return `zrušeno`;
+      case "de":
+        return `aufgegeben`;
+      case "es":
+        return `abandonada`;
+      case "fr":
+        return `écartée`;
+      case "ja":
+        return `取りやめ`;
+      case "ko":
+        return `중단됨`;
+      case "pl":
+        return `porzucone`;
+      case "pt-BR":
+        return `abandonada`;
+      case "ru":
+        return `снята`;
+      case "vi":
+        return `đã bỏ qua`;
+      case "zh-Hans":
+        return `已放弃`;
+      case "zh-Hant":
+        return `已放棄`;
+      case "en-XA":
+        return `[ðŕöþþéð ~~~]`;
+      case "ar-XB":
+        return `‮dropped‬`;
+    }
+    return `dropped`;
+  }
+  function pennyTreeTaskRuns() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيد التنفيذ`;
+      case "cs":
+        return `probíhá`;
+      case "de":
+        return `läuft`;
+      case "es":
+        return `en curso`;
+      case "fr":
+        return `en cours`;
+      case "ja":
+        return `実行中`;
+      case "ko":
+        return `진행 중`;
+      case "pl":
+        return `w toku`;
+      case "pt-BR":
+        return `em andamento`;
+      case "ru":
+        return `в работе`;
+      case "vi":
+        return `đang chạy`;
+      case "zh-Hans":
+        return `进行中`;
+      case "zh-Hant":
+        return `進行中`;
+      case "en-XA":
+        return `[ŕûñš ~~]`;
+      case "ar-XB":
+        return `‮runs‬`;
+    }
+    return `runs`;
+  }
+  function pennyTreeTaskWaits() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتظر`;
+      case "cs":
+        return `čeká`;
+      case "de":
+        return `wartet`;
+      case "es":
+        return `en espera`;
+      case "fr":
+        return `en attente`;
+      case "ja":
+        return `待機中`;
+      case "ko":
+        return `대기 중`;
+      case "pl":
+        return `czeka`;
+      case "pt-BR":
+        return `aguardando`;
+      case "ru":
+        return `ждёт`;
+      case "vi":
+        return `đang chờ`;
+      case "zh-Hans":
+        return `等待中`;
+      case "zh-Hant":
+        return `等待中`;
+      case "en-XA":
+        return `[ŵáîţš ~~]`;
+      case "ar-XB":
+        return `‮waits‬`;
+    }
+    return `waits`;
+  }
+  function pennyTreeTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شجرة الأفكار`;
+      case "cs":
+        return `Strom nápadů`;
+      case "de":
+        return `Ideenbaum`;
+      case "es":
+        return `Árbol de ideas`;
+      case "fr":
+        return `Arbre d’idées`;
+      case "ja":
+        return `アイデアツリー`;
+      case "ko":
+        return `아이디어 트리`;
+      case "pl":
+        return `Drzewo pomysłów`;
+      case "pt-BR":
+        return `Árvore de ideias`;
+      case "ru":
+        return `Дерево идей`;
+      case "vi":
+        return `Cây ý tưởng`;
+      case "zh-Hans":
+        return `想法树`;
+      case "zh-Hant":
+        return `想法樹`;
+      case "en-XA":
+        return `[Îðéá ţŕéé ~~~]`;
+      case "ar-XB":
+        return `‮Idea tree‬`;
+    }
+    return `Idea tree`;
+  }
+  function pennyTreeToBuild() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُبنَ بعد`;
+      case "cs":
+        return `ještě nehotové`;
+      case "de":
+        return `noch nicht gebaut`;
+      case "es":
+        return `sin hacer`;
+      case "fr":
+        return `pas encore construite`;
+      case "ja":
+        return `未完成`;
+      case "ko":
+        return `아직 만들지 않음`;
+      case "pl":
+        return `jeszcze niegotowe`;
+      case "pt-BR":
+        return `ainda não pronta`;
+      case "ru":
+        return `ещё не готово`;
+      case "vi":
+        return `chưa làm`;
+      case "zh-Hans":
+        return `尚未完成`;
+      case "zh-Hant":
+        return `尚未完成`;
+      case "en-XA":
+        return `[ñöţ ƀûîļţ ýéţ ~~~~~]`;
+      case "ar-XB":
+        return `‮not built yet‬`;
+    }
+    return `not built yet`;
+  }
+  function pennyTreeToTriage(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `للفرز: ${count}`;
+          case "one":
+            return `للفرز: ${count}`;
+          case "two":
+            return `للفرز: ${count}`;
+          case "few":
+            return `للفرز: ${count}`;
+          case "many":
+            return `للفرز: ${count}`;
+          default:
+            return `للفرز: ${count}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} k roztřídění`;
+          case "few":
+            return `${count} k roztřídění`;
+          case "many":
+            return `${count} k roztřídění`;
+          default:
+            return `${count} k roztřídění`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} zu sichten`;
+          default:
+            return `${count} zu sichten`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} por clasificar`;
+          case "many":
+            return `${count} por clasificar`;
+          default:
+            return `${count} por clasificar`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} à trier`;
+          case "many":
+            return `${count} à trier`;
+          default:
+            return `${count} à trier`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `仕分け待ち ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}개 분류해야 함`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} do przejrzenia`;
+          case "few":
+            return `${count} do przejrzenia`;
+          case "many":
+            return `${count} do przejrzenia`;
+          default:
+            return `${count} do przejrzenia`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} para triagem`;
+          case "many":
+            return `${count} para triagem`;
+          default:
+            return `${count} para triagem`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} на разбор`;
+          case "few":
+            return `${count} на разбор`;
+          case "many":
+            return `${count} на разбор`;
+          default:
+            return `${count} на разбор`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} cần xem xét`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `待过目 ${count} 项`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `待過目 ${count} 項`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ţö ţŕîáĝé ~~~~]`;
+          default:
+            return `[${count} ţö ţŕîáĝé ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ to triage‬`;
+          default:
+            return `${count}‮ to triage‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} to triage`;
+      default:
+        return `${count} to triage`;
+    }
+  }
+  function pennyTreeUndo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تراجع`;
+      case "cs":
+        return `Vrátit zpět`;
+      case "de":
+        return `Rückgängig`;
+      case "es":
+        return `Deshacer`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `取り消す`;
+      case "ko":
+        return `실행 취소`;
+      case "pl":
+        return `Cofnij`;
+      case "pt-BR":
+        return `Desfazer`;
+      case "ru":
+        return `Отменить`;
+      case "vi":
+        return `Hoàn tác`;
+      case "zh-Hans":
+        return `撤销`;
+      case "zh-Hant":
+        return `復原`;
+      case "en-XA":
+        return `[Ûñðö ~~]`;
+      case "ar-XB":
+        return `‮Undo‬`;
+    }
+    return `Undo`;
+  }
+  function pennyTreeUndoEasy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سهل`;
+      case "cs":
+        return `snadné`;
+      case "de":
+        return `leicht`;
+      case "es":
+        return `fácil`;
+      case "fr":
+        return `facile`;
+      case "ja":
+        return `簡単`;
+      case "ko":
+        return `쉬움`;
+      case "pl":
+        return `łatwe`;
+      case "pt-BR":
+        return `fácil`;
+      case "ru":
+        return `легко`;
+      case "vi":
+        return `dễ`;
+      case "zh-Hans":
+        return `容易`;
+      case "zh-Hant":
+        return `容易`;
+      case "en-XA":
+        return `[éášý ~~]`;
+      case "ar-XB":
+        return `‮easy‬`;
+    }
+    return `easy`;
+  }
+  function pennyTreeUndoHard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صعب`;
+      case "cs":
+        return `těžké`;
+      case "de":
+        return `schwer`;
+      case "es":
+        return `difícil`;
+      case "fr":
+        return `difficile`;
+      case "ja":
+        return `難しい`;
+      case "ko":
+        return `어려움`;
+      case "pl":
+        return `trudne`;
+      case "pt-BR":
+        return `difícil`;
+      case "ru":
+        return `сложно`;
+      case "vi":
+        return `khó`;
+      case "zh-Hans":
+        return `困难`;
+      case "zh-Hant":
+        return `困難`;
+      case "en-XA":
+        return `[ĥáŕð ~~]`;
+      case "ar-XB":
+        return `‮hard‬`;
+    }
+    return `hard`;
+  }
+  function pennyTreeUndoMedium() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوسط`;
+      case "cs":
+        return `střední`;
+      case "de":
+        return `mittel`;
+      case "es":
+        return `medio`;
+      case "fr":
+        return `moyenne`;
+      case "ja":
+        return `中程度`;
+      case "ko":
+        return `중간`;
+      case "pl":
+        return `średnie`;
+      case "pt-BR":
+        return `médio`;
+      case "ru":
+        return `средне`;
+      case "vi":
+        return `trung bình`;
+      case "zh-Hans":
+        return `中等`;
+      case "zh-Hant":
+        return `中等`;
+      case "en-XA":
+        return `[ɱéðîûɱ ~~]`;
+      case "ar-XB":
+        return `‮medium‬`;
+    }
+    return `medium`;
+  }
+  function pennyTreeUndoTag(input2) {
+    const how = input2.how;
+    switch (currentLanguage()) {
+      case "ar":
+        return `التراجع: ${how}`;
+      case "cs":
+        return `vrácení: ${how}`;
+      case "de":
+        return `rückgängig: ${how}`;
+      case "es":
+        return `deshacer: ${how}`;
+      case "fr":
+        return `annulation : ${how}`;
+      case "ja":
+        return `取り消し：${how}`;
+      case "ko":
+        return `되돌리기: ${how}`;
+      case "pl":
+        return `cofnięcie: ${how}`;
+      case "pt-BR":
+        return `desfazer: ${how}`;
+      case "ru":
+        return `отмена: ${how}`;
+      case "vi":
+        return `hoàn tác: ${how}`;
+      case "zh-Hans":
+        return `撤销：${how}`;
+      case "zh-Hant":
+        return `復原：${how}`;
+      case "en-XA":
+        return `[ûñðö: ${how} ~~]`;
+      case "ar-XB":
+        return `‮undo: ‬${how}`;
+    }
+    return `undo: ${how}`;
+  }
+  function pennyTreeUnshown(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `صفوف لا يمكن عرضها: ${count}`;
+          case "one":
+            return `صفوف لا يمكن عرضها: ${count}`;
+          case "two":
+            return `صفوف لا يمكن عرضها: ${count}`;
+          case "few":
+            return `صفوف لا يمكن عرضها: ${count}`;
+          case "many":
+            return `صفوف لا يمكن عرضها: ${count}`;
+          default:
+            return `صفوف لا يمكن عرضها: ${count}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} řádek nelze zobrazit`;
+          case "few":
+            return `${count} řádky nelze zobrazit`;
+          case "many":
+            return `${count} řádku nelze zobrazit`;
+          default:
+            return `${count} řádků nelze zobrazit`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Zeile kann nicht angezeigt werden`;
+          default:
+            return `${count} Zeilen können nicht angezeigt werden`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} fila no se puede mostrar`;
+          case "many":
+            return `${count} filas no se pueden mostrar`;
+          default:
+            return `${count} filas no se pueden mostrar`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ligne ne peut pas être affichée`;
+          case "many":
+            return `${count} lignes ne peuvent pas être affichées`;
+          default:
+            return `${count} lignes ne peuvent pas être affichées`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}行を表示できません`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `표시할 수 없는 행 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} wiersza nie można pokazać`;
+          case "few":
+            return `${count} wierszy nie można pokazać`;
+          case "many":
+            return `${count} wierszy nie można pokazać`;
+          default:
+            return `${count} wiersza nie można pokazać`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} linha não pode ser mostrada`;
+          case "many":
+            return `${count} linhas não podem ser mostradas`;
+          default:
+            return `${count} linhas não podem ser mostradas`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} строку нельзя показать`;
+          case "few":
+            return `${count} строки нельзя показать`;
+          case "many":
+            return `${count} строк нельзя показать`;
+          default:
+            return `${count} строки нельзя показать`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `không hiển thị được ${count} hàng`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 行无法显示`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 列無法顯示`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ŕöŵ çáñ'ţ ƀé šĥöŵñ ~~~~~~~]`;
+          default:
+            return `[${count} ŕöŵš çáñ'ţ ƀé šĥöŵñ ~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ row can't be shown‬`;
+          default:
+            return `${count}‮ rows can't be shown‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} row can't be shown`;
+      default:
+        return `${count} rows can't be shown`;
+    }
+  }
+  function pennyTreeWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظارك`;
+      case "cs":
+        return `Čeká na vás`;
+      case "de":
+        return `Wartet auf dich`;
+      case "es":
+        return `Te espera`;
+      case "fr":
+        return `Vous attend`;
+      case "ja":
+        return `あなた待ち`;
+      case "ko":
+        return `나를 기다림`;
+      case "pl":
+        return `Czeka na ciebie`;
+      case "pt-BR":
+        return `Aguardando você`;
+      case "ru":
+        return `Ждёт вас`;
+      case "vi":
+        return `Đang chờ bạn`;
+      case "zh-Hans":
+        return `在等你`;
+      case "zh-Hant":
+        return `在等你`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ýöû ~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for you‬`;
+    }
+    return `Waiting for you`;
+  }
+  function pennyTreeWhole() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الشجرة كلها`;
+      case "cs":
+        return `Celý strom`;
+      case "de":
+        return `Ganzer Baum`;
+      case "es":
+        return `Árbol entero`;
+      case "fr":
+        return `Arbre entier`;
+      case "ja":
+        return `ツリー全体`;
+      case "ko":
+        return `전체 트리`;
+      case "pl":
+        return `Całe drzewo`;
+      case "pt-BR":
+        return `Árvore inteira`;
+      case "ru":
+        return `Всё дерево`;
+      case "vi":
+        return `Toàn bộ cây`;
+      case "zh-Hans":
+        return `整棵树`;
+      case "zh-Hant":
+        return `整棵樹`;
+      case "en-XA":
+        return `[Ŵĥöļé ţŕéé ~~~~]`;
+      case "ar-XB":
+        return `‮Whole tree‬`;
+    }
+    return `Whole tree`;
+  }
+  function pennyTreeWhyMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السبب: غير مذكور`;
+      case "cs":
+        return `důvod: chybí`;
+      case "de":
+        return `warum: fehlt`;
+      case "es":
+        return `motivo: falta`;
+      case "fr":
+        return `raison : manquante`;
+      case "ja":
+        return `理由：なし`;
+      case "ko":
+        return `이유: 없음`;
+      case "pl":
+        return `powód: brak`;
+      case "pt-BR":
+        return `motivo: faltando`;
+      case "ru":
+        return `причина: не указана`;
+      case "vi":
+        return `lý do: thiếu`;
+      case "zh-Hans":
+        return `原因：缺失`;
+      case "zh-Hant":
+        return `原因：缺失`;
+      case "en-XA":
+        return `[ŵĥý: ɱîššîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮why: missing‬`;
+    }
+    return `why: missing`;
+  }
+  function pennyTreeYouPicked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من اختيارك`;
+      case "cs":
+        return `vaše volba`;
+      case "de":
+        return `von dir gewählt`;
+      case "es":
+        return `lo elegiste`;
+      case "fr":
+        return `vous avez choisi`;
+      case "ja":
+        return `あなたの選択`;
+      case "ko":
+        return `내가 고른 것`;
+      case "pl":
+        return `twój wybór`;
+      case "pt-BR":
+        return `você escolheu`;
+      case "ru":
+        return `вы выбрали`;
+      case "vi":
+        return `bạn đã chọn`;
+      case "zh-Hans":
+        return `你选的`;
+      case "zh-Hant":
+        return `你選的`;
+      case "en-XA":
+        return `[ýöû þîçķéð ~~~~]`;
+      case "ar-XB":
+        return `‮you picked‬`;
+    }
+    return `you picked`;
+  }
+  function pennyTreeYouSaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من كلامك`;
+      case "cs":
+        return `vaše slova`;
+      case "de":
+        return `von dir gesagt`;
+      case "es":
+        return `lo dijiste`;
+      case "fr":
+        return `vous avez dit`;
+      case "ja":
+        return `あなたの発言`;
+      case "ko":
+        return `내가 한 말`;
+      case "pl":
+        return `twoje słowa`;
+      case "pt-BR":
+        return `você disse`;
+      case "ru":
+        return `вы сказали`;
+      case "vi":
+        return `bạn đã nói`;
+      case "zh-Hans":
+        return `你说的`;
+      case "zh-Hant":
+        return `你說的`;
+      case "en-XA":
+        return `[ýöû šáîð ~~~]`;
+      case "ar-XB":
+        return `‮you said‬`;
+    }
+    return `you said`;
   }
   function placeAs(input2) {
     const user = input2.user;
@@ -297861,8 +300967,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     pennyOpenElsewhere,
     pennyOpenExample,
     pennyOpenSignIn,
+    pennyTreeAddBack,
+    pennyTreeAddedBack,
+    pennyTreeAfterSteps,
+    pennyTreeAskFirstMate,
+    pennyTreeAskOptions,
+    pennyTreeBefore,
+    pennyTreeBuilt,
+    pennyTreeChanging,
+    pennyTreeCut,
+    pennyTreeCutCount,
+    pennyTreeCutMore,
+    pennyTreeDoing,
+    pennyTreeKeep,
+    pennyTreeLeave,
+    pennyTreeLeavesCount,
+    pennyTreeLeavesNow,
+    pennyTreeLevelNeed,
+    pennyTreeLevelPart,
+    pennyTreeLevelPiece,
+    pennyTreeLevelSecret,
+    pennyTreeLevelWho,
+    pennyTreeLevelWorld,
+    pennyTreeMakeTask,
+    pennyTreeNewIdea,
+    pennyTreeNoProject,
+    pennyTreeNone,
+    pennyTreeNotSaved,
+    pennyTreeOffAlone,
+    pennyTreeOffAlso,
+    pennyTreeOffAsk,
+    pennyTreeOffFailed,
+    pennyTreeOffLooking,
+    pennyTreeOffNothing,
+    pennyTreeOffOf,
+    pennyTreeOffWhere,
     pennyTreeOpen,
+    pennyTreeOpenCard,
+    pennyTreeOpenTask,
     pennyTreeOpenWords,
+    pennyTreeOwnWords,
+    pennyTreeReachContributors,
+    pennyTreeReachEveryone,
+    pennyTreeReachTag,
+    pennyTreeReachYou,
+    pennyTreeReverse,
+    pennyTreeReviewed,
+    pennyTreeStepAutomate,
+    pennyTreeStepDelete,
+    pennyTreeStepQuestion,
+    pennyTreeStepSimplify,
+    pennyTreeStepSpeedUp,
+    pennyTreeSwitchTree,
+    pennyTreeTaskAsked,
+    pennyTreeTaskDone,
+    pennyTreeTaskDropped,
+    pennyTreeTaskRuns,
+    pennyTreeTaskWaits,
+    pennyTreeTitle,
+    pennyTreeToBuild,
+    pennyTreeToTriage,
+    pennyTreeUndo,
+    pennyTreeUndoEasy,
+    pennyTreeUndoHard,
+    pennyTreeUndoMedium,
+    pennyTreeUndoTag,
+    pennyTreeUnshown,
+    pennyTreeWaiting,
+    pennyTreeWhole,
+    pennyTreeWhyMissing,
+    pennyTreeYouPicked,
+    pennyTreeYouSaid,
     placeAs,
     placeChose,
     placeChoseBeside,
@@ -305360,8 +308535,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "pennyOpenElsewhere": [],
     "pennyOpenExample": [],
     "pennyOpenSignIn": [],
+    "pennyTreeAddBack": [],
+    "pennyTreeAddedBack": ["back", "cut"],
+    "pennyTreeAfterSteps": [],
+    "pennyTreeAskFirstMate": [],
+    "pennyTreeAskOptions": ["title"],
+    "pennyTreeBefore": ["words"],
+    "pennyTreeBuilt": [],
+    "pennyTreeChanging": ["count"],
+    "pennyTreeCut": [],
+    "pennyTreeCutCount": ["count"],
+    "pennyTreeCutMore": ["percent"],
+    "pennyTreeDoing": [],
+    "pennyTreeKeep": [],
+    "pennyTreeLeave": [],
+    "pennyTreeLeavesCount": ["built", "count"],
+    "pennyTreeLeavesNow": ["built", "count"],
+    "pennyTreeLevelNeed": [],
+    "pennyTreeLevelPart": [],
+    "pennyTreeLevelPiece": [],
+    "pennyTreeLevelSecret": [],
+    "pennyTreeLevelWho": [],
+    "pennyTreeLevelWorld": [],
+    "pennyTreeMakeTask": [],
+    "pennyTreeNewIdea": [],
+    "pennyTreeNoProject": [],
+    "pennyTreeNone": [],
+    "pennyTreeNotSaved": [],
+    "pennyTreeOffAlone": [],
+    "pennyTreeOffAlso": ["titles"],
+    "pennyTreeOffAsk": [],
+    "pennyTreeOffFailed": [],
+    "pennyTreeOffLooking": [],
+    "pennyTreeOffNothing": [],
+    "pennyTreeOffOf": ["count"],
+    "pennyTreeOffWhere": [],
     "pennyTreeOpen": [],
+    "pennyTreeOpenCard": [],
+    "pennyTreeOpenTask": ["key"],
     "pennyTreeOpenWords": [],
+    "pennyTreeOwnWords": [],
+    "pennyTreeReachContributors": [],
+    "pennyTreeReachEveryone": [],
+    "pennyTreeReachTag": ["who"],
+    "pennyTreeReachYou": [],
+    "pennyTreeReverse": [],
+    "pennyTreeReviewed": [],
+    "pennyTreeStepAutomate": [],
+    "pennyTreeStepDelete": [],
+    "pennyTreeStepQuestion": [],
+    "pennyTreeStepSimplify": [],
+    "pennyTreeStepSpeedUp": [],
+    "pennyTreeSwitchTree": ["name"],
+    "pennyTreeTaskAsked": [],
+    "pennyTreeTaskDone": [],
+    "pennyTreeTaskDropped": [],
+    "pennyTreeTaskRuns": [],
+    "pennyTreeTaskWaits": [],
+    "pennyTreeTitle": [],
+    "pennyTreeToBuild": [],
+    "pennyTreeToTriage": ["count"],
+    "pennyTreeUndo": [],
+    "pennyTreeUndoEasy": [],
+    "pennyTreeUndoHard": [],
+    "pennyTreeUndoMedium": [],
+    "pennyTreeUndoTag": ["how"],
+    "pennyTreeUnshown": ["count"],
+    "pennyTreeWaiting": [],
+    "pennyTreeWhole": [],
+    "pennyTreeWhyMissing": [],
+    "pennyTreeYouPicked": [],
+    "pennyTreeYouSaid": [],
     "placeAs": ["user"],
     "placeChose": ["computer"],
     "placeChoseBeside": ["computer", "task"],
@@ -310425,6 +313669,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       repeat: false,
       risk: "view",
       keys: [{ key: "u", meta: true, shift: true }]
+    },
+    "tree.open": {
+      get label() {
+        return pennyTreeOpen();
+      },
+      get searchWords() {
+        return searchWords(pennyTreeOpenWords());
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [{ key: "t", meta: true }]
     },
     // The stage's views in their row, list, stack and conversation
     // (docs/renderer.md, "The center views"). On a Ctrl system Ctrl+Alt and
@@ -319489,8 +322746,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "automation",
     "knowledge",
     "now",
-    "batches-panel",
-    "penny-tree-panel"
+    "batches-panel"
   ];
   function frameLibUrl(file, host = FRAME_LIB_HOST) {
     return `${APP_FRAME_SCHEME}://${host}/${file}`;

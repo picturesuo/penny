@@ -8,7 +8,7 @@ import {
   setRow,
   type TreeAnswer,
 } from "../../penny/tree/ideaTree";
-import { ROW_PREFIX, rowOf } from "../../resources/runbooks/penny-tree/panel/model";
+import { ROW_PREFIX, rowOf } from "../../penny/tree/model";
 import {
   PersonalStore,
   PersonalStoreError,
@@ -19,27 +19,26 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { seedDelivery } from "../helpers/taskDelivery";
-import { drawsRing, ideaField, OPEN_IDEA_TREE, rows, tree, treeCard } from "./ideaTree";
+import { OPEN_IDEA_TREE, rows, tree, treeHoldsKeys } from "./ideaTree";
 import type { LaunchedApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { regionShot } from "./pictures";
 import { seedProject } from "./projectSeed";
-import { promptInput } from "./prompt";
-import { shownEntry } from "./stack";
 import { BOARD_OPTIONS, CHOICES, PLANNER, PLANNER_OUTLINE } from "./weekPlanner";
-import { focusOn, pressKey, runFromSearch } from "./windowKeys";
+import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
  * The week planner's tree for small shops, which the idea tree's journeys
  * read (docs/idea-tree.md): its fixture, written before the app starts, and
- * the card opened on it.
+ * the window opened on it.
  */
 
-/** Tall enough that a choice card opens under its row with the rows above it still whole. */
 export const WINDOW = { width: 1280, height: 900 };
 
 export const MERGE_TASK = "task-week-board";
+/** A card of the same task that was answered before the merge card came. */
+export const PAST_CARD = "card-shift-rows";
 const MERGE_TITLE = "The week board is ready to merge";
 
 /** The rows under the World row as the first mate wrote them, top down. */
@@ -90,7 +89,7 @@ export function mergeCard(): Parameters<CardStore["upsert"]>[0] {
  * The planner's tree, written before the app starts as the first mate writes
  * it: the outline, five options on the Week board row, and with `choices`
  * the three choices the crew made alone. `waitingMerge` adds a finished task
- * whose merge card waits for the captain, and `projects` adds a project of
+ * whose merge card waits for the captain after an answered one, and `projects` adds a project of
  * each name, none with a tree of its own. `finished` puts a Piece under the
  * Print view row whose task was done a month ago, past the task board's week,
  * and `dropped` one whose task was dropped.
@@ -193,7 +192,15 @@ export function seedPlanner(
         prUrl: "https://github.com/octo/weekplanner/pull/12",
         ci: "green",
       });
-      new CardStore(db).upsert(mergeCard());
+      const cards = new CardStore(db);
+      cards.upsert({
+        ...mergeCard(),
+        id: PAST_CARD,
+        title: "How a shift is saved",
+        actions: [{ id: "keep", label: "Keep it" }],
+      });
+      cards.resolve(PAST_CARD, "keep");
+      cards.upsert(mergeCard());
     }
     if (full) fillStore(slice);
   } finally {
@@ -242,42 +249,77 @@ export const key = (page: Page, name: string) => pressKey(rows(page), name);
 export const evidenceDir = () =>
   test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
 
-/** A picture of the whole card for the change's story, taken only where a task keeps evidence. */
+/** A picture of the tree window for the change's story, taken only where a task keeps evidence. */
 export async function picture(page: Page, name: string): Promise<void> {
   const evidence = evidenceDir();
-  if (evidence) await regionShot(shownEntry(page), join(evidence, `idea-tree-${name}.png`));
+  if (!evidence) return;
+  await regionShot(tree(page), join(evidence, `idea-tree-${name}.png`));
 }
 
-/** Waits until the card's rows, or its idea field while the tree is empty, hold the keyboard. */
-const untilTreeHoldsKeys = (page: Page) =>
-  expect
-    .poll(() => tree(page).evaluate((root) => root.contains(root.ownerDocument.activeElement)))
-    .toBe(true);
-
-/**
- * Hands the keyboard from the card to the message box and back, and checks the ring. The launch emulates
- * the window's focus in a card's page (`emulateFocusInFrames`). When that lands after the window gave the
- * page its focus, Chromium says the page has focus but matches no `:focus` in it, so the selected row
- * draws no ring until focus leaves the page and returns. A person's window has real focus, never this.
- */
-export async function handKeysBack(page: Page): Promise<void> {
-  const hasRows = (await rows(page).count()) > 0;
-  await focusOn(promptInput(page));
-  await focusOn(hasRows ? rows(page) : ideaField(page));
-  if (hasRows) await expect.poll(() => drawsRing(page)).toBe(true);
+/** Brings the tree up by its command, with the keyboard in its rows. */
+export async function openTree({ app, page }: LaunchedApp): Promise<void> {
+  await resizeWindow(app, page, WINDOW);
+  await runFromSearch(app, page, OPEN_IDEA_TREE);
+  await expect(tree(page)).toBeVisible();
+  await expect(page.locator("[data-command-search-backdrop]")).toHaveCount(0);
+  await expect.poll(() => treeHoldsKeys(page)).toBe(true);
 }
 
-export async function openTree(launched: LaunchedApp): Promise<void> {
-  await resizeWindow(launched.app, launched.page, WINDOW);
-  await runFromSearch(launched.app, launched.page, OPEN_IDEA_TREE);
-  await expect(treeCard(launched.page)).toBeVisible();
-  // Playwright's first key once a card's page holds the focus takes the focus back to the window for a
-  // moment, and on Linux the key can then miss the rows. A person's window has its focus already, so a
-  // Shift, which the tree has no use for, takes that turn.
-  await untilTreeHoldsKeys(launched.page);
-  await handKeysBack(launched.page);
-  await launched.page.keyboard.press("Shift");
-  await untilTreeHoldsKeys(launched.page);
+/** A tree past the size its leaves are each drawn at: every need holds the same parts, every part the same pieces, and one part none. */
+const NEEDS = ["Plan the week", "Swap shifts", "Pay on time", "Hand over the shop"];
+const PARTS = ["Phone screen", "Shop tablet", "Printed sheet", "Text message", "Web page"];
+const PIECES = [
+  "Show today first",
+  "Show who is off",
+  "Colour by person",
+  "Warn on a gap",
+  "Warn on a double shift",
+  "Work with no connection",
+  "Read out loud",
+  "Large type",
+];
+const CUT = ["Gantt chart", "Team chat", "Budget report"];
+export const GROVE = {
+  needs: NEEDS.length,
+  parts: PARTS.length,
+  pieces: PIECES.length,
+  lone: 1,
+  cut: CUT.length,
+};
+
+export function seedGrove(userDataDir: string): void {
+  const db = openDatabase(userDataDir);
+  try {
+    const slice = new PersonalStore(db).forExtension(IDEA_TREE_PANEL);
+    let made = 0;
+    const newId = () => `g${++made}`;
+    must(
+      addRows(
+        slice,
+        undefined,
+        [`World: ${PLANNER.world}`, `  Secret: ${PLANNER.secret}`, `    Who: ${PLANNER.who}`].join(
+          "\n",
+        ),
+        newId,
+      ),
+    );
+    for (const need of NEEDS) {
+      const parts = PARTS.map((part) =>
+        [`  Part: ${part}`, ...PIECES.map((piece) => `    Piece: ${piece}`)].join("\n"),
+      );
+      must(addRows(slice, "g3", [`Need: ${need}`, ...parts].join("\n"), newId));
+    }
+    must(
+      addRows(
+        slice,
+        "g3",
+        [`Need: ${PLANNER.tablet}`, ...CUT.map((title) => `x Need: ${title}`)].join("\n"),
+        newId,
+      ),
+    );
+  } finally {
+    db.close();
+  }
 }
 
 /** Five options near the most an option may be, 80 characters, which a phone draws on two lines or more. */

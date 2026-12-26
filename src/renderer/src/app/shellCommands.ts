@@ -33,6 +33,7 @@ import {
 import { crewOrbit } from "../character/crew/crewSignal";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { focusWithRing } from "../design/focus";
+import { openTree } from "../penny/tree/openTree";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
 import { panelCommandRefusal, runPanelCommand } from "../plugins/panelCommands";
@@ -495,6 +496,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     }
     s.setCardView(s.cardView === "list" ? "stack" : "list");
   },
+  "tree.open": () => openTree(),
   "views.left": () => stepView(-1),
   "views.right": () => stepView(1),
   "cards.minimize": () => onShownCard((stage) => stage.minimize?.()),

@@ -23,10 +23,9 @@ import {
   taskStateOf,
   treeOf,
   uncutFrom,
-  visible,
   whyMissing,
   worldOf,
-} from "../../resources/runbooks/penny-tree/panel/model";
+} from "../../penny/tree/model";
 
 /**
  * The idea tree's rules, each from the approved design's builder list
@@ -196,19 +195,6 @@ describe("the idea tree's rules", () => {
     expect(cutToggled(back).cut).toBe("cut");
   });
 
-  it("keeps a cut row in the branch, closed over its own rows until it is opened", () => {
-    const shown = visible(treeOf(rows, "world"), "need", new Set());
-    expect(shown.map((line) => line.row.id)).toEqual(["tree", "graph", "badges", "meter"]);
-    const opened = visible(treeOf(rows, "world"), "need", new Set(["graph"]));
-    expect(opened.map((line) => `${line.depth}:${line.row.id}`)).toEqual([
-      "0:tree",
-      "0:graph",
-      "1:graph-zoom",
-      "0:badges",
-      "0:meter",
-    ]);
-  });
-
   // docs/idea-tree.md, "The tree": a need without a reason reads "why: missing".
   it("reads a need with no source as missing its reason, and no other level", () => {
     expect(whyMissing(row("n", "who", 0, { level: "need" }))).toBe(true);
@@ -331,7 +317,7 @@ describe("the idea tree's rules", () => {
     });
 
     it("reads its presses back as saved and leaves a damaged one out", () => {
-      const press = pressOn(part, cutToggled(part), { open: false });
+      const press = pressOn(part, cutToggled(part), { choice: "graph-library" });
       expect(pressesOf([press, { row: "tree" }, "cut"])).toEqual([press]);
       expect(pressesOf(undefined)).toEqual([]);
     });

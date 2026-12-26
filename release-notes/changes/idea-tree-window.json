@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "idea-tree-window",
+      "kind": "improvement",
+      "area": "firstmate",
+      "title": "Penny's window is now your whole idea tree",
+      "body": "After setup, everything you are making stands in the middle of the window as one tree, which grows once when it is first made. Point at a leaf to see why it is there. Type what feels off, open one of the leaves that light up, pick another way to do it, and Undo takes it back. Press a branch to open it as the whole tree; past 150 leaves, each part draws as one dot. What you cut waits behind one line. A card that arrives while you are in the tree waits beside it, so it takes no key you meant for the tree. The old idea tree card and its panel are gone, so a linked phone no longer shows the tree.",
+      "picture": {
+        "dark": "idea-tree-window-dark.webp",
+        "light": "idea-tree-window-light.webp",
+        "alt": "Penny's window with the whole idea tree of a week planner drawn from its root, and beside it what needs an answer"
+      },
+      "noDocsSite": "No page under docs-site/ covers the idea tree, which Infinitary does not have; Penny's own page, penny/docs-site/pages/idea-tree.md, changes with this one.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

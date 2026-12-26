@@ -8,7 +8,7 @@ import {
   TITLE_MAX,
   TYPED_TITLE_MAX,
   UNDO,
-} from "../../resources/runbooks/penny-tree/panel/model";
+} from "../../penny/tree/model";
 import { Runbooks } from "../../src/core/runbooks/runbooks";
 import { openInMemoryDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";

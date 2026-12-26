@@ -2,7 +2,6 @@ import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { Type } from "typebox";
 import { z } from "zod";
-import { REACH, SAID_MAX, UNDO } from "../../resources/runbooks/penny-tree/panel/model";
 import type { EventScreenModels } from "../../src/core/decisions/eventScreen";
 import type { PersonalStore, StoreSlice } from "../../src/core/personal/personalStore";
 import { boundTool } from "../../src/core/session/tools";
@@ -24,12 +23,13 @@ import {
   setRow,
   type TreeAnswer,
 } from "./ideaTree";
+import { HIDDEN_KEY, REACH, SAID_MAX, UNDO } from "./model";
 
 /**
  * The first mate's `idea_tree` tool (docs/idea-tree.md, "What the first mate
  * writes"): its whole reach into the idea tree. The Idea tree runbook's guide
  * says when to use it; while neither that runbook nor a copy of the person's
- * own is on the tool answers that it is off, since the tree's card is gone
+ * own is on the tool answers that it is off, since the tree's window is gone
  * with it.
  */
 export type IdeaTreeDelegate = {
@@ -53,7 +53,7 @@ type SavedProject = Omit<KeyedProject, "archived"> & { kind: string; archivedAt:
 
 export function ideaTreeDelegate(
   store: { forExtension(id: string): StoreSlice },
-  runbooks: { isOn(id: string): boolean; panels(): readonly { slice: string }[] },
+  runbooks: { isOn(id: string): boolean; copiesOf(id: string): readonly string[] },
   tasks: {
     projects: { list(): readonly SavedProject[] };
     byKey(key: string): { key: string } | undefined;
@@ -64,8 +64,7 @@ export function ideaTreeDelegate(
     ...search,
     slice: () => store.forExtension(IDEA_TREE_PANEL),
     isOn: () =>
-      runbooks.isOn(IDEA_TREE_RUNBOOK) ||
-      runbooks.panels().some(({ slice }) => slice === IDEA_TREE_PANEL),
+      [IDEA_TREE_RUNBOOK, ...runbooks.copiesOf(IDEA_TREE_RUNBOOK)].some((id) => runbooks.isOn(id)),
     newId: () => randomUUID().slice(0, 8),
     now: Date.now,
     taskKey: (key) => tasks.byKey(key)?.key,
@@ -79,7 +78,7 @@ export function ideaTreeDelegate(
 
 /**
  * The idea tree on a starting home: every copy's trees brought in, the tool's
- * reach into them, and the search of what feels off, for the tool and the card.
+ * reach into them, the search of what feels off, for the tool and the window, and whether the window shows.
  */
 export function startIdeaTree(
   store: PersonalStore,
@@ -96,6 +95,14 @@ export function startIdeaTree(
     forget: () => vault.forget(),
   });
   watchWhatIsOff(store, { ...reach, isOn: delegate.isOn });
+  // The window reads the trees' own slice alone, so the switch in Settings reaches it as a key there.
+  const showOrHide = () => {
+    const slice = delegate.slice();
+    if (delegate.isOn()) slice.delete(HIDDEN_KEY);
+    else if (slice.get(HIDDEN_KEY) !== true) slice.set(HIDDEN_KEY, true);
+  };
+  showOrHide();
+  runbooks.subscribe(showOrHide);
   return delegate;
 }
 

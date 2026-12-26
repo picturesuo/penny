@@ -3441,70 +3441,77 @@ pennyOpenEdit
 pennyOpenElsewhere		
 pennyOpenExample		
 pennyOpenSignIn		
-pennyPanelAddBack		
-pennyPanelAddedBack	back,cut	
-pennyPanelAfterSteps		
-pennyPanelAskFirstMate		
-pennyPanelAskOptions	title	
-pennyPanelBefore	words	
-pennyPanelChoiceCard	rank	
-pennyPanelCrumbs		
-pennyPanelCut		
-pennyPanelCutMore	percent	
-pennyPanelKeep		
-pennyPanelLevelNeed		
-pennyPanelLevelPart		
-pennyPanelLevelPiece		
-pennyPanelLevelSecret		
-pennyPanelLevelWho		
-pennyPanelLevelWorld		
-pennyPanelMakeTask		
-pennyPanelNewIdea		
-pennyPanelNext		
-pennyPanelNoProject		
-pennyPanelNotSaved		
-pennyPanelOffAlone		
-pennyPanelOffAlso	titles	
-pennyPanelOffAsk		
-pennyPanelOffFailed		
-pennyPanelOffKey		
-pennyPanelOffLooking		
-pennyPanelOffNothing		
-pennyPanelOffWhere		
-pennyPanelOpenTask	key	
-pennyPanelPercent	percent	
-pennyPanelReachContributors		
-pennyPanelReachEveryone		
-pennyPanelReachTag	who	
-pennyPanelReachYou		
-pennyPanelReverse		
-pennyPanelReviewed		
-pennyPanelStepAutomate		
-pennyPanelStepDelete		
-pennyPanelStepQuestion		
-pennyPanelStepSimplify		
-pennyPanelStepSpeedUp		
-pennyPanelSwitchTree	name	
-pennyPanelTaskAsked		
-pennyPanelTaskDone		
-pennyPanelTaskDropped		
-pennyPanelTaskRuns		
-pennyPanelTaskWaits		
-pennyPanelTell		
-pennyPanelTitle		
-pennyPanelToTriage	count	count
-pennyPanelUndoEasy		
-pennyPanelUndoHard		
-pennyPanelUndoLast		
-pennyPanelUndoMedium		
-pennyPanelUndoTag	how	
-pennyPanelUnshown	count	count
-pennyPanelWaitForYou	count	count
-pennyPanelWhyMissing		
-pennyPanelYouPicked		
-pennyPanelYouSaid		
+pennyTreeAddBack		
+pennyTreeAddedBack	back,cut	
+pennyTreeAfterSteps		
+pennyTreeAskFirstMate		
+pennyTreeAskOptions	title	
+pennyTreeBefore	words	
+pennyTreeBuilt		
+pennyTreeChanging	count	count
+pennyTreeCut		
+pennyTreeCutCount	count	count
+pennyTreeCutMore	percent	
+pennyTreeDoing		
+pennyTreeKeep		
+pennyTreeLeave		
+pennyTreeLeavesCount	built,count	count
+pennyTreeLeavesNow	built,count	count
+pennyTreeLevelNeed		
+pennyTreeLevelPart		
+pennyTreeLevelPiece		
+pennyTreeLevelSecret		
+pennyTreeLevelWho		
+pennyTreeLevelWorld		
+pennyTreeMakeTask		
+pennyTreeNewIdea		
+pennyTreeNoProject		
+pennyTreeNone		
+pennyTreeNotSaved		
+pennyTreeOffAlone		
+pennyTreeOffAlso	titles	
+pennyTreeOffAsk		
+pennyTreeOffFailed		
+pennyTreeOffLooking		
+pennyTreeOffNothing		
+pennyTreeOffOf	count	count
+pennyTreeOffWhere		
 pennyTreeOpen		
+pennyTreeOpenCard		
+pennyTreeOpenTask	key	
 pennyTreeOpenWords		
+pennyTreeOwnWords		
+pennyTreeReachContributors		
+pennyTreeReachEveryone		
+pennyTreeReachTag	who	
+pennyTreeReachYou		
+pennyTreeReverse		
+pennyTreeReviewed		
+pennyTreeStepAutomate		
+pennyTreeStepDelete		
+pennyTreeStepQuestion		
+pennyTreeStepSimplify		
+pennyTreeStepSpeedUp		
+pennyTreeSwitchTree	name	
+pennyTreeTaskAsked		
+pennyTreeTaskDone		
+pennyTreeTaskDropped		
+pennyTreeTaskRuns		
+pennyTreeTaskWaits		
+pennyTreeTitle		
+pennyTreeToBuild		
+pennyTreeToTriage	count	count
+pennyTreeUndo		
+pennyTreeUndoEasy		
+pennyTreeUndoHard		
+pennyTreeUndoMedium		
+pennyTreeUndoTag	how	
+pennyTreeUnshown	count	count
+pennyTreeWaiting		
+pennyTreeWhole		
+pennyTreeWhyMissing		
+pennyTreeYouPicked		
+pennyTreeYouSaid		
 phoneActivityEmpty		
 phoneActivityOpenTaskHint		
 phoneActivityProject		

@@ -381,8 +381,19 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
   {
     // Penny's code lives outside src/, which the rules above read as the product.
     // All of it counts, so a new file there never waits for a row of its own.
-    paths: ["penny/*.ts", "penny/*.tsx", "resources/runbooks/penny-tree/"],
-    specs: ["idea-tree.spec.ts", "idea-tree-kept.spec.ts", "idea-tree-feels-off.spec.ts"],
+    // The tree's window is in src/, where an edit to its drawing alone names no hook a journey reads.
+    paths: [
+      "penny/*.ts",
+      "penny/*.tsx",
+      "resources/runbooks/penny-tree/",
+      "src/renderer/src/penny/tree/",
+    ],
+    specs: [
+      "idea-tree.spec.ts",
+      "idea-tree-arrival.spec.ts",
+      "idea-tree-kept.spec.ts",
+      "idea-tree-feels-off.spec.ts",
+    ],
     request: true,
   },
 ];

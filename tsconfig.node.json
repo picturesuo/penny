@@ -41,9 +41,8 @@
     "resources/runbooks/*/panel/messages.generated.ts",
     // The Batches panel's own copy of the held-batch rule; a unit test holds it equal to the shared one.
     "resources/runbooks/batches/panel/words.ts",
-    // Penny's own core code, and the idea tree's rules its panel and its first mate tool share (penny/README.md).
+    // Penny's own core code (penny/README.md).
     "penny/**/*.ts",
-    "resources/runbooks/penny-tree/panel/model.ts",
     // The card geometry is pure arithmetic the e2e specs read their layout
     // constants from (docs/testing.md, the e2e assertion contract). The crew
     // plane constants are pure too; the orbit e2e reads its capacity here.

@@ -484,6 +484,19 @@ export const KEYBOARD_COMMANDS = {
     risk: "view",
     keys: [{ key: "u", meta: true, shift: true }],
   },
+  "tree.open": {
+    get label() {
+      return m.pennyTreeOpen();
+    },
+    get searchWords() {
+      return searchWords(m.pennyTreeOpenWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "t", meta: true }],
+  },
   // The stage's views in their row, list, stack and conversation
   // (docs/renderer.md, "The center views"). On a Ctrl system Ctrl+Alt and
   // an arrow is the desktop's (`systemChord`), so there they have no key.

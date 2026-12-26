@@ -94,13 +94,18 @@ export type CenterView = (typeof CENTER_VIEWS)[number];
  * its one frame (INF-2261; the Files tab, docs/task-card-tabs.md).
  */
 export type RecordView = "info" | "timeline" | "cards" | "files" | "activity";
-export type OpenRecord =
+export type OpenRecord = (
   | { taskId: string; from?: EntryFrom; view?: RecordView }
   | { pastCardId: string; from?: EntryFrom }
   | { browserTaskId: string; from?: EntryFrom | BrowserViewFrom; arrived?: string }
   | { crewmateTaskId: string; from?: EntryFrom }
   | { restartLock: RestartLock }
-  | { panelCard: PanelCardEntry };
+  | { panelCard: PanelCardEntry }
+  | { openCardId: string }
+) & {
+  /** Beside the idea tree, off the stack, until the keyboard leaves it (../penny/tree/waiting.ts). */
+  waits?: boolean;
+};
 /**
  * The card one of a task's tabs was opened from (docs/task-card-tabs.md,
  * "From a card"): the key in the card's head, Show Info, Show Crewmate or
@@ -169,6 +174,8 @@ function heldEntry(held: OpenRecord): HeldEntry {
       recordTaskId: held.taskId,
       ...(held.view ? { recordView: held.view } : {}),
     };
+  // Only ever waits: the card itself is on the stack already.
+  if ("openCardId" in held) return { id: held.openCardId };
   if ("pastCardId" in held) return { id: `past:${held.pastCardId}`, pastCardId: held.pastCardId };
   if ("browserTaskId" in held)
     // The page is 1280 wide: the view takes the stage's full width.
@@ -285,7 +292,9 @@ export function patchPanelCard(
   if (at < 0) return {};
   return {
     records: s.records.map((held, index) =>
-      index === at && "panelCard" in held ? { panelCard: { ...held.panelCard, ...patch } } : held,
+      index === at && "panelCard" in held
+        ? { ...held, panelCard: { ...held.panelCard, ...patch } }
+        : held,
     ),
   };
 }
@@ -307,7 +316,9 @@ export function visibleStack(
   records: OpenRecord[] = [],
 ): StackEntry[] {
   return [
-    ...records.map((held): StackEntry => ({ ...NO_CARD, actions: [], ...heldEntry(held) })),
+    ...records
+      .filter((held) => !held.waits)
+      .map((held): StackEntry => ({ ...NO_CARD, actions: [], ...heldEntry(held) })),
     ...visibleCards(cards, aside),
   ];
 }
@@ -736,7 +747,10 @@ export function reconcileStack(
     : cards.filter((card) => card.seen === false).map((card) => card.id);
   const legacyUnseen = [
     ...[...prev.unreadCardIds, ...initialUnread].filter(
-      (id) => shown.some((card) => card.id === id) || heldBack.includes(id),
+      (id) =>
+        shown.some((card) => card.id === id) ||
+        heldBack.includes(id) ||
+        prev.records.some((held) => held.waits && heldEntryId(held) === id),
     ),
     ...[...arrived, ...arrivedBack].filter((id) => !prev.unreadCardIds.includes(id)),
   ];

@@ -2,11 +2,11 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import Database from "better-sqlite3";
-import { leavesOf, pathTo } from "../../resources/runbooks/penny-tree/panel/model";
 import { PersonalStore } from "../../src/core/personal/personalStore";
 import { openInMemoryDatabase } from "../../src/core/storage/db";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { addRows, IDEA_TREE_PANEL, load } from "../tree/ideaTree";
+import { leavesOf, pathTo } from "../tree/model";
 import { whatIsOff } from "./search";
 import { Vault } from "./vault";
 

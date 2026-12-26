@@ -1,13 +1,13 @@
-import { PRESSES_KEY, TOP_KEY, VIEW_KEY } from "../../resources/runbooks/penny-tree/panel/model";
 import type { PersonalStore } from "../../src/core/personal/personalStore";
 import {
   type RunbookManifest,
   type RunbookView,
   runbookPanelSlice,
 } from "../../src/shared/runbooks";
-import { IDEA_TREE_PANEL, IDEA_TREE_RUNBOOK } from "./ideaTree";
+import { holdsIdeaTree, IDEA_TREE_PANEL, IDEA_TREE_RUNBOOK } from "./ideaTree";
+import { PRESSES_KEY, TOP_KEY, VIEW_KEY } from "./model";
 
-/** The Idea tree runbook's one panel folder, which a copy of it keeps. */
+/** The panel folder the Idea tree runbook once had, which a copy made then still has. */
 const PANEL_FOLDER = "panel";
 
 /**
@@ -35,23 +35,24 @@ export function panelSlice(
 export function gatherCopiedTrees(
   store: PersonalStore,
   runbooks: {
-    list(options: { kept: true }): readonly RunbookView[];
+    copiesOf(id: string): readonly string[];
     subscribe(listener: () => void): unknown;
   },
 ): void {
   const gather = () => {
-    for (const { id, source, panels } of runbooks.list({ kept: true }))
-      if (source === "personal" && panels?.some((panel) => panel.id === IDEA_TREE_PANEL))
-        gatherTrees(store, runbookPanelSlice(id, PANEL_FOLDER));
+    for (const id of runbooks.copiesOf(IDEA_TREE_RUNBOOK)) {
+      const from = runbookPanelSlice(id, PANEL_FOLDER);
+      if (holdsIdeaTree(from, store.forExtension(from))) gatherTrees(store, from);
+    }
   };
   gather();
   runbooks.subscribe(gather);
 }
 
 /**
- * Moves one place's trees in with the built-in's. The tree a card opens on,
+ * Moves one place's trees in with the built-in's. The tree the window opens on,
  * the row selected in it and the presses U takes back belong together, so all
- * three come from whichever place a card was open on last.
+ * three come from whichever place a tree was shown last.
  */
 export function gatherTrees(store: PersonalStore, from: string): void {
   const lastOpen = (slice: string) => store.list(slice, VIEW_KEY)[0]?.updatedAt ?? 0;

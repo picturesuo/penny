@@ -18,6 +18,7 @@ const filesIn = (folder: string, name: RegExp) =>
 // Only the journeys in question: weighing every journey takes seconds a file.
 const journeys = [
   "tests/e2e/idea-tree.spec.ts",
+  "tests/e2e/idea-tree-arrival.spec.ts",
   "tests/e2e/idea-tree-kept.spec.ts",
   "tests/e2e/idea-tree-feels-off.spec.ts",
 ];
@@ -28,14 +29,15 @@ it("requests every idea tree journey for every code file of Penny's idea tree", 
   const files = [
     ...filesIn("penny/", /\.tsx?$/),
     ...filesIn("resources/runbooks/penny-tree/", /\.\w+$/),
+    ...filesIn("src/renderer/src/penny/tree/", /\.\w+$/),
   ];
   expect(files).toEqual(
     expect.arrayContaining([
       "penny/tree/ideaTree.ts",
       "penny/tree/ideaTreeTool.ts",
       "resources/runbooks/penny-tree/guide.md",
-      "resources/runbooks/penny-tree/panel/cards/tree.tsx",
-      "resources/runbooks/penny-tree/panel/panel.css",
+      "src/renderer/src/penny/tree/PennyTree.tsx",
+      "src/renderer/src/penny/tree/tree.css",
     ]),
   );
   const missed = files.filter((file) => {

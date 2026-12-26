@@ -1,9 +1,17 @@
 /**
- * The idea tree's rules, with no imports: the panel's frame, its card and the
- * core's `idea_tree` tool (penny/tree/) all read the tree through this one
- * file, so a row means the same thing wherever it is read or written
+ * The idea tree's rules, with no imports: the window (src/renderer/src/penny/tree/)
+ * and the core's `idea_tree` tool both read the tree through this one file,
+ * so a row means the same thing wherever it is read or written
  * (docs/idea-tree.md).
  */
+
+export const IDEA_TREE_RUNBOOK = "penny-tree";
+
+/**
+ * The slice of the panel store that holds the trees. The runbook's panel, gone
+ * since the tree became the window, gave it this name; every saved tree is under it.
+ */
+export const IDEA_TREE_PANEL = `${IDEA_TREE_RUNBOOK}-panel`;
 
 export const LEVELS = ["world", "secret", "who", "need", "part", "piece"] as const;
 export type Level = (typeof LEVELS)[number];
@@ -23,7 +31,7 @@ const AUTOMATE = 4;
 
 export const OPTIONS_MAX = 5;
 export const TITLE_MAX = 120;
-/** A typed idea is one line of the card, so it is cut shorter than a written row. */
+/** A typed idea is one line, so it is cut shorter than a written row. */
 export const TYPED_TITLE_MAX = 80;
 /** An owner, or the task that made a choice. */
 export const NAME_MAX = 40;
@@ -39,14 +47,16 @@ export const FOUND_MAX = 3;
 /** One line of what feels off, as a person types it. */
 export const SAID_MAX = 200;
 
-/** Names the World row of the tree a card opens on. */
+/** Names the World row of the tree the window opens on. */
 export const TOP_KEY = "top";
 export const VIEW_KEY = "view";
+/** True while the Idea tree runbook is off in Settings: the window draws no tree. */
+export const HIDDEN_KEY = "hidden";
 /** The captain's newest presses, for U. */
 export const PRESSES_KEY = "presses";
 export const ROW_PREFIX = "row:";
 export const CHOICE_PREFIX = "choice:";
-/** What a person says feels off, one key an ask: a card writes it, the home adds its answer and the card takes it away. */
+/** What a person says feels off, one key an ask: the window writes it, the home adds its answer and the window takes it away. */
 export const OFF_PREFIX = "off:";
 
 export type Row = {
@@ -103,11 +113,9 @@ export type Choice = {
 export type View = {
   focus: string | null;
   sel: string | null;
-  /** Rows whose open state is not their default: a cut row starts closed, every other row open. */
-  flipped: string[];
 };
 
-export const EMPTY_VIEW: View = { focus: null, sel: null, flipped: [] };
+export const EMPTY_VIEW: View = { focus: null, sel: null };
 
 type Json = Record<string, unknown>;
 
@@ -265,15 +273,12 @@ export function viewOf(value: unknown): View {
   return {
     focus: typeof value.focus === "string" ? value.focus : null,
     sel: typeof value.sel === "string" ? value.sel : null,
-    flipped: Array.isArray(value.flipped)
-      ? value.flipped.filter((id): id is string => typeof id === "string")
-      : [],
   };
 }
 
 /** Every saved tree together: a row's id is its own across them all. */
 export type Tree = {
-  /** The World row of the tree a card opens on. */
+  /** The World row of the tree the window opens on. */
   top: Row | null;
   /** Every tree's World row, oldest first. */
   worlds: readonly Row[];
@@ -451,25 +456,6 @@ export function slotsOf(tree: Tree, projects: readonly Project[]): Slot[] {
   ];
 }
 
-export function isOpen(row: Row, flipped: ReadonlySet<string>): boolean {
-  return (row.cut !== "cut") !== flipped.has(row.id);
-}
-
-export type Line = { row: Row; depth: number };
-
-/** The rows drawn under the focused row: its branch, top down, a closed row's own rows left out. */
-export function visible(tree: Tree, focus: string, flipped: ReadonlySet<string>): Line[] {
-  const out: Line[] = [];
-  const walk = (parent: string, depth: number) => {
-    for (const kid of tree.kids(parent)) {
-      out.push({ row: kid, depth });
-      if (isOpen(kid, flipped)) walk(kid.id, depth + 1);
-    }
-  };
-  walk(focus, 0);
-  return out;
-}
-
 /** The level a row's own rows take: one down, and a piece breaks into pieces. */
 export function childLevel(level: Level): Level {
   return LEVELS[Math.min(LEVELS.indexOf(level) + 1, LEVELS.length - 1)] as Level;
@@ -578,7 +564,7 @@ export function ranked(choices: readonly Choice[]): Choice[] {
     );
 }
 
-/** The card N opens: the one after `open` in rank order, round again from the first. */
+/** The choice N opens: the one after `open` in rank order, round again from the first. */
 export function nextChoice(order: readonly Choice[], open: string | null): Choice | null {
   if (order.length === 0) return null;
   const at = open === null ? -1 : order.findIndex((choice) => choice.id === open);
@@ -610,19 +596,16 @@ export type Press = {
   added?: true;
   was: Fields;
   now: Fields;
-  /** Whether the row stood open, for a cut, which closes it. */
-  open?: boolean;
   /** The choice it answered. */
   choice?: string;
-  /** For a World row it made, the World row of the tree the card opened on before. */
+  /** For a World row it made, the World row of the tree shown before. */
   top?: string;
 };
 
 /** How many presses U can take back, one after another. */
 export const PRESSES_MAX = 20;
 
-const same = (a: unknown, b: unknown) =>
-  JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
 /** What a press changed on a row, or null when it changed nothing there. */
 export function changedFields(before: Row, after: Row): Pick<Press, "was" | "now"> | null {
@@ -652,7 +635,6 @@ export function pressesOf(value: unknown): Press[] {
         was: press.was as Fields,
         now: press.now as Fields,
         ...(press.added === true ? { added: true } : {}),
-        ...(typeof press.open === "boolean" ? { open: press.open } : {}),
         ...(typeof press.choice === "string" ? { choice: press.choice } : {}),
         ...(typeof press.top === "string" ? { top: press.top } : {}),
       },
@@ -759,7 +741,7 @@ type Write = { key: string; value?: Saved };
 
 /**
  * A press of the captain's as a change to the trees, or null where it no
- * longer applies. The card draws it on what it shows and saves it on what the
+ * longer applies. The window draws it on what it shows and saves it on what the
  * store holds by then (`savePress`), so it never writes back an old row.
  */
 export type Act = (now: SavedTree) => { next: SavedTree; writes: Write[] } | null;
@@ -794,7 +776,7 @@ const remember = (now: SavedTree, press: Press) => [...now.presses, press].slice
 
 /**
  * A press that edits a row: only the fields it changed, and none of them once
- * somebody else changed one since the card drew it.
+ * somebody else changed one since the window drew it.
  */
 export function editAct(press: Press): Act {
   return (now) => {
@@ -809,12 +791,12 @@ export function editAct(press: Press): Act {
   };
 }
 
-/** A press that adds a row; a World row's tree is the one a card then opens on. */
+/** A press that adds a row; a World row's tree is the one the window then opens on. */
 export function addAct(row: Row): Act {
   return (now) => {
     const before = row.parent === null ? treeOf(now.rows, now.top).top : null;
     const press = addedPress(row);
-    // The card sends the row itself ahead (`useSaved`), so the store may hold it already.
+    // The window sends the row itself ahead (`useSaved`), so the store may hold it already.
     const there = now.rows.some((entry) => entry.id === row.id);
     return written(
       now,
@@ -841,13 +823,13 @@ export function answerAct(id: string, state: "kept" | "reversed", answeredAt: nu
   };
 }
 
-/** U on `press`, the newest the card shows, and never on one made since on another device. */
+/** U on `press`, the newest the window shows, and never on one made since on another device. */
 export function undoAct(press: Press | undefined): Act {
   return (now) => {
     const last = now.presses.at(-1);
     if (!same(pressesOf([last]), pressesOf([press]))) return null;
     const back = takeBack(treeOf(now.rows, now.top), now.choices, now.presses);
-    // A World row taken away gives the card back to the tree it opened on before.
+    // A World row taken away gives the window back to the tree shown before.
     return back && written(now, back, now.presses.slice(0, -1), last?.top);
   };
 }

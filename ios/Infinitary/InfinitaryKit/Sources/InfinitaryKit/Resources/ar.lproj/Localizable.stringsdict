@@ -3123,7 +3123,127 @@
       <string>القراءة من %2$@ تفشل منذ %3$@، %1$ld محاولة متتالية.</string>
     </dict>
   </dict>
-  <key>pennyPanelToTriage</key>
+  <key>pennyTreeChanging</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>أوراق تتغير</string>
+      <key>one</key>
+      <string>ورقة تتغير</string>
+      <key>two</key>
+      <string>ورقتان تتغيران</string>
+      <key>few</key>
+      <string>أوراق تتغير</string>
+      <key>many</key>
+      <string>ورقة تتغير</string>
+      <key>other</key>
+      <string>ورقة تتغير</string>
+    </dict>
+  </dict>
+  <key>pennyTreeCutCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>المحذوف: %1$ld</string>
+      <key>one</key>
+      <string>المحذوف: %1$ld</string>
+      <key>two</key>
+      <string>المحذوف: %1$ld</string>
+      <key>few</key>
+      <string>المحذوف: %1$ld</string>
+      <key>many</key>
+      <string>المحذوف: %1$ld</string>
+      <key>other</key>
+      <string>المحذوف: %1$ld</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>الأوراق: %2$ld، المبني منها: %1$@</string>
+      <key>one</key>
+      <string>الأوراق: %2$ld، المبني منها: %1$@</string>
+      <key>two</key>
+      <string>الأوراق: %2$ld، المبني منها: %1$@</string>
+      <key>few</key>
+      <string>الأوراق: %2$ld، المبني منها: %1$@</string>
+      <key>many</key>
+      <string>الأوراق: %2$ld، المبني منها: %1$@</string>
+      <key>other</key>
+      <string>الأوراق: %2$ld، المبني منها: %1$@</string>
+    </dict>
+  </dict>
+  <key>pennyTreeLeavesNow</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>أوراق، المبني منها %1$@</string>
+      <key>one</key>
+      <string>أوراق، المبني منها %1$@</string>
+      <key>two</key>
+      <string>أوراق، المبني منها %1$@</string>
+      <key>few</key>
+      <string>أوراق، المبني منها %1$@</string>
+      <key>many</key>
+      <string>أوراق، المبني منها %1$@</string>
+      <key>other</key>
+      <string>أوراق، المبني منها %1$@</string>
+    </dict>
+  </dict>
+  <key>pennyTreeOffOf</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>قد تكون السبب، من أصل %1$ld</string>
+      <key>one</key>
+      <string>قد تكون السبب، من أصل %1$ld</string>
+      <key>two</key>
+      <string>قد تكون السبب، من أصل %1$ld</string>
+      <key>few</key>
+      <string>قد تكون السبب، من أصل %1$ld</string>
+      <key>many</key>
+      <string>قد تكون السبب، من أصل %1$ld</string>
+      <key>other</key>
+      <string>قد تكون السبب، من أصل %1$ld</string>
+    </dict>
+  </dict>
+  <key>pennyTreeToTriage</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3147,7 +3267,7 @@
       <string>للفرز: %1$ld</string>
     </dict>
   </dict>
-  <key>pennyPanelUnshown</key>
+  <key>pennyTreeUnshown</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3169,30 +3289,6 @@
       <string>صفوف لا يمكن عرضها: %1$ld</string>
       <key>other</key>
       <string>صفوف لا يمكن عرضها: %1$ld</string>
-    </dict>
-  </dict>
-  <key>pennyPanelWaitForYou</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>zero</key>
-      <string>بانتظارك: %1$ld</string>
-      <key>one</key>
-      <string>بانتظارك: %1$ld</string>
-      <key>two</key>
-      <string>بانتظارك: %1$ld</string>
-      <key>few</key>
-      <string>بانتظارك: %1$ld</string>
-      <key>many</key>
-      <string>بانتظارك: %1$ld</string>
-      <key>other</key>
-      <string>بانتظارك: %1$ld</string>
     </dict>
   </dict>
   <key>phoneAddressSweeping</key>

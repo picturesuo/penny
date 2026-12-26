@@ -198,6 +198,8 @@ describe("the command catalog", () => {
       "cards.next",
       "cards.next-new",
       "cards.view",
+      // Penny's approved window plan: the idea tree comes up by its own command (docs/keyboard.md, "Penny's own command").
+      "tree.open",
       // INF-10197's approved plan: the conversation is the center's third view, stepped to by ⌥⌘← and ⌥⌘→.
       "views.left",
       "views.right",

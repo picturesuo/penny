@@ -12,6 +12,7 @@ import {
 } from "@shared/plugins/panelCards";
 import { type PanelCardEntry, panelCardEntryId, shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
+import { treeHold } from "../penny/tree/hold";
 import { windowGesture } from "./frames/frameActivation";
 import { frameHoldsFocus } from "./frames/frameFocus";
 import { pluginHost } from "./host";
@@ -139,11 +140,11 @@ export function emitNamedCard(panel: string, name: string, data?: StoreValue): s
  * `PanelProps.cards` for a panel drawn in the app's own window, the
  * captain's own: a card it puts up comes to the front while the window
  * holds his click or key (`windowGesture`), and otherwise waits behind,
- * marked new.
+ * marked new. A key pressed in the idea tree is no ask of a panel's.
  */
 export function windowPanelCards(panel: string): PanelCards {
   return {
-    emit: async (card) => emitPanelCard(panel, card, windowGesture()),
+    emit: async (card) => emitPanelCard(panel, card, windowGesture() && !treeHold.on()),
     close: async (id) => closePanelCard(panel, id),
     open: async () => openPanelCards(panel),
   };

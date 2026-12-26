@@ -16,6 +16,8 @@ import {
 } from "../cards/cardReadingPlace";
 import { requestCharacterNotice } from "../character/emoteSignal";
 import { changesOff } from "../devices/viewWords";
+import { treeHold } from "../penny/tree/hold";
+import { besideTree, pointedAt, waitedUp } from "../penny/tree/waiting";
 import { leaveCard } from "./cardActions";
 import { readCardsAgain } from "./cardsReadAgain";
 import { forgetConversationVisit } from "./conversationVisit";
@@ -370,16 +372,16 @@ function letThroughUnder(s: Pick<ShellState, "letThroughCardIds" | "letThroughFo
     : [];
 }
 
-/** What the project focus holds back now: its other projects' cards, short of those let through. */
+/** What is held back now, short of the cards let through: every card while the idea tree holds the keyboard, else other projects' than the focus. */
 function holdOf(
   s: Pick<ShellState, "letThroughCardIds" | "letThroughFocus">,
 ): (card: Card) => boolean {
   const letThrough = letThroughUnder(s);
-  return (card) => !letThrough.includes(card.id) && focusHoldsBack(card);
+  return (card) => !letThrough.includes(card.id) && (treeHold.on() || focusHoldsBack(card));
 }
 
 /** Puts `held` at the front of the stack, shown, in place of the records `replaces` names. */
-function toFront(
+export function toFront(
   s: Pick<ShellState, "records" | "conversation" | "listOpen" | "viewMove">,
   held: OpenRecord,
   replaces: (record: OpenRecord) => boolean,
@@ -540,7 +542,8 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
               };
         if (s.restartLockId !== lock.id)
           return {
-            ...toFront(s, { restartLock: lock }, (held) => "restartLock" in held),
+            ...(besideTree(s, { restartLock: lock }) ??
+              toFront(s, { restartLock: lock }, (held) => "restartLock" in held)),
             restartLockId: lock.id,
           };
         // A status refresh neither brings a hidden card back nor takes the reader's place.
@@ -551,7 +554,9 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         )
           return s;
         return {
-          records: s.records.map((held) => ("restartLock" in held ? { restartLock: lock } : held)),
+          records: s.records.map((held) =>
+            "restartLock" in held ? { ...held, restartLock: lock } : held,
+          ),
         };
       }),
     cardIndex: 0,
@@ -837,11 +842,13 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         }
         if (at >= 0) {
           const records = s.records.map((held, index) =>
-            index === at ? { panelCard: entry } : held,
+            index === at ? { ...held, panelCard: entry } : held,
           );
           return { records };
         }
-        const records: OpenRecord[] = [{ panelCard: entry }, ...s.records];
+        const { records } = besideTree(s, { panelCard: entry }) ?? {
+          records: [{ panelCard: entry }, ...s.records],
+        };
         const shown = stackOf({ ...s, records });
         const cardIndex = active ? indexKeeping(shown, active) : 0;
         return {
@@ -979,10 +986,13 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
           : { cardDrags: { ...s.cardDrags, [cardId]: width } },
       ),
     applyHold: () => {
+      const wasUp = shownEntry(get()) !== undefined;
+      const pointed = pointedAt(get());
       set((s) => {
         // Before the first cards snapshot there is no stack to hold.
         if (!s.cardsSeeded) return s;
-        const letThrough = letThroughUnder(s);
+        const under = letThroughUnder(s);
+        const letThrough = pointed.cards.length > 0 ? [...under, ...pointed.cards] : under;
         const held = { letThroughCardIds: letThrough, letThroughFocus: heldProjectFocus() };
         const { state } = reconcileStack(s, s.cards, holdOf(held));
         // The focus store speaks on every rest in the pill row: unchanged, nothing is written.
@@ -991,6 +1001,9 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         }
         return { ...state, ...held };
       });
+      set((s) => waitedUp(s, wasUp));
+      // Shown without its keyboard, which the person has since put elsewhere.
+      if (pointed.front) get().focusCard(pointed.front, -1);
     },
     putEveryCardAside: () => {
       const s = get();

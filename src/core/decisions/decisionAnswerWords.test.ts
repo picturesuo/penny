@@ -2,8 +2,8 @@ import { decisionAnswerWords } from "@shared/decisionAnswerWords";
 import type { DecisionQuestion } from "@shared/decisions";
 import { DECISION_USE_IDS, type DecisionUseId } from "@shared/decisionUses";
 import { describe, expect, it } from "vitest";
+import { treeOf } from "../../../penny/tree/model";
 import { likeliestQuestion } from "../../../penny/vault/search";
-import { treeOf } from "../../../resources/runbooks/penny-tree/panel/model";
 import { SAVED_RESET_QUESTION } from "../codex/autoSavedResets";
 import { INSIDE_JOB_QUESTION } from "../integrations/insideJob";
 import {

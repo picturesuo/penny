@@ -1,31 +1,30 @@
 # The idea tree
 
-The idea tree is Penny's own front end (`STRATEGY.md`, "The idea tree"): what a person is building, broken into smaller and smaller rows, with the choices the crew made alone hanging on the rows they serve.
+The idea tree is Penny's own front end (`STRATEGY.md`, "The idea tree"): what a person is building, broken into smaller and smaller rows, drawn whole as one tree in the middle of the window.
 It is the Idea tree runbook (`resources/runbooks/penny-tree/`), a built-in runbook that is on in a fresh install and switched in Settings, Runbooks.
-While it is off, its panel, its card, its command and its guidance are gone, and the tree it saved stays.
+While it is off, its window, its command's use and its guidance are gone, and the tree it saved stays.
 
 ## Where its parts live
 
 | Part | Where |
 | --- | --- |
 | The runbook: its manifest, the first mate's guide and the crew's section | `resources/runbooks/penny-tree/` |
-| The panel on the rail and its card | `resources/runbooks/penny-tree/panel/` |
-| The tree's rules, shared by the card and the core | `resources/runbooks/penny-tree/panel/model.ts` |
+| The window: its picture, the place to read, its keys and presses | `src/renderer/src/penny/tree/` |
+| The tree's rules, shared by the window and the core | `penny/tree/model.ts` |
+| Where each row is drawn | `penny/tree/layout.ts` |
 | The outline text and what the first mate may write | `penny/tree/outline.ts`, `penny/tree/ideaTree.ts` |
 | The first mate's `idea_tree` tool | `penny/tree/ideaTreeTool.ts` |
 | Telling the first mate a Piece was asked to become a task | `penny/tree/pieceTask.ts` |
 | Where a copy of the runbook keeps its trees | `penny/tree/copiedTrees.ts` |
 | The search of what feels off, and the index behind it | `penny/vault/` |
-| The review colors | `src/renderer/src/design/review.css` |
 | Unit tests | `tests/penny/` |
-| The journeys | `tests/e2e/idea-tree.spec.ts`, `tests/e2e/idea-tree-kept.spec.ts`, `tests/e2e/idea-tree-feels-off.spec.ts` |
+| The journeys | `tests/e2e/idea-tree.spec.ts`, `tests/e2e/idea-tree-arrival.spec.ts`, `tests/e2e/idea-tree-kept.spec.ts`, `tests/e2e/idea-tree-feels-off.spec.ts` |
 
-The panel is an ordinary built-in runbook panel (`docs/runbooks.md`, "Built-in panels"), so the phone draws it from the same code.
-Infinitary's own files name the idea tree only where a list has to: the built-in panel and runbook lists, the first mate's tool list, its wakes, the message catalog and the frame stylesheet.
+Infinitary's own files name the idea tree only where a list or a hook has to: `penny/README.md`, "The weekly pull from Infinitary", lists them.
 
 ## The tree
 
-A row is one line: a level, a title, and where it came from; a narrow card draws it by "On a phone".
+A row is a level, a title, and where it came from.
 The levels run top down: World, Secret, Who, Need, Part and Piece.
 A row's own rows take the next level down, and a Piece breaks into Pieces.
 A tree has one World row at its top, and that row says whose tree it is ("The trees").
@@ -33,32 +32,24 @@ A Need names its owner and its source; one with no source reads "why: missing" u
 The source says where the need was said and then why, in that person's own words: `Dec 9 call: any longer and nobody will do it`.
 A Need the captain gives for someone who has not said it themselves names both as its owner, such as `you, for Marcus`.
 A Need that only limits the rest, such as costing nothing to run, is a leaf and no task: it has no rows under it, and each row it limits relies on it.
-A title holds 120 characters, an option 80, an owner 40 and a source 120 (`panel/model.ts`).
+A title holds 120 characters, an option 80, an owner 40 and a source 120 (`penny/tree/model.ts`).
 
-The 3 px bar at a row's start, the row at the top of the view included, says who stands behind it, in three tokens every frame's stylesheet carries (`src/renderer/src/design/review.css`):
-
-| Bar | Means | Set by |
-| --- | --- | --- |
-| White (`--review-yours`) | The captain reviewed the row | W, or picking an option |
-| Blue (`--review-ai`) | Nobody reviewed it yet | Every row the first mate writes, and a typed idea |
-| Yellow (`--review-changed`) | Something changed since it was reviewed | A new title on a row above it, or Reverse on one of its choices |
-
+Each row keeps who stands behind it (`review`): `reviewed` once the captain marks it or picks it, `unreviewed` for every row the first mate writes and each typed idea, and `changed` when a row above it got a new title or one of its choices was reversed.
 No write of the first mate's marks a row reviewed.
-A change the first mate makes to what a reviewed row says turns it blue again.
+A change the first mate makes to what a reviewed row says makes it unreviewed again.
 A row whose title the first mate changes no longer says "you said" or "you picked", since the words are no longer the captain's.
 The words themselves stay: a typed title the first mate rewords, and a reason it replaces, are kept on the row (`words`), oldest first, and shown under its reason as `before: “...”`.
-A cut row stays in the tree, struck through and closed over its own rows, whether it stood open or closed before; at the top of the view it is struck through too.
-Adding it back opens it.
+
+A cut row leaves the picture with everything under it and waits behind the window's "N cut" line, where a press adds it back.
 
 ## The trees
 
 Each project has at most one tree, and an idea with no project yet has one of its own; any number of trees can have no project.
-Every row with no parent is the World row of a tree, and `project` on it is the id of the project the tree belongs to (`Row` in `panel/model.ts`).
+Every row with no parent is the World row of a tree, and `project` on it is the id of the project the tree belongs to (`Row` in `penny/tree/model.ts`).
 A project is one the task board lists with a repository, so Scratch has no tree.
 
-The card draws one tree at a time.
-The top line starts with P and the drawn tree's project, or "no project"; it is there once a project or a second tree is.
-P, or a press on it, puts the list of trees in the rows' place, one line a tree: its project, its World row's title, its bar and how many of its choices wait (`slotsOf`).
+The window draws one tree at a time.
+Its idea's words stand at the root beside Penny's icon; a press on them, or P, lists the trees, one line a tree: its World row's title and its project (`slotsOf`).
 The list stands in this order:
 
 1. The trees that have a project, as the task board orders projects.
@@ -66,97 +57,119 @@ The list stands in this order:
 3. Each project with no tree yet, but no archived one.
 4. A line for a new idea with no project.
 
-Opening a tree shows its World row as the top of the view.
-Opening a line with no tree yet puts the keyboard in the idea field, and the idea typed there becomes that tree's World row.
-The tree shown last is the one a card opens on, on every computer and phone.
-A tree the first mate starts is the one the next card opens on; a card already open stays on its own.
+Opening a line with no tree yet puts the keyboard in the field, and the idea typed there becomes that tree's World row.
+The tree shown last is the one the window opens on, on every computer.
+A tree the first mate starts is shown at once, unless the keyboard is in the tree; then the one being read stays.
 A project removed and added again has a new id, so its tree stands with those that have no project until the first mate gives it back with `set`; `read` lists such trees when it names a project that has none.
 Two windows can each start a tree for one project at the same moment; both stay in the list, and the project's `read` names the other.
 
-The choices of every tree wait in one queue: the count, N and the badge numbers cover them all, and N goes to the tree the next choice hangs in.
+## The window
 
-## The card
+Once there is a tree, it fills the middle of Penny's home, between the rails and over the message box, and hides behind a card, the greeting and the sign-in steps in the place it was left.
+With no tree the home shows Penny's icon, and the first idea goes to the first mate through the message box.
 
-The card (`cards/tree.tsx`) is the whole front end: no second view, no side panel and no settings of its own.
-Open it with Open idea tree (⌘T, or by name in command search) or from the panel's row on the right rail.
+The picture stands at the start of the window (`layoutOf` in `penny/tree/layout.ts`):
 
-From the top it shows:
+- The rows every leaf shares stand up the trunk, and the branches fan out over it with the leaves on the rim.
+- A leaf is a row with nothing uncut under it: filled once its task is done, ringed in the accent while its task runs or a choice on it was reversed, and hollow before.
+- Past 150 leaves (`LEAVES_MAX`) each Part draws as one dot sized by its count; when even the Parts are more than that, each branch does.
+  Every leaf is drawn once or counted in one dot, so the dots always add up to the leaves.
+- The names are the branches off the fork; one that would cover another, or the words beside the tree, hides until its branch is pointed at.
+- A press on a branch opens it as the whole tree, and Escape or Whole tree goes back out; a press on a leaf, or on a row of the trunk, opens that row.
 
-1. One line: the tree drawn ("The trees"), choices to triage, and how many other things wait for the captain's answer, read from the task board.
-   It also counts the saved rows no tree can draw, since a row cannot be read or the one above it is gone; they stay saved.
-2. The path to the focused row, once the focus is below the World row.
-3. The focused row.
-4. The five steps of the focused branch: Question, Delete, Simplify, Speed up and Automate.
+A tree made while the window is open grows one level at a time, once, its count climbing with it; a tree that was there already draws at once, and so does every tree under reduced motion.
+
+Beside the picture is the one place to read (`Reading.tsx`), which shows the first of these that there is:
+
+1. A card that is waiting ("A card that arrives").
+2. The leaf opened: its title, who asked and why, the need it serves, what else changes with it, and its options.
+   Under them stand Make a task or Open and its key, Reviewed, Cut or Add back, and Leave it.
+3. How many leaves the last press changed, with Undo.
+4. What the row pointed at is and why it is there.
+5. The next choice the crew made alone ("Choices").
+6. The count of leaves and how many are built.
+   In a branch opened as the whole tree, its five steps stand here: Question, Delete, Simplify, Speed up and Automate.
    Automate opens once the four before it are done on that branch; undoing one of them undoes Automate; nothing else is locked.
-5. The add-back meter of the focused branch: rows added back over rows cut.
-   Under 10% it turns ember and says to cut more; it never blocks anything.
-6. The rows under the focused row, one line each ("On a phone" says how a narrow card draws them).
-7. The selected row's whole owner and source, wrapped, where its own line cuts them to fit or leaves them out; a cut row shows them too, and a need with no source says "why: missing".
-   Under them, the words the first mate has since replaced.
-8. The selected row's options, up to five, after its touch buttons on a touch screen ("Touch"); a cut row shows none.
-9. One field to type an idea.
 
-With no tree yet the card shows the field, under P once there is a project, and the first idea typed becomes a World row.
+The "N cut" line stands under the count.
+From 10 cut rows on, the add-back meter stands under it: rows added back over rows cut in the branch in focus.
+Under 10% it turns ember and says to cut more; it never blocks anything.
+The window also counts the saved rows no tree can draw, since a row cannot be read or the one above it is gone; they stay saved.
+
+One field stands under it all.
+With a leaf open it takes an option in the person's own words, in the list of trees it takes a new idea, and everywhere else it asks What feels off?
+What is typed on a leaf becomes a row under it, or under the nearest row above that is not cut.
+An idea the store refuses goes back in the field.
+
+The picture is for the eye and the pointer.
+A screen reader reads the same rows as a plain list (`Rows` in `PennyTree.tsx`): each row's level, title, state or count, and reason; it is one Tab stop and holds the keyboard for the picture.
+
+In a window too narrow for two columns, the picture stands over the words.
+
+A linked phone does not show the idea tree: Penny ships no phone app, and the panel Infinitary's app drew on one is gone.
+
+### A card that arrives
+
+While the keyboard is in the tree, no card comes up over it (`treeHold`, read by `holdOf` in `src/renderer/src/app/stackActions.ts`), so no card takes a key meant for the tree.
+The same goes for a card, a past card or a task record the first mate shows, a panel's own card, and the one that says Secrets is locked, which join the stack's records marked `waits` (`src/renderer/src/penny/tree/waiting.ts`).
+Settings is the exception: opened by the first mate, it still takes the window from the tree.
+The window names the newest on one line, Waiting for you, and Open brings it up.
+The hold ends when the person moves the keyboard elsewhere, such as into the message box, or when the tree itself goes, and what waited comes up then, behind anything the person has just opened.
+The window losing focus to another app ends nothing.
+Merges, payments and sign-ins stay cards of their own.
 
 ### Keys
 
-The rows are one Tab stop and the keys below work anywhere in the card outside the idea field.
-A card its key or command search put up takes the keyboard on its rows, or on the idea field while the tree is empty; one a press on the rail put up leaves the keyboard where it was.
+Open idea tree (⌘T, or by name in command search) brings the window up with the keyboard in it, and closes what the person opened over it.
+The keys below work anywhere in the window outside the field.
 
 | Key | Does |
 | --- | --- |
-| ↑ ↓, K J | Move the selection; ↑ on the first row selects the row at the top of the view |
-| → ← | Open or close the selected row; ← on a closed row or the row at the top goes up a level |
-| ⏎ | Focus the selected row: it becomes the top of the view |
-| ⌫ | Go back up a level |
-| 1 to 5 | Pick an option: it becomes a white row under the selected row, once however often it is picked |
-| D | Cut the selected row, or add a cut row back, at the top of the view too; a World row is never cut |
-| W | Mark the selected row reviewed |
+| ↑ ↓, K J | Out along a branch, or back toward the trunk; in a list, move between its lines |
+| ← →, H L | Round to the next row as far out |
+| ⏎ | Open the row pointed at, or the line selected |
+| Esc, ⌫ | One step back |
+| 1 to 5 | Pick an option: it becomes a reviewed row under the leaf, once however often it is picked. In a list, the digit opens that line; on a choice, 1 keeps and 2 reverses |
+| D | Cut the row, or add a cut row back; a World row is never cut |
+| W | Mark the row reviewed |
 | T | On a Piece, ask for a task, or open the task it became; one that was dropped is asked for again |
-| P | List the trees, or go back to the one drawn; in the list ↑ ↓, or K J, move and ⏎ opens |
-| N | Open the next choice card |
-| F | Say what feels off, or go back to the tree ("What feels off") |
-| K, R | Keep or reverse the open choice, while its own row is selected; on any other row K moves up and R is the app's key |
+| P | List the trees, or go back to the one drawn |
+| N | Go to the next choice |
+| F | Go to the field that takes what feels off |
 | U | Take back the last press that changed the tree ("Taking back a press") |
 
-A held key acts once, as it presses a control once everywhere in the app (`docs/keyboard.md`); only an arrow, J or K keeps moving while held, and a held K stops at the open choice's row.
-A click on a row selects it, the row at the top of the view included, so the World row is reviewed as any other.
-A click on a row's open mark closes or opens that row and selects it.
-A second click on the selected row focuses it, as Enter does.
-A press on a step of the path goes up to that row and keeps the row on the way back down selected, as ⌫ does one level at a time.
-A press that takes its own button away, as Keep, Reverse and World in the path can, leaves the keyboard on the rows.
-An idea typed in the field becomes a blue row under the selected row, or under the World row of the tree selected in the list.
-With a cut row selected, or a row inside a cut branch, it goes under the nearest row above that is not cut and in no cut branch, since the first mate's `read` lists nothing under a cut row.
-An idea the store refuses goes back in the field.
-A press is drawn at once and saved on the tree as the store holds it by then (`savePress` in `panel/model.ts`), so it writes only the fields it changed.
-When another device or the first mate changed one of those fields first, or answered the choice first, theirs stands and the card says "not saved".
-A row with no options shows one button that drafts a message asking the first mate for five; the captain sends it.
+A held key acts once, as it presses a control once everywhere in the app (`docs/keyboard.md`); only a key that moves keeps moving while held.
+In the field ⏎ sends what is typed, and Esc empties it, then leaves it.
+A press that takes its own button away leaves the keyboard on the rows.
+A press is drawn at once and saved on the tree as the store holds it by then (`savePress` in `penny/tree/model.ts`), so it writes only the fields it changed.
+When another computer or the first mate changed one of those fields first, or answered the choice first, theirs stands and the window says "not saved".
+A leaf with no options shows one button that drafts a message asking the first mate for five; the captain sends it.
 
 ### Taking back a press
 
-U, or a press on undo in the top line, takes back the last press that changed the tree, whatever it was: a cut or an add back, a review mark, a step, a picked option, a typed idea, an ask for a task, or Keep and Reverse.
-Moving, opening and closing rows change no tree and are not taken back.
+U, or a press on Undo, takes back the last press that changed the tree, whatever it was: a cut or an add back, a review mark, a step, a picked option, a typed idea, an ask for a task, or Keep and Reverse.
+Moving and opening change no tree and are not taken back.
 Pressed again it takes back the one before, up to 20 (`PRESSES_MAX`), and brings the row it changed into view.
-The presses are saved with the tree, so U works the same after a restart and on another computer or phone.
-It puts back only what the press changed, so what the first mate changed on the row since stays (`takeBack` in `panel/model.ts`).
+The presses are saved with the tree, so U works the same after a restart and on another computer.
+It puts back only what the press changed, so what the first mate changed on the row since stays (`takeBack` in `penny/tree/model.ts`).
 A picked option or a typed idea goes away only while its row still reads as the press made it: once the first mate gave it a reason, options or a new title, it stays.
-Undo is gone from the top line while the last press is past taking back, and never offers an older one in its place: the crew undid the reversal, rows or a choice hang on the added row, or the row was changed again since, such as a Piece given its task.
+Undo is gone while the last press is past taking back, and never offers an older one in its place: the crew undid the reversal, rows or a choice hang on the added row, or the row was changed again since, such as a Piece given its task.
 A task the first mate is already filing when its ask is taken back is still filed; it waits and starts nothing.
 A tree saved before its presses were offers its newest Keep or Reverse until the next press.
 
 ### What feels off
 
-F, or a press on feels off? in the top line, turns the idea field into one that takes a complaint, in the person's own words.
-Its answer stands in the rows' place: up to three leaves that could cause it, likeliest first, from every tree.
-A leaf is a row with nothing uncut under it, other than a World row; each one found shows its title, who asked and why, and the other leaves that change with it.
+What is typed in the field while it asks What feels off? is searched for in every tree.
+Up to three leaves that could cause it light up in the picture and stand beside it as a list, likeliest first; when they are in another tree, that tree is shown.
+Opening one shows who asked and why, up to five options, and the leaves that change with it, drawn as dotted lines.
 Who asked and why come from the nearest row that says either, from the leaf up to its Need (`reasonFor`).
-The arrows, or K J, move, ⏎ or a tap opens the leaf in its tree, and ⌫ or F goes back.
+Esc goes back to the ones found.
 
-Where nothing is found, the card asks one question back, where they notice it or what they were doing, and searches once more with both answers; it never asks a second.
+Where nothing is found, Penny asks one question back, where they notice it, and searches once more with both answers; it never asks a second.
 The search changes no row.
 
 A row can name the rows it relies on (`relies`), as the crew's report said or as the limits on it; relying on a row means relying on every leaf under it.
-What changes with a leaf is each leaf that relies on it, on a row above it, or on another leaf that changes with it (`changesWith` in `panel/model.ts`).
+What changes with a leaf is each leaf that relies on it, on a row above it, or on another leaf that changes with it (`changesWith` in `penny/tree/model.ts`).
 
 The search has two steps (`penny/vault/search.ts`):
 
@@ -166,36 +179,16 @@ The search has two steps (`penny/vault/search.ts`):
    It is the use `whats-off`, off until the person allows it, since the names of what they are building leave the computer (`docs/decision-models.md`, "The uses").
    Off, unsure or failed, the text's own order stands.
 
-A panel cannot call the home, so the card saves what was typed in the trees' own store under `off:<id>`, the home saves its answer there, and the card takes both away once it has them.
-
-### Touch
-
-Everything a key does, a finger can do.
-A tap selects a row, a second tap makes it the top, and a tap on its open mark closes or opens it.
-A tap on the project's name lists the trees, and one tap there opens a tree.
-On a touch screen two buttons sit under the rows, after a Piece's task button and before the selected row's options: Cut, which reads Add back on a cut row, and Reviewed, which stays lit once the row is reviewed.
-A Piece's task button stands before them.
-They do what D and W do, so Cut is not there for a World row.
-A computer with any touch screen has them, beside its keys and pointer (`any-pointer: coarse`); a window with none draws the card without them.
-There each row, the one at the top of the view included, its open mark, the project's name and each press under the rows is at least 44 px high.
-However short the card, as on a small phone, two and a half such rows stay in view, a pressed row brings the first button under the rows with it, and the page scrolls for the rest.
-
-### On a phone
-
-On a card 480 px wide or less, as every phone's is upright, a row's title has the row's whole width and wraps to a second line, which fits the same 44 px; in the list of trees it shares the width with the project's name.
-An option wraps, so its words show whole.
-A row leaves its owner and source to the selected row's line under the rows.
-A short note (why: missing, you picked, you said, a Piece's task) stands under its title.
-The selected row's fill and the meter's track are clear tints, so they show on any card: an Android phone's card has the color `--bg-3`, an iPhone's and a computer's `--bg-2`.
+The window saves what was typed in the trees' own store under `off:<id>`, the home saves its answer there, and the window takes both away once it has them.
 
 ### From a Piece to a task
 
-A Piece is small enough to be one task, so T, or the first button under the rows on every screen, hands the selected Piece to the first mate.
-The press writes `asked` on the row, which then says "task asked for" while the button stays, dimmed; the home tells the first mate once (`penny/tree/pieceTask.ts`), whichever computer or phone the press came from.
+A Piece is small enough to be one task, so T, or Make a task, hands the Piece to the first mate.
+The press writes `asked` on the row, which then says "task asked for"; the home tells the first mate once (`penny/tree/pieceTask.ts`), whichever computer the press came from.
 The first mate files one task on request in the tree's project, with the Need above the Piece and each limit on it, their owners and their reasons, and sets the task's key on the row.
 The press starts no work, and a merge, a payment, a sign-in and a public post keep their own cards.
 
-The row then says the key and the task's state where another row says where it came from, and T or the button opens the task:
+The row's reason then ends with the key and the task's state, and T or the button opens the task:
 
 | Says | When |
 | --- | --- |
@@ -204,24 +197,21 @@ The row then says the key and the task's state where another row says where it c
 | done | It closed as done |
 | dropped | It was dropped; T or the button then asks for a new task |
 
-The state is read live from the task board; a task the board no longer lists is looked up once among closed work (`panel/tasks.ts`), and one that is in neither shows its key alone.
+The state is read live from the task board; a task the board no longer lists is looked up once among closed work (`src/renderer/src/penny/tree/tasks.ts`), and one that is in neither shows its key alone.
 A cut Piece with no task has no button.
 Until a key is set, `read` marks the Piece "task asked for" and says it waits, so an ask the first mate missed is not lost.
 
-### Choice cards
+### Choices
 
-A choice the crew made alone hangs on its row as a violet badge holding its rank; one on the row at the top of the view hangs on the head.
+A choice the crew made alone hangs on its row.
 Choices are ranked hardest to undo first, then by how many people they reach, then oldest first (`ranked`).
-The open choice shows what was chosen, why, how hard it is to undo, who it reaches, a link to its row, and Keep and Reverse.
-A choice that opens is brought into view under its row and stays open while the selection moves on; the list follows the selection.
-K and R answer it only while its own row is selected, and Keep and Reverse name their keys only then; the two buttons answer it wherever the selection is.
-A choice whose row is closed away or outside the focused branch waits until N or its badge brings it back.
+At rest the window asks the first one of the tree shown: what was chosen, why, the row it is on, how hard it is to undo and who it reaches, with Keep and Reverse as its picks, 1 and 2, and its leaf ringed in the picture.
+A branch opened as the whole tree shows its count instead, and N goes to the next choice, in whichever tree it hangs.
 Keep records that the captain kept it.
-Reverse turns the row yellow and records the reversal, which the first mate reads at its next look at the tree and then undoes.
+Reverse marks the row changed and records the reversal, which the first mate reads at its next look at the tree and then undoes.
 
 Keep and Reverse write the tree's own record and nothing else.
-A merge, a payment, a sign-in and a public post are never choice cards: each keeps the card and the consent the app already asks for.
-The top line's second count is the tasks waiting on the captain, as the task board counts them, so a card that belongs to no task is not in it.
+A merge, a payment, a sign-in and a public post are never such choices: each keeps the card and the consent the app already asks for.
 
 ## What the first mate writes
 
@@ -229,7 +219,7 @@ The first mate reaches the tree through one tool, `idea_tree`, with six actions:
 
 | Action | Does |
 | --- | --- |
-| `read` | Answers a tree's outline, each row with its id: the one a card opens on, or `project`'s. Without a project or a row it adds a line for each other tree. Then what waits: the selected row without options, each choice recorded on the rows read, with the task that made it and the captain's answer, the count of choices to triage in every tree, each reversed choice still to undo in any tree, each Piece the captain asked a task from, and how many saved rows are in no tree. A row's marks name its options, each by the key that picks it, its ticked steps, the task it became and, with rows under it, its branch's add-back count and percent, and the words it had before it was reworded. A cut row's own rows are counted, not listed, until `read` names that row |
+| `read` | Answers a tree's outline, each row with its id: the one the window opens on, or `project`'s. Without a project or a row it adds a line for each other tree. Then what waits: the selected row without options, each choice recorded on the rows read, with the task that made it and the captain's answer, the count of choices to triage in every tree, each reversed choice still to undo in any tree, each Piece the captain asked a task from, and how many saved rows are in no tree. A row's marks name its options, each by the key that picks it, its ticked steps, the task it became and, with rows under it, its branch's add-back count and percent, and the words it had before it was reworded. A cut row's own rows are counted, not listed, until `read` names that row |
 | `find` | Answers up to three leaves that could cause what `text` says feels off, each with who asked, why, what changes with it, and the keys of its task, choices, reports and conversations; with none, the one question to ask ("What feels off") |
 | `add` | Adds an outline's rows under a row; with no row it starts a tree, `project`'s when it names one, from an outline whose first line is `World:` |
 | `set` | Edits one row: its title, owner, source, options, or cut and add back, but never a cut World row; on a World row also the `project` its tree belongs to, and on a Piece the `task` it became, by a key the task record has; an empty one takes it off; and `relies`, the rows it relies on, each by its id or its task's key |
@@ -240,7 +230,7 @@ The first mate reaches the tree through one tool, `idea_tree`, with six actions:
 `choice` takes the kind of thing chosen and refuses a merge, a payment, a sign-in and a public post, in words that say what does pass (`recordChoice`).
 A call is an `action` and one open `fields` object holding everything that action takes, the row's id included: the guide spells both and the tool alone checks them, so the first mate's fixed prompt, sent with every request, carries none of it (`docs/orchestrator-contract.md`, "The fixed-context budget").
 A refusal names the line, the row or the field and what fits, with the limit a long one broke, so the first mate can correct the call.
-While neither the runbook nor a copy of your own is on, the tool answers that it is off and writes nothing.
+While neither the runbook nor a copy of your own is on, the tool answers that it is off and writes nothing, and the window is hidden (`HIDDEN_KEY`).
 
 ## The outline
 
@@ -272,13 +262,6 @@ The crew's section (`crew.md`) asks each crewmate, whatever its work or project,
 It says a merge, a payment, a sign-in and a public post are never such choices: each keeps the card and the consent it has.
 What a model does with that guidance is its own judgment; the code holds only the typed rules above.
 
-## On the rail
-
-The panel (`panel.tsx`) is one row on the right rail: the World row's title of the tree a card opens on, and the count of choices to triage in every tree.
-It takes no room until there is a tree; when rows are saved and no tree can be drawn, it stays, named Idea tree, and opens the card that counts them.
-A phone draws the row on its Panels tab and the card on Home, from this same code (`docs/ios.md`, "Panels").
-There it is worked by touch alone ("Touch").
-
 ## The vault
 
 The vault is one database file of Penny's own, `penny/vault.db` in the data folder, with text search (`penny/vault/vault.ts`).
@@ -296,13 +279,14 @@ For a real tree, name its record and a list of complaints, each with the titles 
 
 ## Saved data
 
-The trees are kept together in the panel store under the panel's id, `penny-tree-panel` (`docs/saved-data-compatibility.md`, "The idea tree").
+The trees are kept together in the panel store under the id `penny-tree-panel` (`docs/saved-data-compatibility.md`, "The idea tree").
 A copy of the runbook made your own (`docs/runbooks.md`, "Making a built-in yours") keeps its trees in that same place, so turning on either shows them all, and the first mate's tool works with both (`panelSlice`, `penny/tree/copiedTrees.ts`).
 A copy whose files name other levels counts the rows it cannot read, as the built-in counts that copy's.
+A copy made while the runbook still had a panel keeps its old card on the rail, over the same trees; the window shows beside it.
 A runbook added from elsewhere that replaces the built-in keeps its trees apart, under its own id and folder, and the tool never reads them.
-Copies once kept their trees apart too: each start, and each change to the runbooks, moves those in with the rest (`gatherCopiedTrees`), and the card opens where one was open last.
+Copies once kept their trees apart too: each start, and each change to the runbooks, moves those in with the rest (`gatherCopiedTrees`), leaving every other runbook's rows where they are, and the window opens where one was open last.
 Purge task data in Settings keeps every tree, in either kind of place (`holdsIdeaTree`, `penny/tree/ideaTree.ts`), and Reset deletes them with everything else.
 The purge deletes the vault's file, which the next search builds again from what is left.
 A Piece whose task the purge deleted keeps that task's key, which then opens nothing.
 Each row and each choice is its own key, so a write redraws one row and two writers never overwrite each other's rows.
-The store holds 1 MiB for a panel, about five thousand rows; a write past it is refused, the card says "not saved" and the tool says how far it got.
+The store holds 1 MiB for a panel, about five thousand rows; a write past it is refused, the window says "not saved" and the tool says how far it got.

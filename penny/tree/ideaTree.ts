@@ -1,8 +1,11 @@
+import type { StoreSlice } from "../../src/core/personal/personalStore";
 import {
   CHOICE_PREFIX,
   type Choice,
   choiceOf,
   choiceValue,
+  IDEA_TREE_PANEL,
+  IDEA_TREE_RUNBOOK,
   lastOrder,
   lastWorld,
   meterOf,
@@ -31,8 +34,7 @@ import {
   WHY_MAX,
   whyMissing,
   worldOf,
-} from "../../resources/runbooks/penny-tree/panel/model";
-import type { StoreSlice } from "../../src/core/personal/personalStore";
+} from "./model";
 import { levelName, outlineLine, parseOutline, tooLong } from "./outline";
 
 /**
@@ -40,20 +42,17 @@ import { levelName, outlineLine, parseOutline, tooLong } from "./outline";
  * first mate writes"): read one as an outline, start one for a project or for
  * an idea with none, add rows, edit a row, record a
  * choice the crew made alone, and mark a reversed choice undone. It writes
- * the idea tree panel's own slice of the panel store, the same rows the card
- * draws, so the card follows each write as it lands.
+ * the idea tree's own slice of the panel store, the same rows the window
+ * draws, so it follows each write as it lands.
  *
  * Two rules live here and nowhere else. No write of an agent's marks a row
  * reviewed: that mark is the captain's own key. And a merge, a payment, a
  * sign-in or a public post is never recorded as a choice: each keeps the
- * card the app already asks the captain on, so keeping a choice card can
+ * card the app already asks the captain on, so keeping a choice can
  * never stand in for one of those answers.
  */
 
-export const IDEA_TREE_RUNBOOK = "penny-tree";
-
-/** The panel whose slice of the store holds the tree: the runbook's `panel` folder. */
-export const IDEA_TREE_PANEL = `${IDEA_TREE_RUNBOOK}-panel`;
+export { IDEA_TREE_PANEL, IDEA_TREE_RUNBOOK };
 
 /**
  * Whether a panel's saved data holds idea trees, so that Purge task data keeps it. A copy of the
@@ -75,7 +74,7 @@ export function holdsIdeaTree(panel: string, slice: StoreSlice): boolean {
     );
 }
 
-/** What a recorded choice was. Only `ordinary` becomes a card. */
+/** What a recorded choice was. Only `ordinary` is ever recorded. */
 export const CHOICE_KINDS = ["ordinary", "merge", "payment", "sign-in", "public-post"] as const;
 export type ChoiceKind = (typeof CHOICE_KINDS)[number];
 
@@ -275,7 +274,7 @@ export function readTree(
 
 /**
  * Adds an outline's rows under `parent`, or as a new tree: `project`'s, which
- * has one at most, or that of an idea with no project. The card opens on a
+ * has one at most, or that of an idea with no project. The window opens on a
  * tree it started. Rows are written parents first, so a write the store refuses part way
  * leaves a whole tree and the answer says how far it got.
  */
@@ -529,7 +528,7 @@ export type ChoiceInput = {
 /**
  * Records a choice the crew already made alone, for the captain to keep or
  * reverse afterward. A merge, a payment, a sign-in or a public post is
- * refused: none of them is ever a choice card. So is a choice its row already
+ * refused: none of them is ever such a choice. So is a choice its row already
  * has in the same words, whichever task reports it and whatever the answer
  * was, so the captain is never asked one twice.
  */
@@ -551,7 +550,7 @@ export function recordChoice(
   if (!what || !why) return refuse("A choice says what was chosen and why, each in a few words.");
   if (what.length > TITLE_MAX || why.length > WHY_MAX) {
     return refuse(
-      `Keep what was chosen to ${TITLE_MAX} characters and why to ${WHY_MAX}: the card shows one line of each.`,
+      `Keep what was chosen to ${TITLE_MAX} characters and why to ${WHY_MAX}: the window shows them beside the tree.`,
     );
   }
   const same = choices.find((choice) => choice.row === input.row && choice.what === what);
