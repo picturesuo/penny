@@ -34,6 +34,9 @@ beforeAll(() => {
 });
 afterAll(() => {
   stop();
+  // The next file in this worker shares these modules: held on, no card would come up there.
+  treeHold.set(false);
+  resetShell();
   vi.unstubAllGlobals();
 });
 beforeEach(() => {
