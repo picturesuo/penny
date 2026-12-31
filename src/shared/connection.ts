@@ -302,7 +302,7 @@ export const CONNECTION_MAX_FRAME_BYTES = 64 * 1024 * 1024;
  */
 // i18n-exempt: a connection refusal, as every other refusal the link answers is English
 export const FRAME_REFUSAL =
-  "This message is too long to send to the other computer at once, so nothing was sent. Send fewer pictures or shorter files with it, or update Infinitary there.";
+  "This message is too long to send to the other computer at once, so nothing was sent. Send fewer pictures or shorter files with it, or update Penny there.";
 
 const versionSchema = z.string().regex(/^\d+\.\d+\.\d+$/);
 

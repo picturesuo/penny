@@ -21,11 +21,11 @@ describe("the Devices row of an app whose update did not go through", () => {
       appFollowLine({
         version: "0.8.4",
         step: "failed",
-        problem: "Infinitary could not reach the download. Check your connection and try again.",
+        problem: "Penny could not reach the download. Check your connection and try again.",
       }),
     ).toBe(
       `${m.devicesAppFailed({ version: "0.8.4" })} ${m.devicesAppCardSaid({
-        problem: "Infinitary could not reach the download. Check your connection and try again.",
+        problem: "Penny could not reach the download. Check your connection and try again.",
       })}`,
     );
   });

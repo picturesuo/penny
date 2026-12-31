@@ -8,7 +8,7 @@ import { isSafeCardHref } from "@shared/linkify";
  * the frame.
  */
 export function noteFrameLink(href: string, what: string): void {
-  console.info(`[infinitary] link ${href}: ${what}`);
+  console.info(`[penny] link ${href}: ${what}`);
 }
 
 /**

@@ -1745,6 +1745,6 @@ export class CrewSessions {
 export function retiredResumeText(taskId: string, provider: string): string {
   if (isComingSoonProvider(provider))
     // i18n-exempt: served to the first mate, a model
-    return `Task ${taskId} ran on ${catalogEntry(provider)?.name ?? provider}, which Infinitary has turned off for now, so its session cannot be resumed. Spawn a follow-up crewmate instead.`;
-  return `Task ${taskId} ran on a subscription Infinitary no longer offers, so its session cannot be resumed. Spawn a follow-up crewmate instead.`;
+    return `Task ${taskId} ran on ${catalogEntry(provider)?.name ?? provider}, which Penny has turned off for now, so its session cannot be resumed. Spawn a follow-up crewmate instead.`;
+  return `Task ${taskId} ran on a subscription Penny no longer offers, so its session cannot be resumed. Spawn a follow-up crewmate instead.`;
 }

@@ -199,7 +199,7 @@ extension PhoneJourney {
         reach("Live", timeout: 20)
         XCTAssertTrue(callStart.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(callStart)
-        callProblem("Infinitary can’t use the microphone. Allow Microphone for Infinitary in Settings.")
+        callProblem("Penny can’t use the microphone. Allow Microphone for Penny in Settings.")
         XCTAssertEqual(app.buttons["call-problem-action"].label, "Open Settings")
         picture("call-no-microphone")
         let state = try await callState()
@@ -226,7 +226,7 @@ extension PhoneJourney {
         noCallInTheBox("A computer from before calls")
         try await dismissKeyboardForProbe()
         _ = try await home("read-only")
-        let reading = "Your first mate still hears your messages. Buttons come back once Infinitary on this phone is updated."
+        let reading = "Your first mate still hears your messages. Buttons come back once Penny on this phone is updated."
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in self.app.staticTexts[reading].exists }, object: nil, timeout: 20), .completed, app.debugDescription)
         XCTAssertFalse(callStart.exists, "Reading only, the phone offers no call")
         picture("call-read-only")

@@ -53,9 +53,9 @@ import type { CaptainOpInput } from "./protocol";
  * with `reloaded`.
  */
 
-export const CREW_REFUSED = `${INFINITARY_COMMAND} is for you, never for the crew, and a program Infinitary started asked, so nothing was sent.`;
+export const CREW_REFUSED = `${INFINITARY_COMMAND} is for you, never for the crew, and a program Penny started asked, so nothing was sent.`;
 
-const CALLER_UNREAD = `Infinitary could not tell which program asked, so nothing was sent.`;
+const CALLER_UNREAD = `Penny could not tell which program asked, so nothing was sent.`;
 
 /** A refusal `person` answers: its words, and a help line when there is a next step. */
 type Refusal = { refused: string; help?: string };

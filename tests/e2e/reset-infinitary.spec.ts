@@ -82,7 +82,7 @@ async function openGeneral(page: Page) {
   await expect(settingRow(page, "reset-infinitary")).toBeVisible();
 }
 
-test("Reset Infinitary keeps everything until the person confirms, then opens fresh on the welcome screen", async () => {
+test("Reset Penny keeps everything until the person confirms, then opens fresh on the welcome screen", async () => {
   test.setTimeout(3 * 60_000);
   const repo = ownProject();
   const git = gitIn(repo);

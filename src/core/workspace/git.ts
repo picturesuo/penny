@@ -22,8 +22,8 @@ import { GitStarts } from "./gitStarts";
  * account on any forge behind it, so where a project lives links these
  * commits to nobody.
  */
-export const APP_GIT_NAME = "Infinitary";
-export const APP_GIT_EMAIL = "infinitary@localhost";
+export const APP_GIT_NAME = "Penny";
+export const APP_GIT_EMAIL = "penny@localhost";
 
 export const APP_GIT_IDENTITY = [
   "-c",

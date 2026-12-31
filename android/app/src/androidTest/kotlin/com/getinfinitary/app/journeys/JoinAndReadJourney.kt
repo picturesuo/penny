@@ -30,7 +30,7 @@ class JoinAndReadJourney : Journey() {
 
     private fun joinAndReadTheCards() {
         launchFresh()
-        seeText("Welcome aboard Infinitary")
+        seeText("Welcome aboard Penny")
         submitLink(linkFrom("wrong-link"), typed = true)
         seeText("This is not the computer your link names. Nothing was sent.")
         assertEquals("A refused link joins nothing", 0, state().getJSONArray("devices").length())

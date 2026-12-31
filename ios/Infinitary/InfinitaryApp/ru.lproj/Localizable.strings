@@ -7,9 +7,9 @@
 "phoneShortcutGlanceWaiting" = "Задачи в ожидании";
 "phoneShortcutGlanceWorking" = "Задачи в работе";
 "phoneShortcutMessageAsk" = "Что передать старпому?";
-"phoneShortcutMessageDescription" = "Отправляет сообщение старпому на компьютере, открытом в Infinitary, не открывая приложение.";
+"phoneShortcutMessageDescription" = "Отправляет сообщение старпому на компьютере, открытом в Penny, не открывая приложение.";
 "phoneShortcutMessageTitle" = "Написать старпому";
 "phoneShortcutMessageWords" = "Сообщение";
 "phoneShortcutOpenCard" = "Карточка";
-"phoneShortcutOpenDescription" = "Открывает Infinitary на карточке, которая ждёт вас: самой новой или выбранной вами.";
+"phoneShortcutOpenDescription" = "Открывает Penny на карточке, которая ждёт вас: самой новой или выбранной вами.";
 "phoneShortcutOpenTitle" = "Открыть ожидающую карточку";

@@ -13,7 +13,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 /**
  * Formal verification, bounded check (docs/forge.md, "Contributing through an owned fork"; the
  * captain's approved plan for the commits of an outside pull request that went out as
- * `Infinitary <infinitary@localhost>`): the count a contribution's card shows is exactly the
+ * `Penny <penny@localhost>`): the count a contribution's card shows is exactly the
  * number of the branch's own commits, those its target lacks, whose author or committer address
  * credits nobody, and the addresses named are those commits' failing addresses, oldest first.
  *
@@ -28,7 +28,7 @@ const BOUND = 3;
 
 type Person = { email: string; credits: boolean };
 const CALVIN: Person = { email: "5641860+ninjz@users.noreply.github.com", credits: true };
-const FALLBACK: Person = { email: "infinitary@localhost", credits: false };
+const FALLBACK: Person = { email: "penny@localhost", credits: false };
 const MAINTAINER: Person = { email: "maintainer@kernel.org", credits: true };
 const NO_DOMAIN: Person = { email: "x@x", credits: false };
 

@@ -98,7 +98,7 @@ describe("an MCP server that asks for a sign-in", () => {
       expect(new URL(world.pages[0] ?? "").origin).toBe(world.standIn.issuer);
       expect(new URL(world.pages[0] ?? "").origin).not.toBe(new URL(world.standIn.url).origin);
       expect(await world.browsed()).toBe(
-        '<!doctype html><meta charset="utf-8"><title>Infinitary</title><body style="font:15px system-ui;margin:3em">Signed in to Notes. You can close this tab and go back to Infinitary.</body>',
+        '<!doctype html><meta charset="utf-8"><title>Penny</title><body style="font:15px system-ui;margin:3em">Signed in to Notes. You can close this tab and go back to Penny.</body>',
       );
       expect(world.standIn.clients.size).toBe(1);
       expect(view.integrations.find((one) => one.id === id)).toMatchObject({
@@ -217,7 +217,7 @@ describe("an MCP server that asks for a sign-in", () => {
     await world.service.remove("mcp-notes");
     expect(world.standIn.revoked).toEqual(expect.arrayContaining([...lasting, ...access]));
     expect((await world.secrets.keys.view()).history.map((item) => item.reason)).toEqual([
-      "Infinitary tells Notes to forget the sign-in you removed.",
+      "Penny tells Notes to forget the sign-in you removed.",
     ]);
     expect(world.standIn.lasting.size).toBe(0);
     expect(await world.secrets.entries()).toEqual([]);
@@ -301,12 +301,12 @@ describe("an MCP server that asks for a sign-in", () => {
     [
       "in a private network",
       "http://10.0.0.5/token",
-      "The server's sign-in at 10.0.0.5 is in a private network, but the server is not, so Infinitary does not reach it.",
+      "The server's sign-in at 10.0.0.5 is in a private network, but the server is not, so Penny does not reach it.",
     ],
     [
       "over plain http",
       "http://93.184.215.14/token",
-      "The server's sign-in is at 93.184.215.14 over plain http, which Infinitary does not use. It needs https.",
+      "The server's sign-in is at 93.184.215.14 over plain http, which Penny does not use. It needs https.",
     ],
   ])(
     "refuses a sign-in whose document names an address %s, before the browser opens",
@@ -397,7 +397,7 @@ describe("a sign-in's addresses", () => {
     await expect(
       checkSignInAddress(new URL("https://intranet.example.com/token"), "public", resolve),
     ).rejects.toThrow(
-      "The server's sign-in at intranet.example.com is in a private network, but the server is not, so Infinitary does not reach it.",
+      "The server's sign-in at intranet.example.com is in a private network, but the server is not, so Penny does not reach it.",
     );
     await expect(
       checkSignInAddress(new URL("https://intranet.example.com/token"), "private", resolve),
@@ -405,7 +405,7 @@ describe("a sign-in's addresses", () => {
     await expect(
       checkSignInAddress(new URL("http://auth.example.com/token"), "public", resolve),
     ).rejects.toThrow(
-      "The server's sign-in is at auth.example.com over plain http, which Infinitary does not use. It needs https.",
+      "The server's sign-in is at auth.example.com over plain http, which Penny does not use. It needs https.",
     );
   });
 
@@ -422,7 +422,7 @@ describe("a sign-in's addresses", () => {
           `http://127.0.0.1:${port}/.well-known/oauth-authorization-server`,
         ),
       ).rejects.toThrow(
-        "The sign-in at 127.0.0.1 answered with a redirect, which Infinitary does not follow.",
+        "The sign-in at 127.0.0.1 answered with a redirect, which Penny does not follow.",
       );
     } finally {
       await new Promise<void>((done) => redirecting.close(() => done()));

@@ -227,7 +227,7 @@ export class RepoRegistry {
    */
   setProjectsFolder(raw: string | null): ProjectsFolderView {
     const settings = this.options.settings;
-    if (!settings) throw new Error("New projects can only go in Infinitary's own folder here.");
+    if (!settings) throw new Error("New projects can only go in Penny's own folder here.");
     if (raw === null) {
       settings.setProjectsFolder(null);
       return this.projectsFolder();
@@ -252,7 +252,7 @@ export class RepoRegistry {
     }
     const appData = this.options.appDataDir ? realPath(this.options.appDataDir) : null;
     if (sameOrInside(real, fleetRoot) || (appData && sameOrInside(real, appData))) {
-      throw new Error(`${path} is inside Infinitary's own data. Choose a folder outside it.`);
+      throw new Error(`${path} is inside Penny's own data. Choose a folder outside it.`);
     }
     const project = this.list().find((repo) => sameOrInside(real, realPath(repo.path)));
     if (project) {
@@ -263,9 +263,7 @@ export class RepoRegistry {
     try {
       accessSync(path, constants.W_OK);
     } catch {
-      throw new Error(
-        `Infinitary cannot add anything to ${path}. Choose a folder it can write to.`,
-      );
+      throw new Error(`Penny cannot add anything to ${path}. Choose a folder it can write to.`);
     }
     settings.setProjectsFolder(path);
     return this.projectsFolder();

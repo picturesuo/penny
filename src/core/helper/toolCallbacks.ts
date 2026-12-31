@@ -88,7 +88,7 @@ const TASKS_SIDE_EFFECT = contractChange("tasks-side-effect");
 const GITHUB_WRITE_REPLACES = contractChange("github-write-replaces");
 const PLACED_REPLACES_REFUSAL =
   // i18n-exempt: served to the crewmate as a tool answer
-  "Refused: the home app is too old to reword a waiting write, so nothing was kept or sent. Update Infinitary on the home computer, or leave the write as it is.";
+  "Refused: the home app is too old to reword a waiting write, so nothing was kept or sent. Update Penny on the home computer, or leave the write as it is.";
 
 /** A read that keeps only some fields of its answer (`github-read-fields.md`). */
 const GITHUB_READ_FIELDS = contractChange("github-read-fields");
@@ -158,10 +158,10 @@ function olderHomeStoryRefusal(
     return `Refused: ${HOME.the} must be updated before it can keep the story’s squash message. Nothing was sent.`;
   if (story?.sections?.length && !listsChange(homeChanges, STORY_SECTIONS))
     // i18n-exempt: served to the crewmate as a tool answer
-    return `Refused: ${HOME.the} runs an older Infinitary whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the first mate.`;
+    return `Refused: ${HOME.the} runs an older Penny whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the first mate.`;
   if (!story?.files?.length || listsChange(homeChanges, MERGE_CARD_FILES)) return undefined;
   // i18n-exempt: served to the crewmate as a tool answer
-  return `Refused: ${HOME.the} runs an older Infinitary whose merge card cannot carry files. Nothing was sent; prepare the story without files, or report the gap to the first mate.`;
+  return `Refused: ${HOME.the} runs an older Penny whose merge card cannot carry files. Nothing was sent; prepare the story without files, or report the gap to the first mate.`;
 }
 
 /**
@@ -229,7 +229,7 @@ export function toolCallbacks(
           const home = options.homeVersion?.() ?? null;
           if (typefaces.length > 0 && home !== null && !keepsCardTypefaces(home)) {
             throw new Error(
-              `Card font refused: ${HOME.the} runs an older Infinitary that cannot show a project's fonts; draw the preview in the app's own typefaces until it is updated.`,
+              `Card font refused: ${HOME.the} runs an older Penny that cannot show a project's fonts; draw the preview in the app's own typefaces until it is updated.`,
             );
           }
           // A card with a sound clip of this task's own goes only to a home that
@@ -242,7 +242,7 @@ export function toolCallbacks(
             !listsChange(options.homeChanges?.() ?? null, contractChange("card-sound-clips"))
           ) {
             throw new Error(
-              `Card sound refused: ${HOME.the} runs an older Infinitary that cannot play a card's sound clips; say it in words until it is updated.`,
+              `Card sound refused: ${HOME.the} runs an older Penny that cannot play a card's sound clips; say it in words until it is updated.`,
             );
           }
           if (
@@ -250,7 +250,7 @@ export function toolCallbacks(
             !listsChange(options.homeChanges?.() ?? null, PLAN_PARTS_UNCAPPED)
           ) {
             throw new Error(
-              `Card refused: ${HOME.the} runs an older Infinitary that files at most ${OLDER_HOME_PLAN_PARTS_MAX} parts of one plan, and this card declares ${card.planParts?.length}. Declare at most ${OLDER_HOME_PLAN_PARTS_MAX} parts here and the rest on a later plan card, or wait until it is updated.`,
+              `Card refused: ${HOME.the} runs an older Penny that files at most ${OLDER_HOME_PLAN_PARTS_MAX} parts of one plan, and this card declares ${card.planParts?.length}. Declare at most ${OLDER_HOME_PLAN_PARTS_MAX} parts here and the rest on a later plan card, or wait until it is updated.`,
             );
           }
           // An older home drops the mark and keeps the step for an approval that may never come.
@@ -259,7 +259,7 @@ export function toolCallbacks(
             !listsChange(options.homeChanges?.() ?? null, CARD_STEPS_NOW)
           ) {
             throw new Error(
-              `Card refused: ${HOME.the} runs an older Infinitary that cannot file a step now, so step ${card.stepsNow[0]} would wait for an approval instead. Leave now out and say in the card's words what the captain runs, or wait until it is updated.`,
+              `Card refused: ${HOME.the} runs an older Penny that cannot file a step now, so step ${card.stepsNow[0]} would wait for an approval instead. Leave now out and say in the card's words what the captain runs, or wait until it is updated.`,
             );
           }
           const newKind = card.planParts?.find(
@@ -267,7 +267,7 @@ export function toolCallbacks(
           );
           if (newKind && !listsChange(options.homeChanges?.() ?? null, PLAN_PART_ANSWER_KINDS)) {
             throw new Error(
-              `Card refused: ${HOME.the} runs an older Infinitary whose plan parts take only the kinds implement and plan, and part ${newKind.id} is ${newKind.kind}. Give implement for a part that ships a change and plan for one that finds something out, or wait until it is updated.`,
+              `Card refused: ${HOME.the} runs an older Penny whose plan parts take only the kinds implement and plan, and part ${newKind.id} is ${newKind.kind}. Give implement for a part that ships a change and plan for one that finds something out, or wait until it is updated.`,
             );
           }
           await sendCardSounds(media, card.body, signal);
@@ -325,18 +325,14 @@ export function toolCallbacks(
       // An older home drops the tag filter and would answer any tag's name as first_tag.
       if (input.tag !== undefined && !listsChange(options.homeChanges?.() ?? null, TASKS_TAG))
         // i18n-exempt: served to the crewmate as a tool error
-        throw new Error(
-          `${HOME.the} runs an older Infinitary that cannot filter first_tag by tag.`,
-        );
+        throw new Error(`${HOME.the} runs an older Penny that cannot filter first_tag by tag.`);
       // An older home drops the side_effect filter and would list every task.
       if (
         input.side_effect !== undefined &&
         !listsChange(options.homeChanges?.() ?? null, TASKS_SIDE_EFFECT)
       )
         // i18n-exempt: served to the crewmate as a tool error
-        throw new Error(
-          `${HOME.the} runs an older Infinitary that cannot list tasks by side_effect.`,
-        );
+        throw new Error(`${HOME.the} runs an older Penny that cannot list tasks by side_effect.`);
       // An older home drops the window and would list tasks outside it.
       if (
         (input.since !== undefined || input.until !== undefined) &&
@@ -344,7 +340,7 @@ export function toolCallbacks(
       )
         // i18n-exempt: served to the crewmate as a tool error
         throw new Error(
-          `${HOME.the} runs an older Infinitary that cannot read a review window. Update Infinitary there, or list tasks without since and until.`,
+          `${HOME.the} runs an older Penny that cannot read a review window. Update Penny there, or list tasks without since and until.`,
         );
       return (
         forwarded.onQueryTasks?.(input, signal) ??
@@ -355,7 +351,7 @@ export function toolCallbacks(
       if (!listsChange(options.homeChanges?.() ?? null, REVIEW_WINDOW_READS))
         // i18n-exempt: served to the crewmate as a tool error
         throw new Error(
-          `${HOME.the} runs an older Infinitary that cannot read the captain's conversation. Update Infinitary there, or ask the first mate with report --needs-firstmate what the captain said.`,
+          `${HOME.the} runs an older Penny that cannot read the captain's conversation. Update Penny there, or ask the first mate with report --needs-firstmate what the captain said.`,
         );
       return (
         forwarded.onReadConversation?.(input, signal) ??
@@ -373,7 +369,7 @@ export function toolCallbacks(
       )
         return Promise.resolve(
           // i18n-exempt: served to the crewmate as a tool answer
-          `Refused: ${HOME.the} runs an older Infinitary that does not take this follow-up's issue or offer. Nothing was filed.`,
+          `Refused: ${HOME.the} runs an older Penny that does not take this follow-up's issue or offer. Nothing was filed.`,
         );
       return words("inf:work:followup", [input], signal);
     },
@@ -383,13 +379,13 @@ export function toolCallbacks(
       declared?.waitsOn?.length && !listsChange(options.homeChanges?.() ?? null, REPORT_WAITS_ON)
         ? Promise.resolve(
             // i18n-exempt: served to the crewmate as a tool answer
-            `Refused: ${HOME.the} runs an older Infinitary that cannot keep a ${appTool("report")}'s waits_on. Nothing was reported; ${appTool("report")} again without waits_on and name the tasks in your text.`,
+            `Refused: ${HOME.the} runs an older Penny that cannot keep a ${appTool("report")}'s waits_on. Nothing was reported; ${appTool("report")} again without waits_on and name the tasks in your text.`,
           )
         : // An older home drops the stop and would send the change on to review.
           declared?.stop && !listsChange(options.homeChanges?.() ?? null, CREW_STOP)
           ? Promise.resolve(
               // i18n-exempt: served to the crewmate as a tool answer
-              `Refused: ${HOME.the} runs an older Infinitary that cannot keep a ${appTool("report")}'s stop. Nothing was reported; ${appTool("report")} again without stop, with needs_firstmate naming what says to pause, and end your turn.`,
+              `Refused: ${HOME.the} runs an older Penny that cannot keep a ${appTool("report")}'s stop. Nothing was reported; ${appTool("report")} again without stop, with needs_firstmate naming what says to pause, and end your turn.`,
             )
           : asks.withDeadline(
               "inf:work:report",
@@ -472,7 +468,7 @@ export function toolCallbacks(
       )
         return Promise.resolve(
           // i18n-exempt: served to the crewmate as a tool answer
-          `Refused: ${HOME.the} runs an older Infinitary that would send the whole answer, not only fields. Nothing was read.`,
+          `Refused: ${HOME.the} runs an older Penny that would send the whole answer, not only fields. Nothing was read.`,
         );
       return words("inf:work:github-read", [input], signal);
     },
@@ -530,7 +526,7 @@ export function toolCallbacks(
         return `Refused: ${HOME.the} must be updated before it can reconcile the squash message. Nothing was sent.`;
       if (input.around && home !== null && !changesStoryAround(home))
         throw new Error(
-          `around refused: ${HOME.the} runs an older Infinitary that cannot change the words around a story; nothing was sent. Report it until ${HOME.the} is updated.`,
+          `around refused: ${HOME.the} runs an older Penny that cannot change the words around a story; nothing was sent. Report it until ${HOME.the} is updated.`,
         );
       return words("inf:work:open-change", [input], signal);
     },

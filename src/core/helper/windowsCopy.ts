@@ -114,7 +114,7 @@ export async function unpackWindowsCopy(
   const folder = kept[0];
   if (folder?.kind !== "owner-only")
     throw new Error(
-      `Infinitary could not keep its own copy in ${root}, which others may reach, so nothing changed.`,
+      `Penny could not keep its own copy in ${root}, which others may reach, so nothing changed.`,
     );
   const into = mkdtempSync(join(root, `${markOf(dataDir)}-`));
   try {
@@ -129,7 +129,7 @@ export async function unpackWindowsCopy(
     });
     const exe = join(into, WINDOWS_COPY_EXE);
     if (code !== 0 || !existsSync(exe))
-      throw new Error("Infinitary's Windows copy did not unpack whole, so nothing changed.");
+      throw new Error("Penny's Windows copy did not unpack whole, so nothing changed.");
     return exe;
   } catch (error) {
     rmSync(into, { recursive: true, force: true });

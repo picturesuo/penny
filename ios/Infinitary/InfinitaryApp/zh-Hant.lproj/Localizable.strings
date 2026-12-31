@@ -7,9 +7,9 @@
 "phoneShortcutGlanceWaiting" = "等你處理的任務";
 "phoneShortcutGlanceWorking" = "工作中的任務";
 "phoneShortcutMessageAsk" = "要讓大副聽到什麼？";
-"phoneShortcutMessageDescription" = "不必打開 App，就能把話傳給 Infinitary 所顯示電腦上的大副。";
+"phoneShortcutMessageDescription" = "不必打開 App，就能把話傳給 Penny 所顯示電腦上的大副。";
 "phoneShortcutMessageTitle" = "傳訊息給大副";
 "phoneShortcutMessageWords" = "訊息";
 "phoneShortcutOpenCard" = "卡片";
-"phoneShortcutOpenDescription" = "在等你處理的卡片上打開 Infinitary：最新的一張，或你選的那張。";
+"phoneShortcutOpenDescription" = "在等你處理的卡片上打開 Penny：最新的一張，或你選的那張。";
 "phoneShortcutOpenTitle" = "打開等待中的卡片";

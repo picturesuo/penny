@@ -80,9 +80,13 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
-        // The words tests read the catalog itself, the source every language's strings.xml is written from.
+        // The words tests read the catalog itself, the source every language's strings.xml is written from, with Penny's
+        // name in it as the kit's `pennysWords` task writes it.
         unitTests.all {
-            it.systemProperty("infinitary.catalog", rootDir.resolve("../src/shared/i18n/messages").absolutePath)
+            val pennysWords = rootDir.resolve("kit/build/pennysWords")
+            it.dependsOn(":kit:pennysWords")
+            it.inputs.dir(pennysWords).withPathSensitivity(PathSensitivity.RELATIVE)
+            it.systemProperty("infinitary.catalog", pennysWords.absolutePath)
             // The screen tests' stand-in computer holds the iPhone kit's own Home fixture, as the kit's tests do.
             it.systemProperty("infinitary.iosFixtures", rootDir.resolve("../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures").absolutePath)
             // The launcher icon's test holds it to the iPhone's, the app icon drawn flat.

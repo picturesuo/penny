@@ -53,7 +53,7 @@ describe("chooseUserDataDir", () => {
     });
   });
 
-  it("opens the release's own folder, Infinitary's", () => {
+  it("opens the release's own folder, Penny's", () => {
     expect(
       chooseUserDataDir(input({ packaged: true, readAppPackageJson: releasePackageJson })),
     ).toEqual({ kind: "flavor", flavor: "release", dir: `${appData}/penny-for-your-thoughts` });

@@ -826,7 +826,7 @@ export function mcpIntegration(
     const keys = options.keys;
     if (!open || !keys?.shown())
       throw new McpConnectError(
-        `${name} asks for a sign-in, which Infinitary keeps in Secrets. Secrets is not offered on this computer.`,
+        `${name} asks for a sign-in, which Penny keeps in Secrets. Secrets is not offered on this computer.`,
       );
     const choice = handle.app;
     // Another row's app, used again for a second account: only one this
@@ -897,7 +897,7 @@ export function mcpIntegration(
         issued.accessToken,
       );
       throw new McpConnectError(
-        "Infinitary keeps a server's sign-in in Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings → Secrets.",
+        "Penny keeps a server's sign-in in Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings → Secrets.",
       );
     }
     // An attempt whose wait ended while it kept its keys never takes the
@@ -973,7 +973,7 @@ export function mcpIntegration(
             env,
             keys: runs.keys,
             operation: `Start ${server.name}, an ${INTEGRATION_KIND_NAMES.mcp}, and keep talking to it`,
-            result: "Its connection, which Infinitary keeps until the server stops",
+            result: "Its connection, which Penny keeps until the server stops",
           };
         },
         start: (program) => {
@@ -999,7 +999,7 @@ export function mcpIntegration(
     register(keys);
     const used = await keys.use({
       id: randomUUID(),
-      reason: `Infinitary starts ${server.name}, an ${INTEGRATION_KIND_NAMES.mcp} you added in Integrations, with its keys.`,
+      reason: `Penny starts ${server.name}, an ${INTEGRATION_KIND_NAMES.mcp} you added in Integrations, with its keys.`,
       broker: MCP_BROKER,
       input: { server: server.id, runs: server.runs },
     });
@@ -1230,7 +1230,7 @@ export function mcpIntegration(
         // question; a typed reference could name another server's.
         if (parsed.kind === "program" && Object.keys(parsed.keys).length > 0)
           throw new McpConnectError(
-            "Runs names a key kept in Secrets: write the key itself, and Infinitary keeps it in Secrets for this server.",
+            "Runs names a key kept in Secrets: write the key itself, and Penny keeps it in Secrets for this server.",
           );
         // Before its keys are kept or anything is reached.
         const refused = policyRefusal(typed);
@@ -1253,7 +1253,7 @@ export function mcpIntegration(
           const moved = await keepValues(keys, name, typed);
           if (!moved)
             throw new McpConnectError(
-              "Infinitary keeps a server's keys in Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings → Secrets.",
+              "Penny keeps a server's keys in Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings → Secrets.",
             );
           kept = moved.kept;
           runs = moved.runs;

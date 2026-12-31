@@ -35,7 +35,7 @@ describe("openFrameLink", () => {
     const open = vi.fn(async () => undefined);
     openFrameLink(PR, steps({ open }));
     expect(open).toHaveBeenCalledWith(PR);
-    expect(lines()).toEqual([`[infinitary] link ${PR}: opening it in the browser`]);
+    expect(lines()).toEqual([`[penny] link ${PR}: opening it in the browser`]);
   });
 
   it("says why when the address is not one a card may open and notifies onRefused when admitted and focused", () => {
@@ -46,7 +46,7 @@ describe("openFrameLink", () => {
     expect(open).not.toHaveBeenCalled();
     expect(onRefused).toHaveBeenCalledWith("file:///etc/hosts");
     expect(lines()).toEqual([
-      "[infinitary] link file:///etc/hosts: not opened, it is not an address a card may open",
+      "[penny] link file:///etc/hosts: not opened, it is not an address a card may open",
     ]);
   });
 
@@ -71,8 +71,8 @@ describe("openFrameLink", () => {
     expect(onRefused).toHaveBeenCalledWith(PR);
     expect(onOpened).not.toHaveBeenCalled();
     expect(lines()).toEqual([
-      `[infinitary] link ${PR}: opening it in the browser`,
-      `[infinitary] link ${PR}: not opened, it is not an address the app opens`,
+      `[penny] link ${PR}: opening it in the browser`,
+      `[penny] link ${PR}: not opened, it is not an address the app opens`,
     ]);
   });
 
@@ -92,9 +92,7 @@ describe("openFrameLink", () => {
     const open = vi.fn(async () => undefined);
     openFrameLink(PR, steps({ admitted: () => false, open }));
     expect(open).not.toHaveBeenCalled();
-    expect(lines()).toEqual([
-      `[infinitary] link ${PR}: not opened, its card is not the one on screen`,
-    ]);
+    expect(lines()).toEqual([`[penny] link ${PR}: not opened, its card is not the one on screen`]);
   });
 
   it("says why, and where focus was, when its frame did not hold the window's focus", () => {
@@ -103,7 +101,7 @@ describe("openFrameLink", () => {
     openFrameLink(PR, steps({ whenFocused: (_then, otherwise) => otherwise(), open }));
     expect(open).not.toHaveBeenCalled();
     expect(lines()).toEqual([
-      `[infinitary] link ${PR}: not opened, its frame did not hold the window's focus (focus was on textarea "Task prompt")`,
+      `[penny] link ${PR}: not opened, its frame did not hold the window's focus (focus was on textarea "Task prompt")`,
     ]);
   });
 
@@ -114,8 +112,8 @@ describe("openFrameLink", () => {
     await failed.catch(() => {});
     await Promise.resolve();
     expect(lines()).toEqual([
-      `[infinitary] link ${PR}: opening it in the browser`,
-      `[infinitary] link ${PR}: not opened, the system could not open it: no browser`,
+      `[penny] link ${PR}: opening it in the browser`,
+      `[penny] link ${PR}: not opened, the system could not open it: no browser`,
     ]);
   });
 });
@@ -128,8 +126,8 @@ describe("noteDroppedLinkMessage", () => {
     noteDroppedLinkMessage({ fm: 2, type: "resize", height: 1 }, "its frame is gone");
     noteDroppedLinkMessage("noise", "its frame is gone");
     expect(lines()).toEqual([
-      `[infinitary] link ${PR}: not opened, its frame is gone`,
-      "[infinitary] link null: not opened, its message is not one the bridge sends",
+      `[penny] link ${PR}: not opened, its frame is gone`,
+      "[penny] link null: not opened, its message is not one the bridge sends",
     ]);
   });
 });

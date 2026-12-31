@@ -619,7 +619,7 @@ export class ComputerBrowsers {
       case "inf:task-browser:grant":
         return {
           ok: false,
-          text: "That computer keeps its own sign-ins now. Update Infinitary on this computer to use them.",
+          text: "That computer keeps its own sign-ins now. Update Penny on this computer to use them.",
         } satisfies TaskBrowserCommandResult;
       case "inf:task-browser:sign-out":
         return { ok: true };

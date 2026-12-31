@@ -48,8 +48,8 @@ class PhoneShortcutTest {
 
     // A phone that shows no computer says what the widget says.
     @Test fun aCheckWithNoComputerSaysToJoin() {
-        assertEquals("Open Infinitary to join your computer", PhoneShortcut.said(null, live = false))
-        assertEquals("Open Infinitary to join your computer", PhoneShortcut.said(PhoneGlance.none(0.0, null), live = true))
+        assertEquals("Open Penny to join your computer", PhoneShortcut.said(null, live = false))
+        assertEquals("Open Penny to join your computer", PhoneShortcut.said(PhoneGlance.none(0.0, null), live = true))
     }
 
     // The plan: "confirms only after the computer accepts, gives up at 15 seconds saying nothing was sent".

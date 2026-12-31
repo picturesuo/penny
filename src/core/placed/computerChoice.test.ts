@@ -431,7 +431,7 @@ describe("the computer signals", () => {
     );
     expect(facts.task_priority).toBe("urgent (P0)");
     expect(facts.computer_1).toBe(
-      "Kun's MacBook Pro (this computer, the one Infinitary's window runs on); whether someone is using it now is unknown",
+      "Kun's MacBook Pro (this computer, the one Penny's window runs on); whether someone is using it now is unknown",
     );
     expect(facts.computer_2).toBe(
       "Kun’s Mac mini (another computer of the person's); nobody is using it now",
@@ -447,7 +447,7 @@ describe("the computer signals", () => {
     expect(earlier.task_priority).toBeUndefined();
     expect(earlier.local_time).toBeUndefined();
     expect(earlier.computer_1).toBe(
-      "Kun's MacBook Pro (this computer, the one Infinitary's window runs on); has room for about 3 more tasks like this; best model here anthropic-claude/claude-opus-5-5",
+      "Kun's MacBook Pro (this computer, the one Penny's window runs on); has room for about 3 more tasks like this; best model here anthropic-claude/claude-opus-5-5",
     );
   });
 

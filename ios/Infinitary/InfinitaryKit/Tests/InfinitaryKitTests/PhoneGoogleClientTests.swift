@@ -57,7 +57,7 @@ import PhoneTestIdentity
         let state = try #require(PhoneGoogleClientState.of(client, health: health, computer: "Studio Mac"))
         #expect(state.words == "Mark your client for agents")
         // INF-7536's plan, A7: the phone checks again itself on the way back, so no line sends the person to the computer.
-        #expect(state.detail.hasSuffix("and save. Infinitary checks again when you come back."))
+        #expect(state.detail.hasSuffix("and save. Penny checks again when you come back."))
         #expect(state.tone == .warning)
         #expect(state.next == .open(try #require(URL(string: link))))
         #expect(state.nextWords == "Open Google Cloud")
@@ -70,7 +70,7 @@ import PhoneTestIdentity
         let (three, health) = try row(health: "ok", client: #"{"kept":true,"mcp":{"refused":"service","off":["drive","docs","sheets"],"link":"\#(link)"}}"#)
         let state = try #require(PhoneGoogleClientState.of(three, health: health, computer: "Studio Mac"))
         #expect(state.words == "Turn on Drive, Docs and Sheets")
-        #expect(state.detail == "Gmail and Calendar work. Drive, Docs and Sheets are switched off in your Google Cloud project. Press Turn on in Google Cloud, then Next and Enable on Google's page. Infinitary checks again when you come back.")
+        #expect(state.detail == "Gmail and Calendar work. Drive, Docs and Sheets are switched off in your Google Cloud project. Press Turn on in Google Cloud, then Next and Enable on Google's page. Penny checks again when you come back.")
         #expect(state.next == .turnOn(try #require(URL(string: link))))
         #expect(state.nextWords == "Turn on in Google Cloud")
         let (older, _) = try row(health: "ok", client: #"{"kept":true,"mcp":{"refused":"service","services":["gmail","calendar"],"link":"\#(link)"}}"#)

@@ -132,7 +132,7 @@ export function awakeState(input: AwakeChoiceInput): DecisionState {
   // i18n-exempt: served only to the decision model, never shown to a person
   return {
     facts: {
-      computer: `${input.computer.name} (${input.computer.here ? "this computer, the one Infinitary's window runs on" : "another computer of the person's"})`,
+      computer: `${input.computer.name} (${input.computer.here ? "this computer, the one Penny's window runs on" : "another computer of the person's"})`,
       power_now: input.power === "plugged" ? "plugged in" : "on battery power",
       local_time: input.localTime,
       standing_directions: kept.length

@@ -83,45 +83,42 @@ export function askLoginShellEarly(
 }
 
 export const RUN_WORDS = {
-  started: "Infinitary is running here with no window, started by a command.",
-  stopped: "Infinitary stopped.",
+  started: "Penny is running here with no window, started by a command.",
+  stopped: "Penny stopped.",
   movedAway: "Your first mate moved to another computer, so this run ends for good.",
   /** A reset this run took (docs/reset.md): nothing starts this run again, and the next start wipes the folder. */
   reset: () => m.resetRunEnded(),
   /** Why a run on Windows stopped: a stop asked through its data folder, where no signal can ask one. */
-  stopAsked: "Infinitary stopped when asked.",
+  stopAsked: "Penny stopped when asked.",
   usage: [
-    "Usage: infinitary run [--settings <file>]",
-    "Starts Infinitary here with no window, until it is stopped.",
+    "Usage: penny-for-your-thoughts run [--settings <file>]",
+    "Starts Penny here with no window, until it is stopped.",
     "With --settings, programs are found in the folders the file lists, and no login shell is asked:",
     '  { "path": ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"] }',
   ],
-  alreadyOpen: ["Infinitary is already open here, as this user.", "Quit it, then run this again."],
+  alreadyOpen: ["Penny is already open here, as this user.", "Quit it, then run this again."],
   handOver: [
-    `Infinitary has work from ${APP_IDENTITIES.fm.app.release} to bring over first.`,
-    "Open Infinitary with its window once to bring it over, then run this again.",
+    `Penny has work from ${APP_IDENTITIES.fm.app.release} to bring over first.`,
+    "Open Penny with its window once to bring it over, then run this again.",
   ],
   controls: [
-    `Infinitary here controls your first mate on another ${COMPUTER.one}, so there is nothing for a command to run here.`,
-    "Leave it from Infinitary's window here first, then run this again.",
+    `Penny here controls your first mate on another ${COMPUTER.one}, so there is nothing for a command to run here.`,
+    "Leave it from Penny's window here first, then run this again.",
   ],
   needsDisplay: [
-    `Infinitary needs Xvfb to run on a ${COMPUTER.one} with no screen.`,
+    `Penny needs Xvfb to run on a ${COMPUTER.one} with no screen.`,
     "Install Xvfb with your system's software, then run this again.",
   ],
   restart: [
     "Your first mate starts again here, so this run ends.",
     "Start it again if nothing starts it for you.",
   ],
-  updated: [
-    "Infinitary here was updated, so this run ends.",
-    "Start it again to run the new version.",
-  ],
+  updated: ["Penny here was updated, so this run ends.", "Start it again to run the new version."],
   settings: (file: string, reason: string) => [
-    `Infinitary could not use the settings file ${file}: ${reason}.`,
+    `Penny could not use the settings file ${file}: ${reason}.`,
     "Fix the file, then run this again.",
   ],
-  couldNotStart: (reason: string) => [`Infinitary could not start: ${reason}`],
+  couldNotStart: (reason: string) => [`Penny could not start: ${reason}`],
   /** A refusal the window would show as a page of its own, as two lines. */
   refusal: (refusal: Pick<DataRefusal, "title" | "message">) => [
     `${refusal.title}.`,

@@ -14,6 +14,7 @@ export const DESKTOP_BUILD: readonly string[] = [
   "src/",
   "resources/",
   "packaging/",
+  "penny/",
   "vendor/",
   "tailscale-helper/",
   "store/",

@@ -7,9 +7,9 @@
 "phoneShortcutGlanceWaiting" = "Zadania czekające";
 "phoneShortcutGlanceWorking" = "Zadania w toku";
 "phoneShortcutMessageAsk" = "Co ma usłyszeć twój pierwszy oficer?";
-"phoneShortcutMessageDescription" = "Wysyła słowa do twojego pierwszego oficera na komputerze, który pokazuje Infinitary, bez otwierania aplikacji.";
+"phoneShortcutMessageDescription" = "Wysyła słowa do twojego pierwszego oficera na komputerze, który pokazuje Penny, bez otwierania aplikacji.";
 "phoneShortcutMessageTitle" = "Napisz do pierwszego oficera";
 "phoneShortcutMessageWords" = "Wiadomość";
 "phoneShortcutOpenCard" = "Karta";
-"phoneShortcutOpenDescription" = "Otwiera Infinitary na karcie, która na ciebie czeka: najnowszej albo wybranej przez ciebie.";
+"phoneShortcutOpenDescription" = "Otwiera Penny na karcie, która na ciebie czeka: najnowszej albo wybranej przez ciebie.";
 "phoneShortcutOpenTitle" = "Otwórz czekającą kartę";

@@ -106,7 +106,7 @@ test("the saved-data refusal resets Infinitary once the person confirms", async 
   }
 });
 
-test("Infinitary could not start offers Try again and Reset Infinitary", async () => {
+test("Penny could not start offers Try again and Reset Penny", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = scratchDir("reset-could-not-start-");
   const homeDir = scratchDir("reset-could-not-start-home-");
@@ -132,7 +132,7 @@ test("Infinitary could not start offers Try again and Reset Infinitary", async (
       await launched.close();
     });
 
-    await test.step("Reset Infinitary asks first, then resets with no first mate running", async () => {
+    await test.step("Reset Penny asks first, then resets with no first mate running", async () => {
       const launched = await stuck();
       await askAndKeep(launched.page);
       // An isolated folder has no system confirmation, so the question alone confirms.

@@ -7,9 +7,9 @@
 "phoneShortcutGlanceWaiting" = "Tâches en attente";
 "phoneShortcutGlanceWorking" = "Tâches en cours";
 "phoneShortcutMessageAsk" = "Que doit entendre votre second ?";
-"phoneShortcutMessageDescription" = "Envoie des mots à votre second sur l’ordinateur affiché par Infinitary, sans ouvrir l’app.";
+"phoneShortcutMessageDescription" = "Envoie des mots à votre second sur l’ordinateur affiché par Penny, sans ouvrir l’app.";
 "phoneShortcutMessageTitle" = "Écrire à votre second";
 "phoneShortcutMessageWords" = "Message";
 "phoneShortcutOpenCard" = "Carte";
-"phoneShortcutOpenDescription" = "Ouvre Infinitary sur une carte qui vous attend : la plus récente, ou celle que vous choisissez.";
+"phoneShortcutOpenDescription" = "Ouvre Penny sur une carte qui vous attend : la plus récente, ou celle que vous choisissez.";
 "phoneShortcutOpenTitle" = "Ouvrir une carte en attente";

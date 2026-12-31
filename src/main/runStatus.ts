@@ -16,12 +16,12 @@ import { commandWords } from "./workCommand";
 
 export const STATUS_WORDS = {
   usage: [
-    "Usage: infinitary status [--json]",
-    "Reads the command's status without starting Infinitary.",
+    "Usage: penny-for-your-thoughts status [--json]",
+    "Reads the command's status without starting Penny.",
   ],
-  running: "A command is running Infinitary here.",
-  stopped: "No command is running Infinitary here.",
-  unknown: "Infinitary could not read whether a command is running here.",
+  running: "A command is running Penny here.",
+  stopped: "No command is running Penny here.",
+  unknown: "Penny could not read whether a command is running here.",
   noStop: "No previous stop was recorded.",
   lastStop: "Last recorded stop:",
   interrupted:
@@ -31,7 +31,7 @@ export const STATUS_WORDS = {
   noEnvironment: "No environment reading was recorded.",
   environment: "Environment when the command started (not a live check):",
   display: {
-    own: "Hidden pages use Infinitary's own display.",
+    own: "Hidden pages use Penny's own display.",
     session: "A display was named by the login session.",
     none: "No display was available for hidden pages.",
     unknown: "Whether hidden pages can draw here is unknown.",
@@ -43,7 +43,7 @@ export const STATUS_WORDS = {
     unknown: "This account's login Keychain's lock state was not available.",
     "not-applicable": "The macOS Keychain is not used on this system.",
   },
-  voice: "Voice is not prepared when a command starts Infinitary.",
+  voice: "Voice is not prepared when a command starts Penny.",
   notifications: "Delivery of notifications in this session has not been checked.",
 } as const;
 

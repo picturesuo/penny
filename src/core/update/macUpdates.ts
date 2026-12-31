@@ -249,7 +249,7 @@ export function createMacUpdateChecker(options: {
 
   async function setChannel(next: UpdateChannel): Promise<UpdateStatus> {
     if (phase === "installing" || phase === "ready")
-      throw new Error("The update is installing. Change channels after Infinitary restarts.");
+      throw new Error("The update is installing. Change channels after Penny restarts.");
     await options.policy?.ready;
     if (locked()) throw new PolicyLocked("updateChannel");
     // Save first: a failed write leaves the old subscription and download untouched.

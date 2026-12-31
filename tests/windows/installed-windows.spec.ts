@@ -324,7 +324,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
     expect(top.map((process) => process.parent.toLowerCase())).toEqual(["explorer.exe"]);
   });
 
-  await test.step("while the Git offer holds the data folder with no door open yet, the link command says Infinitary is open here but did not answer", async () => {
+  await test.step("while the Git offer holds the data folder with no door open yet, the link command says Penny is open here but did not answer", async () => {
     // The window takes the folder's lock, a file Chromium holds open that names no process, before
     // it offers Git, and opens the door the command asks at only once the offer is answered.
     let said = "";

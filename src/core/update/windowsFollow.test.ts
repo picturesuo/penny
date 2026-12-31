@@ -72,7 +72,7 @@ function windowsWindow(keepsOwnCopy: () => boolean) {
  */
 function workOnTrial(workDataDir: string, before: string, copies: string) {
   mkdirSync(join(workDataDir, "app"), { recursive: true });
-  const service = { label: "Infinitary work", file: join(workDataDir, "work-task.xml") };
+  const service = { label: "Penny work", file: join(workDataDir, "work-task.xml") };
   writeFileSync(service.file, `<Command>${before}</Command>\n`);
   writeInstalled(workDataDir, { service, app: before });
   const previous = setAsidePath(workDataDir);

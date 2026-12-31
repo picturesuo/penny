@@ -34,7 +34,7 @@ const SLOTS = ["program", "interpreter", "file", "env-file"] as const;
 const SPELLINGS = ["absolute", "relative", "link", "dot-dot"] as const;
 const PLACES = ["inside", "outside", "look-alike"] as const;
 
-describe.runIf(process.platform !== "win32")("rule 1: Infinitary's own task commands", () => {
+describe.runIf(process.platform !== "win32")("rule 1: Penny's own task commands", () => {
   it("refuses exactly the runs naming a file inside the command folder, over every slot, spelling and place", async () => {
     const root = realpathSync(scratchDir("secrets-rule-commands-"));
     const folder = join(root, "Resources", "axi-bin");

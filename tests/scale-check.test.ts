@@ -648,7 +648,7 @@ const REQUIRED_ACTION = {
   target: "the work computer",
   title: "Install the new version on the work computer",
   consequence: "Until then the work computer runs the old version.",
-  instructions: ["Open Infinitary on the work computer.", "Choose Update now."],
+  instructions: ["Open Penny on the work computer.", "Choose Update now."],
   criterion: "The work computer reports the new version.",
   prerequisites: [],
   completion: { kind: "manual" as const, label: "I installed it" },

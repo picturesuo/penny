@@ -270,7 +270,7 @@ function gateHolder(host: PluginHost, gate: AppPanelGate, title: string) {
           unregister = registerGate(host, gate);
           for (const folder of folders) railRefusals.clear("app", folder.id);
         } catch (error) {
-          console.warn(`[infinitary] the ${title} panel was not mounted: ${String(error)}`);
+          console.warn(`[penny] the ${title} panel was not mounted: ${String(error)}`);
           for (const folder of folders) {
             railRefusals.refuse("app", folder.id, refusalWords(error));
           }

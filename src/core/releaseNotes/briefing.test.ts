@@ -314,7 +314,7 @@ describe("the star ask", () => {
     const panel =
       /<div class="inf-panel" data-star-ask=""[^>]*>.*?<\/a><\/div>/.exec(body)?.[0] ?? "";
     expect(text(panel)).toBe(
-      "Open sourceInfinitary is open source. If you find it useful, a star on GitHub helps more people discover it.Star on GitHub",
+      "Open sourcePenny is open source. If you find it useful, a star on GitHub helps more people discover it.Star on GitHub",
     );
     expect(panel).toContain('<a href="https://github.com/picturesuo/penny"');
     const at = body.indexOf(panel);

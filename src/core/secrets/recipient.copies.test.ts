@@ -39,7 +39,7 @@ function app() {
   return { root, axiBin, wrapper, cwd };
 }
 
-describe.runIf(POSIX)("a protected run and Infinitary's own task commands", () => {
+describe.runIf(POSIX)("a protected run and Penny's own task commands", () => {
   it("is refused when the program, a file argument or a script's #! interpreter is one", async () => {
     const a = app();
     writeFileSync(join(a.cwd, "heavy.sh"), `#!${a.wrapper}\necho hi\n`);

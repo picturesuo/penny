@@ -119,7 +119,7 @@ const within = async (done: () => boolean) => {
 /** The version the window's first mate says this copy is, with its update. */
 const updateStatus = (page: Page) => page.evaluate(() => window.infinitary.update.status());
 
-test("Infinitary on Windows updates itself from its channel, refusing a wrong checksum and a broken download", async () => {
+test("Penny on Windows updates itself from its channel, refusing a wrong checksum and a broken download", async () => {
   test.setTimeout(50 * 60_000);
   if (!channel) return;
   const [older, newer] = UPDATE_VERSIONS[channel];

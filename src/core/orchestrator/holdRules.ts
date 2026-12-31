@@ -375,7 +375,7 @@ export class HoldRules {
       this.host.endUpdateHold(
         record.id,
         // i18n-exempt: a steer served to the crewmate, not shown to a person
-        `Infinitary ${version} is installed on ${device ? "the computer this task runs on" : "this computer"}`,
+        `Penny ${version} is installed on ${device ? "the computer this task runs on" : "this computer"}`,
       );
     }
   }

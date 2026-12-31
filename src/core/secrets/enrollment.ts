@@ -43,7 +43,7 @@ export function enrollCardBody(
 ) {
   const label = escapeCardText(input.label);
   return `<p>${label} asks to approve Secrets uses from where it is.</p>
-        <p>Check that this code matches the one Infinitary shows on ${label}:</p>
+        <p>Check that this code matches the one Penny shows on ${label}:</p>
         <p><code class="inf-mono" style="font-size:14px">${approvalCode(key)}</code></p>
         <p>If the codes differ, choose Not now.</p>
         <p>${escapeCardText(m.secretsEnrollUse({ device: input.label }))}</p>

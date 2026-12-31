@@ -78,7 +78,7 @@ test("a command starts the whole app with no window, and a stop signal stops it 
   ).toEqual({ n: 0 });
 });
 
-test("a second command while one runs says Infinitary is already open and exits 1", async () => {
+test("a second command while one runs says Penny is already open and exits 1", async () => {
   const userDataDir = scratchDir("infinitary-run-command-");
   const first = run(await runEnv(userDataDir));
   await first.started();

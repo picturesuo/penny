@@ -337,10 +337,16 @@ function linuxTools(has: LinuxStandIns): string {
  * A stand-in for the program an installed Infinitary runs from: it answers
  * its version, and writes down how it was started to join.
  */
-function packageProgram(version: string, record: string, background = "running", exit = 0): string {
+function packageProgram(
+  version: string,
+  record: string,
+  background = "running",
+  exit = 0,
+  called = "Penny",
+): string {
   return [
     "#!/bin/sh",
-    `if [ "$1 $2" = "work version" ]; then echo "Infinitary ${version} · contract 11.0.0"; exit 0; fi`,
+    `if [ "$1 $2" = "work version" ]; then echo "${called} ${version} · contract 11.0.0"; exit 0; fi`,
     recordWords(record, background),
     exit === 0 ? 'echo "Joined (stand-in)."' : `echo "Did not join (stand-in)."; exit ${exit}`,
     "",
@@ -424,7 +430,7 @@ describe("the command that adds another Mac", () => {
     expect(out).toBe(
       [
         ...macAsk("MacBook Pro", ME),
-        "Type yes to agree: Getting Infinitary from MacBook Pro… done.",
+        "Type yes to agree: Getting Penny from MacBook Pro… done.",
         "Joined (stand-in).",
         "",
       ].join("\n"),
@@ -542,7 +548,7 @@ describe("the command that adds another Mac", () => {
     expect(out).toBe(
       [
         ...macAsk(LONGEST_NAME, ME),
-        `Type yes to agree: Getting Infinitary from ${LONGEST_NAME}… done.`,
+        `Type yes to agree: Getting Penny from ${LONGEST_NAME}… done.`,
         "Joined (stand-in).",
         "",
       ].join("\n"),
@@ -591,7 +597,7 @@ describe("the command that adds another Mac", () => {
     const command = (link: string) => joinCommand({ ...MAC, link });
     const tail = (lines: readonly string[]) => [
       ...macAsk("MacBook Pro", ME),
-      "Type yes to agree: Getting Infinitary from MacBook Pro… ",
+      "Type yes to agree: Getting Penny from MacBook Pro… ",
       ...lines,
       "",
     ];
@@ -755,7 +761,7 @@ describe.runIf(process.platform === "darwin")(
       const lines = shown(out).split("\n");
       expect(lines.slice(-4)).toEqual([
         commandDownloadFallback("MacBook Pro", mismatch),
-        "Getting Infinitary from MacBook Pro… done.",
+        "Getting Penny from MacBook Pro… done.",
         "Joined (stand-in).",
         "",
       ]);
@@ -790,7 +796,7 @@ describe.runIf(process.platform === "darwin")(
         expect(shown(out)).toContain(
           [
             commandDownloadFallback("MacBook Pro", false),
-            "Getting Infinitary from MacBook Pro… done.",
+            "Getting Penny from MacBook Pro… done.",
           ].join("\n"),
         );
         // The stalled transfer went with the command's downloader.
@@ -961,19 +967,23 @@ describe("the command run on a Linux computer", () => {
   // INF-1181's accepted plan: an installed Infinitary joins with no download; after it joins,
   // the work keeps running after logout, or the join names the one sudo line (captain's "linger" pick).
   it.each([
-    ["keeps its work on after logout where systemd lets it", "allowed", true],
-    ["names the one sudo line where systemd does not let it", "refused", false],
+    ["keeps its work on after logout where systemd lets it", "allowed", true, "Penny"],
+    ["names the one sudo line where systemd does not let it", "refused", false, "Penny"],
+    // A copy from before the app's words said Penny still answers with Infinitary's name.
+    ["reads the version an older copy says", "allowed", true, "Infinitary"],
   ] as const)(
-    "joins with an Infinitary installed there, gets nothing, and %s",
-    async (_, linger, on) => {
+    "joins with a Penny installed there, gets nothing, and %s",
+    async (_, linger, on, called) => {
       const at = await home({
         bundle: standInBundle(join(scratchDir("infinitary-command-x-"), "x")),
       });
       const invite = await at.invite();
       const files = linuxFiles();
-      writeFileSync(files.linux.packageBin, packageProgram(VERSION, join(files.record, "joined")), {
-        mode: 0o755,
-      });
+      writeFileSync(
+        files.linux.packageBin,
+        packageProgram(VERSION, join(files.record, "joined"), "running", 0, called),
+        { mode: 0o755 },
+      );
       const { out, code } = await run(
         joinCommand({ ...MAC, link: invite.link, linux: files.linux }),
         "",
@@ -1098,7 +1108,7 @@ describe("the command run on a Linux computer", () => {
       expect(out).toBe(
         [
           ...macAsk("MacBook Pro", ME),
-          "Type yes to agree: Getting Infinitary from MacBook Pro… done.",
+          "Type yes to agree: Getting Penny from MacBook Pro… done.",
           COMMAND_INSTALLING,
           "Joined (stand-in).",
           // The install turned linger on in the same sudo step.
@@ -1222,7 +1232,7 @@ describe("the command run on a Linux computer", () => {
       expect(out).toBe(
         [
           ...macAsk("MacBook Pro", ME),
-          "Type yes to agree: Getting Infinitary from MacBook Pro… done.",
+          "Type yes to agree: Getting Penny from MacBook Pro… done.",
           COMMAND_INSTALLING,
           "Joined (stand-in).",
           ...afterLogout(ME, false),
@@ -1284,7 +1294,7 @@ describe("the command run on a Linux computer", () => {
       expect(out).toBe(
         [
           ...macAsk("MacBook Pro", ME),
-          "Type yes to agree: Getting Infinitary from MacBook Pro… done.",
+          "Type yes to agree: Getting Penny from MacBook Pro… done.",
           COMMAND_INSTALLING,
           "Did not join (stand-in).",
           ...lingerStays(ME),

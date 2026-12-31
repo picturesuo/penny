@@ -595,7 +595,7 @@ export function placementFloorHold(
 const REJECTION_WORDS: Record<PlacementRejection, string> = {
   "requirements-invalid": "requirements could not be resolved",
   "out-of-reach": "out of reach",
-  "older-firstmate": "has an older Infinitary",
+  "older-firstmate": "has an older Penny",
   "work-disabled": "not taking work",
   "bound-elsewhere": "the task can start only on another computer",
   "platform-unknown": "system or architecture unknown",

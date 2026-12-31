@@ -7,9 +7,9 @@
 "phoneShortcutGlanceWaiting" = "Wartende Aufgaben";
 "phoneShortcutGlanceWorking" = "Laufende Aufgaben";
 "phoneShortcutMessageAsk" = "Was soll dein erster Offizier hören?";
-"phoneShortcutMessageDescription" = "Sendet Worte an deinen ersten Offizier auf dem Computer, den Infinitary zeigt, ohne die App zu öffnen.";
+"phoneShortcutMessageDescription" = "Sendet Worte an deinen ersten Offizier auf dem Computer, den Penny zeigt, ohne die App zu öffnen.";
 "phoneShortcutMessageTitle" = "Deinem ersten Offizier schreiben";
 "phoneShortcutMessageWords" = "Nachricht";
 "phoneShortcutOpenCard" = "Karte";
-"phoneShortcutOpenDescription" = "Öffnet Infinitary auf einer Karte, die auf dich wartet: der neuesten oder der, die du wählst.";
+"phoneShortcutOpenDescription" = "Öffnet Penny auf einer Karte, die auf dich wartet: der neuesten oder der, die du wählst.";
 "phoneShortcutOpenTitle" = "Wartende Karte öffnen";

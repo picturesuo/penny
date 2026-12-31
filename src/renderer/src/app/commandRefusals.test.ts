@@ -196,7 +196,7 @@ describe("why a window command cannot run now", () => {
     for (const command of ["usage.unit", "allowance.recheck"] as const)
       expect(
         commandRefusal(command, { ...HOME, thisMac: { ...view, needsUpdateThere: true } }, CLEAR),
-      ).toBe("Update Infinitary on Mac mini to do this from here.");
+      ).toBe("Update Penny on Mac mini to do this from here.");
   });
 
   // The captain's answer on INF-1358's review: "Mark them off with the
@@ -281,7 +281,7 @@ describe("why a window command cannot run now", () => {
       const older = { ...HOME, thisMac: { ...view, secretsNeedUpdateThere: true as const } };
       expect(commandRefusal("settings.secrets", older, CLEAR)).toBeNull();
       expect(commandRefusal("secrets.move", older, CLEAR)).toBe(
-        "Update Infinitary on Mac mini to manage Secrets from here.",
+        "Update Penny on Mac mini to manage Secrets from here.",
       );
     });
   });

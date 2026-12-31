@@ -62,7 +62,7 @@ describe("the pairing link", () => {
     expect(parsePairingLink(buildPairingLink(link))).not.toHaveProperty("via");
   });
 
-  it("reads a link in the Firstmate 3000 scheme the same as one in Infinitary's", () => {
+  it("reads a link in the Firstmate 3000 scheme the same as one in Penny's", () => {
     const renamed = buildPairingLink(link);
     const old = renamed.replace("infinitary://", "firstmate3000://");
     expect(parsePairingLink(old)).toEqual(link);
@@ -93,7 +93,7 @@ describe("the pairing link", () => {
         reason = (error as Error).message;
       }
       expect(reason, text).toMatch(
-        /^This (is not a link|link to join Infinitary on another computer is damaged)/,
+        /^This (is not a link|link to join Penny on another computer is damaged)/,
       );
       expect(reason).not.toContain("c".repeat(43));
     }
@@ -168,9 +168,9 @@ describe("the words for a device", () => {
 
   it("saves the label in a line as a fact, worded where the line is read", () => {
     const line = said("devicesRestarted", { device: deviceLabelSaid(builder) });
-    expect(englishOf(line)).toBe("Infinitary on Running as Builder started again.");
+    expect(englishOf(line)).toBe("Penny on Running as Builder started again.");
     expect(inLanguage("de", () => wordSaid(line))).toBe(
-      "Infinitary auf Läuft als Builder wurde neu gestartet.",
+      "Penny auf Läuft als Builder wurde neu gestartet.",
     );
     expect(deviceLabelSaid(mini)).toBe("Mac mini");
   });

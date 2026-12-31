@@ -240,7 +240,7 @@ function appliesTo(task: HoursEndTask, sent: readonly string[]): string {
 
 function computerLine(computer: HoursEndComputer): string {
   // i18n-exempt: served only to the decision model, never shown to a person
-  const here = "the computer Infinitary's window runs on";
+  const here = "the computer Penny's window runs on";
   // i18n-exempt: served only to the decision model, never shown to a person
   const away = "another computer of the person's";
   // i18n-exempt: served only to the decision model, never shown to a person

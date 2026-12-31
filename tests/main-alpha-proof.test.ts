@@ -846,7 +846,7 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
   // cut; one started by hand starts none.
   // Penny's alpha from its first passing main check failed (run 51015906511): it has
   // no release secrets, so its passing main starts no alpha.
-  it("dispatches the alpha only from a passed main check a push started in Infinitary's own project", () => {
+  it("dispatches the alpha only from a passed main check a push started in Penny's own project", () => {
     const main = loadYamlFile(".github/workflows/main.yml") as {
       jobs: Record<string, { if?: string; needs?: string[] }>;
     };

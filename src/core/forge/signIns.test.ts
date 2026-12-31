@@ -1115,7 +1115,7 @@ describe("a key sign-in to a host on the person's own server", () => {
     await expect(
       signIns.signInWithKey({ kind: "github", address: "github.corp.example", key: SECOND }),
     ).rejects.toThrow(
-      "Infinitary could not confirm which github.corp.example account your projects use now, so nothing changed. Try again in a moment.",
+      "Penny could not confirm which github.corp.example account your projects use now, so nothing changed. Try again in a moment.",
     );
     expect(stamped).toEqual([]);
     expect(signIns.view().signIns.map((signIn) => signIn.login)).toEqual(["mona"]);

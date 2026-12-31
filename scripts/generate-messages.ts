@@ -51,6 +51,7 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { pennysMessage } from "../penny/names.ts";
 import {
   isPseudoLanguage,
   languageFormatTag,
@@ -307,7 +308,7 @@ function parseCatalog(tag: string, source: string, problems: string[]): Catalog 
       problems.push(`${where}: a message's name is camelCase, starting with a lowercase letter`);
       continue;
     }
-    const message = parseMessage(value, where, problems);
+    const message = parseMessage(pennysMessage(tag, id, value), where, problems);
     if (message) catalog.set(id, message);
   }
   return catalog;

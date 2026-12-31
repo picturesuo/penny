@@ -35,8 +35,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 placedWorldHooks({ now: () => Date.now(), reset: () => {} });
 
-const WAITS =
-  "website waits for Infinitary on Mac mini to be updated. It carries on once Mac mini is.";
+const WAITS = "website waits for Penny on Mac mini to be updated. It carries on once Mac mini is.";
 
 /**
  * The browser layer's word that a task's next conversation there must open

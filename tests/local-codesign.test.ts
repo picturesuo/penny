@@ -882,7 +882,7 @@ describe.skipIf(!onMacOS)("signing borrows the search list and always hands it b
  * It stays as it was, for a rollback: the signer reads, moves and deletes
  * nothing there, and makes its own material in ~/.infinitary/local-codesign.
  */
-describe("the signer from before the Infinitary rename", () => {
+describe("the signer from before the Penny rename", () => {
   function snapshot(dir: string) {
     return Object.fromEntries(
       readdirSync(dir, { recursive: true, encoding: "utf8" })

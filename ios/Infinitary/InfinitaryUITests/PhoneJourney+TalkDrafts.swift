@@ -83,7 +83,7 @@ extension PhoneJourney {
         XCTAssertFalse(app.buttons["add-photos"].isEnabled, "Reading only, a message carries words alone")
         // INF-1649: the line names the side to update; a home past the phone's floor means this phone.
         XCTAssertEqual(refusal.label,
-                       "Your first mate still hears your messages. Buttons come back once Infinitary on this phone is updated.")
+                       "Your first mate still hears your messages. Buttons come back once Penny on this phone is updated.")
         verifyPhoneComposerBounds(app: app)
         picture("read-only-draft")
         // INF-1649, the captain's direction A: a newer home whose major kept views answers this phone in full.
@@ -110,7 +110,7 @@ extension PhoneJourney {
         reach("Live", timeout: 20)
         XCTAssertTrue(app.staticTexts["connection-refusal"].waitForPresence(timeout: 20))
         XCTAssertEqual(app.staticTexts["connection-refusal"].label,
-                       "Your first mate still hears your messages. Buttons come back once Infinitary on Test Mac mini is updated.")
+                       "Your first mate still hears your messages. Buttons come back once Penny on Test Mac mini is updated.")
         XCTAssertFalse(app.buttons["add-photos"].isEnabled, "Reading only, a message carries words alone")
         picture("older-home-draft")
         // INF-4012 piece 2: a phone newer than the home's reach still sends its words, as one plain string.

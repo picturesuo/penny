@@ -67,7 +67,7 @@ class CardReplyPhotosTest : PhoneScreenFixture() {
         activity.onRequestPermissionsResult(asked.requestCode, asked.requestedPermissions, intArrayOf(android.content.pm.PackageManager.PERMISSION_DENIED))
         val line = hasTestTag("reply-line") and hasAnyAncestor(hasTestTag("card-${MergeCardFixture.CARD_ID}"))
         until { compose.onAllNodes(line).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNode(line).assertTextEquals("Allow Camera for Infinitary in Settings to take a photo.")
+        compose.onNode(line).assertTextEquals("Allow Camera for Penny in Settings to take a photo.")
         assertEquals(0, compose.onAllNodesWithTag("reply-photo-chip").fetchSemanticsNodes().size)
     }
 

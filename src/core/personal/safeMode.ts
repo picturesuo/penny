@@ -106,7 +106,7 @@ export class LaunchWatch {
       const detail = error instanceof Error ? error.message : String(error);
       const message = `launch record write failed: ${detail}`;
       if (this.options.log) this.options.log(message);
-      else console.error(`[infinitary] ${message}`);
+      else console.error(`[penny] ${message}`);
       return false;
     }
   }

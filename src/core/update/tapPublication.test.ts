@@ -772,7 +772,7 @@ describe("Firstmate 3000's casks after the old-cask switch", () => {
     );
   });
 
-  it("refuses a download from Infinitary's own tap under the old cask", () => {
+  it("refuses a download from Penny's own tap under the old cask", () => {
     expect(() =>
       renderCask(
         "alpha",

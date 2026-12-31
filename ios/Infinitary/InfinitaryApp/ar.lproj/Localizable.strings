@@ -7,9 +7,9 @@
 "phoneShortcutGlanceWaiting" = "المهام المنتظرة";
 "phoneShortcutGlanceWorking" = "المهام قيد العمل";
 "phoneShortcutMessageAsk" = "ماذا تريد أن يسمع نائب القبطان؟";
-"phoneShortcutMessageDescription" = "يرسل كلماتك إلى نائب القبطان على الحاسوب الذي يعرضه Infinitary، دون فتح التطبيق.";
+"phoneShortcutMessageDescription" = "يرسل كلماتك إلى نائب القبطان على الحاسوب الذي يعرضه Penny، دون فتح التطبيق.";
 "phoneShortcutMessageTitle" = "راسل نائب القبطان";
 "phoneShortcutMessageWords" = "الرسالة";
 "phoneShortcutOpenCard" = "البطاقة";
-"phoneShortcutOpenDescription" = "يفتح Infinitary على بطاقة تنتظرك: الأحدث، أو التي تختارها.";
+"phoneShortcutOpenDescription" = "يفتح Penny على بطاقة تنتظرك: الأحدث، أو التي تختارها.";
 "phoneShortcutOpenTitle" = "افتح بطاقة منتظرة";

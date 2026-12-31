@@ -70,7 +70,7 @@ export type CaptainConnection = {
 
 const C = INFINITARY_COMMAND;
 
-const DESCRIPTION = "Infinitary from your terminal, as you: your cards, your tasks and your crew.";
+const DESCRIPTION = "Penny from your terminal, as you: your cards, your tasks and your crew.";
 
 /** Rows a list prints unless `--limit` asks for others. */
 const ROWS = 50;
@@ -83,7 +83,7 @@ function invalid(message: string, help: string[] = []): never {
 
 function answerOf(reply: CaptainReply): Record<string, unknown> {
   if (reply.kind !== "answer")
-    throw new AxiError("Infinitary is still answering an earlier command; run this again", "BUSY");
+    throw new AxiError("Penny is still answering an earlier command; run this again", "BUSY");
   const { answer } = reply;
   if (answer.refused)
     throw new AxiError(
@@ -427,7 +427,7 @@ function checkboxAnswer(card: string, question: QuestionForm, values: string[]):
 /** What a card's button did that only Infinitary's window shows, in words. */
 function effectWords(effect: { target?: string } | undefined): Record<string, unknown> {
   return effect?.target
-    ? { window: `This button opens ${effect.target} in Infinitary's window; open it there.` }
+    ? { window: `This button opens ${effect.target} in Penny's window; open it there.` }
     : {};
 }
 
@@ -1461,7 +1461,7 @@ async function note(args: AxiArguments, connection: CaptainConnection): Promise<
   );
   return printed(args, data, [
     `Run \`${C} receipts\` to see when your first mate handled it`,
-    "listening 0 means no turned-on rule listens, so nothing wakes your first mate: turn on the Infinitary Inbox events rule in Settings → Automation",
+    "listening 0 means no turned-on rule listens, so nothing wakes your first mate: turn on the Penny Inbox events rule in Settings → Automation",
   ]);
 }
 

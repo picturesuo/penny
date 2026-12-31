@@ -72,7 +72,7 @@ class SampleJourney {
     @Test
     fun testSample() {
         // The first screen says the app needs Infinitary on a computer, and links where to get it.
-        compose.onNodeWithText("This app works with Infinitary on your computer.").assertExists()
+        compose.onNodeWithText("This app works with Penny on your computer.").assertExists()
         // Every control is a Tab stop: the link first, which Enter opens, then scan, paste and join by its address, then the
         // sample.
         val viewer = Viewing().also { viewing = it; instrumentation.addMonitor(it) }

@@ -616,7 +616,7 @@ export class AntigravitySession implements ModelSession {
             fs: { readTextFile: false, writeTextFile: false },
             terminal: false,
           },
-          clientInfo: { name: "infinitary", title: "Infinitary", version: this.deps.clientVersion },
+          clientInfo: { name: "infinitary", title: "Penny", version: this.deps.clientVersion },
         },
         this.openWaitMs,
       );
@@ -885,7 +885,7 @@ export class AntigravitySession implements ModelSession {
       if (isRecord(params.toolCall)) this.noteShell(params.toolCall);
       return this.gate.answer(params.toolCall, options);
     }
-    throw new AcpError(-32601, `Infinitary does not answer ${method}.`);
+    throw new AcpError(-32601, `Penny does not answer ${method}.`);
   }
 
   /**

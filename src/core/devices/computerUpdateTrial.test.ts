@@ -41,7 +41,7 @@ afterEach(async () => {
  * app's label. Its background answers through a stand-in launchctl, which
  * writes down what it was asked.
  */
-describe("a computer whose home moved to Infinitary", () => {
+describe("a computer whose home moved to Penny", () => {
   function inBackground(dataDir: string, refuses?: (args: readonly string[]) => boolean) {
     const asked: string[][] = [];
     const context: BackgroundContext = {

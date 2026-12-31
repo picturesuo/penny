@@ -263,7 +263,7 @@ export async function createServices(
   const sql = new SqlService({
     spawner: host.sqlProcess,
     databasePath: join(paths.userData, "firstmate.db"),
-    log: (message) => console.warn(`[infinitary] sql: ${message}`),
+    log: (message) => console.warn(`[penny] sql: ${message}`),
   });
   // The person's own-server hosts the app knows (GitHub Enterprise), read from the sign-ins below.
   let knownForgeHosts: () => KnownForgeHost[] = () => [];

@@ -85,7 +85,7 @@ describe("runningComputerVersions", () => {
   // The captain's pick on the review (mark-own-key): where the captain's key
   // was refused at setup and Infinitary let only its own key in, the fact says
   // so, since a task's SSH with the captain's key cannot reach it.
-  it("marks a computer only Infinitary's own key reaches", () => {
+  it("marks a computer only Penny's own key reaches", () => {
     const facts = runningComputerVersions({
       home,
       devices: [mini],

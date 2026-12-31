@@ -107,7 +107,7 @@ describe("the approval card that asks the person's question", () => {
       "Give the Website deployment secret to “Deploy the site”?",
     );
     expect(words.title("the Website deployment secret", null)).toBe(
-      "Give the Website deployment secret to Infinitary?",
+      "Give the Website deployment secret to Penny?",
     );
   });
 

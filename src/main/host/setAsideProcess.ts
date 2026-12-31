@@ -17,7 +17,7 @@ export function createSetAsideProcessSpawner(entryPath: string): HostChildSpawne
     spawn: (): HostChildProcess => {
       const child = stopsWithoutWaiting(
         utilityProcess.fork(entryPath, [], {
-          serviceName: "Infinitary File Copy",
+          serviceName: "Penny File Copy",
           stdio: "ignore",
         }),
       );

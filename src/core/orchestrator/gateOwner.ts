@@ -72,7 +72,7 @@ export function gateOwnerWords(
     // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
     return {
       owner,
-      text: `it waits until Infinitary is updated on ${where}${version}${at ? `, or until ${at}` : ""}. ${nobody}: ${after}`,
+      text: `it waits until Penny is updated on ${where}${version}${at ? `, or until ${at}` : ""}. ${nobody}: ${after}`,
     };
   }
   const reason = gate.reason?.trim();

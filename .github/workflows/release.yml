@@ -666,6 +666,7 @@ jobs:
           path: .release-tooling
           persist-credentials: false
           sparse-checkout: |
+            penny
             scripts
             src/core
             src/shared
